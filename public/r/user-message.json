@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "user-message",
+  "type": "registry:ui",
+  "title": "User Message",
+  "description": "The person's turn as an end-aligned bubble with context chips, attachments, show more and copy.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0",
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/loading-dots.json",
+    "https://ds-psi-six.vercel.app/r/message-actions.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/user-message.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/user-message.tsx",
+      "content": "\"use client\";\n\nimport { useId, useState, type ReactNode } from \"react\";\nimport { Button } from \"react-aria-components\";\nimport { RiArrowDownSLine, RiErrorWarningLine } from \"@remixicon/react\";\nimport { LoadingDots } from \"@/components/base/loading-dots/loading-dots\";\nimport { cx } from \"@/utils/cx\";\nimport { MessageActions } from \"./message-actions\";\n\n/**\n * User Message (Figma 1282:2). The person's turn: an end-aligned Surface/Secondary bubble, Radius/Large,\n * Body-1 text, max 80% of the column. Read-only context chips / attachments sit above the text.\n *   Hover / Long press — Copy appears in the meta row (Message Actions, User)\n *   Collapsed / Expanded — long text clamps with a fade and Show more / Show less\n *   Sending (dots) · Failed (Not sent. Send again) · Copied (check)\n */\nexport interface UserMessageProps {\n  children: ReactNode;\n  timestamp?: string;\n  /** Read-only <ContextChip/>s. */\n  context?: ReactNode;\n  /** Read-only <Attachment/>s. */\n  attachments?: ReactNode;\n  status?: \"sent\" | \"sending\" | \"failed\";\n  onRetry?: () => void;\n  onCopy?: () => void;\n  /** Clamp long messages behind Show more. */\n  isCollapsible?: boolean;\n  className?: string;\n}\n\nexport function UserMessage({\n  children,\n  timestamp,\n  context,\n  attachments,\n  status = \"sent\",\n  onRetry,\n  onCopy,\n  isCollapsible = false,\n  className,\n}: UserMessageProps) {\n  const [expanded, setExpanded] = useState(false);\n  const bodyId = useId();\n  const clamped = isCollapsible && !expanded;\n\n  return (\n    <article aria-label=\"Your message\" className={cx(\"group/message flex w-full flex-col items-end gap-1\", className)}>\n      <div className=\"flex max-w-[80%] flex-col gap-2 rounded-large bg-surface-secondary px-4 py-3\">\n        {attachments && <div className=\"flex flex-wrap gap-2\">{attachments}</div>}\n        {context && <div className=\"flex flex-wrap gap-1.5\">{context}</div>}\n        <div\n          id={bodyId}\n          className={cx(\n            \"text-body-1-regular whitespace-pre-wrap text-text-primary\",\n            clamped && \"line-clamp-6 [mask-image:linear-gradient(to_bottom,black_60%,transparent)]\",\n          )}\n        >\n          {children}\n        </div>\n        {isCollapsible && (\n          <Button\n            aria-expanded={expanded}\n            aria-controls={bodyId}\n            onPress={() => setExpanded(!expanded)}\n            className=\"inline-flex w-fit cursor-pointer items-center gap-0.5 rounded-small text-label-2-medium text-text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-focus-ring\"\n          >\n            {expanded ? \"Show less\" : \"Show more\"}\n            <RiArrowDownSLine aria-hidden className={cx(\"size-4\", expanded && \"rotate-180\")} />\n          </Button>\n        )}\n      </div>\n\n      {status === \"sending\" && (\n        <p role=\"status\" className=\"flex items-center gap-1 text-caption-1-medium text-text-tertiary\">\n          <LoadingDots label={null} className=\"w-5 gap-1\" />\n          Sending\n        </p>\n      )}\n      {status === \"failed\" && (\n        <p role=\"alert\" className=\"flex items-center gap-1.5 text-caption-1-medium text-status-error-text\">\n          <RiErrorWarningLine aria-hidden className=\"size-3.5 text-status-error-icon\" />\n          Not sent\n          {onRetry && (\n            <Button\n              onPress={onRetry}\n              className=\"cursor-pointer rounded-small text-caption-1-medium text-text-link outline-none hover:underline focus-visible:ring-2 focus-visible:ring-focus-ring\"\n            >\n              Send again\n            </Button>\n          )}\n        </p>\n      )}\n      {status === \"sent\" && <MessageActions type=\"user\" timestamp={timestamp} onCopy={onCopy} />}\n    </article>\n  );\n}\n\n/** @mention inside message text (Text/Brand). */\nexport function Mention({ children }: { children: ReactNode }) {\n  return <span className=\"text-text-brand\">@{children}</span>;\n}\n\n"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "generation-progress",
+  "type": "registry:ui",
+  "title": "Generation Progress",
+  "description": "Named stages of a longer generation: done, active and pending.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/loading-dots.json",
+    "https://ds-psi-six.vercel.app/r/reasoning-status.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/generation-progress.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/generation-progress.tsx",
+      "content": "import { RiCheckLine } from \"@remixicon/react\";\nimport { LoadingDots } from \"@/components/base/loading-dots/loading-dots\";\nimport { cx } from \"@/utils/cx\";\nimport { AiAccentDot } from \"./reasoning-status\";\n\n/**\n * Generation Progress (Figma 1400:2). Named stages for a longer generation.\n * Done = success check · Active = AI accent + dots (AI/Text label) · Pending = quiet ring.\n * `activeIndex` equal to `steps.length` means complete. The AI accent marks the active step only.\n */\nexport interface GenerationProgressProps {\n  steps?: string[];\n  activeIndex: number;\n  className?: string;\n}\n\nexport function GenerationProgress({\n  steps = [\"Analyzing\", \"Searching\", \"Drafting\", \"Formatting\"],\n  activeIndex,\n  className,\n}: GenerationProgressProps) {\n  return (\n    <ol\n      aria-label=\"Generation progress\"\n      className={cx(\"flex flex-col gap-1 rounded-large border border-border-subtle bg-surface-secondary p-4\", className)}\n    >\n      {steps.map((step, i) => {\n        const state = i < activeIndex ? \"done\" : i === activeIndex ? \"active\" : \"pending\";\n        return (\n          <li\n            key={step}\n            aria-current={state === \"active\" ? \"step\" : undefined}\n            className={cx(\n              \"flex h-6.5 items-center gap-2 text-body-2-regular\",\n              state === \"active\" ? \"text-ai-text\" : \"text-text-secondary\",\n            )}\n          >\n            <span className=\"flex size-4 shrink-0 items-center justify-center\">\n              {state === \"done\" && (\n                <span className=\"flex size-4 items-center justify-center rounded-full bg-status-success-surface\">\n                  <RiCheckLine aria-hidden className=\"size-3 text-status-success-icon\" />\n                </span>\n              )}\n              {state === \"active\" && <AiAccentDot />}\n              {state === \"pending\" && <span aria-hidden className=\"size-3.5 rounded-full border-[1.5px] border-border-strong\" />}\n            </span>\n            {step}\n            {state === \"active\" && <LoadingDots label={null} className=\"w-5 gap-1 text-ai-icon\" />}\n            <span className=\"sr-only\">{state === \"done\" ? \"(done)\" : state === \"active\" ? \"(in progress)\" : \"(pending)\"}</span>\n          </li>\n        );\n      })}\n    </ol>\n  );\n}\n"
+    }
+  ]
+}

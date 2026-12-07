@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bottom-sheet",
+  "type": "registry:ui",
+  "title": "Bottom Sheet",
+  "description": "Phone presentation of a modal: sheet from the bottom with grabber and stacked actions.",
+  "dependencies": [
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/direction.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/bottom-sheet/bottom-sheet.tsx",
+      "type": "registry:ui",
+      "target": "components/base/bottom-sheet/bottom-sheet.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport {\n  Dialog as AriaDialog,\n  DialogTrigger as AriaDialogTrigger,\n  Heading as AriaHeading,\n  Modal as AriaModal,\n  ModalOverlay as AriaModalOverlay,\n} from \"react-aria-components\";\nimport type { DialogRenderProps, ModalOverlayProps } from \"react-aria-components\";\nimport { useDirection } from \"@/components/foundations/direction/direction\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Bottom Sheet (Figma 719:2). The Phone presentation of Modal content: Modal on Tablet/Desktop,\n * Bottom Sheet on Phone. Surface/Raised, Radius/Large top corners, Shadow/White/4, 12/20/24 padding,\n * 16 gap. Grabber 40x4 Border/Strong; title Heading-4; text Body-2 Text/Secondary; actions = up to\n * three full-width large Buttons stacked with 8px gap.\n *\n *   <BottomSheetTrigger>\n *     <Button>Options</Button>\n *     <BottomSheet title=\"Sheet title\" description=\"…\"\n *       actions={({ close }) => <Button size=\"lg\" onPress={close}>Confirm</Button>} />\n *   </BottomSheetTrigger>\n *\n * Dismisses on scrim tap and Escape; focus is trapped and returned. Swipe-to-dismiss is not built.\n */\n\nexport interface BottomSheetContentProps {\n  title?: ReactNode;\n  description?: ReactNode;\n  /** Extra content between the text and the actions. */\n  children?: ReactNode;\n  /** Stacked action buttons (stretched to full width). A function receives `close`. */\n  actions?: ReactNode | ((renderProps: DialogRenderProps) => ReactNode);\n  \"aria-label\"?: string;\n  className?: string;\n}\n\nexport function BottomSheetContent({ title, description, children, actions, \"aria-label\": ariaLabel, className }: BottomSheetContentProps) {\n  return (\n    <AriaDialog\n      aria-label={ariaLabel}\n      className={cx(\n        \"flex w-full flex-col items-center gap-4 rounded-t-large bg-surface-raised px-5 pt-3 pb-6 shadow-white-4 outline-none\",\n        className,\n      )}\n    >\n      {(renderProps) => (\n        <>\n          <div aria-hidden className=\"h-1 w-10 rounded-full bg-border-strong\" />\n          {title && (\n            <AriaHeading slot=\"title\" className=\"w-full text-heading-4-semibold text-text-primary\">\n              {title}\n            </AriaHeading>\n          )}\n          {description && <p className=\"w-full text-body-2-regular text-text-secondary\">{description}</p>}\n          {children && <div className=\"w-full\">{children}</div>}\n          {actions && (\n            <div className=\"flex w-full flex-col gap-2 *:w-full\">\n              {typeof actions === \"function\" ? actions(renderProps) : actions}\n            </div>\n          )}\n        </>\n      )}\n    </AriaDialog>\n  );\n}\n\nexport interface BottomSheetProps\n  extends BottomSheetContentProps,\n    Pick<ModalOverlayProps, \"isOpen\" | \"defaultOpen\" | \"onOpenChange\" | \"isDismissable\"> {}\n\nexport function BottomSheet({ isOpen, defaultOpen, onOpenChange, isDismissable = true, ...content }: BottomSheetProps) {\n  const direction = useDirection();\n  return (\n    <AriaModalOverlay\n      dir={direction}\n      isOpen={isOpen}\n      defaultOpen={defaultOpen}\n      onOpenChange={onOpenChange}\n      isDismissable={isDismissable}\n      className=\"fixed inset-0 z-100 flex items-end justify-center bg-surface-scrim transition-opacity duration-320 ease-standard data-[entering]:opacity-0 data-[exiting]:opacity-0\"\n    >\n      <AriaModal className=\"max-h-[90%] w-full max-w-[480px] overflow-y-auto outline-none transition-transform duration-320 ease-standard motion-safe:data-[entering]:translate-y-full motion-safe:data-[exiting]:translate-y-full\">\n        <BottomSheetContent {...content} />\n      </AriaModal>\n    </AriaModalOverlay>\n  );\n}\n\nexport const BottomSheetTrigger = AriaDialogTrigger;\n"
+    }
+  ]
+}

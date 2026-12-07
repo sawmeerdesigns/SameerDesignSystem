@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chip",
+  "type": "registry:ui",
+  "title": "Chip",
+  "description": "Assist, filter and input chips.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0",
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/label/chip.tsx",
+      "type": "registry:ui",
+      "target": "components/base/label/chip.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentType, ReactNode } from \"react\";\nimport { Button, ToggleButton } from \"react-aria-components\";\nimport { RiCheckLine, RiCloseLine } from \"@remixicon/react\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Figma: Label System → Chip (896:98). Interactive, Radius/Full.\n *   Assist     — action with leading icon (Button)\n *   Filter     — toggles on/off; Selected fills with the accent + check (ToggleButton)\n *   Input      — a user-entered value with ✕ remove (Button + remove)\n *   Suggestion — plain text suggestion (Button)\n * Surface/Primary + Border/Default · Text/Primary · Body-2 Regular (14). State drives the surface.\n */\n\ntype Icon = ComponentType<{ className?: string; \"aria-hidden\"?: boolean | \"true\" | \"false\" }>;\n\nconst base = [\n  \"inline-flex h-7.5 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-border-default bg-surface-primary px-3 text-body-2-regular text-text-primary\",\n  \"transition-colors duration-120 ease-standard motion-reduce:transition-none\",\n  \"outline-none hover:bg-surface-primary-hover data-pressed:bg-surface-primary-pressed\",\n  \"focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-primary\",\n  \"data-selected:border-border-selected data-selected:bg-surface-primary-selected\",\n  \"disabled:cursor-not-allowed disabled:border-border-disabled disabled:bg-surface-disabled disabled:text-text-disabled\",\n].join(\" \");\n\ninterface CommonProps {\n  icon?: Icon;\n  isDisabled?: boolean;\n  className?: string;\n  children: ReactNode;\n}\n\nexport type ChipProps =\n  | (CommonProps & { type?: \"assist\" | \"suggestion\"; onPress?: () => void })\n  | (CommonProps & { type: \"filter\"; isSelected?: boolean; defaultSelected?: boolean; onChange?: (isSelected: boolean) => void })\n  | (CommonProps & { type: \"input\"; onRemove: () => void; leading?: ReactNode });\n\nexport function Chip(props: ChipProps) {\n  const { icon: LeadingIcon, isDisabled, className, children } = props;\n  const leadingIcon = LeadingIcon && <LeadingIcon aria-hidden className=\"size-4 shrink-0 text-icon-secondary\" />;\n  // Optical: the leading-icon side gets one step less padding.\n  const lead = LeadingIcon && \"ps-2.5\";\n\n  if (props.type === \"filter\") {\n    return (\n      <ToggleButton\n        isSelected={props.isSelected}\n        defaultSelected={props.defaultSelected}\n        onChange={props.onChange}\n        isDisabled={isDisabled}\n        className={({ isSelected }) => cx(base, (isSelected || LeadingIcon) && \"ps-2.5\", className)}\n      >\n        {({ isSelected }) => (\n          <>\n            {isSelected ? <RiCheckLine aria-hidden className=\"size-4 shrink-0 text-icon-brand\" /> : leadingIcon}\n            {children}\n          </>\n        )}\n      </ToggleButton>\n    );\n  }\n\n  if (props.type === \"input\") {\n    return (\n      <span className={cx(base, \"cursor-default pe-1 hover:bg-surface-primary\", (props.leading || LeadingIcon) && \"ps-2.5\", isDisabled && \"border-border-disabled bg-surface-disabled text-text-disabled\", className)}>\n        {props.leading ?? leadingIcon}\n        {children}\n        <Button\n          aria-label={`Remove ${typeof children === \"string\" ? children : \"\"}`.trim()}\n          onPress={props.onRemove}\n          isDisabled={isDisabled}\n          className=\"flex size-5 cursor-pointer items-center justify-center rounded-full text-icon-secondary outline-none hover:bg-surface-primary-hover hover:text-icon-primary focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed\"\n        >\n          <RiCloseLine aria-hidden className=\"size-4\" />\n        </Button>\n      </span>\n    );\n  }\n\n  return (\n    <Button onPress={props.onPress} isDisabled={isDisabled} className={cx(base, lead, className)}>\n      {leadingIcon}\n      {children}\n    </Button>\n  );\n}\n"
+    }
+  ]
+}

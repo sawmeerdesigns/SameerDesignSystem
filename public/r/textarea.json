@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "Textarea",
+  "description": "Multiline text field with label, hint, character count and states.",
+  "dependencies": [
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/field.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/input/textarea.tsx",
+      "type": "registry:ui",
+      "target": "components/base/input/textarea.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode, Ref } from \"react\";\nimport { TextArea, TextField, type TextFieldProps } from \"react-aria-components\";\nimport { cx } from \"@/utils/cx\";\nimport { FieldLabel, FieldMessage, fieldStyles, type FieldMessageProps } from \"./field\";\n\n/** Figma: Inputs and Fields → Textarea (170:34). Same field pattern, 80px tall, vertically resizable. */\nexport interface TextareaProps extends Omit<TextFieldProps, \"className\" | \"children\">, FieldMessageProps {\n  label?: ReactNode;\n  placeholder?: string;\n  rows?: number;\n  className?: string;\n  ref?: Ref<HTMLTextAreaElement>;\n}\n\nexport function Textarea({ label, placeholder, hint, error, success, warning, rows = 3, isInvalid, className, ref, ...props }: TextareaProps) {\n  return (\n    <TextField {...props} isInvalid={isInvalid || !!error} className={cx(fieldStyles.root, className)}>\n      {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}\n      <TextArea\n        ref={ref}\n        rows={rows}\n        placeholder={placeholder}\n        className={cx(\n          fieldStyles.shell,\n          fieldStyles.input,\n          \"min-h-20 resize-y py-2 outline-none\",\n          \"focus:border-border-focus focus:ring-1 focus:ring-border-focus hover:border-border-strong\",\n          \"aria-invalid:border-status-error-border aria-invalid:ring-status-error-border\",\n          \"disabled:border-border-disabled disabled:bg-surface-disabled\",\n          success && !error && \"border-status-success-border focus:border-status-success-border focus:ring-status-success-border\",\n        )}\n      />\n      <FieldMessage hint={hint} error={error} success={success} warning={warning} />\n    </TextField>\n  );\n}\n"
+    }
+  ]
+}

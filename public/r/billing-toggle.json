@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "billing-toggle",
+  "type": "registry:block",
+  "title": "Billing Toggle",
+  "description": "Monthly / yearly switch for pricing.",
+  "dependencies": [
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/application/pricing/billing-toggle.tsx",
+      "type": "registry:block",
+      "target": "components/application/pricing/billing-toggle.tsx",
+      "content": "\"use client\";\n\nimport { Radio, RadioGroup } from \"react-aria-components\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Figma: Billing Toggle (1545:349). Value = Monthly | Yearly × State = Default | Hover | Focus | Pressed | Disabled.\n * Track: Surface/Secondary · 1px Border/Subtle · Radius/Full · Shadow/White/1 · p 2.\n * Segments: px 12 · py 4 · Radius/Full · Label-2 Medium.\n *   Selected   — Action/Primary + Text/Button/Primary; hover 90% opacity; pressed Action/Primary/Pressed\n *   Unselected — Text/Secondary; hover / pressed Surface/Icon\n * Yearly carries a Caption-1 Medium save note (Status/Success/Text when unselected, inherits when selected), gap 2.\n * Focus: the track border becomes 2px Border/Focus. Disabled: whole control at 50% opacity.\n * A radio group: arrow keys move between Monthly and Yearly.\n */\n\nexport type BillingPeriod = \"monthly\" | \"yearly\";\n\nconst segment = cx(\n  \"flex cursor-pointer items-center gap-0.5 rounded-full px-3 py-1 text-label-2-medium text-text-secondary outline-none\",\n  \"transition-colors duration-120 ease-standard motion-reduce:transition-none\",\n  \"data-hovered:bg-surface-icon data-pressed:bg-surface-icon\",\n  \"data-selected:bg-action-primary data-selected:text-text-button-primary data-selected:data-hovered:bg-action-primary data-selected:data-hovered:opacity-90\",\n  \"data-selected:data-pressed:bg-action-primary-pressed data-selected:data-pressed:opacity-100\",\n  \"data-disabled:cursor-not-allowed\",\n);\n\nexport function BillingToggle({\n  value,\n  onChange,\n  saveText = \"Save 20%\",\n  isDisabled,\n  className,\n}: {\n  value: BillingPeriod;\n  onChange: (value: BillingPeriod) => void;\n  /** Empty string hides the save note (Figma Show Save Text). */\n  saveText?: string;\n  isDisabled?: boolean;\n  className?: string;\n}) {\n  return (\n    <RadioGroup\n      aria-label=\"Billing period\"\n      orientation=\"horizontal\"\n      value={value}\n      onChange={(v) => onChange(v as BillingPeriod)}\n      isDisabled={isDisabled}\n      className={cx(\n        \"flex w-fit items-center rounded-full border border-border-subtle bg-surface-secondary p-0.5 shadow-white-1\",\n        \"has-[[data-focus-visible]]:border-focus-ring has-[[data-focus-visible]]:ring-1 has-[[data-focus-visible]]:ring-focus-ring\",\n        \"data-disabled:opacity-50\",\n        className,\n      )}\n    >\n      <Radio value=\"monthly\" className={segment}>\n        Monthly\n      </Radio>\n      <Radio value=\"yearly\" className={segment}>\n        {({ isSelected }) => (\n          <>\n            Yearly\n            {saveText && <span className={cx(\"text-caption-1-medium\", !isSelected && \"text-status-success-text\")}>{saveText}</span>}\n          </>\n        )}\n      </Radio>\n    </RadioGroup>\n  );\n}\n"
+    }
+  ]
+}

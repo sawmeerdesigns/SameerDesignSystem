@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "response-completion",
+  "type": "registry:ui",
+  "title": "Response Completion",
+  "description": "Settles a finished answer: shows message actions and the AI disclaimer.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0",
+    "motion@^12.42.2"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/message-actions.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/response-completion.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/response-completion.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\";\nimport { RiCheckboxCircleFill } from \"@remixicon/react\";\nimport { cx } from \"@/utils/cx\";\nimport { MessageActions, type MessageActionsProps } from \"./message-actions\";\n\nexport const AI_DISCLAIMER = \"AI Assistant can make mistakes. Check important details.\";\n\n/**\n * Response Completion (Figma 1403:2). The streaming → complete hand-off.\n *   completing — a brief \"Done\" check (fades; never keep it on screen).\n *   complete   — Message Actions settle in beneath the answer, with the disclaimer.\n * The parent flips `state` from \"completing\" to \"complete\" after a beat (~1s).\n */\nexport interface ResponseCompletionProps {\n  state: \"completing\" | \"complete\";\n  children?: ReactNode;\n  actions?: MessageActionsProps;\n  disclaimer?: ReactNode;\n  className?: string;\n}\n\nexport function ResponseCompletion({ state, children, actions, disclaimer = AI_DISCLAIMER, className }: ResponseCompletionProps) {\n  const reduce = useReducedMotion();\n  const fade = reduce ? {} : { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.2 } };\n  return (\n    <div className={cx(\"flex flex-col gap-1.5\", className)}>\n      {children && <div className=\"flex flex-col gap-3 text-body-1-regular text-text-primary [&_strong]:font-semibold\">{children}</div>}\n      <AnimatePresence mode=\"wait\" initial={false}>\n        {state === \"completing\" ? (\n          <motion.p key=\"done\" {...fade} role=\"status\" className=\"flex items-center gap-1 text-label-2-medium text-status-success-text\">\n            <RiCheckboxCircleFill aria-hidden className=\"size-4 text-status-success-icon\" />\n            Done\n          </motion.p>\n        ) : (\n          <motion.div key=\"complete\" {...fade} className=\"flex flex-col gap-2\">\n            <MessageActions {...actions} />\n            {disclaimer && <p className=\"text-caption-1-medium text-text-tertiary\">{disclaimer}</p>}\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

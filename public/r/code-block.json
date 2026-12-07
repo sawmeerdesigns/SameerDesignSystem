@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block",
+  "type": "registry:ui",
+  "title": "Code Block",
+  "description": "Monospace code block with language label and copy button, for answers.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0",
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/code-block.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/code-block.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { Button } from \"react-aria-components\";\nimport { RiCheckLine, RiFileCopyLine } from \"@remixicon/react\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Code Block (Assistant Message part, Figma 1306:813). Language label + Copy header on Surface/Secondary,\n * code on Surface/Tertiary in Code-1, Radius/Large, Border/Subtle. Copy → \"Copied\" for 2s.\n * Code is always LTR. `onCopy` defaults to the clipboard.\n */\nexport interface CodeBlockProps {\n  code: string;\n  language?: string;\n  onCopy?: (code: string) => void;\n  className?: string;\n}\n\nexport function CodeBlock({ code, language, onCopy, className }: CodeBlockProps) {\n  const [copied, setCopied] = useState(false);\n  useEffect(() => {\n    if (!copied) return;\n    const t = setTimeout(() => setCopied(false), 2000);\n    return () => clearTimeout(t);\n  }, [copied]);\n\n  return (\n    <figure className={cx(\"overflow-hidden rounded-large border border-border-subtle\", className)}>\n      <figcaption className=\"flex h-6 items-center justify-between bg-surface-secondary px-4\">\n        <span className=\"text-caption-1-medium text-text-secondary\">{language}</span>\n        <Button\n          onPress={() => {\n            (onCopy ?? ((c) => navigator.clipboard?.writeText(c)))(code);\n            setCopied(true);\n          }}\n          className=\"inline-flex cursor-pointer items-center gap-1 rounded-small text-caption-1-medium text-text-secondary outline-none hover:text-text-primary focus-visible:ring-2 focus-visible:ring-focus-ring\"\n        >\n          {copied ? <RiCheckLine aria-hidden className=\"size-3.5 text-icon-success\" /> : <RiFileCopyLine aria-hidden className=\"size-3.5\" />}\n          {copied ? \"Copied\" : \"Copy\"}\n        </Button>\n      </figcaption>\n      <pre dir=\"ltr\" className=\"overflow-x-auto bg-surface-tertiary p-4 text-code-1-regular text-text-primary\">\n        <code>{code}</code>\n      </pre>\n    </figure>\n  );\n}\n"
+    }
+  ]
+}

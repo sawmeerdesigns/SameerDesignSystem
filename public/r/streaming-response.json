@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streaming-response",
+  "type": "registry:ui",
+  "title": "Streaming Response",
+  "description": "Partial answer with a status line and optional cursor while text streams in.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/reasoning-status.json",
+    "https://ds-psi-six.vercel.app/r/streamed-text.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/streaming-response.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/streaming-response.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cx } from \"@/utils/cx\";\nimport { ReasoningStatus } from \"./reasoning-status\";\nimport { StreamedText } from \"./streamed-text\";\n\n/**\n * Streaming Response (Figma 1354:2) + Partial Response (Figma 1402:2).\n *   Connecting — no text yet, only the status line.\n *   Generating — partial text streams in above the status line.\n *   `showCursor` adds the trailing AI cursor that marks the growing edge (Partial Response).\n * A string `children` streams through StreamedText (line-level blur-in, BoardUI pattern); nodes render as-is.\n * Breakpoint agnostic; fills the answer column. Text is a polite live region; hide Message Actions while streaming.\n */\nexport interface StreamingResponseProps {\n  /** Partial answer so far. Omit while connecting. */\n  children?: ReactNode;\n  status?: string;\n  showCursor?: boolean;\n  className?: string;\n}\n\nexport function StreamingResponse({ children, status = \"Connecting…\", showCursor = false, className }: StreamingResponseProps) {\n  return (\n    <div className={cx(\"flex flex-col gap-1\", className)}>\n      {typeof children === \"string\" ? (\n        <StreamedText text={children} isStreaming={showCursor} />\n      ) : children && (\n        <p aria-live=\"polite\" aria-busy=\"true\" className=\"text-body-1-regular text-text-primary\">\n          {children}\n          {showCursor && (\n            <span\n              aria-hidden\n              className=\"ms-1 inline-block h-5 w-0.5 translate-y-1 rounded-full bg-ai-accent motion-safe:animate-pulse\"\n            />\n          )}\n        </p>\n      )}\n      <ReasoningStatus>{status}</ReasoningStatus>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "Short explanation on hover and keyboard focus.",
+  "dependencies": [
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/direction.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/tooltip/tooltip.tsx",
+      "type": "registry:ui",
+      "target": "components/base/tooltip/tooltip.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { Tooltip as AriaTooltip, TooltipTrigger as AriaTooltipTrigger } from \"react-aria-components\";\nimport type { TooltipProps as AriaTooltipProps } from \"react-aria-components\";\nimport { useDirection } from \"@/components/foundations/direction/direction\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Tooltip (Figma 280:2). Brief supplementary explanation on hover AND keyboard focus; Escape\n * dismisses; wired to the trigger via aria-describedby (React Aria). Surface/Raised, Border/Default,\n * Radius/Default, Shadow/White/2, 4/2 padding, Body-3 Text/Primary, wraps at 240px. No arrow (V0.1).\n *\n *   <Tooltip content=\"Archive this deal\">\n *     <IconButton icon={RiArchiveLine} label=\"Archive\" />\n *   </Tooltip>\n *\n * The child must be focusable and React Aria-pressable (Button, IconButton, react-aria Link…).\n * Never put essential content in a tooltip; icon-only controls still need their own aria-label.\n */\n\nexport interface TooltipProps extends Pick<AriaTooltipProps, \"placement\" | \"offset\" | \"isOpen\" | \"defaultOpen\" | \"onOpenChange\"> {\n  content: ReactNode;\n  children: ReactNode;\n  /** Hover delay in ms before opening. Default 400 (focus opens immediately). */\n  delay?: number;\n  isDisabled?: boolean;\n  className?: string;\n}\n\nexport function Tooltip({ content, children, delay = 400, isDisabled, isOpen, defaultOpen, onOpenChange, placement = \"top\", offset = 6, className }: TooltipProps) {\n  const direction = useDirection();\n  return (\n    <AriaTooltipTrigger delay={delay} closeDelay={0} isDisabled={isDisabled} isOpen={isOpen} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>\n      {children}\n      <AriaTooltip\n        dir={direction}\n        placement={placement}\n        offset={offset}\n        className={cx(\n          \"pointer-events-none max-w-60 rounded-default border border-border-default bg-surface-raised px-1 py-0.5 text-body-3-regular text-text-primary shadow-white-2\",\n          \"transition-[opacity,translate] duration-120 ease-standard data-[entering]:opacity-0 data-[exiting]:opacity-0\",\n        \"motion-safe:data-[entering]:data-[placement=bottom]:-translate-y-0.5 motion-safe:data-[entering]:data-[placement=top]:translate-y-0.5\",\n          className,\n        )}\n      >\n        {content}\n      </AriaTooltip>\n    </AriaTooltipTrigger>\n  );\n}\n"
+    }
+  ]
+}

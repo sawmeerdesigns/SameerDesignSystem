@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-tile",
+  "type": "registry:block",
+  "title": "Icon Tile",
+  "description": "Square neutral icon tile used across the card family.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/application/cards/icon-tile.tsx",
+      "type": "registry:block",
+      "target": "components/application/cards/icon-tile.tsx",
+      "content": "import type { RemixiconComponentType } from \"@remixicon/react\";\n\nimport { cx } from \"@/utils/cx\";\n\n/** Icon Tile used across the card family: Surface/Icon square, Icon/Secondary glyph (Figma: Icon/Brand). */\nexport function IconTile({\n  icon: Icon,\n  size = \"md\",\n  className,\n}: {\n  icon: RemixiconComponentType;\n  /** md = 40px tile / 20px glyph (Action, With Icon); sm = 32px / 16px (Compact). */\n  size?: \"sm\" | \"md\";\n  className?: string;\n}) {\n  return (\n    <span\n      className={cx(\n        \"flex shrink-0 items-center justify-center bg-surface-icon text-icon-secondary\",\n        size === \"md\" ? \"size-10 rounded-default\" : \"size-8 rounded-small\",\n        className,\n      )}\n    >\n      <Icon aria-hidden className={size === \"md\" ? \"size-5\" : \"size-4\"} />\n    </span>\n  );\n}\n"
+    }
+  ]
+}

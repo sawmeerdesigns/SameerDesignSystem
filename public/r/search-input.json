@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search-input",
+  "type": "registry:ui",
+  "title": "Search Input",
+  "description": "Search field with a leading icon and clear button.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0",
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/field.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/input/search-input.tsx",
+      "type": "registry:ui",
+      "target": "components/base/input/search-input.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { Button, Group, Input, SearchField, type SearchFieldProps } from \"react-aria-components\";\nimport { RiCloseLine, RiSearchLine } from \"@remixicon/react\";\nimport { cx } from \"@/utils/cx\";\nimport { FieldLabel, FieldMessage, fieldStyles, type FieldMessageProps, type FieldSize } from \"./field\";\n\n/** Figma: Inputs and Fields → Search (175:166). Leading search icon, clear button once there's a value, Escape clears. */\nexport interface SearchInputProps extends Omit<SearchFieldProps, \"className\" | \"children\">, FieldMessageProps {\n  label?: ReactNode;\n  placeholder?: string;\n  size?: FieldSize;\n  className?: string;\n}\n\nexport function SearchInput({\n  label,\n  placeholder = \"Search\",\n  hint,\n  error,\n  success,\n  warning,\n  size = \"md\",\n  isInvalid,\n  className,\n  ...props\n}: SearchInputProps) {\n  return (\n    <SearchField\n      aria-label={label ? undefined : placeholder}\n      {...props}\n      isInvalid={isInvalid || !!error}\n      className={cx(fieldStyles.root, \"[&_input::-webkit-search-cancel-button]:hidden\", className)}\n    >\n      {({ isEmpty }) => (\n        <>\n          {label && <FieldLabel>{label}</FieldLabel>}\n          <Group className={cx(fieldStyles.shell, fieldStyles.size[size], success && !error && fieldStyles.success)}>\n            <RiSearchLine aria-hidden className={fieldStyles.icon} />\n            <Input placeholder={placeholder} className={fieldStyles.input} />\n            {!isEmpty && (\n              <Button className=\"-me-1 flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-small text-icon-secondary outline-none hover:text-icon-primary focus-visible:ring-2 focus-visible:ring-focus-ring\">\n                <RiCloseLine aria-hidden className=\"size-4\" />\n              </Button>\n            )}\n          </Group>\n          <FieldMessage hint={hint} error={error} success={success} warning={warning} />\n        </>\n      )}\n    </SearchField>\n  );\n}\n"
+    }
+  ]
+}

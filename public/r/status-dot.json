@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-dot",
+  "type": "registry:ui",
+  "title": "Status Dot",
+  "description": "Presence (online, away, busy, offline) or tone dot with optional label.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/status-dot/status-dot.tsx",
+      "type": "registry:ui",
+      "target": "components/base/status-dot/status-dot.tsx",
+      "content": "import type { HTMLAttributes } from \"react\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Status dot. Presence (online / away / busy / offline) or a plain tone dot for stages and states.\n * Offline is a hollow ring so it doesn't read as a colour. Sizes sm 6 · md 8 · lg 12.\n * With `label` the text sits beside the dot; without it, a `status` dot gets the status as its accessible name\n * and a `tone` dot is decorative.\n *\n *   <StatusDot status=\"online\" label=\"Online\" />\n *   <StatusDot tone=\"warning\" size=\"sm\" />\n */\n\nexport type Presence = \"online\" | \"away\" | \"busy\" | \"offline\";\nexport type StatusDotTone = \"neutral\" | \"brand\" | \"success\" | \"warning\" | \"error\" | \"info\";\n\nexport const PRESENCE_LABELS: Record<Presence, string> = { online: \"Online\", away: \"Away\", busy: \"Busy\", offline: \"Offline\" };\n\nconst presenceStyles: Record<Presence, string> = {\n  online: \"bg-status-success-icon\",\n  away: \"bg-status-warning-icon\",\n  busy: \"bg-status-error-icon\",\n  offline: \"border-[1.5px] border-icon-tertiary bg-surface-primary\",\n};\n\nconst toneStyles: Record<StatusDotTone, string> = {\n  neutral: \"bg-icon-tertiary\",\n  brand: \"bg-icon-brand\",\n  success: \"bg-status-success-icon\",\n  warning: \"bg-status-warning-icon\",\n  error: \"bg-status-error-icon\",\n  info: \"bg-status-info-icon\",\n};\n\nconst sizes = { sm: \"size-1.5\", md: \"size-2\", lg: \"size-3\" };\n\nexport interface StatusDotProps extends Omit<HTMLAttributes<HTMLSpanElement>, \"children\"> {\n  status?: Presence;\n  /** Plain colour when there is no presence meaning. Ignored if `status` is set. */\n  tone?: StatusDotTone;\n  size?: keyof typeof sizes;\n  /** Visible text after the dot. */\n  label?: string;\n}\n\nexport function StatusDot({ status, tone = \"neutral\", size = \"md\", label, className, ...props }: StatusDotProps) {\n  const dot = (\n    <span\n      role={!label && status ? \"img\" : undefined}\n      aria-label={!label && status ? PRESENCE_LABELS[status] : undefined}\n      aria-hidden={label || !status ? true : undefined}\n      className={cx(\"inline-block shrink-0 rounded-full\", sizes[size], status ? presenceStyles[status] : toneStyles[tone], !label && className)}\n      {...(label ? {} : props)}\n    />\n  );\n  if (!label) return dot;\n  return (\n    <span {...props} className={cx(\"inline-flex items-center gap-1.5 text-body-3-regular text-text-secondary\", className)}>\n      {dot}\n      {label}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

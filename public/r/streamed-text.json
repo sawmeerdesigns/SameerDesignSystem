@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streamed-text",
+  "type": "registry:ui",
+  "title": "Streamed Text",
+  "description": "An answer arriving over the wire: words blur in as they stream.",
+  "dependencies": [
+    "motion@^12.42.2"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/streamed-text.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/streamed-text.tsx",
+      "content": "\"use client\";\n\nimport { memo, useMemo } from \"react\";\nimport { motion, useReducedMotion } from \"motion/react\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Streamed Text — an assistant answer arriving over the wire.\n *\n * Pattern from BoardUI's agent chat: animate at the LINE level, never per word. A token arrives as a fragment, so a\n * per-word blur-in plays on \"Nego\" and then snaps to \"Negotiation\", which reads as a stutter. A line mounts once,\n * softens in (opacity, 4px rise, 5px blur → 0 over 420ms) and then only grows, so nothing on screen re-animates.\n * Lines are memoised: they re-render on every token otherwise. Reduced motion: lines appear without the transition.\n *\n * Pass the whole text so far as `text`; split on single newlines, or on blank lines with `paragraphs`.\n */\nexport interface StreamedTextProps {\n  text: string;\n  /** Split on blank lines instead of single newlines. */\n  paragraphs?: boolean;\n  /** Still arriving: marks the region busy for assistive tech and shows the growing-edge caret. */\n  isStreaming?: boolean;\n  className?: string;\n}\n\nconst HIDDEN = { opacity: 0, filter: \"blur(5px)\", y: 4 };\nconst SHOWN = { opacity: 1, filter: \"blur(0px)\", y: 0 };\nconst TRANSITION = { duration: 0.42, ease: [0.22, 0.61, 0.36, 1] } as const;\n\nexport function StreamedText({ text, paragraphs = false, isStreaming = false, className }: StreamedTextProps) {\n  const reduce = useReducedMotion() ?? false;\n  const lines = useMemo(\n    () => text.split(paragraphs ? /\\n\\s*\\n/ : \"\\n\").filter((l) => l.trim() !== \"\"),\n    [text, paragraphs],\n  );\n\n  return (\n    <div aria-live=\"polite\" aria-busy={isStreaming} className={cx(\"flex flex-col gap-3\", className)}>\n      {lines.map((line, i) => (\n        <Line key={i} text={line} animate={!reduce} caret={isStreaming && i === lines.length - 1} />\n      ))}\n    </div>\n  );\n}\n\nconst Line = memo(function Line({ text, animate, caret }: { text: string; animate: boolean; caret: boolean }) {\n  return (\n    <motion.p\n      initial={animate ? HIDDEN : false}\n      animate={SHOWN}\n      transition={TRANSITION}\n      className=\"text-body-1-regular break-words text-text-primary tabular-nums\"\n    >\n      {text}\n      {caret && (\n        <span aria-hidden className=\"ms-0.5 inline-block h-4 w-0.5 translate-y-0.5 rounded-full bg-ai-accent motion-safe:animate-pulse\" />\n      )}\n    </motion.p>\n  );\n});\n"
+    }
+  ]
+}

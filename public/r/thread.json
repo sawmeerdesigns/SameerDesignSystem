@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thread",
+  "type": "registry:ui",
+  "title": "Thread",
+  "description": "Groups the alternate versions of a regenerated answer with a version switcher.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0",
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/regenerate.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/thread.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/thread.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { Button, Disclosure, DisclosurePanel } from \"react-aria-components\";\nimport { RiArrowDownSLine, RiGitBranchLine } from \"@remixicon/react\";\nimport { cx } from \"@/utils/cx\";\nimport { VersionSwitcher } from \"./regenerate\";\n\n/**\n * Thread (Figma 1387:2). Groups the alternate versions of a regenerated answer. Use only with > 1 version.\n * Header: branch icon + \"N versions\", Version Switcher, collapse toggle. Collapsed is a slim bar;\n * expanded reveals the active version behind a thin AI accent connector (no tinted surface).\n * The answer itself is the existing <AssistantMessage/> passed as children.\n */\nexport interface ThreadProps {\n  /** 1-based active version. */\n  current: number;\n  total: number;\n  onVersionChange: (version: number) => void;\n  isExpanded?: boolean;\n  defaultExpanded?: boolean;\n  onExpandedChange?: (isExpanded: boolean) => void;\n  children: ReactNode;\n  className?: string;\n}\n\nexport function Thread({ current, total, onVersionChange, isExpanded, defaultExpanded, onExpandedChange, children, className }: ThreadProps) {\n  return (\n    <Disclosure\n      isExpanded={isExpanded}\n      defaultExpanded={defaultExpanded}\n      onExpandedChange={onExpandedChange}\n      className={cx(\"group flex w-full flex-col gap-2\", className)}\n    >\n      <div className=\"flex h-8 items-center gap-2 rounded-default bg-surface-secondary ps-3 pe-1\">\n        <RiGitBranchLine aria-hidden className=\"size-4 text-icon-secondary\" />\n        <span className=\"flex-1 text-label-2-medium text-text-primary\">{total} versions</span>\n        <VersionSwitcher current={current} total={total} onChange={onVersionChange} />\n        <Button\n          slot=\"trigger\"\n          aria-label=\"Show version\"\n          className=\"flex size-6 cursor-pointer items-center justify-center rounded-small text-icon-secondary outline-none hover:bg-surface-secondary-hover hover:text-icon-primary focus-visible:ring-2 focus-visible:ring-focus-ring\"\n        >\n          <RiArrowDownSLine\n            aria-hidden\n            className=\"size-4 transition-transform duration-200 ease-standard group-data-expanded:rotate-180 motion-reduce:transition-none\"\n          />\n        </Button>\n      </div>\n      <DisclosurePanel className=\"border-s-2 border-ai-border\">\n        <div className=\"flex flex-col gap-2 ps-4 py-1\">\n          <p className=\"text-caption-1-medium text-text-tertiary tabular-nums\">Version {current} · active</p>\n          {children}\n        </div>\n      </DisclosurePanel>\n    </Disclosure>\n  );\n}\n"
+    }
+  ]
+}

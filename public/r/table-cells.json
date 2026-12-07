@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-cells",
+  "type": "registry:block",
+  "title": "Table Cells",
+  "description": "Cell renderers for Data Table: text, primary with avatar, link, avatar stack, badges.",
+  "dependencies": [
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/avatar.json",
+    "https://ds-psi-six.vercel.app/r/avatar-group.json",
+    "https://ds-psi-six.vercel.app/r/button.json",
+    "https://ds-psi-six.vercel.app/r/icon-button.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/application/data-table/table-cells.tsx",
+      "type": "registry:block",
+      "target": "components/application/data-table/table-cells.tsx",
+      "content": "\"use client\";\n\nimport { Link } from \"react-aria-components\";\nimport { Avatar } from \"@/components/base/avatar/avatar\";\nimport { AvatarGroup } from \"@/components/base/avatar/avatar-group\";\nimport type { IconComponent } from \"@/components/base/buttons/button\";\nimport { IconButton } from \"@/components/base/buttons/icon-button\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Figma: Table Cell (Data Table) (929:379) content types. The cell shell (60px row, px 8, gap 4, state\n * colours) lives in DataTable; these render what goes inside. Status → use Badge; Text Field / Dropdown →\n * use the form components directly.\n */\n\n/** Type=Default: Body-2 Text/Primary. Pass `numeric` for money/counts (tabular figures). */\nexport function CellText({ children, numeric }: { children: string; numeric?: boolean }) {\n  return <span className={cx(\"text-body-2-regular whitespace-nowrap text-text-primary\", numeric && \"tabular-nums\")}>{children}</span>;\n}\n\n/** Type=Primary (the Key column): 24px avatar + Label-2 title over Body-3 secondary sub-line. */\nexport function CellPrimary({ title, subtitle, avatarSrc }: { title: string; subtitle?: string; avatarSrc?: string }) {\n  return (\n    <div className=\"flex min-w-0 items-center gap-1\">\n      <Avatar name={title} src={avatarSrc} size=\"sm\" decorative />\n      <div className=\"flex min-w-0 flex-col whitespace-nowrap\">\n        <span className=\"truncate text-label-2-medium text-text-primary\">{title}</span>\n        {subtitle && <span className=\"truncate text-body-3-regular text-text-secondary tabular-nums\">{subtitle}</span>}\n      </div>\n    </div>\n  );\n}\n\n/** Type=Link: Body-2 Text/Primary with a Border/Default underline that darkens on hover (Figma: Status/Info/Text). */\nexport function CellLink({ href, children }: { href: string; children: string }) {\n  return (\n    <Link\n      href={href}\n      className=\"rounded-sm text-body-2-regular whitespace-nowrap text-text-primary underline decoration-border-default underline-offset-2 outline-none transition-colors duration-120 ease-standard data-hovered:decoration-text-primary data-focus-visible:ring-2 data-focus-visible:ring-focus-ring motion-reduce:transition-none\"\n    >\n      {children}\n    </Link>\n  );\n}\n\n/** Type=Avatars: overlapping 24px stack + \"+N\". */\nexport function CellAvatars({ people, max = 3 }: { people: { name: string; src?: string }[]; max?: number }) {\n  return <AvatarGroup people={people} max={max} size=\"sm\" />;\n}\n\nexport interface CellAction {\n  icon: IconComponent;\n  label: string;\n  onPress?: () => void;\n}\n\n/** Type=Actions: row of 24px ghost Icon Buttons (edit / delete / share in Figma). */\nexport function CellActions({ actions, rowLabel }: { actions: CellAction[]; rowLabel: string }) {\n  return (\n    <div className=\"flex items-center gap-1\">\n      {actions.map((a) => (\n        <IconButton key={a.label} icon={a.icon} label={`${a.label} ${rowLabel}`} size=\"sm\" variant=\"ghost\" onPress={a.onPress} />\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

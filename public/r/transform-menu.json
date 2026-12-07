@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "transform-menu",
+  "type": "registry:ui",
+  "title": "Transform Menu",
+  "description": "AI menu for rewriting text: change tone, translate, shorter, longer, simplify.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/ai-action-button.json",
+    "https://ds-psi-six.vercel.app/r/button.json",
+    "https://ds-psi-six.vercel.app/r/menu.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/transform-menu.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/transform-menu.tsx",
+      "content": "\"use client\";\n\nimport { RiArrowDownSLine, RiContractLeftRightLine, RiEqualizerLine, RiMagicLine, RiText, RiTranslate2, RiAlignLeft } from \"@remixicon/react\";\nimport type { IconComponent } from \"@/components/base/buttons/button\";\nimport { Menu, MenuItem, MenuPopover, MenuTrigger } from \"@/components/base/menu/menu\";\nimport { AiActionButton, type AiActionButtonAppearance, type AiActionButtonSize } from \"./ai-action-button\";\n\n/**\n * Transform (Figma 1411:2). A menu opened from an AI Action Button (Outline by default) with\n * plain leading icons (text role colour): Change tone · Translate · Make shorter · Make longer · Simplify.\n * Built on the shared Menu; restrained AI accent, no gradient.\n */\nexport type TransformAction = \"change-tone\" | \"translate\" | \"shorter\" | \"longer\" | \"simplify\";\n\nconst options: { id: TransformAction; label: string; icon: IconComponent }[] = [\n  { id: \"change-tone\", label: \"Change tone\", icon: RiEqualizerLine },\n  { id: \"translate\", label: \"Translate\", icon: RiTranslate2 },\n  { id: \"shorter\", label: \"Make shorter\", icon: RiContractLeftRightLine },\n  { id: \"longer\", label: \"Make longer\", icon: RiAlignLeft },\n  { id: \"simplify\", label: \"Simplify\", icon: RiText },\n];\n\nexport interface TransformMenuProps {\n  onAction: (action: TransformAction) => void;\n  appearance?: AiActionButtonAppearance;\n  size?: AiActionButtonSize;\n  isDisabled?: boolean;\n  isOpen?: boolean;\n  onOpenChange?: (isOpen: boolean) => void;\n}\n\nexport function TransformMenu({ onAction, appearance = \"outline\", size = \"md\", isDisabled, isOpen, onOpenChange }: TransformMenuProps) {\n  return (\n    <MenuTrigger isOpen={isOpen} onOpenChange={onOpenChange}>\n      <AiActionButton\n        appearance={appearance}\n        size={size}\n        icon={RiMagicLine}\n        trailingIcon={RiArrowDownSLine}\n        isDisabled={isDisabled}\n        className=\"[&[aria-expanded=true]>svg:last-child]:rotate-180\"\n      >\n        Transform\n      </AiActionButton>\n      <MenuPopover>\n        <Menu aria-label=\"Transform\" onAction={(key) => onAction(key as TransformAction)} className=\"w-60\">\n          {options.map((o) => (\n            <MenuItem key={o.id} id={o.id} leadingIcon={o.icon}>\n              {o.label}\n            </MenuItem>\n          ))}\n        </Menu>\n      </MenuPopover>\n    </MenuTrigger>\n  );\n}\n"
+    }
+  ]
+}

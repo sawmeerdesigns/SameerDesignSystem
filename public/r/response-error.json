@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "response-error",
+  "type": "registry:ui",
+  "title": "Response Error",
+  "description": "Inline error for a failed answer (offline, rate-limited, filtered, too long) with retry.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/retry-button.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/response-error.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/response-error.tsx",
+      "content": "\"use client\";\n\nimport { RiErrorWarningLine } from \"@remixicon/react\";\nimport { cx } from \"@/utils/cx\";\nimport { RetryButton } from \"./retry-button\";\n\n/**\n * Response Error (Figma 1358:23871). Inline in place of the answer, on Status/Error tokens, never the gradient.\n * Icon + message, optional guidance line, Retry beneath. Kept inline (not a card) so it reads as part of the flow.\n */\nexport type ResponseErrorType = \"generation-failed\" | \"offline\" | \"rate-limited\" | \"content-filtered\" | \"too-long\";\n\nconst copy: Record<ResponseErrorType, { message: string; detail?: string; retry: string }> = {\n  \"generation-failed\": { message: \"Couldn’t generate this answer\", retry: \"Retry\" },\n  offline: { message: \"You are offline. Check your connection and try again.\", retry: \"Retry\" },\n  \"rate-limited\": { message: \"You have hit the rate limit\", detail: \"Try again in 30 seconds\", retry: \"Retry\" },\n  \"content-filtered\": { message: \"This answer was blocked by a content filter\", detail: \"Rephrasing the question may help\", retry: \"Try again\" },\n  \"too-long\": { message: \"The answer was too long to finish\", detail: \"Ask about fewer deals or a shorter period\", retry: \"Retry\" },\n};\n\nexport interface ResponseErrorProps {\n  type?: ResponseErrorType;\n  /** Overrides the type's default message / guidance (e.g. a live rate-limit countdown). */\n  message?: string;\n  detail?: string;\n  onRetry?: () => void;\n  isRetrying?: boolean;\n  className?: string;\n}\n\nexport function ResponseError({ type = \"generation-failed\", message, detail, onRetry, isRetrying, className }: ResponseErrorProps) {\n  const c = copy[type];\n  const guidance = detail ?? c.detail;\n  return (\n    <div role=\"alert\" className={cx(\"flex flex-col gap-1\", className)}>\n      <p className=\"flex items-start gap-1.5 text-body-1-regular text-status-error-text\">\n        <RiErrorWarningLine aria-hidden className=\"mt-0.5 size-4.5 shrink-0 text-status-error-icon\" />\n        {message ?? c.message}\n      </p>\n      {guidance && <p className=\"ps-6 text-body-2-regular text-text-secondary\">{guidance}</p>}\n      {onRetry && <RetryButton label={c.retry} onPress={onRetry} isRetrying={isRetrying} className=\"ms-5\" />}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

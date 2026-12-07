@@ -1,0 +1,1071 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "sameer",
+  "homepage": "https://ds-psi-six.vercel.app",
+  "items": [
+    {
+      "name": "theme",
+      "title": "Theme",
+      "description": "Tokens (light/dark), type scale, Radix-style shadows, global base styles and the cx() class helper. Install first; every component depends on it.",
+      "type": "registry:style",
+      "path": "styles/theme.css",
+      "url": "https://ds-psi-six.vercel.app/r/theme.json"
+    },
+    {
+      "name": "ai-action-card",
+      "title": "AI Action Card",
+      "description": "Proposed CRM change inside an answer (create task, update stage) with confirm and dismiss.",
+      "type": "registry:ui",
+      "path": "components/ai/action-card.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/ai-action-card.json"
+    },
+    {
+      "name": "agent-log",
+      "title": "Agent Log",
+      "description": "The assistant's work steps drawn down the page one at a time, with a guide line and blur-in.",
+      "type": "registry:ui",
+      "path": "components/ai/agent-log.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/agent-log.json"
+    },
+    {
+      "name": "agent-thinking",
+      "title": "Agent Thinking",
+      "description": "Live \"working on it\" line with a dot-grid glyph, shimmering label and elapsed timer.",
+      "type": "registry:ui",
+      "path": "components/ai/agent-thinking.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/agent-thinking.json"
+    },
+    {
+      "name": "ai-action-button",
+      "title": "AI Action Button",
+      "description": "Quick AI shortcut button (Ask AI, Summarize, Rewrite) in filled, outline and ghost styles.",
+      "type": "registry:ui",
+      "path": "components/ai/ai-action-button.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/ai-action-button.json"
+    },
+    {
+      "name": "ai-assisted-input",
+      "title": "AI Assisted Input",
+      "description": "Text field with an inline sparkle trigger that drafts or improves the value.",
+      "type": "registry:ui",
+      "path": "components/ai/ai-assisted-input.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/ai-assisted-input.json"
+    },
+    {
+      "name": "ai-chat-demo",
+      "title": "AI Chat Demo",
+      "description": "The whole AI layer working together: a scripted chat that runs without a model.",
+      "type": "registry:ui",
+      "path": "components/ai/ai-chat-demo.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/ai-chat-demo.json"
+    },
+    {
+      "name": "answer-feedback",
+      "title": "Answer Feedback",
+      "description": "Thumbs up / down on an answer, with reason chips, an optional note and undo.",
+      "type": "registry:ui",
+      "path": "components/ai/answer-feedback.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/answer-feedback.json"
+    },
+    {
+      "name": "answer-table",
+      "title": "Answer Table",
+      "description": "Compact data table rendered inside an assistant answer, with caption and column alignment.",
+      "type": "registry:ui",
+      "path": "components/ai/answer-table.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/answer-table.json"
+    },
+    {
+      "name": "assistant-message",
+      "title": "Assistant Message",
+      "description": "The assistant's answer: no bubble, full reading column, streaming, error and stopped states.",
+      "type": "registry:ui",
+      "path": "components/ai/assistant-message.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/assistant-message.json"
+    },
+    {
+      "name": "attachment",
+      "title": "Attachment",
+      "description": "File or image tile in the composer with uploading, failed and too-large states.",
+      "type": "registry:ui",
+      "path": "components/ai/attachment.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/attachment.json"
+    },
+    {
+      "name": "autofill",
+      "title": "Autofill",
+      "description": "Form-level control that fills several AI-assisted inputs at once from CRM context.",
+      "type": "registry:ui",
+      "path": "components/ai/autofill.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/autofill.json"
+    },
+    {
+      "name": "chat-container",
+      "title": "Chat Container",
+      "description": "The assistant surface: header, scrolling message log and docked composer, as page, side panel or mobile.",
+      "type": "registry:ui",
+      "path": "components/ai/chat-container.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/chat-container.json"
+    },
+    {
+      "name": "code-block",
+      "title": "Code Block",
+      "description": "Monospace code block with language label and copy button, for answers.",
+      "type": "registry:ui",
+      "path": "components/ai/code-block.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/code-block.json"
+    },
+    {
+      "name": "composer-rim",
+      "title": "Composer Rim",
+      "description": "Busy state for the composer: a light band travelling round its border while the assistant answers.",
+      "type": "registry:ui",
+      "path": "components/ai/composer-rim.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/composer-rim.json"
+    },
+    {
+      "name": "context-chip",
+      "title": "Context Chip",
+      "description": "Removable chip for a deal, contact, company, task, email or meeting attached to a prompt.",
+      "type": "registry:ui",
+      "path": "components/ai/context-chip.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/context-chip.json"
+    },
+    {
+      "name": "conversation-history",
+      "title": "Conversation History",
+      "description": "Pinned and recent conversations list with active, hover and inline-rename rows.",
+      "type": "registry:ui",
+      "path": "components/ai/conversation-history.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/conversation-history.json"
+    },
+    {
+      "name": "follow-up-suggestions",
+      "title": "Follow Up Suggestions",
+      "description": "Two or three dismissible next questions under the latest answer.",
+      "type": "registry:ui",
+      "path": "components/ai/follow-up-suggestions.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/follow-up-suggestions.json"
+    },
+    {
+      "name": "generate-button",
+      "title": "Generate Button",
+      "description": "The one gradient AI button: the hero call to action when generation is the main action.",
+      "type": "registry:ui",
+      "path": "components/ai/generate-button.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/generate-button.json"
+    },
+    {
+      "name": "generation-progress",
+      "title": "Generation Progress",
+      "description": "Named stages of a longer generation: done, active and pending.",
+      "type": "registry:ui",
+      "path": "components/ai/generation-progress.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/generation-progress.json"
+    },
+    {
+      "name": "message-actions",
+      "title": "Message Actions",
+      "description": "Row under a message: copy, regenerate, share, read aloud, version switcher and timestamp.",
+      "type": "registry:ui",
+      "path": "components/ai/message-actions.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/message-actions.json"
+    },
+    {
+      "name": "prompt-input",
+      "title": "Prompt Input",
+      "description": "The chat composer: auto-growing text, context chips, attachments, drag-and-drop, voice and stop.",
+      "type": "registry:ui",
+      "path": "components/ai/prompt-input.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/prompt-input.json"
+    },
+    {
+      "name": "reasoning-status",
+      "title": "Reasoning Status",
+      "description": "Inline or chip status line for what the assistant is doing (\"Searching deals\").",
+      "type": "registry:ui",
+      "path": "components/ai/reasoning-status.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/reasoning-status.json"
+    },
+    {
+      "name": "regenerate",
+      "title": "Regenerate",
+      "description": "Regenerate button and version switcher for an answer.",
+      "type": "registry:ui",
+      "path": "components/ai/regenerate.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/regenerate.json"
+    },
+    {
+      "name": "response-completion",
+      "title": "Response Completion",
+      "description": "Settles a finished answer: shows message actions and the AI disclaimer.",
+      "type": "registry:ui",
+      "path": "components/ai/response-completion.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/response-completion.json"
+    },
+    {
+      "name": "response-error",
+      "title": "Response Error",
+      "description": "Inline error for a failed answer (offline, rate-limited, filtered, too long) with retry.",
+      "type": "registry:ui",
+      "path": "components/ai/response-error.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/response-error.json"
+    },
+    {
+      "name": "response-interruption",
+      "title": "Response Interruption",
+      "description": "Marks an answer that was stopped part-way, with continue and regenerate.",
+      "type": "registry:ui",
+      "path": "components/ai/response-interruption.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/response-interruption.json"
+    },
+    {
+      "name": "retry-button",
+      "title": "Retry Button",
+      "description": "Retry button with a busy state, used by response errors.",
+      "type": "registry:ui",
+      "path": "components/ai/retry-button.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/retry-button.json"
+    },
+    {
+      "name": "source",
+      "title": "Source",
+      "description": "Source list (email, deal, call, document) and inline numbered citations for answers.",
+      "type": "registry:ui",
+      "path": "components/ai/source.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/source.json"
+    },
+    {
+      "name": "stop-generation",
+      "title": "Stop Generation",
+      "description": "Stop button shown in the composer while an answer streams; icon-only or labelled.",
+      "type": "registry:ui",
+      "path": "components/ai/stop-generation.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/stop-generation.json"
+    },
+    {
+      "name": "streamed-text",
+      "title": "Streamed Text",
+      "description": "An answer arriving over the wire: words blur in as they stream.",
+      "type": "registry:ui",
+      "path": "components/ai/streamed-text.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/streamed-text.json"
+    },
+    {
+      "name": "streaming-response",
+      "title": "Streaming Response",
+      "description": "Partial answer with a status line and optional cursor while text streams in.",
+      "type": "registry:ui",
+      "path": "components/ai/streaming-response.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/streaming-response.json"
+    },
+    {
+      "name": "suggested-prompts",
+      "title": "Suggested Prompts",
+      "description": "Starter prompts for an empty chat, as cards or a list.",
+      "type": "registry:ui",
+      "path": "components/ai/suggested-prompts.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/suggested-prompts.json"
+    },
+    {
+      "name": "thinking",
+      "title": "Thinking",
+      "description": "Thinking block above an answer: live while processing, then collapses to \"Thought for N seconds\".",
+      "type": "registry:ui",
+      "path": "components/ai/thinking.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/thinking.json"
+    },
+    {
+      "name": "thread",
+      "title": "Thread",
+      "description": "Groups the alternate versions of a regenerated answer with a version switcher.",
+      "type": "registry:ui",
+      "path": "components/ai/thread.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/thread.json"
+    },
+    {
+      "name": "transform-menu",
+      "title": "Transform Menu",
+      "description": "AI menu for rewriting text: change tone, translate, shorter, longer, simplify.",
+      "type": "registry:ui",
+      "path": "components/ai/transform-menu.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/transform-menu.json"
+    },
+    {
+      "name": "user-message",
+      "title": "User Message",
+      "description": "The person's turn as an end-aligned bubble with context chips, attachments, show more and copy.",
+      "type": "registry:ui",
+      "path": "components/ai/user-message.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/user-message.json"
+    },
+    {
+      "name": "voice-indicator",
+      "title": "Voice Indicator",
+      "description": "Recording / transcribing indicator for voice input with elapsed time.",
+      "type": "registry:ui",
+      "path": "components/ai/voice-indicator.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/voice-indicator.json"
+    },
+    {
+      "name": "activity-timeline",
+      "title": "Activity Timeline",
+      "description": "Calls, emails, notes, meetings and stage changes on a record, grouped by day.",
+      "type": "registry:block",
+      "path": "components/application/activity-timeline/activity-timeline.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/activity-timeline.json"
+    },
+    {
+      "name": "cards-action-card",
+      "title": "Cards Action Card",
+      "description": "Card for one decision: icon tile, title, description, primary and secondary action.",
+      "type": "registry:block",
+      "path": "components/application/cards/action-card.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/cards-action-card.json"
+    },
+    {
+      "name": "alert-card",
+      "title": "Alert Card",
+      "description": "Elevated status card (info, success, warning, error) with a next-step link.",
+      "type": "registry:block",
+      "path": "components/application/cards/alert-card.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/alert-card.json"
+    },
+    {
+      "name": "basic-card",
+      "title": "Basic Card",
+      "description": "Card with title, optional description and overflow menu.",
+      "type": "registry:block",
+      "path": "components/application/cards/basic-card.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/basic-card.json"
+    },
+    {
+      "name": "chart-card",
+      "title": "Chart Card",
+      "description": "Full-size dashboard chart card with headline number, trend and bar chart; loading, empty and error states.",
+      "type": "registry:block",
+      "path": "components/application/cards/chart-card.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/chart-card.json"
+    },
+    {
+      "name": "compact-card",
+      "title": "Compact Card",
+      "description": "Dense one-row card: icon tile, title and meta line, overflow menu.",
+      "type": "registry:block",
+      "path": "components/application/cards/compact-card.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/compact-card.json"
+    },
+    {
+      "name": "expandable-card",
+      "title": "Expandable Card",
+      "description": "Card whose content block shows and hides from its header.",
+      "type": "registry:block",
+      "path": "components/application/cards/expandable-card.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/expandable-card.json"
+    },
+    {
+      "name": "icon-card",
+      "title": "Icon Card",
+      "description": "Card with a 40px icon tile, title, description and an optional \"View details\" link.",
+      "type": "registry:block",
+      "path": "components/application/cards/icon-card.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/icon-card.json"
+    },
+    {
+      "name": "icon-tile",
+      "title": "Icon Tile",
+      "description": "Square neutral icon tile used across the card family.",
+      "type": "registry:block",
+      "path": "components/application/cards/icon-tile.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/icon-tile.json"
+    },
+    {
+      "name": "image-card",
+      "title": "Image Card",
+      "description": "Card with media on top, then title, description and a footer link.",
+      "type": "registry:block",
+      "path": "components/application/cards/image-card.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/image-card.json"
+    },
+    {
+      "name": "interactive-card",
+      "title": "Interactive Card",
+      "description": "Whole-card press target: icon tile, title and chevron.",
+      "type": "registry:block",
+      "path": "components/application/cards/interactive-card.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/interactive-card.json"
+    },
+    {
+      "name": "list-card",
+      "title": "List Card",
+      "description": "Card holding a list of rows with tone icons, plus a loading skeleton row.",
+      "type": "registry:block",
+      "path": "components/application/cards/list-card.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/list-card.json"
+    },
+    {
+      "name": "metric-card",
+      "title": "Metric Card",
+      "description": "KPI card: label, tabular number, trend badge and optional sparkline.",
+      "type": "registry:block",
+      "path": "components/application/cards/metric-card.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/metric-card.json"
+    },
+    {
+      "name": "mini-chart-card",
+      "title": "Mini Chart Card",
+      "description": "Compact KPI card with a headline number over a small bar chart.",
+      "type": "registry:block",
+      "path": "components/application/cards/mini-chart-card.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/mini-chart-card.json"
+    },
+    {
+      "name": "selection-card",
+      "title": "Selection Card",
+      "description": "Selectable card (Radio Card's selection variant) with a check when chosen.",
+      "type": "registry:block",
+      "path": "components/application/cards/selection-card.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/selection-card.json"
+    },
+    {
+      "name": "status-card",
+      "title": "Status Card",
+      "description": "Standing status report card whose subject is the status itself.",
+      "type": "registry:block",
+      "path": "components/application/cards/status-card.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/status-card.json"
+    },
+    {
+      "name": "trend-badge",
+      "title": "Trend Badge",
+      "description": "Up / down / flat trend chip toned by what the change means.",
+      "type": "registry:block",
+      "path": "components/application/cards/trend-badge.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/trend-badge.json"
+    },
+    {
+      "name": "bar-chart",
+      "title": "Bar Chart",
+      "description": "Recharts bar chart in the system's colours with the last bar highlighted.",
+      "type": "registry:block",
+      "path": "components/application/charts/bar-chart.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/bar-chart.json"
+    },
+    {
+      "name": "sparkline",
+      "title": "Sparkline",
+      "description": "Tiny trend line toned positive, negative or neutral.",
+      "type": "registry:block",
+      "path": "components/application/charts/sparkline.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/sparkline.json"
+    },
+    {
+      "name": "data-table",
+      "title": "Data Table",
+      "description": "TanStack table with sorting, row selection, bulk toolbar and pagination; becomes a list on small screens.",
+      "type": "registry:block",
+      "path": "components/application/data-table/data-table.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/data-table.json"
+    },
+    {
+      "name": "table-cells",
+      "title": "Table Cells",
+      "description": "Cell renderers for Data Table: text, primary with avatar, link, avatar stack, badges.",
+      "type": "registry:block",
+      "path": "components/application/data-table/table-cells.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/table-cells.json"
+    },
+    {
+      "name": "filter-builder",
+      "title": "Filter Builder",
+      "description": "Field / operator / value filter rows joined by And or Or, plus saved views.",
+      "type": "registry:block",
+      "path": "components/application/filter-builder/filter-builder.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/filter-builder.json"
+    },
+    {
+      "name": "notification-center",
+      "title": "Notification Center",
+      "description": "Tabbed notification inbox grouped by day, with unread dots and inline actions.",
+      "type": "registry:block",
+      "path": "components/application/notification-center/notification-center.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/notification-center.json"
+    },
+    {
+      "name": "page-header",
+      "title": "Page Header",
+      "description": "Page title, subheading and actions; stacks on mobile.",
+      "type": "registry:block",
+      "path": "components/application/page-header/page-header.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/page-header.json"
+    },
+    {
+      "name": "pipeline-board",
+      "title": "Pipeline Board",
+      "description": "Kanban of deal cards in stage columns with counts and totals; drag or keyboard \"Move to\".",
+      "type": "registry:block",
+      "path": "components/application/pipeline-board/pipeline-board.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/pipeline-board.json"
+    },
+    {
+      "name": "billing-toggle",
+      "title": "Billing Toggle",
+      "description": "Monthly / yearly switch for pricing.",
+      "type": "registry:block",
+      "path": "components/application/pricing/billing-toggle.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/billing-toggle.json"
+    },
+    {
+      "name": "feature-comparison",
+      "title": "Feature Comparison",
+      "description": "Plan-by-feature comparison table with a highlighted plan.",
+      "type": "registry:block",
+      "path": "components/application/pricing/feature-comparison.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/feature-comparison.json"
+    },
+    {
+      "name": "pricing-card",
+      "title": "Pricing Card",
+      "description": "Plan card: name, price, feature list and call to action, with a popular tag.",
+      "type": "registry:block",
+      "path": "components/application/pricing/pricing-card.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/pricing-card.json"
+    },
+    {
+      "name": "pricing-with-toggle",
+      "title": "Pricing With Toggle",
+      "description": "Pricing cards side by side with a monthly / yearly toggle.",
+      "type": "registry:block",
+      "path": "components/application/pricing/pricing-with-toggle.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/pricing-with-toggle.json"
+    },
+    {
+      "name": "record-header",
+      "title": "Record Header",
+      "description": "Deal or contact header: logo or avatar, name, owner, stage, value, key fields and actions.",
+      "type": "registry:block",
+      "path": "components/application/record-header/record-header.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/record-header.json"
+    },
+    {
+      "name": "scheduler",
+      "title": "Scheduler",
+      "description": "Week or day time grid for meetings.",
+      "type": "registry:block",
+      "path": "components/application/scheduler/scheduler.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/scheduler.json"
+    },
+    {
+      "name": "nav-item",
+      "title": "Nav Item",
+      "description": "Sidebar nav row and section, icon-only when the rail is collapsed.",
+      "type": "registry:block",
+      "path": "components/application/sidebar/nav-item.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/nav-item.json"
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar",
+      "description": "App sidebar: brand row, nav sections, counts and user footer; collapses to a rail.",
+      "type": "registry:block",
+      "path": "components/application/sidebar/sidebar.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/sidebar.json"
+    },
+    {
+      "name": "top-nav",
+      "title": "Top Nav",
+      "description": "Top bar: logo, search, notifications and account menu.",
+      "type": "registry:block",
+      "path": "components/application/top-nav/top-nav.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/top-nav.json"
+    },
+    {
+      "name": "accordion",
+      "title": "Accordion",
+      "description": "Sections that expand in place, built on React Aria Disclosure.",
+      "type": "registry:ui",
+      "path": "components/base/accordion/accordion.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/accordion.json"
+    },
+    {
+      "name": "alert",
+      "title": "Alert",
+      "description": "Inline persistent status banner in info, success, warning and error tones.",
+      "type": "registry:ui",
+      "path": "components/base/alert/alert.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/alert.json"
+    },
+    {
+      "name": "avatar-group",
+      "title": "Avatar Group",
+      "description": "Overlapping avatar stack with a \"+N\" overflow count.",
+      "type": "registry:ui",
+      "path": "components/base/avatar/avatar-group.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/avatar-group.json"
+    },
+    {
+      "name": "avatar",
+      "title": "Avatar",
+      "description": "Image or initials avatar in five sizes, with an optional presence dot.",
+      "type": "registry:ui",
+      "path": "components/base/avatar/avatar.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/avatar.json"
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "description": "Status badge in neutral, info, success, warning, error and brand.",
+      "type": "registry:ui",
+      "path": "components/base/badge/badge.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/badge.json"
+    },
+    {
+      "name": "count-badge",
+      "title": "Count Badge",
+      "description": "Numeric or dot counter (\"99+\" overflow) in three sizes.",
+      "type": "registry:ui",
+      "path": "components/base/badge/count-badge.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/count-badge.json"
+    },
+    {
+      "name": "bottom-sheet",
+      "title": "Bottom Sheet",
+      "description": "Phone presentation of a modal: sheet from the bottom with grabber and stacked actions.",
+      "type": "registry:ui",
+      "path": "components/base/bottom-sheet/bottom-sheet.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/bottom-sheet.json"
+    },
+    {
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "description": "Breadcrumb trail with optional icons; the last crumb is the current page.",
+      "type": "registry:ui",
+      "path": "components/base/breadcrumb/breadcrumb.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/breadcrumb.json"
+    },
+    {
+      "name": "button-group",
+      "title": "Button Group",
+      "description": "Row of buttons fused into one bordered control.",
+      "type": "registry:ui",
+      "path": "components/base/buttons/button-group.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/button-group.json"
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "description": "Primary, secondary, tertiary, neutral, ghost, destructive and link buttons in three sizes, with icons and loading.",
+      "type": "registry:ui",
+      "path": "components/base/buttons/button.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/button.json"
+    },
+    {
+      "name": "icon-button",
+      "title": "Icon Button",
+      "description": "Square icon-only button with the same variants and sizes as Button.",
+      "type": "registry:ui",
+      "path": "components/base/buttons/icon-button.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/icon-button.json"
+    },
+    {
+      "name": "link",
+      "title": "Link",
+      "description": "Inline text link with optional trailing icon.",
+      "type": "registry:ui",
+      "path": "components/base/buttons/link.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/link.json"
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "description": "Card shell: raised surface, border and shadow, optional tone, link or press target.",
+      "type": "registry:ui",
+      "path": "components/base/card/card.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/card.json"
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "description": "React Aria checkbox with indeterminate, disabled and error states.",
+      "type": "registry:ui",
+      "path": "components/base/checkbox/checkbox.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/checkbox.json"
+    },
+    {
+      "name": "command-menu",
+      "title": "Command Menu",
+      "description": "Command palette panel: search field, grouped commands, icons and shortcuts.",
+      "type": "registry:ui",
+      "path": "components/base/command-menu/command-menu.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/command-menu.json"
+    },
+    {
+      "name": "date-picker",
+      "title": "Date Picker",
+      "description": "Date field with a calendar popover, plus TimeField and TimeSelect, built on React Aria.",
+      "type": "registry:ui",
+      "path": "components/base/date-picker/date-picker.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/date-picker.json"
+    },
+    {
+      "name": "date-range-picker",
+      "title": "Date Range Picker",
+      "description": "Start-end date field with a range calendar and optional presets.",
+      "type": "registry:ui",
+      "path": "components/base/date-picker/date-range-picker.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/date-range-picker.json"
+    },
+    {
+      "name": "divider",
+      "title": "Divider",
+      "description": "Horizontal or vertical 1px rule.",
+      "type": "registry:ui",
+      "path": "components/base/divider/divider.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/divider.json"
+    },
+    {
+      "name": "drawer",
+      "title": "Drawer",
+      "description": "Edge panel over a scrim with header, scrolling body and footer actions.",
+      "type": "registry:ui",
+      "path": "components/base/drawer/drawer.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/drawer.json"
+    },
+    {
+      "name": "dropdown",
+      "title": "Dropdown",
+      "description": "Select-like trigger that opens a menu of options.",
+      "type": "registry:ui",
+      "path": "components/base/dropdown/dropdown.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/dropdown.json"
+    },
+    {
+      "name": "empty-state",
+      "title": "Empty State",
+      "description": "Why nothing is here and the next action: icon, title, description, CTA.",
+      "type": "registry:ui",
+      "path": "components/base/empty-state/empty-state.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/empty-state.json"
+    },
+    {
+      "name": "file-upload",
+      "title": "File Upload",
+      "description": "Drag-and-drop dropzone plus file rows with progress, error, cancel and retry.",
+      "type": "registry:ui",
+      "path": "components/base/file-upload/file-upload.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/file-upload.json"
+    },
+    {
+      "name": "inline-edit",
+      "title": "Inline Edit",
+      "description": "Edit a value in place with save / cancel, saving and error states.",
+      "type": "registry:ui",
+      "path": "components/base/inline-edit/inline-edit.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/inline-edit.json"
+    },
+    {
+      "name": "combobox",
+      "title": "Combobox",
+      "description": "Text field that filters a list as you type, with loading and empty states.",
+      "type": "registry:ui",
+      "path": "components/base/input/combobox.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/combobox.json"
+    },
+    {
+      "name": "field",
+      "title": "Field",
+      "description": "Shared field pattern: label, field styles and help / error message.",
+      "type": "registry:ui",
+      "path": "components/base/input/field.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/field.json"
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "description": "Text input with label, hint, icons, addons, password toggle and error / success states.",
+      "type": "registry:ui",
+      "path": "components/base/input/input.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/input.json"
+    },
+    {
+      "name": "number-field",
+      "title": "Number Field",
+      "description": "Currency and quantity input with steppers, limits and locale formatting.",
+      "type": "registry:ui",
+      "path": "components/base/input/number-field.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/number-field.json"
+    },
+    {
+      "name": "phone-input",
+      "title": "Phone Input",
+      "description": "Country code select joined to a phone number field.",
+      "type": "registry:ui",
+      "path": "components/base/input/phone-input.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/phone-input.json"
+    },
+    {
+      "name": "search-input",
+      "title": "Search Input",
+      "description": "Search field with a leading icon and clear button.",
+      "type": "registry:ui",
+      "path": "components/base/input/search-input.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/search-input.json"
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "description": "Multiline text field with label, hint, character count and states.",
+      "type": "registry:ui",
+      "path": "components/base/input/textarea.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/textarea.json"
+    },
+    {
+      "name": "token-input",
+      "title": "Token Input",
+      "description": "Several values in one field (recipients, tags) with suggestions and validation.",
+      "type": "registry:ui",
+      "path": "components/base/input/token-input.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/token-input.json"
+    },
+    {
+      "name": "chip",
+      "title": "Chip",
+      "description": "Assist, filter and input chips.",
+      "type": "registry:ui",
+      "path": "components/base/label/chip.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/chip.json"
+    },
+    {
+      "name": "tag",
+      "title": "Tag",
+      "description": "Subtle or outline tag in three sizes with optional icon and remove.",
+      "type": "registry:ui",
+      "path": "components/base/label/tag.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/tag.json"
+    },
+    {
+      "name": "loading-dots",
+      "title": "Loading Dots",
+      "description": "Three pulsing dots for short inline waits.",
+      "type": "registry:ui",
+      "path": "components/base/loading-dots/loading-dots.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/loading-dots.json"
+    },
+    {
+      "name": "context-menu",
+      "title": "Context Menu",
+      "description": "Menu opened at the pointer on right-click, or by Shift+F10.",
+      "type": "registry:ui",
+      "path": "components/base/menu/context-menu.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/context-menu.json"
+    },
+    {
+      "name": "menu",
+      "title": "Menu",
+      "description": "Menu panel with optional header and footer; items with icons, shortcuts, checkboxes and drag handles.",
+      "type": "registry:ui",
+      "path": "components/base/menu/menu.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/menu.json"
+    },
+    {
+      "name": "modal",
+      "title": "Modal",
+      "description": "Dialog that blocks the page until the person responds, with header, body and actions.",
+      "type": "registry:ui",
+      "path": "components/base/modal/modal.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/modal.json"
+    },
+    {
+      "name": "pagination",
+      "title": "Pagination",
+      "description": "Numbered pagination with previous / next and ellipsis.",
+      "type": "registry:ui",
+      "path": "components/base/pagination/pagination.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/pagination.json"
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "description": "Lightest anchored overlay: free content, dismissed on outside press or Escape.",
+      "type": "registry:ui",
+      "path": "components/base/popover/popover.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/popover.json"
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "description": "Determinate progress bar with optional percentage.",
+      "type": "registry:ui",
+      "path": "components/base/progress/progress.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/progress.json"
+    },
+    {
+      "name": "radio-card",
+      "title": "Radio Card",
+      "description": "Bordered selectable card driven by a radio, in several layouts.",
+      "type": "registry:ui",
+      "path": "components/base/radio-card/radio-card.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/radio-card.json"
+    },
+    {
+      "name": "radio",
+      "title": "Radio",
+      "description": "React Aria radio group and radio.",
+      "type": "registry:ui",
+      "path": "components/base/radio/radio.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/radio.json"
+    },
+    {
+      "name": "segmented-control",
+      "title": "Segmented Control",
+      "description": "Pick one of two to five views or modes.",
+      "type": "registry:ui",
+      "path": "components/base/segmented-control/segmented-control.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/segmented-control.json"
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "description": "React Aria select with label, hint, icons and states.",
+      "type": "registry:ui",
+      "path": "components/base/select/select.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/select.json"
+    },
+    {
+      "name": "sentiment-scale",
+      "title": "Sentiment Scale",
+      "description": "Five-face satisfaction scale as a radio group.",
+      "type": "registry:ui",
+      "path": "components/base/sentiment-scale/sentiment-scale.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/sentiment-scale.json"
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "description": "Content-shaped loading placeholders with a sweep; static under reduced motion.",
+      "type": "registry:ui",
+      "path": "components/base/skeleton/skeleton.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/skeleton.json"
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "description": "Slider with keyboard control.",
+      "type": "registry:ui",
+      "path": "components/base/slider/slider.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/slider.json"
+    },
+    {
+      "name": "spinner",
+      "title": "Spinner",
+      "description": "Indeterminate loading spinner in three sizes.",
+      "type": "registry:ui",
+      "path": "components/base/spinner/spinner.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/spinner.json"
+    },
+    {
+      "name": "status-dot",
+      "title": "Status Dot",
+      "description": "Presence (online, away, busy, offline) or tone dot with optional label.",
+      "type": "registry:ui",
+      "path": "components/base/status-dot/status-dot.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/status-dot.json"
+    },
+    {
+      "name": "stepper",
+      "title": "Stepper",
+      "description": "Numbered progress through a fixed sequence of steps.",
+      "type": "registry:ui",
+      "path": "components/base/stepper/stepper.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/stepper.json"
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "description": "Toggle switch that takes effect immediately.",
+      "type": "registry:ui",
+      "path": "components/base/switch/switch.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/switch.json"
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "description": "Text tabs with an underline indicator, built on React Aria.",
+      "type": "registry:ui",
+      "path": "components/base/tabs/tabs.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/tabs.json"
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "description": "Transient confirmation cards with actions, stacking and auto-dismiss.",
+      "type": "registry:ui",
+      "path": "components/base/toast/toast.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/toast.json"
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "description": "Short explanation on hover and keyboard focus.",
+      "type": "registry:ui",
+      "path": "components/base/tooltip/tooltip.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/tooltip.json"
+    },
+    {
+      "name": "tree",
+      "title": "Tree",
+      "description": "Nested, expandable rows (territories, folders, account hierarchies) on React Aria Tree.",
+      "type": "registry:ui",
+      "path": "components/base/tree/tree.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/tree.json"
+    },
+    {
+      "name": "logo",
+      "title": "Logo",
+      "description": "Sameer CRM logo: wordmark or compact initials badge.",
+      "type": "registry:ui",
+      "path": "components/foundations/brand/logo.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/logo.json"
+    },
+    {
+      "name": "direction",
+      "title": "Direction",
+      "description": "DirectionProvider and useDirection(): sets dir, lang and React Aria locale for RTL.",
+      "type": "registry:ui",
+      "path": "components/foundations/direction/direction.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/direction.json"
+    },
+    {
+      "name": "chevrons",
+      "title": "Chevrons",
+      "description": "Small custom chevron glyphs used by selects, menus and tables.",
+      "type": "registry:ui",
+      "path": "components/foundations/icons/chevrons.tsx",
+      "url": "https://ds-psi-six.vercel.app/r/chevrons.json"
+    },
+    {
+      "name": "directional-icon",
+      "title": "Directional Icon",
+      "description": "Mirrors navigation icons in RTL; leaves logos and media icons alone.",
+      "type": "registry:lib",
+      "path": "utils/directional-icon.ts",
+      "url": "https://ds-psi-six.vercel.app/r/directional-icon.json"
+    },
+    {
+      "name": "scroll-direction",
+      "title": "Scroll Direction",
+      "description": "Helpers that normalise horizontal scroll offsets across LTR and RTL.",
+      "type": "registry:lib",
+      "path": "utils/scroll-direction.ts",
+      "url": "https://ds-psi-six.vercel.app/r/scroll-direction.json"
+    },
+    {
+      "name": "use-dismiss-on-outside-press",
+      "title": "Use Dismiss On Outside Press",
+      "description": "Hooks that close a non-modal popover on outside press and toggle it from its trigger.",
+      "type": "registry:lib",
+      "path": "utils/use-dismiss-on-outside-press.ts",
+      "url": "https://ds-psi-six.vercel.app/r/use-dismiss-on-outside-press.json"
+    }
+  ]
+}

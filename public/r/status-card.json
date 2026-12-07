@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-card",
+  "type": "registry:block",
+  "title": "Status Card",
+  "description": "Standing status report card whose subject is the status itself.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/card.json",
+    "https://ds-psi-six.vercel.app/r/skeleton.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/application/cards/status-card.tsx",
+      "type": "registry:block",
+      "target": "components/application/cards/status-card.tsx",
+      "content": "\"use client\";\n\nimport type { RemixiconComponentType } from \"@remixicon/react\";\nimport {\n  RiAlertLine,\n  RiArrowRightLine,\n  RiCheckboxCircleFill,\n  RiErrorWarningLine,\n  RiInformationLine,\n} from \"@remixicon/react\";\n\nimport { Card, CardText } from \"@/components/base/card/card\";\nimport { SkeletonBlock } from \"@/components/base/skeleton/skeleton\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Status Card (Figma 1589:5934 / Status Content 1588:5851): a standing status report — the status is the subject,\n * not a reaction to an event (use Toast/Alert for those). Tone tints the whole surface, border, shadow, icon and\n * title together; the title always names the status so it is never colour-only.\n */\nexport type StatusTone = \"success\" | \"error\" | \"warning\" | \"info\" | \"neutral\";\n\nconst toneStyles: Record<StatusTone, { icon: RemixiconComponentType; iconColor: string; title: string }> = {\n  success: { icon: RiCheckboxCircleFill, iconColor: \"text-status-success-icon\", title: \"text-status-success-text\" },\n  error: { icon: RiErrorWarningLine, iconColor: \"text-status-error-icon\", title: \"text-status-error-text\" },\n  warning: { icon: RiAlertLine, iconColor: \"text-status-warning-icon\", title: \"text-status-warning-text\" },\n  info: { icon: RiInformationLine, iconColor: \"text-status-info-icon\", title: \"text-status-info-text\" },\n  neutral: { icon: RiInformationLine, iconColor: \"text-icon-primary\", title: \"text-text-primary\" },\n};\n\nexport function StatusCard({\n  title,\n  description,\n  timestamp,\n  tone = \"neutral\",\n  href,\n  onPress,\n  isDisabled,\n  isLoading,\n  className,\n}: {\n  /** Status headline, e.g. \"All systems operational\". */\n  title: string;\n  description?: string;\n  /** Footer metadata, e.g. \"Updated 12 min ago\". */\n  timestamp?: string;\n  tone?: StatusTone;\n  /** Makes the whole card a link to the status detail; shows the footer arrow. */\n  href?: string;\n  onPress?: () => void;\n  isDisabled?: boolean;\n  /** Status still loading: neutral skeleton in the same layout. */\n  isLoading?: boolean;\n  className?: string;\n}) {\n  const { icon: Icon, iconColor, title: titleColor } = toneStyles[tone];\n  const interactive = href !== undefined || onPress !== undefined;\n  if (isLoading) {\n    return (\n      <Card aria-busy=\"true\" className={cx(\"gap-3\", className)}>\n        <span className=\"sr-only\">Loading</span>\n        <div className=\"flex w-full flex-col gap-1\">\n          <div className=\"flex w-full items-center gap-1\">\n            <SkeletonBlock className=\"m-0.5 size-5 rounded-full\" />\n            <SkeletonBlock className=\"h-3 w-40\" />\n          </div>\n          <SkeletonBlock className=\"my-1 h-3 w-4/5\" />\n        </div>\n        <SkeletonBlock className=\"my-px h-3 w-24\" />\n      </Card>\n    );\n  }\n  return (\n    <Card tone={tone} href={href} onPress={onPress} isDisabled={isDisabled} className={cx(\"gap-3\", className)}>\n      <CardText\n        leading={\n          <span className=\"-me-1 flex size-6 shrink-0 items-center justify-center\">\n            <Icon aria-hidden className={cx(\"size-5\", iconColor)} />\n          </span>\n        }\n        title={title}\n        titleClassName={titleColor}\n        description={description}\n      />\n      {(timestamp || interactive) && (\n        <div className=\"flex w-full items-center justify-between gap-2\">\n          <span className=\"text-label-3-medium text-text-tertiary\">{timestamp}</span>\n          {interactive && <RiArrowRightLine aria-hidden className=\"size-4 shrink-0 text-icon-tertiary rtl:-scale-x-100\" />}\n        </div>\n      )}\n    </Card>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb",
+  "type": "registry:ui",
+  "title": "Breadcrumb",
+  "description": "Breadcrumb trail with optional icons; the last crumb is the current page.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0",
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/breadcrumb/breadcrumb.tsx",
+      "type": "registry:ui",
+      "target": "components/base/breadcrumb/breadcrumb.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentType, ReactNode } from \"react\";\nimport { Breadcrumb as AriaBreadcrumb, Breadcrumbs as AriaBreadcrumbs, Link as AriaLink } from \"react-aria-components\";\nimport { RiArrowRightSLine } from \"@remixicon/react\";\nimport { cx } from \"@/utils/cx\";\n\ntype IconComponent = ComponentType<{ className?: string; \"aria-hidden\"?: boolean | \"true\" | \"false\" }>;\n\n/**\n * Figma: Breadcrumbs (387:19) + Breadcrumb Item (386:464).\n *   Link item     Text/Secondary, hover Text/Primary + underline · Body-2 Regular · optional\n *                 leading/trailing icon 16 (gap 6)   (Figma: Text/Brand links, 24px icons)\n *   Separator     chevron · Icon/Tertiary · 16px · gap 8   (Figma: 24px Icon/Secondary)\n *   Current item  Text/Primary · plain, non-interactive (always the last crumb)\n *\n * Built on React Aria Breadcrumbs: the last item is automatically the current\n * page (aria-current=\"page\", not a link). No truncation in V0.1; keep paths short.\n */\nexport interface BreadcrumbsProps {\n  children: ReactNode;\n  \"aria-label\"?: string;\n  className?: string;\n}\n\nexport function Breadcrumbs({ children, \"aria-label\": ariaLabel = \"Breadcrumb\", className }: BreadcrumbsProps) {\n  return (\n    <nav aria-label={ariaLabel} className={className}>\n      <AriaBreadcrumbs className=\"flex flex-wrap items-center gap-2\">{children}</AriaBreadcrumbs>\n    </nav>\n  );\n}\n\nexport interface BreadcrumbItemProps {\n  children: ReactNode;\n  href?: string;\n  onPress?: () => void;\n  /** Hidden by default; use sparingly (e.g. a home icon on the first crumb). */\n  leadingIcon?: IconComponent;\n  trailingIcon?: IconComponent;\n  className?: string;\n}\n\nexport function BreadcrumbItem({ children, href, onPress, leadingIcon: Leading, trailingIcon: Trailing, className }: BreadcrumbItemProps) {\n  return (\n    <AriaBreadcrumb className=\"flex items-center gap-2\">\n      {({ isCurrent }) => (\n        <>\n          <AriaLink\n            href={href}\n            onPress={onPress}\n            className={cx(\n              \"flex items-center gap-1.5 rounded-sm text-body-2-regular whitespace-nowrap outline-none\",\n              \"focus-visible:ring-2 focus-visible:ring-focus-ring\",\n              isCurrent ? \"text-text-primary\" : \"cursor-pointer text-text-secondary transition-colors hover:text-text-primary hover:underline\",\n              className,\n            )}\n          >\n            {Leading && <Leading className=\"size-4 shrink-0\" aria-hidden />}\n            {children}\n            {Trailing && <Trailing className=\"size-4 shrink-0\" aria-hidden />}\n          </AriaLink>\n          {!isCurrent && <RiArrowRightSLine className=\"size-4 shrink-0 text-icon-tertiary rtl:rotate-180\" aria-hidden />}\n        </>\n      )}\n    </AriaBreadcrumb>\n  );\n}\n"
+    }
+  ]
+}

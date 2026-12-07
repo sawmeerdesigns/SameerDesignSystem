@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "voice-indicator",
+  "type": "registry:ui",
+  "title": "Voice Indicator",
+  "description": "Recording / transcribing indicator for voice input with elapsed time.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/loading-dots.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/voice-indicator.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/voice-indicator.tsx",
+      "content": "import { LoadingDots } from \"@/components/base/loading-dots/loading-dots\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Voice Indicator (Prompt Input part, Figma 1275:146).\n *   Listening    — live waveform (solid AI icon tone) + elapsed time.\n *   Transcribing — AI chip with dots + \"Transcribing\".\n * Bars hold still under reduced motion.\n */\nexport interface VoiceIndicatorProps {\n  status: \"listening\" | \"transcribing\";\n  /** Elapsed time while listening, e.g. \"0:12\". */\n  elapsed?: string;\n  className?: string;\n}\n\nconst BARS = [40, 70, 100, 55, 85, 35, 65, 95, 50, 75, 30, 60];\n\nexport function VoiceIndicator({ status, elapsed, className }: VoiceIndicatorProps) {\n  if (status === \"transcribing\") {\n    return (\n      <span\n        role=\"status\"\n        className={cx(\"inline-flex h-6 items-center gap-1 rounded-full border border-ai-border bg-ai-surface-mid px-2.5 text-label-2-medium text-ai-text\", className)}\n      >\n        <LoadingDots label={null} className=\"w-5 gap-1 text-ai-icon\" />\n        Transcribing\n      </span>\n    );\n  }\n  return (\n    <span role=\"status\" aria-label={`Listening${elapsed ? `, ${elapsed}` : \"\"}`} className={cx(\"inline-flex h-8 items-center gap-3\", className)}>\n      <span aria-hidden className=\"flex h-6 items-center gap-0.5\">\n        {BARS.map((h, i) => (\n          <span\n            key={i}\n            className=\"w-0.5 rounded-full bg-ai-accent motion-safe:animate-pulse\"\n            style={{ height: `${h}%`, animationDelay: `${(i % 4) * 120}ms` }}\n          />\n        ))}\n      </span>\n      {elapsed && <span aria-hidden className=\"text-caption-1-medium text-text-secondary tabular-nums\">{elapsed}</span>}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

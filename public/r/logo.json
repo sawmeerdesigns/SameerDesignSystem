@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "logo",
+  "type": "registry:ui",
+  "title": "Logo",
+  "description": "Sameer CRM logo: wordmark or compact initials badge.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/foundations/brand/logo.tsx",
+      "type": "registry:ui",
+      "target": "components/foundations/brand/logo.tsx",
+      "content": "import { cx } from \"@/utils/cx\";\n\nexport interface LogoProps {\n  /** Initials = compact \"SC\" badge for tight / icon-only spaces. Wordmark = badge + product name. */\n  type?: \"initials\" | \"wordmark\";\n  className?: string;\n}\n\n/** Sameer CRM brand mark (Figma: Logo, 1663:12). */\nexport function Logo({ type = \"initials\", className }: LogoProps) {\n  const mark = (\n    <span\n      aria-hidden={type === \"wordmark\" || undefined}\n      className=\"flex size-7 shrink-0 items-center justify-center rounded-small bg-action-primary text-label-2-semibold text-text-button-primary\"\n    >\n      SC\n    </span>\n  );\n\n  if (type === \"initials\") {\n    return (\n      <span role=\"img\" aria-label=\"Sameer CRM\" className={cx(\"inline-flex\", className)}>\n        {mark}\n      </span>\n    );\n  }\n\n  return (\n    <span className={cx(\"inline-flex items-center gap-1\", className)}>\n      {mark}\n      <span className=\"text-heading-4-semibold whitespace-nowrap text-text-primary\">Sameer CRM</span>\n    </span>\n  );\n}\n"
+    }
+  ]
+}

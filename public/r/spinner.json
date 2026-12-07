@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "description": "Indeterminate loading spinner in three sizes.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/spinner/spinner.tsx",
+      "type": "registry:ui",
+      "target": "components/base/spinner/spinner.tsx",
+      "content": "import { RiLoader4Line } from \"@remixicon/react\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Spinner (Figma 550:2). Indeterminate loading of unknown duration, Icon/Secondary glyph, 16px default.\n * Arc = progress_activity glyph (RiLoader4Line), Figma frames 1–6 rotate it 60° clockwise → smooth CSS spin (~1s/turn).\n * Spoke = six 1.6×4.4 spokes (radius 0.8) with opacities 1/.78/.58/.42/.28/.16; the head steps\n * one spoke counter-clockwise per frame → reversed spin in 6 steps.\n *\n *   <Spinner />                      // 16px arc, announces \"Loading\"\n *   <Spinner size=\"md\" variant=\"spoke\" label=\"Saving\" />\n *   <Spinner className=\"text-icon-button-primary\" label={null} />   // decorative, e.g. inside a busy Button\n */\n\nexport type SpinnerSize = \"sm\" | \"md\" | \"lg\";\n\nconst sizes: Record<SpinnerSize, string> = { sm: \"size-4\", md: \"size-6\", lg: \"size-12\" };\n\nconst SPOKE_OPACITY = [1, 0.78, 0.58, 0.42, 0.28, 0.16];\n\nexport interface SpinnerProps {\n  /** sm 16 (Figma default) · md 24 · lg 48. */\n  size?: SpinnerSize;\n  variant?: \"arc\" | \"spoke\";\n  /** Announced text. `null` marks the spinner decorative (when the parent already says it is busy). */\n  label?: string | null;\n  className?: string;\n}\n\nexport function Spinner({ size = \"sm\", variant = \"arc\", label = \"Loading\", className }: SpinnerProps) {\n  const a11y = label === null ? { \"aria-hidden\": true } : { role: \"status\", \"aria-label\": label };\n  const classes = cx(\"shrink-0 motion-safe:animate-spin text-icon-secondary\", sizes[size], className);\n  if (variant === \"arc\") return <RiLoader4Line {...a11y} className={classes} />;\n  return (\n    <svg\n      {...a11y}\n      viewBox=\"0 0 16 16\"\n      fill=\"currentColor\"\n      className={classes}\n      style={{ animationTimingFunction: \"steps(6)\", animationDirection: \"reverse\" }}\n    >\n      {SPOKE_OPACITY.map((opacity, i) => (\n        <rect key={i} x=\"7.2\" y=\"1.2\" width=\"1.6\" height=\"4.4\" rx=\"0.8\" opacity={opacity} transform={`rotate(${i * 60} 8 8)`} />\n      ))}\n    </svg>\n  );\n}\n"
+    }
+  ]
+}

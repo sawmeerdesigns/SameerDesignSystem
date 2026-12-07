@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio",
+  "type": "registry:ui",
+  "title": "Radio",
+  "description": "React Aria radio group and radio.",
+  "dependencies": [
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/field.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/radio/radio.tsx",
+      "type": "registry:ui",
+      "target": "components/base/radio/radio.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport {\n  Label,\n  Radio as AriaRadio,\n  RadioGroup as AriaRadioGroup,\n  type RadioGroupProps as AriaRadioGroupProps,\n  type RadioProps as AriaRadioProps,\n} from \"react-aria-components\";\nimport { cx } from \"@/utils/cx\";\nimport { FieldMessage, type FieldMessageProps } from \"@/components/base/input/field\";\n\n/**\n * Figma: Radio (262:4). Selected = Unselected / Selected × State Enabled / Hover / Focus / Pressed / Disabled / Error.\n *   Outer ring — 24×24 circle · Surface/Primary + Border/Default; Selected inner dot = Action/Primary.\n *   Focus      — Border/Focus ring. Label — optional · Text/Primary · Label-3 Medium.\n * Grouping, arrow-key navigation and group validation come from React Aria's RadioGroup.\n */\n\n/** The 24px ring + dot; reused by Radio Card. Reads state from the closest `group` (a React Aria Radio). */\nexport function RadioIndicator({ className }: { className?: string }) {\n  return (\n    <span\n      aria-hidden\n      className={cx(\n        \"flex size-6 shrink-0 items-center justify-center rounded-full border border-border-default bg-surface-primary\",\n        \"transition-colors duration-120 ease-standard motion-reduce:transition-none\",\n        \"group-data-hovered:border-border-strong group-data-pressed:bg-surface-primary-pressed\",\n        \"group-data-selected:border-border-selected\",\n        \"group-data-invalid:border-border-destructive\",\n        \"group-data-disabled:border-border-disabled group-data-disabled:bg-surface-disabled\",\n        className,\n      )}\n    >\n      <span className=\"size-3 scale-0 rounded-full bg-action-primary transition-transform duration-120 ease-standard group-data-selected:scale-100 group-data-hovered:bg-action-primary-hover group-data-disabled:bg-action-primary-disabled motion-reduce:transition-none\" />\n    </span>\n  );\n}\n\nexport interface RadioProps extends Omit<AriaRadioProps, \"children\" | \"className\"> {\n  children?: ReactNode;\n  className?: string;\n}\n\nexport function Radio({ children, className, ...props }: RadioProps) {\n  return (\n    <AriaRadio\n      {...props}\n      className={cx(\"group inline-flex cursor-pointer items-center gap-2 text-label-3-medium text-text-primary data-disabled:cursor-not-allowed data-disabled:text-text-disabled\", className)}\n    >\n      <RadioIndicator className=\"m-0.75 group-data-focus-visible:ring-2 group-data-focus-visible:ring-focus-ring group-data-focus-visible:ring-offset-1 group-data-focus-visible:ring-offset-surface-primary\" />\n      {children}\n    </AriaRadio>\n  );\n}\n\nexport interface RadioGroupProps extends Omit<AriaRadioGroupProps, \"children\" | \"className\">, Pick<FieldMessageProps, \"hint\" | \"error\"> {\n  label?: ReactNode;\n  className?: string;\n  children: ReactNode;\n}\n\nexport function RadioGroup({ label, hint, error, isInvalid, orientation = \"vertical\", className, children, ...props }: RadioGroupProps) {\n  return (\n    <AriaRadioGroup {...props} orientation={orientation} isInvalid={isInvalid || !!error} className={cx(\"flex flex-col gap-2\", className)}>\n      {label && <Label className=\"text-label-2-medium text-text-primary\">{label}</Label>}\n      <div className={cx(\"flex gap-1\", orientation === \"horizontal\" ? \"flex-row flex-wrap gap-4\" : \"flex-col\")}>{children}</div>\n      <FieldMessage hint={hint} error={error} />\n    </AriaRadioGroup>\n  );\n}\n"
+    }
+  ]
+}

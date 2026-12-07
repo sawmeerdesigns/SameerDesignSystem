@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "regenerate",
+  "type": "registry:ui",
+  "title": "Regenerate",
+  "description": "Regenerate button and version switcher for an answer.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/icon-button.json",
+    "https://ds-psi-six.vercel.app/r/loading-dots.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/regenerate.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/regenerate.tsx",
+      "content": "\"use client\";\n\nimport { RiArrowLeftSLine, RiArrowRightSLine, RiRefreshLine } from \"@remixicon/react\";\nimport { IconButton } from \"@/components/base/buttons/icon-button\";\nimport { LoadingDots } from \"@/components/base/loading-dots/loading-dots\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Regenerate Response (Figma 1367:2). Default = 24px ghost icon button, refresh 16px Icon/Secondary\n * (hover Icon/Primary on Surface/Primary/Hover, pressed Surface/Primary/Pressed, focus Border/Focus ring).\n * Regenerating disables it (Icon/Disabled) and shows dots + Label-2 Medium \"Regenerating…\" (Text/Secondary), gap 4;\n * With versions = Version Switcher then the regenerate button.\n * Message Actions nests this in its With versions state.\n */\n/** Figma binds Icon/* (not Text/*) on these icon buttons. */\nconst iconTone = \"text-icon-secondary hover:text-icon-primary disabled:text-icon-disabled\";\n\nexport interface RegenerateButtonProps {\n  onPress?: () => void;\n  isRegenerating?: boolean;\n  className?: string;\n}\n\nexport function RegenerateButton({ onPress, isRegenerating = false, className }: RegenerateButtonProps) {\n  return (\n    <span className={cx(\"inline-flex items-center gap-1\", className)}>\n      <IconButton icon={RiRefreshLine} label=\"Regenerate\" size=\"sm\" className={iconTone} onPress={onPress} isDisabled={isRegenerating} />\n      {isRegenerating && (\n        <span role=\"status\" className=\"inline-flex items-center gap-1 text-label-2-medium text-text-secondary\">\n          <LoadingDots label={null} />\n          Regenerating…\n        </span>\n      )}\n    </span>\n  );\n}\n\n/** Version Switcher (Figma 1289:37): ‹ 2 of 3 ›, gap 2, Label-3 Medium Text/Secondary. Previous is disabled on the first version, Next on the last. */\nexport interface VersionSwitcherProps {\n  /** 1-based. */\n  current: number;\n  total: number;\n  onChange: (version: number) => void;\n  className?: string;\n}\n\nexport function VersionSwitcher({ current, total, onChange, className }: VersionSwitcherProps) {\n  return (\n    <span role=\"group\" aria-label=\"Answer versions\" className={cx(\"inline-flex items-center gap-0.5\", className)}>\n      <IconButton icon={RiArrowLeftSLine} label=\"Previous version\" size=\"sm\" className={iconTone} isDisabled={current <= 1} onPress={() => onChange(current - 1)} />\n      <span aria-live=\"polite\" className=\"text-center text-label-3-medium text-text-secondary tabular-nums\">\n        {current} of {total}\n      </span>\n      <IconButton icon={RiArrowRightSLine} label=\"Next version\" size=\"sm\" className={iconTone} isDisabled={current >= total} onPress={() => onChange(current + 1)} />\n    </span>\n  );\n}\n"
+    }
+  ]
+}

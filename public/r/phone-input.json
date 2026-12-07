@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "phone-input",
+  "type": "registry:ui",
+  "title": "Phone Input",
+  "description": "Country code select joined to a phone number field.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0",
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/combobox.json",
+    "https://ds-psi-six.vercel.app/r/field.json",
+    "https://ds-psi-six.vercel.app/r/input.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/input/phone-input.tsx",
+      "type": "registry:ui",
+      "target": "components/base/input/phone-input.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Button, ListBox, Popover, Select, SelectValue, type Key } from \"react-aria-components\";\nimport { RiArrowDownSLine } from \"@remixicon/react\";\nimport { ComboboxItem } from \"./combobox\";\nimport { fieldStyles } from \"./field\";\nimport { Input, type InputProps } from \"./input\";\n\n/**\n * Figma: Inputs and Fields → Country Code / Phone Selector (201:183).\n * Flag + dial code select, a 1px divider, then the number. Flags are the one place raw colour is allowed;\n * emoji flags avoid shipping assets.\n */\nexport interface Country {\n  code: string;\n  name: string;\n  dial: string;\n  flag: string;\n}\n\nexport const DEFAULT_COUNTRIES: Country[] = [\n  { code: \"US\", name: \"United States\", dial: \"+1\", flag: \"🇺🇸\" },\n  { code: \"GB\", name: \"United Kingdom\", dial: \"+44\", flag: \"🇬🇧\" },\n  { code: \"IN\", name: \"India\", dial: \"+91\", flag: \"🇮🇳\" },\n  { code: \"NP\", name: \"Nepal\", dial: \"+977\", flag: \"🇳🇵\" },\n  { code: \"DE\", name: \"Germany\", dial: \"+49\", flag: \"🇩🇪\" },\n  { code: \"AU\", name: \"Australia\", dial: \"+61\", flag: \"🇦🇺\" },\n];\n\nexport interface PhoneInputProps extends Omit<InputProps, \"type\" | \"leadingAddon\" | \"leadingIcon\"> {\n  countries?: Country[];\n  country?: string;\n  defaultCountry?: string;\n  onCountryChange?: (code: string) => void;\n}\n\nexport function PhoneInput({ countries = DEFAULT_COUNTRIES, country, defaultCountry, onCountryChange, isDisabled, ...props }: PhoneInputProps) {\n  const [internal, setInternal] = useState<Key>(defaultCountry ?? countries[0].code);\n  const selected = country ?? internal;\n  const current = countries.find((c) => c.code === selected);\n\n  return (\n    <Input\n      {...props}\n      type=\"tel\"\n      isDisabled={isDisabled}\n      leadingAddon={\n        <Select\n          aria-label=\"Country code\"\n          selectedKey={selected}\n          onSelectionChange={(key) => {\n            if (key == null) return;\n            setInternal(key);\n            onCountryChange?.(String(key));\n          }}\n          isDisabled={isDisabled}\n          className=\"-ms-1 flex shrink-0 items-center\"\n        >\n          <Button className=\"flex cursor-pointer items-center gap-1 rounded-small px-1 py-0.5 text-body-2-regular text-text-primary outline-none focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed disabled:text-text-disabled\">\n            <SelectValue className=\"flex items-center gap-1\">\n              <span aria-hidden>{current?.flag}</span>\n              {current?.dial}\n            </SelectValue>\n            <RiArrowDownSLine aria-hidden className=\"size-4 text-icon-secondary\" />\n          </Button>\n          <span aria-hidden className=\"ms-1 h-5 w-px bg-border-default\" />\n          <Popover className={fieldStyles.popover} offset={10} placement=\"bottom start\">\n            <ListBox items={countries.map((c) => ({ ...c, id: c.code }))} className=\"max-h-72 outline-none\">\n              {(c) => (\n                <ComboboxItem id={c.code} textValue={`${c.name} ${c.dial}`}>\n                  <span aria-hidden className=\"me-2\">\n                    {c.flag}\n                  </span>\n                  {c.name} <span className=\"text-text-secondary\">{c.dial}</span>\n                </ComboboxItem>\n              )}\n            </ListBox>\n          </Popover>\n        </Select>\n      }\n    />\n  );\n}\n"
+    }
+  ]
+}

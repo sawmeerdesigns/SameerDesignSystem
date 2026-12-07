@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-button",
+  "type": "registry:ui",
+  "title": "Icon Button",
+  "description": "Square icon-only button with the same variants and sizes as Button.",
+  "dependencies": [
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/button.json",
+    "https://ds-psi-six.vercel.app/r/directional-icon.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/buttons/icon-button.tsx",
+      "type": "registry:ui",
+      "target": "components/base/buttons/icon-button.tsx",
+      "content": "\"use client\";\n\nimport type { Ref } from \"react\";\nimport { Button as AriaButton, type ButtonProps as AriaButtonProps } from \"react-aria-components\";\nimport { cx } from \"@/utils/cx\";\nimport { directionalIconClass } from \"@/utils/directional-icon\";\nimport { buttonStyles, type ButtonSize, type ButtonVariant, type IconComponent } from \"./button\";\n\n/**\n * Figma: Buttons → Icon Button (98:67). Square: Small 24 (icon 16) · Medium 36 · Large 44 (icon 20).\n * Same Tone × Appearance × State tokens as Button. `label` is the required accessible name.\n */\nexport interface IconButtonProps extends Omit<AriaButtonProps, \"children\" | \"className\"> {\n  icon: IconComponent;\n  label: string;\n  variant?: Exclude<ButtonVariant, \"link\">;\n  size?: ButtonSize;\n  className?: string;\n  ref?: Ref<HTMLButtonElement>;\n}\n\nexport function IconButton({ icon: Icon, label, variant = \"ghost\", size = \"md\", className, ...props }: IconButtonProps) {\n  return (\n    <AriaButton\n      {...props}\n      aria-label={label}\n      className={cx(buttonStyles.base, buttonStyles.size[size], buttonStyles.iconOnly[size], buttonStyles.variant[variant], className)}\n    >\n      <Icon aria-hidden className={cx(buttonStyles.icon[size], directionalIconClass(Icon))} />\n    </AriaButton>\n  );\n}\n"
+    }
+  ]
+}

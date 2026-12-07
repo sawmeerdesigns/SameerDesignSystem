@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "type": "registry:ui",
+  "title": "Popover",
+  "description": "Lightest anchored overlay: free content, dismissed on outside press or Escape.",
+  "dependencies": [
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/direction.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/popover/popover.tsx",
+      "type": "registry:ui",
+      "target": "components/base/popover/popover.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { Dialog as AriaDialog, DialogTrigger as AriaDialogTrigger, Popover as AriaPopover } from \"react-aria-components\";\nimport type { DialogRenderProps, PopoverProps as AriaPopoverProps } from \"react-aria-components\";\nimport { useDirection } from \"@/components/foundations/direction/direction\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Popover (Figma 661:2). The lightest overlay: anchored to a trigger, dismissed on outside press\n * or Escape, focus returns to the trigger. Surface/Raised, Border/Default, Radius/Default,\n * Shadow/White/2, 12px padding, Body-2 Text/Primary; 280px wide by default. Content is a slot.\n *\n *   <PopoverTrigger>\n *     <Button variant=\"secondary\">Details</Button>\n *     <Popover>Arbitrary content…</Popover>\n *   </PopoverTrigger>\n */\n\nexport interface PopoverProps extends Omit<AriaPopoverProps, \"children\" | \"className\"> {\n  children: ReactNode | ((renderProps: DialogRenderProps) => ReactNode);\n  /** Accessible name when the content has no heading. */\n  \"aria-label\"?: string;\n  className?: string;\n}\n\nexport function Popover({ children, \"aria-label\": ariaLabel, className, offset = 8, ...props }: PopoverProps) {\n  const direction = useDirection();\n  return (\n    <AriaPopover\n      dir={direction}\n      offset={offset}\n      {...props}\n      className={cx(\n        \"w-70 max-w-[calc(100vw-2rem)] rounded-default border border-border-default bg-surface-raised p-3 text-body-2-regular text-text-primary shadow-white-3\",\n        \"transition-[opacity,translate] duration-120 ease-standard data-[entering]:opacity-0 data-[exiting]:opacity-0\",\n        // Opens from the trigger: starts 4px toward it, then settles.\n        \"motion-safe:data-[entering]:data-[placement=bottom]:-translate-y-1 motion-safe:data-[entering]:data-[placement=top]:translate-y-1\",\n        \"motion-safe:data-[entering]:data-[placement=left]:translate-x-1 motion-safe:data-[entering]:data-[placement=right]:-translate-x-1\",\n        className,\n      )}\n    >\n      <AriaDialog aria-label={ariaLabel} className=\"outline-none\">\n        {children}\n      </AriaDialog>\n    </AriaPopover>\n  );\n}\n\nexport const PopoverTrigger = AriaDialogTrigger;\n"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "selection-card",
+  "type": "registry:block",
+  "title": "Selection Card",
+  "description": "Selectable card (Radio Card's selection variant) with a check when chosen.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/radio-card.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/application/cards/selection-card.tsx",
+      "type": "registry:block",
+      "target": "components/application/cards/selection-card.tsx",
+      "content": "\"use client\";\n\nimport type { RemixiconComponentType } from \"@remixicon/react\";\nimport { RadioCard, RadioCardGroup, type RadioCardGroupProps } from \"@/components/base/radio-card/radio-card\";\n\nexport type SelectionOption = {\n  value: string;\n  title: string;\n  description?: string;\n  icon?: RemixiconComponentType;\n  isDisabled?: boolean;\n};\n\n/**\n * Selection Card: per the Usage guide it is not a separate component but the Radio Card \"Selection\" variant.\n * This is a data-driven convenience wrapper over RadioCardGroup + RadioCard variant=\"selection\".\n */\nexport function SelectionCardGroup({\n  options,\n  orientation = \"horizontal\",\n  ...props\n}: Omit<RadioCardGroupProps, \"children\"> & { options: SelectionOption[] }) {\n  return (\n    <RadioCardGroup orientation={orientation} {...props}>\n      {options.map(({ value, ...option }) => (\n        <RadioCard key={value} value={value} variant=\"selection\" layout=\"vertical\" {...option} />\n      ))}\n    </RadioCardGroup>\n  );\n}\n"
+    }
+  ]
+}

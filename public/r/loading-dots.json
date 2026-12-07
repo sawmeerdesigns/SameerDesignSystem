@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loading-dots",
+  "type": "registry:ui",
+  "title": "Loading Dots",
+  "description": "Three pulsing dots for short inline waits.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/loading-dots/loading-dots.tsx",
+      "type": "registry:ui",
+      "target": "components/base/loading-dots/loading-dots.tsx",
+      "content": "import { cx } from \"@/utils/cx\";\n\n/**\n * Loading Dots (Figma 564:2). Inline conversational wait (chat bubble, compact slot).\n * Three 4px Icon/Secondary dots in a 24x8 box, pulsing in sequence (Figma Frames 1–6).\n * Reduced motion: dots hold still.\n *\n *   <LoadingDots />                    // announces \"Loading\"\n *   <LoadingDots label=\"Assistant is typing\" />\n */\n\nconst DELAYS = [\"[animation-delay:0ms]\", \"[animation-delay:160ms]\", \"[animation-delay:320ms]\"];\n\nexport interface LoadingDotsProps {\n  /** Announced text. `null` marks it decorative. */\n  label?: string | null;\n  className?: string;\n}\n\nexport function LoadingDots({ label = \"Loading\", className }: LoadingDotsProps) {\n  const a11y = label === null ? { \"aria-hidden\": true } : { role: \"status\", \"aria-label\": label };\n  return (\n    <span {...a11y} className={cx(\"inline-flex h-2 w-6 items-center justify-center gap-1.5 text-icon-secondary\", className)}>\n      {DELAYS.map((delay) => (\n        <span key={delay} className={cx(\"size-1 rounded-full bg-current motion-safe:animate-pulse\", delay)} />\n      ))}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

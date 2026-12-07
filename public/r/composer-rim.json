@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composer-rim",
+  "type": "registry:ui",
+  "title": "Composer Rim",
+  "description": "Busy state for the composer: a light band travelling round its border while the assistant answers.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/composer-rim.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/composer-rim.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Composer Rim — the composer's \"busy\" state while the assistant answers.\n *\n * Pattern from BoardUI's composer-loader (a light band orbiting the composer's rim), cut down for this system:\n * one short segment in the AI border colour with a soft copy under it, no iridescent four-colour band and no inward\n * bloom (those read as glow). The segment runs on an SVG rounded-rect stroke normalised with `pathLength`, so it\n * travels at constant speed and bends around the corners. `active` fades it in and out over 300ms, so starting and\n * stopping reads as the composer lighting up rather than snapping. Reduced motion: a static segment, still visible.\n *\n * Place it as the last child of a `relative` container with the same radius:\n *   <div className=\"relative rounded-large ...\"> … <ComposerRim active={busy} radius={12} /></div>\n */\nexport interface ComposerRimProps {\n  active: boolean;\n  /** Corner radius of the container, px (Radius/Large = 12). */\n  radius?: number;\n  className?: string;\n}\n\nexport function ComposerRim({ active, radius = 12, className }: ComposerRimProps) {\n  const ref = useRef<HTMLSpanElement>(null);\n  const [size, setSize] = useState({ w: 0, h: 0 });\n\n  useEffect(() => {\n    const el = ref.current;\n    if (!el) return;\n    const ro = new ResizeObserver(([e]) => setSize({ w: e.contentRect.width, h: e.contentRect.height }));\n    ro.observe(el);\n    return () => ro.disconnect();\n  }, []);\n\n  const { w, h } = size;\n  return (\n    <span\n      ref={ref}\n      aria-hidden\n      className={cx(\n        \"pointer-events-none absolute -inset-px transition-opacity duration-300 ease-standard\",\n        active ? \"opacity-100\" : \"opacity-0\",\n        className,\n      )}\n    >\n      {w > 0 && (\n        <svg width={w} height={h} className=\"absolute inset-0 overflow-visible text-ai-accent\">\n          {[\n            { width: 4, opacity: 0.25, blur: true },\n            { width: 1.5, opacity: 1, blur: false },\n          ].map((layer, i) => (\n            <rect\n              key={i}\n              x={0.75}\n              y={0.75}\n              width={Math.max(0, w - 1.5)}\n              height={Math.max(0, h - 1.5)}\n              rx={radius}\n              pathLength={1}\n              fill=\"none\"\n              stroke=\"currentColor\"\n              strokeWidth={layer.width}\n              strokeLinecap=\"round\"\n              opacity={layer.opacity}\n              className=\"ai-rim-segment\"\n              style={layer.blur ? { filter: \"blur(2px)\" } : undefined}\n            />\n          ))}\n        </svg>\n      )}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

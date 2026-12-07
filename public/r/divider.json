@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "divider",
+  "type": "registry:ui",
+  "title": "Divider",
+  "description": "Horizontal or vertical 1px rule.",
+  "dependencies": [
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/divider/divider.tsx",
+      "type": "registry:ui",
+      "target": "components/base/divider/divider.tsx",
+      "content": "\"use client\";\n\nimport { Separator } from \"react-aria-components\";\nimport { cx } from \"@/utils/cx\";\n\nexport interface DividerProps {\n  orientation?: \"horizontal\" | \"vertical\";\n  className?: string;\n}\n\n/**\n * Figma: Divider (363:6). A 1px Border/Default rule that fills the parent's\n * width (horizontal) or height (vertical). No radius, no content.\n */\nexport function Divider({ orientation = \"horizontal\", className }: DividerProps) {\n  return (\n    <Separator\n      orientation={orientation}\n      className={cx(\n        \"shrink-0 border-0 bg-border-default\",\n        orientation === \"vertical\" ? \"w-px self-stretch\" : \"h-px w-full\",\n        className,\n      )}\n    />\n  );\n}\n"
+    }
+  ]
+}

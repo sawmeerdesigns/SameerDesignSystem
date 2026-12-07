@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing-with-toggle",
+  "type": "registry:block",
+  "title": "Pricing With Toggle",
+  "description": "Pricing cards side by side with a monthly / yearly toggle.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/billing-toggle.json",
+    "https://ds-psi-six.vercel.app/r/button.json",
+    "https://ds-psi-six.vercel.app/r/pricing-card.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/application/pricing/pricing-with-toggle.tsx",
+      "type": "registry:block",
+      "target": "components/application/pricing/pricing-with-toggle.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport type { IconComponent } from \"@/components/base/buttons/button\";\nimport { BillingToggle, type BillingPeriod } from \"@/components/application/pricing/billing-toggle\";\nimport { PricingCard } from \"@/components/application/pricing/pricing-card\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Figma: Pricing with Toggle (1550:7581). Billing Toggle centred above the plan cards, gap 24;\n * cards side by side with gap 12 on desktop, stacked full width on mobile.\n */\n\nexport interface PricingPlan {\n  id: string;\n  name: string;\n  description?: string;\n  /** Optional plan glyph; off by default. */\n  icon?: IconComponent;\n  price: Record<BillingPeriod, string>;\n  features: string[];\n  highlighted?: boolean;\n}\n\nconst PERIOD_SUFFIX: Record<BillingPeriod, string> = { monthly: \"/month\", yearly: \"/year\" };\n\nexport function PricingWithToggle({\n  plans,\n  defaultPeriod = \"monthly\",\n  saveText,\n  onSelectPlan,\n  className,\n}: {\n  plans: PricingPlan[];\n  defaultPeriod?: BillingPeriod;\n  saveText?: string;\n  onSelectPlan?: (planId: string, period: BillingPeriod) => void;\n  className?: string;\n}) {\n  const [period, setPeriod] = useState<BillingPeriod>(defaultPeriod);\n  return (\n    <section aria-label=\"Pricing plans\" className={cx(\"flex flex-col items-center gap-6\", className)}>\n      <BillingToggle value={period} onChange={setPeriod} saveText={saveText} />\n      <div className=\"flex w-full flex-col gap-3 items-center lg:w-auto lg:flex-row lg:items-start\">\n        {plans.map((plan) => (\n          <PricingCard\n            key={plan.id}\n            name={plan.name}\n            description={plan.description}\n            icon={plan.icon}\n            price={plan.price[period]}\n            period={PERIOD_SUFFIX[period]}\n            features={plan.features}\n            highlighted={plan.highlighted}\n            onPress={() => onSelectPlan?.(plan.id, period)}\n          />\n        ))}\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ]
+}

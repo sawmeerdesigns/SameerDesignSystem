@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "link",
+  "type": "registry:ui",
+  "title": "Link",
+  "description": "Inline text link with optional trailing icon.",
+  "dependencies": [
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/button.json",
+    "https://ds-psi-six.vercel.app/r/directional-icon.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/buttons/link.tsx",
+      "type": "registry:ui",
+      "target": "components/base/buttons/link.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { Link as AriaLink, type LinkProps as AriaLinkProps } from \"react-aria-components\";\nimport { cx } from \"@/utils/cx\";\nimport { directionalIconClass } from \"@/utils/directional-icon\";\nimport type { IconComponent } from \"./button\";\n\n/**\n * Figma: Buttons → Link (105:62). Text/Brand · Body-2 Regular · underline on hover,\n * optional trailing 16px icon (e.g. external link). Disabled → Text/Disabled.\n */\nexport interface LinkProps extends Omit<AriaLinkProps, \"children\" | \"className\"> {\n  icon?: IconComponent;\n  className?: string;\n  children: ReactNode;\n}\n\nexport function Link({ icon: Icon, className, children, ...props }: LinkProps) {\n  return (\n    <AriaLink\n      {...props}\n      className={cx(\n        \"inline-flex cursor-pointer items-center gap-1 rounded-small text-body-2-regular text-text-brand underline-offset-2\",\n        \"outline-none hover:underline focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-primary\",\n        \"data-disabled:cursor-not-allowed data-disabled:text-text-disabled data-disabled:no-underline\",\n        className,\n      )}\n    >\n      {children}\n      {Icon && <Icon aria-hidden className={cx(\"size-4 shrink-0\", directionalIconClass(Icon))} />}\n    </AriaLink>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "type": "registry:ui",
+  "title": "Checkbox",
+  "description": "React Aria checkbox with indeterminate, disabled and error states.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0",
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/field.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/checkbox/checkbox.tsx",
+      "type": "registry:ui",
+      "target": "components/base/checkbox/checkbox.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport {\n  Checkbox as AriaCheckbox,\n  CheckboxGroup as AriaCheckboxGroup,\n  Label,\n  type CheckboxGroupProps as AriaCheckboxGroupProps,\n  type CheckboxProps as AriaCheckboxProps,\n} from \"react-aria-components\";\nimport { RiCheckLine, RiSubtractLine } from \"@remixicon/react\";\nimport { cx } from \"@/utils/cx\";\nimport { FieldMessage, type FieldMessageProps } from \"@/components/base/input/field\";\n\n/**\n * Figma: Checkbox (262:2). Checked = Unchecked / Checked / Indeterminate × State Enabled / Hover / Focus /\n * Pressed / Disabled / Error.\n *   Box   — 24×24 · Surface/Primary + Border/Default · Radius/Small; Checked/Indeterminate fill Action/Primary,\n *           mark Icon/Inverse.\n *   Focus — Border/Focus ring around the box.\n *   Label — optional · Text/Primary · Label-3 Medium (11). Without a label pass `aria-label`.\n * Indeterminate is display-only (a \"select all\" with some children checked).\n */\nexport interface CheckboxProps extends Omit<AriaCheckboxProps, \"children\" | \"className\"> {\n  children?: ReactNode;\n  className?: string;\n}\n\nexport function Checkbox({ children, className, ...props }: CheckboxProps) {\n  return (\n    <AriaCheckbox\n      {...props}\n      className={cx(\"group inline-flex cursor-pointer items-center gap-2 text-label-3-medium text-text-primary data-disabled:cursor-not-allowed data-disabled:text-text-disabled\", className)}\n    >\n      {({ isSelected, isIndeterminate }) => (\n        <>\n          <span\n            aria-hidden\n            className={cx(\n              \"m-0.75 flex size-6 shrink-0 items-center justify-center rounded-small border border-border-default bg-surface-primary text-icon-inverse\",\n              \"transition-colors duration-120 ease-standard motion-reduce:transition-none\",\n              \"group-data-hovered:border-border-strong group-data-pressed:bg-surface-primary-pressed\",\n              \"group-data-focus-visible:ring-2 group-data-focus-visible:ring-focus-ring group-data-focus-visible:ring-offset-1 group-data-focus-visible:ring-offset-surface-primary\",\n              \"group-data-invalid:border-border-destructive\",\n              (isSelected || isIndeterminate) &&\n                \"border-action-primary bg-action-primary group-data-hovered:border-action-primary-hover group-data-hovered:bg-action-primary-hover group-data-pressed:bg-action-primary-pressed\",\n              \"group-data-disabled:border-border-disabled group-data-disabled:bg-surface-disabled group-data-disabled:text-icon-disabled\",\n              (isSelected || isIndeterminate) && \"group-data-disabled:bg-action-primary-disabled\",\n            )}\n          >\n            {isIndeterminate ? <RiSubtractLine className=\"size-4\" /> : isSelected && <RiCheckLine className=\"size-4\" />}\n          </span>\n          {children}\n        </>\n      )}\n    </AriaCheckbox>\n  );\n}\n\nexport interface CheckboxGroupProps extends Omit<AriaCheckboxGroupProps, \"children\" | \"className\">, Pick<FieldMessageProps, \"hint\" | \"error\"> {\n  label?: ReactNode;\n  className?: string;\n  children: ReactNode;\n}\n\n/** Zero-to-many selection with a shared label and message. */\nexport function CheckboxGroup({ label, hint, error, isInvalid, className, children, ...props }: CheckboxGroupProps) {\n  return (\n    <AriaCheckboxGroup {...props} isInvalid={isInvalid || !!error} className={cx(\"flex flex-col gap-2\", className)}>\n      {label && <Label className=\"text-label-2-medium text-text-primary\">{label}</Label>}\n      <div className=\"flex flex-col gap-1\">{children}</div>\n      <FieldMessage hint={hint} error={error} />\n    </AriaCheckboxGroup>\n  );\n}\n"
+    }
+  ]
+}

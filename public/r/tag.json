@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag",
+  "type": "registry:ui",
+  "title": "Tag",
+  "description": "Subtle or outline tag in three sizes with optional icon and remove.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0",
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/label/tag.tsx",
+      "type": "registry:ui",
+      "target": "components/base/label/tag.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentType, ReactNode } from \"react\";\nimport { Button } from \"react-aria-components\";\nimport { RiCloseLine } from \"@remixicon/react\";\nimport { cx, sortCx } from \"@/utils/cx\";\n\n/**\n * Figma: Label System → Tag (895:154) + Tag (Interactive States) (903:80). Categorisation, Radius/Small.\n * Appearance Subtle (fill) / Outline (border only) · Size S 24 / M 32 / L 36 · optional icon and ✕ remove.\n * Figma's category palette has 9 hues; Purple / Cyan / Indigo / Magenta have no Mapped tokens in code yet,\n * so only the hues backed by semantic tokens are exposed here.\n */\n\nexport type TagColor = \"neutral\" | \"brand\" | \"red\" | \"amber\" | \"green\" | \"blue\";\n\nconst styles = sortCx({\n  base: \"inline-flex w-max shrink-0 items-center gap-1 whitespace-nowrap rounded-small border\",\n  size: { sm: \"h-6 px-2 text-label-3-medium\", md: \"h-8 px-2.5 text-label-2-medium\", lg: \"h-9 px-3 text-label-1-medium\" },\n  icon: { sm: \"size-3\", md: \"size-3.5\", lg: \"size-4\" },\n  // Optical: the leading-icon side gets one step less padding.\n  lead: { sm: \"ps-1.5\", md: \"ps-2\", lg: \"ps-2.5\" },\n  subtle: {\n    neutral: \"border-transparent bg-surface-secondary text-text-secondary\",\n    brand: \"border-transparent bg-surface-primary-selected text-text-brand\",\n    red: \"border-transparent bg-status-error-surface text-status-error-text\",\n    amber: \"border-transparent bg-status-warning-surface text-status-warning-text\",\n    green: \"border-transparent bg-status-success-surface text-status-success-text\",\n    blue: \"border-transparent bg-status-info-surface text-status-info-text\",\n  },\n  outline: {\n    neutral: \"border-border-default bg-transparent text-text-secondary\",\n    brand: \"border-border-selected bg-transparent text-text-brand\",\n    red: \"border-status-error-border bg-transparent text-status-error-text\",\n    amber: \"border-status-warning-border bg-transparent text-status-warning-text\",\n    green: \"border-status-success-border bg-transparent text-status-success-text\",\n    blue: \"border-status-info-border bg-transparent text-status-info-text\",\n  },\n});\n\nexport interface TagProps {\n  color?: TagColor;\n  appearance?: \"subtle\" | \"outline\";\n  size?: \"sm\" | \"md\" | \"lg\";\n  icon?: ComponentType<{ className?: string; \"aria-hidden\"?: boolean | \"true\" | \"false\" }>;\n  /** Shows the ✕ remove button. */\n  onRemove?: () => void;\n  isDisabled?: boolean;\n  className?: string;\n  children: ReactNode;\n}\n\nexport function Tag({ color = \"neutral\", appearance = \"subtle\", size = \"md\", icon: Icon, onRemove, isDisabled, className, children }: TagProps) {\n  return (\n    <span\n      className={cx(\n        styles.base,\n        styles.size[size],\n        styles[appearance][color],\n        Icon && styles.lead[size],\n        onRemove && \"pe-1\",\n        isDisabled && \"border-border-disabled bg-surface-disabled text-text-disabled\",\n        className,\n      )}\n    >\n      {Icon && <Icon aria-hidden className={cx(styles.icon[size], \"shrink-0\")} />}\n      {children}\n      {onRemove && (\n        <Button\n          aria-label={`Remove ${typeof children === \"string\" ? children : \"tag\"}`}\n          onPress={onRemove}\n          isDisabled={isDisabled}\n          className={cx(\n            \"flex shrink-0 cursor-pointer items-center justify-center rounded-sm p-0.5 outline-none\",\n            \"hover:bg-surface-primary-hover data-pressed:bg-surface-primary-pressed focus-visible:ring-2 focus-visible:ring-focus-ring\",\n            \"disabled:cursor-not-allowed\",\n          )}\n        >\n          <RiCloseLine aria-hidden className={styles.icon[size]} />\n        </Button>\n      )}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

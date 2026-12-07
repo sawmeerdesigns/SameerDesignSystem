@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-field",
+  "type": "registry:ui",
+  "title": "Number Field",
+  "description": "Currency and quantity input with steppers, limits and locale formatting.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0",
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/field.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/input/number-field.tsx",
+      "type": "registry:ui",
+      "target": "components/base/input/number-field.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode, Ref } from \"react\";\nimport { Button, Group, Input, NumberField as AriaNumberField, type NumberFieldProps as AriaNumberFieldProps } from \"react-aria-components\";\nimport { RiAddLine, RiSubtractLine } from \"@remixicon/react\";\nimport { cx } from \"@/utils/cx\";\nimport { FieldLabel, FieldMessage, fieldStyles, type FieldMessageProps, type FieldSize } from \"./field\";\n\n/**\n * Number Field. Currency and quantity input on the shared field pattern, tabular figures.\n * States: Default · Focus · Disabled · Error · Success. − / + steppers respect minValue / maxValue / step\n * (Arrow Up / Down and Page Up / Down too). `formatOptions` formats on blur, e.g.\n * `{ style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 }` → $48,000.\n */\nexport interface NumberFieldProps extends Omit<AriaNumberFieldProps, \"className\" | \"children\">, FieldMessageProps {\n  label?: ReactNode;\n  placeholder?: string;\n  size?: FieldSize;\n  /** Hide the − / + steppers (keyboard stepping still works). */\n  hideSteppers?: boolean;\n  className?: string;\n  ref?: Ref<HTMLInputElement>;\n}\n\nconst stepper =\n  \"flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-small text-icon-secondary outline-none hover:bg-surface-primary-hover hover:text-icon-primary data-pressed:bg-surface-primary-pressed focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed disabled:bg-transparent disabled:text-icon-disabled\";\n\nexport function NumberField({\n  label,\n  placeholder,\n  hint,\n  error,\n  success,\n  warning,\n  size = \"md\",\n  hideSteppers,\n  isInvalid,\n  className,\n  ref,\n  ...props\n}: NumberFieldProps) {\n  return (\n    <AriaNumberField {...props} isInvalid={isInvalid || !!error} className={cx(fieldStyles.root, className)}>\n      {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}\n      <Group className={cx(fieldStyles.shell, fieldStyles.size[size], !hideSteppers && \"gap-0.5 pe-1\", success && !error && fieldStyles.success)}>\n        <Input ref={ref} placeholder={placeholder} className={cx(fieldStyles.input, \"tabular-nums\")} />\n        {!hideSteppers && (\n          <>\n            <Button slot=\"decrement\" className={stepper}>\n              <RiSubtractLine aria-hidden className=\"size-4\" />\n            </Button>\n            <Button slot=\"increment\" className={stepper}>\n              <RiAddLine aria-hidden className=\"size-4\" />\n            </Button>\n          </>\n        )}\n      </Group>\n      <FieldMessage hint={hint} error={error} success={success} warning={warning} />\n    </AriaNumberField>\n  );\n}\n"
+    }
+  ]
+}

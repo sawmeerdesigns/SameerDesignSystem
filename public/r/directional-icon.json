@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "directional-icon",
+  "type": "registry:lib",
+  "title": "Directional Icon",
+  "description": "Mirrors navigation icons in RTL; leaves logos and media icons alone.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "utils/directional-icon.ts",
+      "type": "registry:lib",
+      "target": "utils/directional-icon.ts",
+      "content": "import {\n  RiArrowLeftLine,\n  RiArrowLeftSLine,\n  RiArrowRightLine,\n  RiArrowRightSLine,\n  RiSidebarFoldLine,\n  RiSidebarUnfoldLine,\n} from \"@remixicon/react\";\n\n/** Navigation glyphs mirror; logos, media controls and trend arrows do not. */\nconst directionalIcons: ReadonlySet<unknown> = new Set([\n  RiArrowLeftLine, RiArrowLeftSLine, RiArrowRightLine, RiArrowRightSLine,\n  RiSidebarFoldLine, RiSidebarUnfoldLine,\n]);\n\nexport function directionalIconClass(icon: unknown): string | undefined {\n  return directionalIcons.has(icon) ? \"rtl:rotate-180\" : undefined;\n}\n"
+    }
+  ]
+}

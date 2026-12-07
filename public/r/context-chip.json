@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-chip",
+  "type": "registry:ui",
+  "title": "Context Chip",
+  "description": "Removable chip for a deal, contact, company, task, email or meeting attached to a prompt.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0",
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/context-chip.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/context-chip.tsx",
+      "content": "\"use client\";\n\nimport { Button } from \"react-aria-components\";\nimport {\n  RiBuildingLine,\n  RiCalendarLine,\n  RiCheckboxCircleLine,\n  RiCloseLine,\n  RiMailLine,\n  RiPriceTag3Line,\n  RiUserLine,\n} from \"@remixicon/react\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Context Chip (Prompt Input part, Figma 1275:57). A CRM record attached as context to a prompt.\n * Types: Deal · Contact · Company · Task · Email · Meeting · Overflow (+N).\n * Editable (30 tall, remove X) inside the composer; Read only (26) inside a sent User Message.\n * Surface/Secondary · Border/Subtle · Radius/Small · Label-2 Medium.\n */\nexport type ContextChipType = \"deal\" | \"contact\" | \"company\" | \"task\" | \"email\" | \"meeting\";\n\nconst icons = {\n  deal: RiPriceTag3Line,\n  contact: RiUserLine,\n  company: RiBuildingLine,\n  task: RiCheckboxCircleLine,\n  email: RiMailLine,\n  meeting: RiCalendarLine,\n} as const;\n\nexport interface ContextChipProps {\n  type: ContextChipType | \"overflow\";\n  /** Record name, or for overflow the hidden count. */\n  label: string | number;\n  /** Shows the remove control (Editable mode). */\n  onRemove?: () => void;\n  className?: string;\n}\n\nexport function ContextChip({ type, label, onRemove, className }: ContextChipProps) {\n  const Icon = type === \"overflow\" ? null : icons[type];\n  const text = type === \"overflow\" ? `+${label} more` : label;\n  return (\n    <span\n      className={cx(\n        \"inline-flex max-w-50 items-center gap-1 rounded-small border border-border-subtle bg-surface-secondary text-label-2-medium text-text-primary\",\n        onRemove ? \"h-7.5 ps-2 pe-1\" : \"h-6.5 px-2\",\n        className,\n      )}\n    >\n      {Icon && <Icon aria-hidden className=\"size-3.5 shrink-0 text-icon-secondary\" />}\n      <span className=\"truncate\">{text}</span>\n      {onRemove && (\n        <Button\n          aria-label={`Remove ${text}`}\n          onPress={onRemove}\n          className=\"flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-sm text-icon-secondary outline-none hover:bg-surface-secondary-hover hover:text-icon-primary focus-visible:ring-2 focus-visible:ring-focus-ring\"\n        >\n          <RiCloseLine aria-hidden className=\"size-3.5\" />\n        </Button>\n      )}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

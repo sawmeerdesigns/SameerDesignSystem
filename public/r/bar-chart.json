@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bar-chart",
+  "type": "registry:block",
+  "title": "Bar Chart",
+  "description": "Recharts bar chart in the system's colours with the last bar highlighted.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/application/charts/bar-chart.tsx",
+      "type": "registry:block",
+      "target": "components/application/charts/bar-chart.tsx",
+      "content": "import { cx } from \"@/utils/cx\";\n\n/**\n * Figma: Bar Chart primitive (1504:29493). Six 16px bars, Radius 4, gap 4, max height 58, bottom-aligned.\n * Bars are Border/Strong at 85% opacity. Highlight Last mutes the history to 45% and paints the final bar\n * Action/Primary, for \"this period vs recent history\". Nests into Chart Card.\n * Figma calls it decorative; here it takes optional `data` (scaled to the tallest value) and is exposed\n * as one image with a text summary, so screen readers get the numbers rather than six empty boxes.\n */\n\n/** Figma's illustrative heights (px of 58). */\nconst DEFAULT_DATA = [18, 34, 30, 46, 26, 58];\n\nexport function BarChart({\n  data = DEFAULT_DATA,\n  highlightLast = false,\n  label = \"Recent activity\",\n  className,\n}: {\n  data?: number[];\n  highlightLast?: boolean;\n  /** Accessible summary prefix, e.g. \"Monthly sign-ups\". */\n  label?: string;\n  className?: string;\n}) {\n  const max = Math.max(...data, 1);\n  return (\n    <div\n      role=\"img\"\n      aria-label={`${label}: ${data.join(\", \")}`}\n      className={cx(\"flex h-14.5 items-end gap-1\", className)}\n    >\n      {data.map((value, i) => {\n        const isHighlighted = highlightLast && i === data.length - 1;\n        return (\n          <span\n            key={i}\n            style={{ height: `${(value / max) * 100}%` }}\n            className={cx(\n              \"w-4 rounded-sm\",\n              isHighlighted ? \"bg-action-primary\" : \"bg-border-strong\",\n              !isHighlighted && (highlightLast ? \"opacity-45\" : \"opacity-85\"),\n            )}\n          />\n        );\n      })}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

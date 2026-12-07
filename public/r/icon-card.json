@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-card",
+  "type": "registry:block",
+  "title": "Icon Card",
+  "description": "Card with a 40px icon tile, title, description and an optional \"View details\" link.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0",
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/card.json",
+    "https://ds-psi-six.vercel.app/r/icon-tile.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/application/cards/icon-card.tsx",
+      "type": "registry:block",
+      "target": "components/application/cards/icon-card.tsx",
+      "content": "\"use client\";\n\nimport type { RemixiconComponentType } from \"@remixicon/react\";\nimport { RiArrowRightLine } from \"@remixicon/react\";\nimport type { ReactNode } from \"react\";\nimport { Link } from \"react-aria-components\";\n\nimport { Card, CardText } from \"@/components/base/card/card\";\nimport { cx } from \"@/utils/cx\";\nimport { IconTile } from \"./icon-tile\";\n\nconst linkText = \"inline-flex w-fit items-center gap-0.5 text-label-2-medium text-text-link\";\n\n/**\n * Card with Icon (Figma 1506:515): 40px Icon Tile + label-1 title + optional menu, body-2 description,\n * optional \"View details →\" link. With `href`/`onPress` and no `menu`, the whole card is the link\n * (hover Border/Strong, focus ring) and the link row is its visual cue. With a `menu`, the card stays static\n * and the link row becomes its own link, so no interactive element is nested in another.\n */\nexport function IconCard({\n  icon,\n  title,\n  description,\n  linkLabel,\n  href,\n  onPress,\n  menu,\n  isDisabled,\n  className,\n}: {\n  icon: RemixiconComponentType;\n  title: string;\n  description?: string;\n  /** Link row text, e.g. \"View details\". Shown when set. */\n  linkLabel?: string;\n  href?: string;\n  onPress?: () => void;\n  /** Trailing header slot, e.g. a Dropdown with a more_vert icon button. */\n  menu?: ReactNode;\n  isDisabled?: boolean;\n  className?: string;\n}) {\n  const wholeCard = !menu;\n  const arrow = <RiArrowRightLine aria-hidden className=\"size-4 rtl:-scale-x-100\" />;\n  return (\n    <Card\n      href={wholeCard ? href : undefined}\n      onPress={wholeCard ? onPress : undefined}\n      isDisabled={isDisabled}\n      className={cx(\"gap-4\", className)}\n    >\n      <CardText leading={<IconTile icon={icon} />} title={title} action={menu} description={description} />\n      {linkLabel &&\n        (wholeCard ? (\n          <span className={linkText}>\n            {linkLabel}\n            {arrow}\n          </span>\n        ) : (\n          <Link\n            href={href}\n            onPress={onPress}\n            isDisabled={isDisabled}\n            className={cx(\n              linkText,\n              \"rounded-small no-underline outline-none data-hovered:underline data-focus-visible:ring-2 data-focus-visible:ring-focus-ring\",\n            )}\n          >\n            {linkLabel}\n            {arrow}\n          </Link>\n        ))}\n    </Card>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group",
+  "type": "registry:ui",
+  "title": "Button Group",
+  "description": "Row of buttons fused into one bordered control.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/buttons/button-group.tsx",
+      "type": "registry:ui",
+      "target": "components/base/buttons/button-group.tsx",
+      "content": "import type { HTMLAttributes } from \"react\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Figma: Buttons → Button Group (104:32). Two or three related actions side by side;\n * give the expected choice the most weight. More than three → use a menu.\n */\nexport function ButtonGroup({ className, ...props }: HTMLAttributes<HTMLDivElement>) {\n  return <div role=\"group\" {...props} className={cx(\"inline-flex flex-wrap items-center gap-2\", className)} />;\n}\n"
+    }
+  ]
+}

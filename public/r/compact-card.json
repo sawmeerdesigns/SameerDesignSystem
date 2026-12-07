@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "compact-card",
+  "type": "registry:block",
+  "title": "Compact Card",
+  "description": "Dense one-row card: icon tile, title and meta line, overflow menu.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/card.json",
+    "https://ds-psi-six.vercel.app/r/icon-button.json",
+    "https://ds-psi-six.vercel.app/r/icon-tile.json",
+    "https://ds-psi-six.vercel.app/r/skeleton.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/application/cards/compact-card.tsx",
+      "type": "registry:block",
+      "target": "components/application/cards/compact-card.tsx",
+      "content": "\"use client\";\n\nimport type { RemixiconComponentType } from \"@remixicon/react\";\nimport { RiMore2Line } from \"@remixicon/react\";\n\nimport { IconButton } from \"@/components/base/buttons/icon-button\";\nimport { Card } from \"@/components/base/card/card\";\nimport { SkeletonBlock } from \"@/components/base/skeleton/skeleton\";\nimport { cx } from \"@/utils/cx\";\nimport { IconTile } from \"./icon-tile\";\n\n/**\n * Figma: Card: Compact (1520:33951). One dense row: 32px icon tile, Label-2 title, Label-3 meta pair\n * separated by a 3px dot, more_vert menu. Radius/Default, MD (8px) padding and gap.\n * Pass `href` / `onPress` to make the row pressable: Hover = Border/Strong (shadow stays White/1),\n * Focus = Border/Focus ring, Pressed = Default. The menu sits outside the link so it is not nested.\n */\nexport function CompactCard({\n  icon,\n  title,\n  meta,\n  href,\n  onPress,\n  onMenuPress,\n  isDisabled,\n  isLoading,\n  className,\n}: {\n  icon: RemixiconComponentType;\n  title: string;\n  /** Up to two short meta values (Figma metaLeft · metaRight). They do not wrap; keep them short. */\n  meta: [string] | [string, string];\n  href?: string;\n  onPress?: () => void;\n  onMenuPress?: () => void;\n  isDisabled?: boolean;\n  /** Row still loading: tile and two text lines in the same layout. */\n  isLoading?: boolean;\n  className?: string;\n}) {\n  const pressable = href !== undefined || onPress !== undefined;\n  if (isLoading) {\n    return (\n      <Card aria-busy=\"true\" className={cx(\"flex-row items-center gap-2 rounded-default p-2\", className)}>\n        <span className=\"sr-only\">Loading</span>\n        <SkeletonBlock className=\"size-8 shrink-0 rounded-small\" />\n        <div className=\"flex min-w-0 flex-1 flex-col gap-0.5\">\n          <SkeletonBlock className=\"my-0.5 h-3 w-1/2\" />\n          <SkeletonBlock className=\"my-px h-3 w-1/3\" />\n        </div>\n      </Card>\n    );\n  }\n  return (\n    <div className={cx(\"relative\", className)}>\n      <Card\n        {...(pressable ? { href, onPress } : {})}\n        isDisabled={isDisabled}\n        className={cx(\"w-full flex-row items-center gap-2 rounded-default p-2 data-hovered:shadow-white-1\", onMenuPress && \"pe-10\")}\n      >\n        <IconTile icon={icon} size=\"sm\" />\n        <div className=\"flex min-w-0 flex-1 flex-col gap-0.5\">\n          <h3 className=\"truncate text-label-2-medium text-text-primary\">{title}</h3>\n          <p className=\"flex min-w-0 items-center gap-1 text-label-3-medium whitespace-nowrap text-text-tertiary\">\n            <span className=\"truncate\">{meta[0]}</span>\n            {meta[1] && (\n              <>\n                <span aria-hidden className=\"size-0.75 shrink-0 rounded-full bg-icon-tertiary\" />\n                <span className=\"sr-only\">, </span>\n                <span className=\"truncate\">{meta[1]}</span>\n              </>\n            )}\n          </p>\n        </div>\n      </Card>\n      {onMenuPress && (\n        <IconButton\n          icon={RiMore2Line}\n          label={`More actions for ${title}`}\n          variant=\"ghost\"\n          size=\"sm\"\n          isDisabled={isDisabled}\n          onPress={onMenuPress}\n          className=\"absolute end-2 top-1/2 -translate-y-1/2\"\n        />\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

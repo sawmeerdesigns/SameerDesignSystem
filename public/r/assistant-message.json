@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "assistant-message",
+  "type": "registry:ui",
+  "title": "Assistant Message",
+  "description": "The assistant's answer: no bubble, full reading column, streaming, error and stopped states.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/message-actions.json",
+    "https://ds-psi-six.vercel.app/r/reasoning-status.json",
+    "https://ds-psi-six.vercel.app/r/response-completion.json",
+    "https://ds-psi-six.vercel.app/r/response-error.json",
+    "https://ds-psi-six.vercel.app/r/response-interruption.json",
+    "https://ds-psi-six.vercel.app/r/streaming-response.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/assistant-message.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/assistant-message.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cx } from \"@/utils/cx\";\nimport { MessageActions, type MessageActionsProps } from \"./message-actions\";\nimport { ReasoningStatus } from \"./reasoning-status\";\nimport { AI_DISCLAIMER } from \"./response-completion\";\nimport { ResponseError, type ResponseErrorProps } from \"./response-error\";\nimport { ResponseInterruption } from \"./response-interruption\";\nimport { StreamingResponse } from \"./streaming-response\";\n\n/**\n * Assistant Message (Figma 1296:2). The assistant's answer: no bubble, full reading column.\n * Status: complete · streaming · error · stopped · regenerating. `thinking` (a <Thinking/>) sits above the answer.\n * Answer content is composed from children: headings, paragraphs, lists, <InlineCode/>, <Citation/>,\n * <CodeBlock/>, <AnswerTable/>, <ActionCard/>, <SourceList/>. Message Actions + disclaimer show only when complete.\n */\nexport type AssistantMessageStatus = \"complete\" | \"streaming\" | \"error\" | \"stopped\" | \"regenerating\";\n\nexport interface AssistantMessageProps {\n  status?: AssistantMessageStatus;\n  children?: ReactNode;\n  thinking?: ReactNode;\n  /** Status line while streaming. */\n  streamingStatus?: string;\n  error?: ResponseErrorProps;\n  onContinue?: () => void;\n  onRegenerate?: () => void;\n  actions?: MessageActionsProps;\n  disclaimer?: ReactNode;\n  className?: string;\n}\n\nconst answerStyles = [\n  \"flex flex-col gap-3 text-body-1-regular text-text-primary\",\n  \"[&_h3]:text-heading-3-semibold [&_h3]:text-text-primary [&_strong]:font-semibold\",\n  \"[&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-1 [&_ul]:ps-5 [&_ul_ul]:mt-1\",\n  \"[&_ol]:list-decimal [&_ol]:ps-5\",\n].join(\" \");\n\nexport function AssistantMessage({\n  status = \"complete\",\n  children,\n  thinking,\n  streamingStatus,\n  error,\n  onContinue,\n  onRegenerate,\n  actions,\n  disclaimer = AI_DISCLAIMER,\n  className,\n}: AssistantMessageProps) {\n  return (\n    <article aria-label=\"Assistant message\" aria-busy={status === \"streaming\" || status === \"regenerating\"} className={cx(\"group/message flex w-full flex-col gap-4\", className)}>\n      {thinking}\n      {status === \"streaming\" && <StreamingResponse status={streamingStatus} showCursor={!!children}>{children}</StreamingResponse>}\n      {status === \"regenerating\" && <ReasoningStatus>Regenerating…</ReasoningStatus>}\n      {status === \"error\" && <ResponseError {...error} />}\n      {status === \"stopped\" && (\n        <ResponseInterruption onContinue={onContinue} onRegenerate={onRegenerate}>\n          {children}\n        </ResponseInterruption>\n      )}\n      {status === \"complete\" && (\n        <>\n          <div className={answerStyles}>{children}</div>\n          <div className=\"flex flex-col gap-3\">\n            <MessageActions onRegenerate={onRegenerate} {...actions} />\n            {disclaimer && <p className=\"text-caption-1-medium text-text-tertiary\">{disclaimer}</p>}\n          </div>\n        </>\n      )}\n    </article>\n  );\n}\n"
+    }
+  ]
+}

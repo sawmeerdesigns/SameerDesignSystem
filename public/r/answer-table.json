@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "answer-table",
+  "type": "registry:ui",
+  "title": "Answer Table",
+  "description": "Compact data table rendered inside an assistant answer, with caption and column alignment.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/answer-table.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/answer-table.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Answer Table (Assistant Message part, Figma 1309:16086). Compact data table inside an answer.\n * Header Label-2 Text/Secondary on Surface/Secondary; rows Body-2 Text/Primary; Border/Subtle rules; Radius/Large.\n * Scrolls horizontally on narrow columns. Figures are tabular; pass `align` to right-align money/count columns.\n */\nexport interface AnswerTableProps {\n  caption?: string;\n  columns: string[];\n  rows: ReactNode[][];\n  /** Per-column alignment; use \"end\" for money and counts. Defaults to \"start\". */\n  align?: (\"start\" | \"end\")[];\n  className?: string;\n}\n\nexport function AnswerTable({ caption, columns, rows, align = [], className }: AnswerTableProps) {\n  return (\n    <div className={cx(\"relative overflow-x-auto rounded-large border border-border-subtle\", className)}>\n      <table className=\"w-full min-w-120 border-collapse text-start tabular-nums\">\n        {caption && <caption className=\"sr-only\">{caption}</caption>}\n        <thead className=\"bg-surface-secondary\">\n          <tr>\n            {columns.map((c, i) => (\n              <th key={c} scope=\"col\" className={cx(\"h-8 px-4 text-label-2-medium text-text-secondary\", align[i] === \"end\" ? \"text-end\" : \"text-start\")}>\n                {c}\n              </th>\n            ))}\n          </tr>\n        </thead>\n        <tbody>\n          {rows.map((row, r) => (\n            <tr key={r} className=\"border-t border-border-subtle\">\n              {row.map((cell, c) => (\n                <td key={c} className={cx(\"h-9.5 px-4 text-body-2-regular text-text-primary\", align[c] === \"end\" && \"text-end\")}>\n                  {cell}\n                </td>\n              ))}\n            </tr>\n          ))}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

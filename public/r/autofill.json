@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "autofill",
+  "type": "registry:ui",
+  "title": "Autofill",
+  "description": "Form-level control that fills several AI-assisted inputs at once from CRM context.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/ai-action-button.json",
+    "https://ds-psi-six.vercel.app/r/reasoning-status.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/autofill.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/autofill.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { RiCheckboxCircleLine } from \"@remixicon/react\";\nimport { cx } from \"@/utils/cx\";\nimport { AiActionButton } from \"./ai-action-button\";\nimport { ReasoningStatus } from \"./reasoning-status\";\n\n/**\n * Autofill (Figma 1412:2). Form-level control that populates several AI-assisted Inputs at once from CRM\n * context. The trigger is an AI Action Button configuration; the orchestration is the new behaviour.\n *   Idle    — \"Autofill from CRM\"\n *   Filling — \"Autofilling…\" + Reasoning Status chip; the fields render their generating state\n *   Filled  — \"Autofilled\" (Filled appearance); fields show the suggestion, still editable\n * Pass the fields as children and drive their `status` from the same state.\n */\nexport type AutofillStatus = \"idle\" | \"filling\" | \"filled\";\n\nexport interface AutofillProps {\n  title: string;\n  status: AutofillStatus;\n  onAutofill: () => void;\n  fillingText?: string;\n  children: ReactNode;\n  className?: string;\n}\n\nexport function Autofill({ title, status, onAutofill, fillingText = \"Filling from the deal record…\", children, className }: AutofillProps) {\n  return (\n    <section aria-label={title} aria-busy={status === \"filling\"} className={cx(\"flex w-full flex-col gap-4\", className)}>\n      <header className=\"flex items-center justify-between gap-3\">\n        <h3 className=\"text-heading-4-semibold text-text-primary\">{title}</h3>\n        <AiActionButton\n          appearance={status === \"filled\" ? \"filled\" : \"outline\"}\n          icon={status === \"filled\" ? RiCheckboxCircleLine : undefined}\n          isLoading={status === \"filling\"}\n          onPress={onAutofill}\n        >\n          {status === \"idle\" ? \"Autofill from CRM\" : status === \"filling\" ? \"Autofilling…\" : \"Autofilled\"}\n        </AiActionButton>\n      </header>\n      {status === \"filling\" && <ReasoningStatus variant=\"chip\" className=\"w-fit\">{fillingText}</ReasoningStatus>}\n      <div className=\"flex flex-col gap-3\">{children}</div>\n    </section>\n  );\n}\n"
+    }
+  ]
+}

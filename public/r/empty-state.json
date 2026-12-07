@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "type": "registry:ui",
+  "title": "Empty State",
+  "description": "Why nothing is here and the next action: icon, title, description, CTA.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/empty-state/empty-state.tsx",
+      "type": "registry:ui",
+      "target": "components/base/empty-state/empty-state.tsx",
+      "content": "import type { ComponentType, ReactNode } from \"react\";\nimport { RiErrorWarningLine, RiLockLine } from \"@remixicon/react\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Empty State (Figma 396:41). Why nothing is here + the next action.\n * Centred stack: optional 24px Icon/Secondary glyph · 12px · Label-1 Medium title (Text/Primary, the only\n * required part) + 4px + optional Body-2 description (one group) (Text/Secondary) · 12px · optional CTA (a md primary Button, Figma: Label-1 + 20px arrow).\n *\n *   <EmptyState icon={RiStackLine} title=\"No deals in this stage\"\n *     description=\"Move a deal here from Qualified, or create one\"\n *     action={<Button trailingIcon={RiArrowRightLine}>Create deal</Button>} />\n *\n * `variant` swaps the default icon and tone for the two non-empty cases that share this layout:\n *   error     → error-warning icon in Status/Error/Icon, role=\"alert\" (pair with a Retry button)\n *   no-access → lock icon (pair with a Request access button)\n *\n *   <EmptyState variant=\"error\" title=\"Couldn't load contacts\"\n *     action={<Button variant=\"secondary\" leadingIcon={RiRefreshLine} onPress={retry}>Retry</Button>} />\n */\n\ntype IconComponent = ComponentType<{ className?: string; \"aria-hidden\"?: boolean | \"true\" | \"false\" }>;\n\nexport type EmptyStateVariant = \"empty\" | \"error\" | \"no-access\";\n\nconst variants: Record<EmptyStateVariant, { icon?: IconComponent; iconColor: string }> = {\n  empty: { iconColor: \"text-icon-secondary\" },\n  error: { icon: RiErrorWarningLine, iconColor: \"text-status-error-icon\" },\n  \"no-access\": { icon: RiLockLine, iconColor: \"text-icon-secondary\" },\n};\n\nexport interface EmptyStateProps {\n  /** Sets the default icon and tone. Default \"empty\". */\n  variant?: EmptyStateVariant;\n  /** Overrides the variant's icon. */\n  icon?: IconComponent;\n  title: ReactNode;\n  description?: ReactNode;\n  action?: ReactNode;\n  className?: string;\n}\n\nexport function EmptyState({ variant = \"empty\", icon, title, description, action, className }: EmptyStateProps) {\n  const v = variants[variant];\n  const Icon = icon ?? v.icon;\n  return (\n    <div role={variant === \"error\" ? \"alert\" : undefined} className={cx(\"flex flex-col items-center text-center\", className)}>\n      {Icon && <Icon aria-hidden className={cx(\"mb-3 size-6\", v.iconColor)} />}\n      <div className=\"flex flex-col items-center gap-1\">\n        <p className=\"text-label-1-medium text-text-primary\">{title}</p>\n        {description && <p className=\"text-body-2-regular text-text-secondary\">{description}</p>}\n      </div>\n      {action && <div className=\"mt-3\">{action}</div>}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

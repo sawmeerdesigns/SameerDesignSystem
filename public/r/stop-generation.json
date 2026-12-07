@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stop-generation",
+  "type": "registry:ui",
+  "title": "Stop Generation",
+  "description": "Stop button shown in the composer while an answer streams; icon-only or labelled.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0",
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/stop-generation.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/stop-generation.tsx",
+      "content": "\"use client\";\n\nimport { Button as AriaButton, type ButtonProps as AriaButtonProps } from \"react-aria-components\";\nimport { RiStopFill } from \"@remixicon/react\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Stop Generation (Figma 1365:24484). Halts an in-progress answer on a Neutral Filled treatment\n * (a firm neutral action, never the AI gradient). No disabled state: render it only while generating.\n *   iconOnly — 36 circle that replaces Send in the Prompt Input.\n *   label    — 32 pill used near a streaming answer.\n * Pair with a \"Press Esc to stop\" hint in the surrounding surface.\n */\nexport interface StopGenerationButtonProps extends Omit<AriaButtonProps, \"children\" | \"className\"> {\n  iconOnly?: boolean;\n  label?: string;\n  className?: string;\n}\n\nexport function StopGenerationButton({ iconOnly = false, label = \"Stop\", className, ...props }: StopGenerationButtonProps) {\n  return (\n    <AriaButton\n      {...props}\n      aria-label={iconOnly ? \"Stop generating\" : undefined}\n      className={cx(\n        \"inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-action-neutral text-label-1-medium text-text-button-neutral\",\n        \"transition-colors duration-120 ease-standard hover:bg-action-neutral-hover data-pressed:bg-action-neutral-pressed motion-reduce:transition-none\",\n        \"outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-primary\",\n        iconOnly ? \"size-9\" : \"h-8 px-3\",\n        className,\n      )}\n    >\n      <RiStopFill aria-hidden className=\"size-3.5 text-icon-button-neutral\" />\n      {!iconOnly && label}\n    </AriaButton>\n  );\n}\n"
+    }
+  ]
+}

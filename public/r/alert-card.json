@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-card",
+  "type": "registry:block",
+  "title": "Alert Card",
+  "description": "Elevated status card (info, success, warning, error) with a next-step link.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0",
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/card.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/application/cards/alert-card.tsx",
+      "type": "registry:block",
+      "target": "components/application/cards/alert-card.tsx",
+      "content": "\"use client\";\n\nimport {\n  RiArrowRightLine,\n  RiCheckboxCircleFill,\n  RiErrorWarningFill,\n  RiAlertLine,\n  RiInformationLine,\n} from \"@remixicon/react\";\nimport { Link } from \"react-aria-components\";\n\nimport { Card } from \"@/components/base/card/card\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Variants by Tone — Alert Style=Card: elevated status card with a next-step link.\n * Use when an alert deserves its own surface; use the Alert banner for inline messages.\n */\nexport type AlertCardTone = \"info\" | \"success\" | \"warning\" | \"error\";\n\nconst toneStyles: Record<AlertCardTone, { icon: typeof RiInformationLine; text: string; role: \"status\" | \"alert\" }> = {\n  info: { icon: RiInformationLine, text: \"text-status-info-text\", role: \"status\" },\n  success: { icon: RiCheckboxCircleFill, text: \"text-status-success-text\", role: \"status\" },\n  warning: { icon: RiAlertLine, text: \"text-status-warning-text\", role: \"status\" },\n  error: { icon: RiErrorWarningFill, text: \"text-status-error-text\", role: \"alert\" },\n};\n\nexport function AlertCard({\n  tone = \"info\",\n  title,\n  message,\n  linkLabel,\n  href,\n  onLinkPress,\n  className,\n}: {\n  tone?: AlertCardTone;\n  title: string;\n  message: string;\n  /** Show Link action; omit to hide. */\n  linkLabel?: string;\n  href?: string;\n  onLinkPress?: () => void;\n  className?: string;\n}) {\n  const { icon: Icon, text, role } = toneStyles[tone];\n  return (\n    <Card tone={tone} role={role} className={cx(\"gap-3 p-3\", className)}>\n      {/* Header and body read as one group (4px); the next-step link sits apart (12px). */}\n      <div className=\"flex w-full flex-col gap-1\">\n        <div className=\"flex w-full items-center gap-1\">\n          <Icon aria-hidden className={cx(\"size-5 shrink-0\", text)} />\n          <p className={cx(\"min-w-0 flex-1 text-label-1-medium\", text)}>{title}</p>\n        </div>\n        <p className=\"text-body-2-regular text-text-secondary\">{message}</p>\n      </div>\n      {linkLabel && (\n        <Link\n          href={href}\n          onPress={onLinkPress}\n          className={cx(\n            \"inline-flex w-fit cursor-pointer items-center gap-0.5 rounded-small text-label-2-medium outline-none data-hovered:underline data-focus-visible:ring-2 data-focus-visible:ring-focus-ring\",\n            text,\n          )}\n        >\n          {linkLabel}\n          <RiArrowRightLine aria-hidden className=\"size-4 rtl:-scale-x-100\" />\n        </Link>\n      )}\n    </Card>\n  );\n}\n"
+    }
+  ]
+}

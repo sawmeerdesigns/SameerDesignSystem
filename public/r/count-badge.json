@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "count-badge",
+  "type": "registry:ui",
+  "title": "Count Badge",
+  "description": "Numeric or dot counter (\"99+\" overflow) in three sizes.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/badge/count-badge.tsx",
+      "type": "registry:ui",
+      "target": "components/base/badge/count-badge.tsx",
+      "content": "import { cx, sortCx } from \"@/utils/cx\";\n\n/**\n * Figma: Label System → Badge (892:106). Compact numeric count or status dot, Radius/Full.\n * Type Numeric (overflow \"99+\") / Dot · Appearance Neutral / Primary / Positive / Warning / Negative\n * · Size S 24 / M 30 / L 40 (dot 6 / 8 / 10); XS 16 is a code-only extra.\n */\n\nexport type CountBadgeAppearance = \"neutral\" | \"primary\" | \"positive\" | \"warning\" | \"negative\";\n\nconst styles = sortCx({\n  numeric: {\n    xs: \"h-4 min-w-4 px-1 text-caption-1-medium leading-none\",\n    sm: \"h-6 min-w-6 px-1.5 text-label-3-medium\",\n    md: \"h-7.5 min-w-7.5 px-2 text-label-2-medium\",\n    lg: \"h-10 min-w-10 px-2.5 text-label-1-medium\",\n  },\n  dot: { xs: \"size-1.5\", sm: \"size-1.5\", md: \"size-2\", lg: \"size-2.5\" },\n  fill: {\n    neutral: \"border-border-default bg-surface-tertiary text-text-primary\",\n    primary: \"border-transparent bg-action-primary text-text-button-primary\",\n    positive: \"border-status-success-border bg-status-success-surface text-status-success-text\",\n    warning: \"border-status-warning-border bg-status-warning-surface text-status-warning-text\",\n    negative: \"border-status-error-border bg-status-error-surface text-status-error-text\",\n  },\n  dotFill: {\n    neutral: \"bg-icon-tertiary\",\n    primary: \"bg-action-primary\",\n    positive: \"bg-status-success-icon\",\n    warning: \"bg-status-warning-icon\",\n    negative: \"bg-status-error-icon\",\n  },\n});\n\nexport interface CountBadgeProps {\n  /** Omit for a dot. */\n  value?: number;\n  max?: number;\n  appearance?: CountBadgeAppearance;\n  /** xs (16) is a code-only extra for icon corners and dense nav. */\n  size?: \"xs\" | \"sm\" | \"md\" | \"lg\";\n  /** Accessible text, e.g. \"3 unread messages\". Required for dots, which have no visible text. */\n  label?: string;\n  className?: string;\n}\n\nexport function CountBadge({ value, max = 99, appearance = \"primary\", size = \"md\", label, className }: CountBadgeProps) {\n  if (value === undefined) {\n    return (\n      <span\n        role={label ? \"img\" : undefined}\n        aria-label={label}\n        aria-hidden={label ? undefined : true}\n        className={cx(\"inline-block shrink-0 rounded-full\", styles.dot[size], styles.dotFill[appearance], className)}\n      />\n    );\n  }\n  return (\n    <span\n      aria-label={label}\n      className={cx(\n        \"inline-flex shrink-0 items-center justify-center rounded-full border tabular-nums\",\n        // Optical centring: trim the line box to cap height / baseline so digits sit dead centre (progressive enhancement).\n        \"[text-box:trim-both_cap_alphabetic]\",\n        styles.numeric[size],\n        styles.fill[appearance],\n        className,\n      )}\n    >\n      {value > max ? `${max}+` : value}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "retry-button",
+  "type": "registry:ui",
+  "title": "Retry Button",
+  "description": "Retry button with a busy state, used by response errors.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0",
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/loading-dots.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/retry-button.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/retry-button.tsx",
+      "content": "\"use client\";\n\nimport { Button as AriaButton, type ButtonProps as AriaButtonProps } from \"react-aria-components\";\nimport { RiRefreshLine } from \"@remixicon/react\";\nimport { LoadingDots } from \"@/components/base/loading-dots/loading-dots\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Retry Response (Figma 1363:2). Compact inline control that re-runs a failed request.\n * Refresh icon + \"Retry\" / \"Try again\" in Text/Link; hover/pressed tint + underline; gold focus ring.\n * Retrying swaps to dots + \"Retrying…\" and blocks presses. Breakpoint agnostic.\n */\nexport interface RetryButtonProps extends Omit<AriaButtonProps, \"children\" | \"className\"> {\n  label?: string;\n  isRetrying?: boolean;\n  className?: string;\n}\n\nexport function RetryButton({ label = \"Retry\", isRetrying = false, className, ...props }: RetryButtonProps) {\n  return (\n    <AriaButton\n      {...props}\n      isPending={isRetrying}\n      className={cx(\n        \"inline-flex h-6 w-fit cursor-pointer items-center gap-1 rounded-small px-1 text-label-1-medium text-text-link outline-none\",\n        \"transition-colors duration-120 ease-standard motion-reduce:transition-none\",\n        \"hover:bg-surface-secondary-hover hover:underline data-pressed:bg-surface-secondary-pressed data-pressed:underline\",\n        \"focus-visible:underline focus-visible:ring-2 focus-visible:ring-focus-ring\",\n        \"data-pending:cursor-default data-pending:bg-transparent data-pending:text-text-secondary data-pending:no-underline\",\n        className,\n      )}\n    >\n      {isRetrying ? (\n        <>\n          <LoadingDots label={null} className=\"w-5 gap-1\" />\n          Retrying…\n        </>\n      ) : (\n        <>\n          <RiRefreshLine aria-hidden className=\"size-4\" />\n          {label}\n        </>\n      )}\n    </AriaButton>\n  );\n}\n"
+    }
+  ]
+}

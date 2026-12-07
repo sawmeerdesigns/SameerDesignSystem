@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "suggested-prompts",
+  "type": "registry:ui",
+  "title": "Suggested Prompts",
+  "description": "Starter prompts for an empty chat, as cards or a list.",
+  "dependencies": [
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/button.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/suggested-prompts.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/suggested-prompts.tsx",
+      "content": "\"use client\";\n\nimport { Button } from \"react-aria-components\";\nimport type { IconComponent } from \"@/components/base/buttons/button\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Suggested Prompts (Figma 1340:2). Starter suggestions in the assistant empty state, before the first message.\n *   Chip — compact pill with a leading icon; wraps freely (use on mobile / tight space).\n *   Card — muted icon + prompt title + short hint; four across on desktop, three on mobile.\n * Pressing fires the prompt immediately, so there is no selected state. Keep to four starters.\n */\nexport interface SuggestedPrompt {\n  id: string;\n  icon: IconComponent;\n  prompt: string;\n  hint?: string;\n}\n\nexport interface SuggestedPromptsProps {\n  prompts: SuggestedPrompt[];\n  variant?: \"chip\" | \"card\";\n  onSelect: (prompt: SuggestedPrompt) => void;\n  className?: string;\n}\n\nconst interactive =\n  \"cursor-pointer outline-none transition-colors duration-120 ease-standard hover:bg-surface-secondary-hover data-pressed:bg-surface-secondary-pressed focus-visible:border-border-focus focus-visible:ring-1 focus-visible:ring-border-focus motion-reduce:transition-none\";\n\nexport function SuggestedPrompts({ prompts, variant = \"card\", onSelect, className }: SuggestedPromptsProps) {\n  return (\n    <ul\n      aria-label=\"Suggested prompts\"\n      className={cx(variant === \"chip\" ? \"flex flex-wrap gap-2\" : \"grid grid-cols-3 gap-2 md:grid-cols-4\", className)}\n    >\n      {prompts.map((p) => {\n        const Icon = p.icon;\n        return (\n          <li key={p.id} className=\"flex\">\n            {variant === \"chip\" ? (\n              <Button\n                onPress={() => onSelect(p)}\n                className={cx(\n                  \"inline-flex h-8 items-center gap-1.5 rounded-full border border-border-default bg-surface-secondary px-3 text-label-2-medium text-text-primary\",\n                  interactive,\n                )}\n              >\n                <Icon aria-hidden className=\"size-4 shrink-0 text-icon-secondary\" />\n                {p.prompt}\n              </Button>\n            ) : (\n              <Button\n                onPress={() => onSelect(p)}\n                className={cx(\n                  \"flex w-full flex-col items-start gap-2 rounded-large border border-border-subtle bg-surface-secondary p-3 text-start shadow-ai-1\",\n                  interactive,\n                )}\n              >\n                <Icon aria-hidden className=\"size-4 shrink-0 text-icon-secondary\" />\n                <span className=\"flex flex-col gap-0.5\">\n                  <span className=\"text-body-2-medium text-text-primary\">{p.prompt}</span>\n                  {p.hint && <span className=\"text-caption-1-medium text-text-tertiary\">{p.hint}</span>}\n                </span>\n              </Button>\n            )}\n          </li>\n        );\n      })}\n    </ul>\n  );\n}\n"
+    }
+  ]
+}

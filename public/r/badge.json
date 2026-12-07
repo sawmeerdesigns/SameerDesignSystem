@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "Status badge in neutral, info, success, warning, error and brand.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/badge/badge.tsx",
+      "type": "registry:ui",
+      "target": "components/base/badge/badge.tsx",
+      "content": "import type { ComponentType, ReactNode } from \"react\";\nimport { cx, sortCx } from \"@/utils/cx\";\n\n/**\n * Figma: Label System (262:8) → Status Badge (893:196). System state label, Radius/Full.\n * Appearance → color: Neutral · Informative (info) · Positive (success) · Warning · Negative (error);\n * `brand` added for the shared Badge contract. Emphasis Subtle (fill only) / Default (fill + border).\n * Optional status dot or leading icon (icon replaces dot). Status is never colour-only: keep a text label.\n * Size S 28 · M 30 · L 32 tall.\n */\n\nexport type BadgeColor = \"neutral\" | \"brand\" | \"success\" | \"warning\" | \"error\" | \"info\";\nexport type BadgeSize = \"sm\" | \"md\" | \"lg\";\n\nconst styles = sortCx({\n  base: \"inline-flex w-max shrink-0 items-center gap-1 whitespace-nowrap rounded-full border py-1.5\",\n  size: { sm: \"px-2 text-label-3-medium\", md: \"px-2.5 text-label-2-medium\", lg: \"px-3 text-label-1-medium\" },\n  icon: { sm: \"size-3\", md: \"size-3.5\", lg: \"size-4\" },\n  // Optical: a leading dot/icon side gets one step less padding.\n  lead: { sm: \"ps-1.5\", md: \"ps-2\", lg: \"ps-2.5\" },\n  color: {\n    neutral: { fill: \"bg-surface-secondary text-text-secondary\", border: \"border-border-default\", dot: \"bg-icon-tertiary\", icon: \"text-icon-secondary\" },\n    brand: { fill: \"bg-surface-primary-selected text-text-brand\", border: \"border-border-selected\", dot: \"bg-action-primary\", icon: \"text-icon-brand\" },\n    success: { fill: \"bg-status-success-surface text-status-success-text\", border: \"border-status-success-border\", dot: \"bg-status-success-icon\", icon: \"text-status-success-icon\" },\n    warning: { fill: \"bg-status-warning-surface text-status-warning-text\", border: \"border-status-warning-border\", dot: \"bg-status-warning-icon\", icon: \"text-status-warning-icon\" },\n    error: { fill: \"bg-status-error-surface text-status-error-text\", border: \"border-status-error-border\", dot: \"bg-status-error-icon\", icon: \"text-status-error-icon\" },\n    info: { fill: \"bg-status-info-surface text-status-info-text\", border: \"border-status-info-border\", dot: \"bg-status-info-icon\", icon: \"text-status-info-icon\" },\n  },\n});\n\nexport interface BadgeProps {\n  color?: BadgeColor;\n  size?: BadgeSize;\n  emphasis?: \"subtle\" | \"default\";\n  dot?: boolean;\n  icon?: ComponentType<{ className?: string; \"aria-hidden\"?: boolean | \"true\" | \"false\" }>;\n  className?: string;\n  children: ReactNode;\n}\n\nexport function Badge({ color = \"neutral\", size = \"md\", emphasis = \"default\", dot, icon: Icon, className, children }: BadgeProps) {\n  const c = styles.color[color];\n  return (\n    <span className={cx(styles.base, styles.size[size], (Icon || dot) && styles.lead[size], c.fill, emphasis === \"default\" ? c.border : \"border-transparent\", className)}>\n      {Icon ? (\n        <Icon aria-hidden className={cx(styles.icon[size], \"shrink-0\", c.icon)} />\n      ) : (\n        dot && <span aria-hidden className={cx(\"size-1.5 shrink-0 rounded-full\", c.dot)} />\n      )}\n      {children}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

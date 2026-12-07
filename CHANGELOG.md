@@ -3,6 +3,19 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Gallery: `/`. Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Anatomy, npx install, README
+
+- **Anatomy:**
+  - Every component page shows its anatomy: the real component with numbered parts, and a list naming each part, its rule and its token. It covers 127 components.
+  - Markers that would overlap slide apart, and markers sit above open popovers and tooltips.
+- **npx install:**
+  - `scripts/build-registry.mjs` (`npm run registry`) writes a shadcn-compatible registry to `public/r/` with 133 items.
+  - Install a component with `npx shadcn@latest add https://ds-psi-six.vercel.app/r/<name>.json`, or `@sameer/<name>` with the `registries` entry in `components.json`.
+  - The `theme` item brings the tokens, type and globals; every item depends on it.
+  - Each component page shows its install command.
+- **README:** rewritten in BoardUI's structure, with a catalogue table generated from the registry. The old Figma notes moved to `FIGMA_NOTES.md`.
+- **Dependencies:** `react-aria` is now declared in `package.json`. The popover example imports it directly.
+
 ## 2026-12-08 · Component pages, docs chrome, coloured shadows
 
 - **Every component has its own page at `/components/[id]`.** Each page shows the group, title, examples (only that component's section), and previous and next links. The sidebar links to these pages, and search jumps to the first match.

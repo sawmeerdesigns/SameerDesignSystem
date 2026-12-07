@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Text tabs with an underline indicator, built on React Aria.",
+  "dependencies": [
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/tabs/tabs.tsx",
+      "type": "registry:ui",
+      "target": "components/base/tabs/tabs.tsx",
+      "content": "\"use client\";\n\nimport {\n  Tab as AriaTab,\n  TabList as AriaTabList,\n  TabPanel as AriaTabPanel,\n  Tabs as AriaTabs,\n  type TabListProps as AriaTabListProps,\n  type TabPanelProps,\n  type TabProps as AriaTabProps,\n  type TabsProps,\n} from \"react-aria-components\";\nimport type { ReactNode } from \"react\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Figma: Tab Item (306:38) + Tab Group (306:56). Horizontal, text-only tabs.\n *   Tab       pt 8 · px 12 · pb 4 · Label-2 Medium · 30px tall incl. 2px indicator\n *   Default   Text/Secondary, no indicator           (Figma: Text/Primary)\n *   Hover     Text/Primary + Border/Default indicator (Figma: same as Selected; kept apart so\n *             hover never reads as the current tab)\n *   Selected  Text/Brand + Action/Primary indicator\n *   Focus     focus ring (Border/Focus) on top of any state\n *   Disabled  40% opacity\n * React Aria handles roving focus, arrow keys and tab/panel wiring.\n */\nexport function Tabs({ className, ...props }: TabsProps) {\n  return <AriaTabs {...props} className={cx(\"flex flex-col gap-4\", className as string)} />;\n}\n\nexport function TabList<T extends object>({ className, ...props }: AriaTabListProps<T>) {\n  return <AriaTabList {...props} className={cx(\"flex items-start overflow-x-auto\", className as string)} />;\n}\n\nexport interface TabProps extends Omit<AriaTabProps, \"children\" | \"className\"> {\n  children: ReactNode;\n  className?: string;\n}\n\nexport function Tab({ children, className, ...props }: TabProps) {\n  return (\n    <AriaTab\n      {...props}\n      className={({ isFocusVisible, isDisabled }) =>\n        cx(\n          \"flex shrink-0 cursor-pointer flex-col rounded-sm outline-none\",\n          isFocusVisible && \"ring-2 ring-focus-ring ring-inset\",\n          isDisabled && \"cursor-not-allowed opacity-40\",\n          className,\n        )\n      }\n    >\n      {({ isSelected, isHovered, isDisabled }) => {\n        const hovered = isHovered && !isDisabled && !isSelected;\n        return (\n          <>\n            <span\n              className={cx(\n                \"px-3 pt-2 pb-1 text-label-2-medium whitespace-nowrap transition-colors\",\n                isSelected ? \"text-text-brand\" : hovered ? \"text-text-primary\" : \"text-text-secondary\",\n              )}\n            >\n              {children}\n            </span>\n            <span aria-hidden className={cx(\"h-0.5 w-full transition-colors\", isSelected ? \"bg-action-primary\" : hovered && \"bg-border-default\")} />\n          </>\n        );\n      }}\n    </AriaTab>\n  );\n}\n\nexport function TabPanel({ className, ...props }: TabPanelProps) {\n  return (\n    <AriaTabPanel\n      {...props}\n      className={cx(\"rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-focus-ring\", className as string)}\n    />\n  );\n}\n"
+    }
+  ]
+}

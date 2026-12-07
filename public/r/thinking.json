@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thinking",
+  "type": "registry:ui",
+  "title": "Thinking",
+  "description": "Thinking block above an answer: live while processing, then collapses to \"Thought for N seconds\".",
+  "dependencies": [
+    "@remixicon/react@^4.9.0",
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/agent-thinking.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/thinking.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/thinking.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { Button, Disclosure, DisclosurePanel } from \"react-aria-components\";\nimport { RiArrowDownSLine, RiBrainLine } from \"@remixicon/react\";\nimport { cx } from \"@/utils/cx\";\nimport { AgentThinking } from \"./agent-thinking\";\n\n/**\n * Thinking / Processing (Figma 1357:2). Sits above the answer.\n *   Processing — live: Agent Thinking (dot grid, shimmering status line, elapsed timer — BoardUI pattern).\n *   Done       — collapses to \"Thought for N seconds\"; expands to the reasoning behind a subtle start rule.\n * Collapsed by default. No gradient once done.\n */\nexport interface ThinkingProps {\n  isProcessing?: boolean;\n  /** Live status line while processing, e.g. \"Reading the SOC 2 report…\". */\n  status?: string;\n  /** Seconds spent thinking, shown once done. */\n  duration?: number;\n  /** The reasoning, revealed when expanded. */\n  children?: ReactNode;\n  isExpanded?: boolean;\n  defaultExpanded?: boolean;\n  onExpandedChange?: (isExpanded: boolean) => void;\n  className?: string;\n}\n\nexport function Thinking({\n  isProcessing = false,\n  status = \"Thinking\",\n  duration,\n  children,\n  isExpanded,\n  defaultExpanded,\n  onExpandedChange,\n  className,\n}: ThinkingProps) {\n  if (isProcessing) return <AgentThinking label={status} tone=\"ai\" className={className} />;\n\n  return (\n    <Disclosure\n      isExpanded={isExpanded}\n      defaultExpanded={defaultExpanded}\n      onExpandedChange={onExpandedChange}\n      className={cx(\"group flex flex-col gap-2\", className)}\n    >\n      <Button\n        slot=\"trigger\"\n        className=\"inline-flex w-fit cursor-pointer items-center gap-1 rounded-small text-label-2-medium text-text-secondary outline-none hover:text-text-primary focus-visible:ring-2 focus-visible:ring-focus-ring\"\n      >\n        <RiBrainLine aria-hidden className=\"size-4 text-icon-secondary\" />\n        {duration === undefined ? \"Thought\" : `Thought for ${duration} second${duration === 1 ? \"\" : \"s\"}`}\n        <RiArrowDownSLine\n          aria-hidden\n          className=\"size-4 text-icon-secondary transition-transform duration-200 ease-standard group-data-expanded:rotate-180 motion-reduce:transition-none\"\n        />\n      </Button>\n      <DisclosurePanel className=\"border-s-2 border-border-default ps-3 text-body-2-regular text-text-secondary [&_p+p]:mt-1\">\n        {children}\n      </DisclosurePanel>\n    </Disclosure>\n  );\n}\n"
+    }
+  ]
+}

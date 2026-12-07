@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-group",
+  "type": "registry:ui",
+  "title": "Avatar Group",
+  "description": "Overlapping avatar stack with a \"+N\" overflow count.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/avatar.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/avatar/avatar-group.tsx",
+      "type": "registry:ui",
+      "target": "components/base/avatar/avatar-group.tsx",
+      "content": "import { Avatar, type AvatarSize } from \"@/components/base/avatar/avatar\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Overlapping avatar stack with a \"+N\" overflow count (Figma: Table Cell Type=Avatars, 929:274).\n * Avatars overlap by 8px; the count is Body-3 Text/Secondary.\n */\nexport function AvatarGroup({\n  people,\n  max = 3,\n  size = \"sm\",\n  className,\n}: {\n  people: { name: string; src?: string }[];\n  max?: number;\n  size?: AvatarSize;\n  className?: string;\n}) {\n  const shown = people.slice(0, max);\n  const rest = people.length - shown.length;\n  const label = people.map((p) => p.name).join(\", \");\n\n  return (\n    <div role=\"img\" aria-label={label} className={cx(\"flex items-center gap-1\", className)}>\n      <div className=\"flex items-center -space-x-2 rtl:space-x-reverse\">\n        {shown.map((p) => (\n          <Avatar key={p.name} name={p.name} src={p.src} size={size} decorative />\n        ))}\n      </div>\n      {rest > 0 && <span aria-hidden className=\"text-body-3-regular text-text-secondary tabular-nums\">+{rest}</span>}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

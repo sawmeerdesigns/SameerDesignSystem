@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "interactive-card",
+  "type": "registry:block",
+  "title": "Interactive Card",
+  "description": "Whole-card press target: icon tile, title and chevron.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/card.json",
+    "https://ds-psi-six.vercel.app/r/icon-tile.json",
+    "https://ds-psi-six.vercel.app/r/tag.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/application/cards/interactive-card.tsx",
+      "type": "registry:block",
+      "target": "components/application/cards/interactive-card.tsx",
+      "content": "\"use client\";\n\nimport type { RemixiconComponentType } from \"@remixicon/react\";\nimport { RiArrowRightSLine, RiFileTextLine, RiGroupLine } from \"@remixicon/react\";\n\nimport { Card, CardText } from \"@/components/base/card/card\";\nimport { Tag, type TagColor } from \"@/components/base/label/tag\";\nimport { cx } from \"@/utils/cx\";\nimport { IconTile } from \"./icon-tile\";\n\n/**\n * Figma: Card: Interactive (1511:1533). The whole card is one link to a record (project, deal, document).\n * Top: 40px icon tile + Label-1 title + 20px chevron (Icon/Tertiary). Body-2 description. Footer: members\n * (16px group icon + Label-3 Text/Tertiary) and a status Tag. Hover = Border/Strong + Surface/Raised/Hover,\n * Focus = Border/Focus ring, Pressed = Default. Do not nest other interactive elements inside.\n */\nexport function InteractiveCard({\n  icon = RiFileTextLine,\n  title,\n  description,\n  memberCount,\n  status,\n  href,\n  onPress,\n  isDisabled,\n  className,\n}: {\n  icon?: RemixiconComponentType;\n  title: string;\n  description: string;\n  memberCount?: number;\n  /** Status Tag: label + Tag colour (Figma default: \"In progress\", info/blue). */\n  status?: { label: string; color: TagColor };\n  href?: string;\n  onPress?: () => void;\n  isDisabled?: boolean;\n  className?: string;\n}) {\n  return (\n    <Card href={href} onPress={onPress ?? (() => {})} isDisabled={isDisabled} className={cx(\"gap-4\", className)}>\n      <CardText\n        leading={<IconTile icon={icon} />}\n        title={title}\n        action={<RiArrowRightSLine aria-hidden className=\"size-5 shrink-0 text-icon-tertiary rtl:-scale-x-100\" />}\n        description={description}\n      />\n      {(memberCount !== undefined || status) && (\n        <div className=\"flex w-full items-center justify-between gap-2\">\n          {memberCount !== undefined && (\n            <span className=\"inline-flex items-center gap-1 text-label-3-medium text-text-tertiary\">\n              <RiGroupLine aria-hidden className=\"size-3.5 shrink-0 text-icon-tertiary\" />\n              {memberCount} {memberCount === 1 ? \"member\" : \"members\"}\n            </span>\n          )}\n          {status && (\n            <Tag color={status.color} className=\"ms-auto\">\n              {status.label}\n            </Tag>\n          )}\n        </div>\n      )}\n    </Card>\n  );\n}\n"
+    }
+  ]
+}

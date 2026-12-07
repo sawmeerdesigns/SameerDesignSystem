@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "type": "registry:ui",
+  "title": "Progress",
+  "description": "Determinate progress bar with optional percentage.",
+  "dependencies": [
+    "react-aria-components@^1.17.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/base/progress/progress.tsx",
+      "type": "registry:ui",
+      "target": "components/base/progress/progress.tsx",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\nimport { ProgressBar as AriaProgressBar } from \"react-aria-components\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Progress (Figma 680:2). Determinate loading: known, measurable completion 0–100.\n * Track 8px Surface/Raised + 1px Border/Default, Radius/Full; fill Action/Primary over the border; optional Label-2 Medium percentage\n * (Text/Primary) 8px after the track. Unknown duration → Spinner; inline waits → LoadingDots.\n *\n *   <Progress value={60} aria-label=\"Uploading contacts.csv\" />\n */\n\nexport interface ProgressProps {\n  value: number;\n  minValue?: number;\n  maxValue?: number;\n  /** Show the percentage label. Default true. */\n  showLabel?: boolean;\n  /** Accessible name (required unless the surrounding UI labels it via aria-labelledby). */\n  \"aria-label\"?: string;\n  \"aria-labelledby\"?: string;\n  className?: string;\n}\n\nexport function Progress({ value, minValue = 0, maxValue = 100, showLabel = true, className, ...aria }: ProgressProps) {\n  return (\n    <AriaProgressBar {...aria} value={value} minValue={minValue} maxValue={maxValue} className={cx(\"flex w-full items-center gap-2\", className)}>\n      {({ percentage = 0, valueText }) => (\n        <>\n          <div className=\"relative h-2 min-w-0 flex-1 overflow-hidden rounded-full border border-border-default bg-surface-raised\">\n            {/* Full-width fill slid back by the remaining share (animates translate, not width). */}\n            <div\n              className=\"absolute -start-px -top-px h-2 w-[calc(100%+2px)] rounded-full bg-action-primary transition-[translate] duration-200 ease-standard -translate-x-(--rest) rtl:translate-x-(--rest)\"\n              style={{ \"--rest\": `${100 - percentage}%` } as CSSProperties}\n            />\n          </div>\n          {showLabel && <span className=\"min-w-[4ch] shrink-0 text-end text-label-2-medium text-text-primary tabular-nums\">{valueText}</span>}\n        </>\n      )}\n    </AriaProgressBar>\n  );\n}\n"
+    }
+  ]
+}

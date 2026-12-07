@@ -1,244 +1,269 @@
-# Design System (coded from Figma)
+# Sameer Design System
 
-> **AI live layer:** streamed text, agent thinking, agent log, composer busy rim and an interactive chat demo, modelled on BoardUI. See [AI_PATTERNS.md](AI_PATTERNS.md).
+A warm-neutral, gold-accent design system for a CRM, built from Figma and shipped as source: Next.js, React Aria and Tailwind CSS v4, light and dark, tabular numbers, Radix-style shadows.
 
-> **Unslop pass:** the components were polished with the unslop skill. See [UNSLOP.md](UNSLOP.md) for the direction, the changes and every deviation from Figma, and open `/compare` for side-by-side before/after screenshots.
+Live gallery: **https://ds-psi-six.vercel.app**
 
-This is a React component library built from the Figma file `rzif2bnHjKWQzRlVlqcfVF` ("Sameer CRM" design system). It uses Next.js 16, React 19, Tailwind CSS v4, react-aria-components and @remixicon/react.
+## Why
 
-## Run
+- **Made for a CRM.** Pipeline board, record header, activity timeline, filter builder, data table and scheduler sit next to the buttons and inputs they are built from.
+- **Source, not a package.** `npx shadcn@latest add` copies the files into your project. Change anything.
+- **One set of tokens.** Brand ramps, semantic Light/Dark tokens, a composite type scale and radius come straight from the Figma variables. The default Tailwind palette is removed, so off-system colours don't compile.
+- **Accessible by default.** React Aria Components underneath: keyboard, focus and screen-reader behaviour come with every control.
+- **Numbers line up.** Tabular figures everywhere: tables, prices, timers, dates.
+- **Quiet elevation.** Radix Themes' layered shadow recipe, tuned separately for light and dark.
+- **An AI layer that fits.** Composer, streamed answers, agent thinking and agent log share the same tokens and one restrained gold accent.
+- **RTL ready.** Logical properties and a `DirectionProvider`, so Arabic and Hebrew layouts mirror correctly.
+
+## What's in this repository
+
+- 133 installable items: application blocks, base components, AI components, and foundations (tokens, type scale, direction). The catalogue is below.
+- The gallery app: every component in light and dark at `/`, one page per component at `/components/<id>` with its install command and anatomy, before/after screenshots at `/compare`, and the shadow scale at `/shadows`.
+- `public/r/`: the shadcn-compatible registry the install commands read. `npm run registry` rebuilds it from `components/`, `utils/` and `styles/`.
+
+## Run it locally
 
 ```bash
 npm install
 npm run dev          # gallery at http://localhost:3000
 npx tsc --noEmit     # typecheck
-npx next build       # production build
+npm run registry     # rebuild public/r/*.json after changing a component
 ```
 
-`app/page.tsx` is the component gallery. It has a sticky side nav with anchor links for each group and each component, and a light/dark toggle that switches `.dark` on `<html>`. It renders every file in `app/gallery/*.tsx`.
+## Install into an existing project
 
-## Folder structure
+Every component installs on its own, as source, into a Next.js (or any React + Tailwind v4) project with the shadcn CLI. Files land at the same paths as in this repository (`components/base/buttons/button.tsx`, `utils/cx.ts`, ...), so the `@/` imports work as long as your `tsconfig.json` maps `@/*` to the project root.
 
-```
-app/
-  layout.tsx            fonts (Manrope, Roboto Mono), body tokens, DirectionProvider
-  page.tsx              gallery shell (nav + theme toggle)
-  gallery/*.tsx         one gallery per group: foundations, forms, navigation,
-                        overlays-feedback, data-display, cards, ai
-components/
-  foundations/          logo, direction (RTL) provider, chevron helpers
-  base/                 primitives: buttons, input, select, badge, modal, tooltip, ...
-  application/          composites: sidebar, top-nav, page-header, data-table, charts, pricing, cards
-  ai/                   AI assistant components (prompt input, messages, streaming, ...)
-styles/
-  theme.css             tokens: brand primitives, Mapped Light/Dark semantics, radius, shadows, motion
-  typography.css        composite text utilities (text-body-2-regular, text-heading-3-semibold, ...)
-utils/cx.ts             clsx + tailwind-merge configured for the custom tokens
-TOKENS.md               token -> utility cheat sheet and icon map (Material Symbols -> Remix)
-public/avatars/         Avatar images exported from Figma
+### 1. Point the CLI at this registry
+
+Add a `components.json` at your project root (or add the `registries` entry to the one you have):
+
+```json
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": { "config": "", "css": "app/globals.css", "baseColor": "neutral", "cssVariables": true },
+  "aliases": { "components": "@/components", "utils": "@/utils/cx", "ui": "@/components/ui", "lib": "@/lib", "hooks": "@/hooks" },
+  "registries": { "@sameer": "https://ds-psi-six.vercel.app/r/{name}.json" }
+}
 ```
 
-Rules: use only semantic token utilities (the default Tailwind palette is removed, so a class like `bg-gray-100` will not compile). Use composite text utilities, `cx()` for classes, react-aria for interactive parts, Remix icons passed as component refs, logical (RTL-safe) classes, and `focus-visible` rings.
+### 2. Install the theme once
 
-## Component inventory
+```bash
+npx shadcn@latest add @sameer/theme
+```
 
-| Component | File | Figma page |
-|---|---|---|
-| Logo | components/foundations/brand/logo.tsx | Logo (1663:2) |
-| Tokens / type | styles/theme.css, styles/typography.css | Tokens (5:2), Shadows, Responsive Type, Grid & Container |
-| Button, ButtonGroup, Link | components/base/buttons/{button,button-group,link}.tsx | Buttons (110:38) |
-| IconButton | components/base/buttons/icon-button.tsx | Buttons (110:38) |
-| Input, Textarea, SearchInput, Combobox, PhoneInput, field primitives | components/base/input/*.tsx | Inputs and Fields (130:51) |
-| Badge, CountBadge | components/base/badge/*.tsx | Label System (262:8) |
-| Tag, Chip | components/base/label/{tag,chip}.tsx | Label System (262:8) |
-| Checkbox | components/base/checkbox/checkbox.tsx | Checkbox (262:2) |
-| Radio | components/base/radio/radio.tsx | Radio (262:4) |
-| RadioCard (incl. Selection variant) | components/base/radio-card/radio-card.tsx | Radio Card (1236:2) |
-| Switch | components/base/switch/switch.tsx | Switch (262:6) |
-| Select | components/base/select/select.tsx | Select (263:200) |
-| Dropdown, DropdownTrigger | components/base/dropdown/dropdown.tsx | Dropdown (418:33) |
-| DatePicker, TimeField, Calendar, RangeCalendar, TimeSelector | components/base/date-picker/date-picker.tsx | Date & Time Picker (966:2) |
-| Slider | components/base/slider/slider.tsx | Slider (795:2) |
-| FileUpload | components/base/file-upload/file-upload.tsx | File Upload Dropzone (797:2) |
-| SentimentScale | components/base/sentiment-scale/sentiment-scale.tsx | Sentiment Scale (798:2) |
-| BillingToggle | components/application/pricing/billing-toggle.tsx | Billing Toggle (1545:212) / Pricing (1556:212) |
-| Breadcrumbs | components/base/breadcrumb/breadcrumb.tsx | Breadcrumbs (386:8) |
-| Tabs | components/base/tabs/tabs.tsx | Tabs (306:6) |
-| Pagination | components/base/pagination/pagination.tsx | Pagination (503:2) |
-| Menu | components/base/menu/menu.tsx | Menu (932:2) |
-| CommandMenu | components/base/command-menu/command-menu.tsx | Command Menu (487:2) |
-| Divider | components/base/divider/divider.tsx | Divider (363:2) |
-| Accordion | components/base/accordion/accordion.tsx | Accordion (378:2) |
-| NavItem, Sidebar | components/application/sidebar/*.tsx | Sidebar (589:2) |
-| TopNav | components/application/top-nav/top-nav.tsx | Top Navigation Bar (1658:2) |
-| PageHeader | components/application/page-header/page-header.tsx | Page Header (597:2) |
-| Modal | components/base/modal/modal.tsx | Modal (286:2) |
-| Drawer | components/base/drawer/drawer.tsx | Drawer (657:2) |
-| BottomSheet | components/base/bottom-sheet/bottom-sheet.tsx | Bottom Sheet (719:2) |
-| Popover | components/base/popover/popover.tsx | Popover (661:2) |
-| Tooltip | components/base/tooltip/tooltip.tsx | Tooltip (280:2) |
-| Toast, Toaster | components/base/toast/toast.tsx | Toast (665:2) |
-| Alert | components/base/alert/alert.tsx | Alert (468:34) |
-| Progress | components/base/progress/progress.tsx | Progress (680:2) |
-| Spinner | components/base/spinner/spinner.tsx | Spinner (550:2) |
-| LoadingDots | components/base/loading-dots/loading-dots.tsx | Loading Dots (564:2) |
-| Skeleton | components/base/skeleton/skeleton.tsx | Skeleton (515:2) |
-| EmptyState | components/base/empty-state/empty-state.tsx | Empty State (396:41) |
-| Avatar, AvatarGroup | components/base/avatar/*.tsx | Avatar (266:15), Avatar Images (366:2) |
-| DataTable, table cells | components/application/data-table/*.tsx | Data Table (920:2) |
-| BarChart, Sparkline | components/application/charts/*.tsx | Bar Chart (1504:29475), Sparkline (1502:219) |
-| PricingCard, PricingWithToggle, FeatureComparison | components/application/pricing/*.tsx | Pricing (1556:212) |
-| Card, CardHeader, CardBody, CardFooter | components/base/card/card.tsx | Card: Variants by Tone (1595:38050), Card: Basic (1593:3) |
-| AlertCard | components/application/cards/alert-card.tsx | Card: Variants by Tone (1595:38050) |
-| BasicCard | components/application/cards/basic-card.tsx | Card: Basic (1593:3) |
-| ActionCard | components/application/cards/action-card.tsx | Card: Action (1593:2) |
-| ChartCard (v2) | components/application/cards/chart-card.tsx | Card: Chart (1593:4) |
-| MiniChartCard (v1) | components/application/cards/mini-chart-card.tsx | Card: Chart v1 (1518:3701) |
-| CompactCard | components/application/cards/compact-card.tsx | Card: Compact (1593:5) |
-| ExpandableCard | components/application/cards/expandable-card.tsx | Card: Expandable (1593:6) |
-| InteractiveCard | components/application/cards/interactive-card.tsx | Card: Interactive (1593:7) |
-| ListCard | components/application/cards/list-card.tsx | Card: List (1593:8) |
-| MetricCard, TrendBadge | components/application/cards/{metric-card,trend-badge}.tsx | Card: Metric (1593:9) |
-| SelectionCardGroup (wraps RadioCard "selection") | components/application/cards/selection-card.tsx | Card: Selection (1593:10) |
-| StatusCard | components/application/cards/status-card.tsx | Card: Status (1593:11) |
-| IconCard, IconTile | components/application/cards/{icon-card,icon-tile}.tsx | Card: With Icon (1593:13) |
-| ImageCard | components/application/cards/image-card.tsx | Card: With Image (1593:14) |
-| AiActionButton (+ aiActions presets) | components/ai/ai-action-button.tsx | AI Action Button (1372:2), AI Actions (1408:2) |
-| TransformMenu | components/ai/transform-menu.tsx | Transform (1411:2) |
-| GenerateButton | components/ai/generate-button.tsx | Generate (1380:2) |
-| AiAssistedInput | components/ai/ai-assisted-input.tsx | AI-assisted Input (1377:2) |
-| Autofill | components/ai/autofill.tsx | Autofill (1412:2) |
-| ReasoningStatus | components/ai/reasoning-status.tsx | Reasoning Status Indicator (1398:5) |
-| Thinking | components/ai/thinking.tsx | Thinking Processing (1357:2) |
-| GenerationProgress | components/ai/generation-progress.tsx | Generation Progress (1400:2) |
-| StreamingResponse | components/ai/streaming-response.tsx | Streaming Response (1354:2), Partial Response (1402:2) |
-| StopGenerationButton | components/ai/stop-generation.tsx | Stop Generation (1365:24484) |
-| ResponseError | components/ai/response-error.tsx | Response Error (1358:23871) |
-| RetryButton | components/ai/retry-button.tsx | Retry Response (1363:2) |
-| RegenerateButton, VersionSwitcher | components/ai/regenerate.tsx | Regenerate Response (1367:2) |
-| ResponseInterruption | components/ai/response-interruption.tsx | Response Interruption (1403:76) |
-| ResponseCompletion | components/ai/response-completion.tsx | Response Completion (1403:2) |
-| MessageActions | components/ai/message-actions.tsx | Message Actions (1289:2) |
-| PromptInput, ContextChip, Attachment, VoiceIndicator | components/ai/{prompt-input,context-chip,attachment,voice-indicator}.tsx | Prompt Input (1275:3) |
-| UserMessage | components/ai/user-message.tsx | User Message (1282:2) |
-| AssistantMessage, CodeBlock, AnswerTable, SourceList, AI ActionCard | components/ai/{assistant-message,code-block,answer-table,source,action-card}.tsx | Assistant Message (1296:2) |
-| Thread | components/ai/thread.tsx | Thread (1387:2) |
-| FollowUpSuggestions | components/ai/follow-up-suggestions.tsx | Follow-up Suggestions (1345:2) |
-| SuggestedPrompts | components/ai/suggested-prompts.tsx | Suggested Prompts (1340:2) |
-| ConversationHistory | components/ai/conversation-history.tsx | Conversation History (1348:2) |
-| ChatContainer | components/ai/chat-container.tsx | Chat Container (1319:2) |
+This adds `styles/theme.css` (tokens), `styles/typography.css` (type scale), `styles/globals.css` (Tailwind entry and base styles) and `utils/cx.ts`, and installs `tailwind-merge`. Import `@/styles/globals.css` in your root layout in place of your own globals file; it already does `@import "tailwindcss"`. The fonts are Manrope and Roboto Mono, read from `--font-manrope` and `--font-roboto-mono`; load them with `next/font/google` and the `variable` option, as in [`app/layout.tsx`](app/layout.tsx). Dark mode is the `.dark` class on `<html>`.
 
-### Not checked against Figma
+Every component lists the theme as a dependency, so the CLI adds these files with the first component anyway; the layout import and fonts are the parts you do by hand.
 
-Every page was read in the second pass. These parts were still not read in full (Figma MCP rate limit, or flattened layers):
+### 3. Add components
 
-- **Switch:** the Success/Error/Inverse Hover/Pressed and Off+Focus symbols were not read one by one. Code follows the page text (Error deepens through Action/Destructive hover/pressed; Info/Success/Inverse hold their colour; Inverse OFF focus = Focus/Inverse).
-- **Slider:** the symbols are flattened vectors, so the handle border (2px) and focus-ring gap (2px) come from the screenshot and the doc text.
-- **Sentiment Scale:** Hover/Focus/Active are flattened SVGs; the ring and hover colours were inferred from the set's variables.
-- **Card: Chart v2:** Stacked Bar (1732:705) and all Mobile variants were not read. **Expandable Card:** Hover/Focus/Pressed/Disabled were assumed to follow the card family.
-- **FileUploadItem** (file row with progress/remove) has no Figma counterpart on the File Upload page.
+```bash
+npx shadcn@latest add @sameer/button
+npx shadcn@latest add @sameer/data-table @sameer/select @sameer/pipeline-board   # several at once
+```
 
-### Not implemented
+Internal dependencies come along (Data Table brings Button, Checkbox, Dropdown, Search Input, Skeleton...), and npm packages it imports (`react-aria-components`, `@remixicon/react`, `@tanstack/react-table`, ...) are installed for you.
 
-- **DateRangePicker field.** Figma has Range day-cell states but no range-picker organism; only `RangeCalendar` is coded.
-- **Data Table extras:** the header-cell column menu (`more_vert`), which has no defined menu, and the dedicated Text Field / Dropdown cell wrappers. Use the form components directly inside a column's `cell`.
-- **Tag category colours** Purple, Cyan, Indigo and Magenta. Figma binds these variants to Surface/Icon + Text/Brand, the same as Brand, and the file has no category variables. See the Figma file issues below.
-- **Skeleton shimmer.** Figma describes a Surface/Primary/Hover sweep but defines no keyframe (and also says "static in V0.1"); code uses `animate-pulse`.
+Without the `registries` entry, use the full URL. It does the same thing:
 
-## Figma file issues
+```bash
+npx shadcn@latest add https://ds-psi-six.vercel.app/r/button.json
+npx shadcn@latest add https://ds-psi-six.vercel.app/r/data-table.json https://ds-psi-six.vercel.app/r/select.json
+```
 
-### Tokens and foundations
+The full list of item names is in [`public/r/registry.json`](public/r/registry.json). There is no single "install everything" item; to take the whole catalogue, pass every name from that file.
 
-- Title and Heading letter spacing is stored as -0.02% / -0.01%, which renders as almost 0. The code uses -0.02em / -0.01em.
-- The Shadow/Brand, Success, Warning, Error, Info and AI effect styles all have the same untinted values. The Shadows page says they are tinted; the Change Log says the tint was dropped.
-- The Shadows page says White is the default shadow because "every surface renders on a dark background", but Light mode ships too.
-- AI/Gradient Accent has an empty value. The code assumes a 90° start→mid→end gradient.
-- Icon/On-AI (dark) resolves to Neutral/975, which is not in the Neutral ramp.
-- In light mode, Icon/Tertiary and Icon/Placeholder both equal Icon/Secondary.
-- Text/Button/Primary is Neutral/950 in both modes, so it does not flip (this is intentional).
-- Caption-2 is 8px, below the Accessibility Checklist's 10px floor.
-- Icons are Material Symbols. Code uses Remix equivalents (map in TOKENS.md).
-- Breakpoint thresholds are not defined. Code uses 768 / 1024 / 1440.
-- The Logo badge uses an unbound 12px Bold text. Code uses Label-2 Bold.
-- The Label System says category colours (Purple, Cyan, Indigo, Magenta) were "added across Brand, Alias and Mapped", but no Mapped category variables exist. The Purple/Cyan/Indigo/Magenta Tag variants are bound to Surface/Icon + Text/Brand.
-- The Text/Secondary and Action/Primary swatch hex values differ between doc sheets (#514b44 vs #756e66; #e4b64e vs #9a7628), so some sheets are stale.
+## RTL
 
-### Forms
+Components use logical properties (`ps`/`pe`, `ms`/`me`, `start`/`end`, `text-start`/`text-end`) and `rtl:` variants where a glyph or motion has to mirror. Wrap the app in `DirectionProvider` so CSS direction, React Aria's keyboard behaviour and portalled menus agree:
 
-- Buttons: the anatomy says the label is 12/14/16 by size, but Large uses 14/20. The Focus variant draws an inside border while the docs say outside ring. Code uses an outside ring.
-- Inputs and Select: the anatomy says the field radius is Radius/Small and the height 37. Every field symbol binds Radius/Default, and the error/success borders are Status/*/Border. Code follows the symbols (rounded-default, h-9).
-- Count Badge (30) and Status Badge (28/29/32) sizes are off the 4px grid. Tag M (33) is taller than Tag L (32).
-- Label and Helper text are 11px.
-- Switch: Disabled is dimmed twice (root 40% and Control 45%, about 18%); code applies 40% once. The Neutral ON focus ring uses Border/Inverse though the anatomy says Border/Focus. The anatomy calls the label 11px (Label-3).
-- Select and Dropdown: the anatomy says Radius/Small and "row height 35", but every symbol binds Radius/Default. Option text renders Text/Secondary while the colour tables say Text/Primary (code uses Text/Primary). Dropdown text is a raw font (Manrope Regular 14), not Body-2. The Select open demo uses obsolete variables (Surface/Default, Border/Default #3f3c43, font-family/text).
-- Dropdown (418:33) is a single-choice select (Closed/Open) that overlaps Select (263:200). Code keeps Dropdown as a menu and adds `DropdownTrigger` for the Figma closed/open look.
-- Slider: symbols are flattened to vectors. The page's section is named "Sidebar".
-- File Upload: heading/subheading are raw Inter 16/14 (code uses Manrope Body-1/Body-2). The stroke is 1.5px dashed while the doc says 1px (code: 1px). The Error state has only a red border and no message slot (code keeps a message so the error is not colour-only).
-- Date & Time Picker: the docs say "Today = soft ring" and "Muted = Text/Secondary", but the bound values are a Surface/Primary/Selected circle and Text/Tertiary (code follows the bound values). The prev/next chevrons are 24px with a 16px gap, under the 40px tap-target rule (code uses 32px hit areas). Day cells are 48px wide; code narrows them to 40px below `sm` so the calendar fits a 375px screen.
-- Sentiment Item: Hover/Focus/Active are flattened SVGs, not token-bound layers.
-- Billing Toggle: Focus switches to a 2px border and grows the control to 185x32 (code: 1px border + 1px ring). Hover changes both segments at once (code applies it to the hovered segment).
+```tsx
+import { DirectionProvider } from "@/components/foundations/direction/direction";
 
-### Navigation
+<html lang="ar" dir="rtl">
+  <body>
+    <DirectionProvider locale="ar">{children}</DirectionProvider>
+  </body>
+</html>
+```
 
-- Pagination uses Inter instead of Manrope. Its usage text contradicts the variants, and stray Page Number instances overlap the set.
-- Tabs: the legend colours disagree with the symbol. The documented track line is missing, and the Disabled tab shows the gold indicator.
-- Menu: Hover and Selected look identical. The footer has two primary buttons.
-- Command Menu: every item carries the panel's shadow, text styles are unbound, and the placeholder size disagrees with the docs.
-- Nav Item: Selected+Hover uses the same surface as the sidebar. The Focus border grows the row by 4px.
-- Sidebar: the collapsed-mobile rail has a 100px spacer inside a 72px rail.
-- Top Nav: the Apps launcher uses a document icon. The count badge text overflows its 16px circle.
-- Breadcrumbs: the current item uses an unbound text style.
-- Accordion: the anatomy shows a full border but the symbol has only a bottom border. The Divider docs list swapped light/dark hex values.
+Install it with `npx shadcn@latest add @sameer/direction`. Use `he` for Hebrew; nest providers for regions in another language.
 
-### Overlays and feedback
+## Components
 
-- Generate: the anatomy says "spinner" for Generating but the variant draws Loading Dots (code uses dots). Hover looks the same as Default (code: slight brightness lift). The gradient is raw hex, not variables.
-- Progress: the track is fixed at 320px in Figma; code keeps it fluid.
-- Regenerate / Version Switcher bind Icon/Secondary on ghost icon buttons, while the Button ghost variant uses Text/Secondary (#756e66 vs #514b44 in light). TOKENS.md maps `refresh` to RiArrowGoForwardLine, but the Figma glyph is a circular arrow (code uses RiRefreshLine).
-- Toast: the anatomy says Radius/Large, but the component binds Radius/Default.
-- Alert: the radii are raw values. A message override uses error text colour.
-- Modal: the usage text and the anatomy disagree on icon colour. Every variant uses a gold confirm button, even the "destructive" ones. All variants share the same copy.
-- Modal: the close button's Surface/Raised circle sits under the card's inner shadow overlay in Figma, so it is invisible there. Code renders it transparent at rest.
-- Tooltip: Figma uses Surface/Raised, while TOKENS.md lists surface-inverse.
-- Skeleton: "static in V0.1" contradicts the shimmer described in the anatomy. The docs say Radius/Small, but the blocks bind Radius/Default (code uses Radius/Default).
-- Drawer has no shadow, though TOKENS.md expects one.
-- The dark Shadow/{Type}/4 has a strong white glow.
-- The Tooltip and Popover colour tables show "—" instead of values.
-- The Progress track (Surface/Raised) disappears on raised cards.
+### Application blocks
 
-### Data display
+CRM screens and panels: pipeline, record header, tables, cards, charts, pricing, navigation.
 
-- Avatar Images: the page says there are no external photos, but images 01–10 are photographs.
-- Table toolbar: Add and Clear both use the arrow icon. The toolbar padding is asymmetric and its radius differs from the table's.
-- The Link cell uses Status/Info/Text with an unbound font. Mobile draws the link in gold.
-- Header Cell: the Hover state shows a column menu that is not defined. Sort=On has no direction.
-- Feature Comparison: cell heights are fixed at 16px, so content overflows.
-- Bar Chart uses primitive radii.
-- The table's Status Badge sizes do not match the Label System Badge.
-- Pricing Card: Pressed and Focus look the same as Default.
+| Component | What it is | Install |
+| --- | --- | --- |
+| [Activity Timeline](https://ds-psi-six.vercel.app/components/new-activity-timeline) | Calls, emails, notes, meetings and stage changes on a record, grouped by day. | `npx shadcn@latest add @sameer/activity-timeline` |
+| [Alert Card](https://ds-psi-six.vercel.app/components/cards-variants-by-tone-alert-card) | Elevated status card (info, success, warning, error) with a next-step link. | `npx shadcn@latest add @sameer/alert-card` |
+| [Bar Chart](https://ds-psi-six.vercel.app/components/data-display-bar-chart-highlight-last) | Recharts bar chart in the system's colours with the last bar highlighted. | `npx shadcn@latest add @sameer/bar-chart` |
+| [Basic Card](https://ds-psi-six.vercel.app/components/cards-basic-card) | Card with title, optional description and overflow menu. | `npx shadcn@latest add @sameer/basic-card` |
+| [Billing Toggle](https://ds-psi-six.vercel.app/components/data-display-billing-toggle) | Monthly / yearly switch for pricing. | `npx shadcn@latest add @sameer/billing-toggle` |
+| [Cards Action Card](https://ds-psi-six.vercel.app/components/cards-action-card) | Card for one decision: icon tile, title, description, primary and secondary action. | `npx shadcn@latest add @sameer/cards-action-card` |
+| [Chart Card](https://ds-psi-six.vercel.app/components/cards-chart-card-v2) | Full-size dashboard chart card with headline number, trend and bar chart; loading, empty and error states. | `npx shadcn@latest add @sameer/chart-card` |
+| [Compact Card](https://ds-psi-six.vercel.app/components/cards-compact-card-default-disabled) | Dense one-row card: icon tile, title and meta line, overflow menu. | `npx shadcn@latest add @sameer/compact-card` |
+| [Data Table](https://ds-psi-six.vercel.app/components/data-display-data-table-select-rows-for-the-bulk-toolbar-below-md-it-becomes-a-list) | TanStack table with sorting, row selection, bulk toolbar and pagination; becomes a list on small screens. | `npx shadcn@latest add @sameer/data-table` |
+| [Expandable Card](https://ds-psi-six.vercel.app/components/cards-expandable-card-expanded-collapsed-disabled) | Card whose content block shows and hides from its header. | `npx shadcn@latest add @sameer/expandable-card` |
+| [Feature Comparison](https://ds-psi-six.vercel.app/components/data-display-feature-comparison) | Plan-by-feature comparison table with a highlighted plan. | `npx shadcn@latest add @sameer/feature-comparison` |
+| [Filter Builder](https://ds-psi-six.vercel.app/components/new-filter-builder-and-saved-views) | Field / operator / value filter rows joined by And or Or, plus saved views. | `npx shadcn@latest add @sameer/filter-builder` |
+| [Icon Card](https://ds-psi-six.vercel.app/components/cards-card-with-icon) | Card with a 40px icon tile, title, description and an optional "View details" link. | `npx shadcn@latest add @sameer/icon-card` |
+| [Icon Tile](components/application/cards/icon-tile.tsx) | Square neutral icon tile used across the card family. | `npx shadcn@latest add @sameer/icon-tile` |
+| [Image Card](https://ds-psi-six.vercel.app/components/cards-card-with-image) | Card with media on top, then title, description and a footer link. | `npx shadcn@latest add @sameer/image-card` |
+| [Interactive Card](https://ds-psi-six.vercel.app/components/cards-interactive-card-default-disabled) | Whole-card press target: icon tile, title and chevron. | `npx shadcn@latest add @sameer/interactive-card` |
+| [List Card](https://ds-psi-six.vercel.app/components/cards-list-card) | Card holding a list of rows with tone icons, plus a loading skeleton row. | `npx shadcn@latest add @sameer/list-card` |
+| [Metric Card](https://ds-psi-six.vercel.app/components/cards-metric-card) | KPI card: label, tabular number, trend badge and optional sparkline. | `npx shadcn@latest add @sameer/metric-card` |
+| [Mini Chart Card](https://ds-psi-six.vercel.app/components/cards-chart-card-v1-default-disabled) | Compact KPI card with a headline number over a small bar chart. | `npx shadcn@latest add @sameer/mini-chart-card` |
+| [Nav Item](components/application/sidebar/nav-item.tsx) | Sidebar nav row and section, icon-only when the rail is collapsed. | `npx shadcn@latest add @sameer/nav-item` |
+| [Notification Center](https://ds-psi-six.vercel.app/components/new-notification-center) | Tabbed notification inbox grouped by day, with unread dots and inline actions. | `npx shadcn@latest add @sameer/notification-center` |
+| [Page Header](https://ds-psi-six.vercel.app/components/navigation-page-header) | Page title, subheading and actions; stacks on mobile. | `npx shadcn@latest add @sameer/page-header` |
+| [Pipeline Board](https://ds-psi-six.vercel.app/components/new-pipeline-board) | Kanban of deal cards in stage columns with counts and totals; drag or keyboard "Move to". | `npx shadcn@latest add @sameer/pipeline-board` |
+| [Pricing Card](https://ds-psi-six.vercel.app/components/data-display-pricing-card-highlighted-off-on-disabled) | Plan card: name, price, feature list and call to action, with a popular tag. | `npx shadcn@latest add @sameer/pricing-card` |
+| [Pricing With Toggle](https://ds-psi-six.vercel.app/components/data-display-pricing-with-toggle) | Pricing cards side by side with a monthly / yearly toggle. | `npx shadcn@latest add @sameer/pricing-with-toggle` |
+| [Record Header](https://ds-psi-six.vercel.app/components/new-record-header) | Deal or contact header: logo or avatar, name, owner, stage, value, key fields and actions. | `npx shadcn@latest add @sameer/record-header` |
+| [Scheduler](https://ds-psi-six.vercel.app/components/new-scheduler) | Week or day time grid for meetings. | `npx shadcn@latest add @sameer/scheduler` |
+| [Selection Card](https://ds-psi-six.vercel.app/components/cards-selection-card) | Selectable card (Radio Card's selection variant) with a check when chosen. | `npx shadcn@latest add @sameer/selection-card` |
+| [Sidebar](https://ds-psi-six.vercel.app/components/navigation-sidebar) | App sidebar: brand row, nav sections, counts and user footer; collapses to a rail. | `npx shadcn@latest add @sameer/sidebar` |
+| [Sparkline](https://ds-psi-six.vercel.app/components/data-display-sparkline-tone) | Tiny trend line toned positive, negative or neutral. | `npx shadcn@latest add @sameer/sparkline` |
+| [Status Card](https://ds-psi-six.vercel.app/components/cards-status-card) | Standing status report card whose subject is the status itself. | `npx shadcn@latest add @sameer/status-card` |
+| [Table Cells](https://ds-psi-six.vercel.app/components/data-display-table-cells) | Cell renderers for Data Table: text, primary with avatar, link, avatar stack, badges. | `npx shadcn@latest add @sameer/table-cells` |
+| [Top Nav](https://ds-psi-six.vercel.app/components/navigation-top-navigation-bar) | Top bar: logo, search, notifications and account menu. | `npx shadcn@latest add @sameer/top-nav` |
+| [Trend Badge](components/application/cards/trend-badge.tsx) | Up / down / flat trend chip toned by what the change means. | `npx shadcn@latest add @sameer/trend-badge` |
 
-### Cards
+### Base components
 
-- Hover differs across the card family. Pressed looks the same as Default.
-- The Focus inside border grows the card by 2px.
-- Action Card Disabled is dimmed twice.
-- Chart Card: the legend uses an ambiguous composite spacing token. The bars use Icon/Primary instead of a Data token.
-- Hover per card: Compact = Border/Strong + Shadow/White/1; Interactive, With Icon, With Image = Border/Strong + Shadow/White/2; Chart v1, Metric and Status = no change. The base Card always lifts on hover, which on tinted Status cards swaps the status border for a neutral one.
-- Chart Card v1: Desktop Default lacks justify-between in the header, unlike every other state (code always pins the menu to the end). Mini bars use Border/Strong and Action/Primary instead of Data tokens.
-- Compact Card and Chart v1 put a more_vert menu inside a pressable card (nested interactive elements); code renders the menu as a sibling overlay. The Compact Card more_vert is a bare 24px icon with no tap target.
-- Interactive Card status Tag is Body-2 Regular at about 33px (Tag M); the coded Tag md is Label-2 at h-8.
-- Metric/Status colour tables disagree with the bound fills (trend value listed as Status/*/Icon, bound to Status/*/Text; code uses Text). Mobile card variants differ only in width and List Row padding.
-- The Usage guide says Selection Card and Variants by Tone are not separate components, yet both have their own pages. Code makes SelectionCardGroup a wrapper over RadioCard.
+The everyday building blocks.
+
+| Component | What it is | Install |
+| --- | --- | --- |
+| [Accordion](https://ds-psi-six.vercel.app/components/navigation-accordion) | Sections that expand in place, built on React Aria Disclosure. | `npx shadcn@latest add @sameer/accordion` |
+| [Alert](https://ds-psi-six.vercel.app/components/overlays-feedback-alert-banner) | Inline persistent status banner in info, success, warning and error tones. | `npx shadcn@latest add @sameer/alert` |
+| [Avatar](https://ds-psi-six.vercel.app/components/data-display-avatar-content-size-light-dark) | Image or initials avatar in five sizes, with an optional presence dot. | `npx shadcn@latest add @sameer/avatar` |
+| [Avatar Group](https://ds-psi-six.vercel.app/components/data-display-avatar-group) | Overlapping avatar stack with a "+N" overflow count. | `npx shadcn@latest add @sameer/avatar-group` |
+| [Badge](https://ds-psi-six.vercel.app/components/forms-badge-status-badge) | Status badge in neutral, info, success, warning, error and brand. | `npx shadcn@latest add @sameer/badge` |
+| [Bottom Sheet](https://ds-psi-six.vercel.app/components/overlays-feedback-bottom-sheet) | Phone presentation of a modal: sheet from the bottom with grabber and stacked actions. | `npx shadcn@latest add @sameer/bottom-sheet` |
+| [Breadcrumb](https://ds-psi-six.vercel.app/components/navigation-breadcrumbs) | Breadcrumb trail with optional icons; the last crumb is the current page. | `npx shadcn@latest add @sameer/breadcrumb` |
+| [Button](https://ds-psi-six.vercel.app/components/forms-button) | Primary, secondary, tertiary, neutral, ghost, destructive and link buttons in three sizes, with icons and loading. | `npx shadcn@latest add @sameer/button` |
+| [Button Group](https://ds-psi-six.vercel.app/components/forms-button-group) | Row of buttons fused into one bordered control. | `npx shadcn@latest add @sameer/button-group` |
+| [Card](https://ds-psi-six.vercel.app/components/cards-card-base-tones) | Card shell: raised surface, border and shadow, optional tone, link or press target. | `npx shadcn@latest add @sameer/card` |
+| [Checkbox](https://ds-psi-six.vercel.app/components/forms-checkbox) | React Aria checkbox with indeterminate, disabled and error states. | `npx shadcn@latest add @sameer/checkbox` |
+| [Chip](https://ds-psi-six.vercel.app/components/forms-chip) | Assist, filter and input chips. | `npx shadcn@latest add @sameer/chip` |
+| [Combobox](https://ds-psi-six.vercel.app/components/forms-combobox) | Text field that filters a list as you type, with loading and empty states. | `npx shadcn@latest add @sameer/combobox` |
+| [Command Menu](https://ds-psi-six.vercel.app/components/navigation-command-menu) | Command palette panel: search field, grouped commands, icons and shortcuts. | `npx shadcn@latest add @sameer/command-menu` |
+| [Context Menu](https://ds-psi-six.vercel.app/components/new-context-menu) | Menu opened at the pointer on right-click, or by Shift+F10. | `npx shadcn@latest add @sameer/context-menu` |
+| [Count Badge](https://ds-psi-six.vercel.app/components/forms-count-badge) | Numeric or dot counter ("99+" overflow) in three sizes. | `npx shadcn@latest add @sameer/count-badge` |
+| [Date Picker](https://ds-psi-six.vercel.app/components/forms-date-time-picker) | Date field with a calendar popover, plus TimeField and TimeSelect, built on React Aria. | `npx shadcn@latest add @sameer/date-picker` |
+| [Date Range Picker](https://ds-psi-six.vercel.app/components/new-date-range-picker-field) | Start-end date field with a range calendar and optional presets. | `npx shadcn@latest add @sameer/date-range-picker` |
+| [Divider](https://ds-psi-six.vercel.app/components/navigation-divider) | Horizontal or vertical 1px rule. | `npx shadcn@latest add @sameer/divider` |
+| [Drawer](https://ds-psi-six.vercel.app/components/overlays-feedback-drawer) | Edge panel over a scrim with header, scrolling body and footer actions. | `npx shadcn@latest add @sameer/drawer` |
+| [Dropdown](https://ds-psi-six.vercel.app/components/forms-dropdown) | Select-like trigger that opens a menu of options. | `npx shadcn@latest add @sameer/dropdown` |
+| [Empty State](https://ds-psi-six.vercel.app/components/overlays-feedback-empty-state) | Why nothing is here and the next action: icon, title, description, CTA. | `npx shadcn@latest add @sameer/empty-state` |
+| [Field](https://ds-psi-six.vercel.app/components/forms-helper-text) | Shared field pattern: label, field styles and help / error message. | `npx shadcn@latest add @sameer/field` |
+| [File Upload](https://ds-psi-six.vercel.app/components/forms-file-upload-dropzone) | Drag-and-drop dropzone plus file rows with progress, error, cancel and retry. | `npx shadcn@latest add @sameer/file-upload` |
+| [Icon Button](https://ds-psi-six.vercel.app/components/forms-icon-button) | Square icon-only button with the same variants and sizes as Button. | `npx shadcn@latest add @sameer/icon-button` |
+| [Inline Edit](https://ds-psi-six.vercel.app/components/new-inline-edit-field) | Edit a value in place with save / cancel, saving and error states. | `npx shadcn@latest add @sameer/inline-edit` |
+| [Input](https://ds-psi-six.vercel.app/components/forms-text-input) | Text input with label, hint, icons, addons, password toggle and error / success states. | `npx shadcn@latest add @sameer/input` |
+| [Link](https://ds-psi-six.vercel.app/components/forms-link) | Inline text link with optional trailing icon. | `npx shadcn@latest add @sameer/link` |
+| [Loading Dots](https://ds-psi-six.vercel.app/components/overlays-feedback-loading-dots) | Three pulsing dots for short inline waits. | `npx shadcn@latest add @sameer/loading-dots` |
+| [Menu](https://ds-psi-six.vercel.app/components/navigation-menu) | Menu panel with optional header and footer; items with icons, shortcuts, checkboxes and drag handles. | `npx shadcn@latest add @sameer/menu` |
+| [Modal](https://ds-psi-six.vercel.app/components/overlays-feedback-modal) | Dialog that blocks the page until the person responds, with header, body and actions. | `npx shadcn@latest add @sameer/modal` |
+| [Number Field](https://ds-psi-six.vercel.app/components/new-number-field) | Currency and quantity input with steppers, limits and locale formatting. | `npx shadcn@latest add @sameer/number-field` |
+| [Pagination](https://ds-psi-six.vercel.app/components/navigation-pagination) | Numbered pagination with previous / next and ellipsis. | `npx shadcn@latest add @sameer/pagination` |
+| [Phone Input](https://ds-psi-six.vercel.app/components/forms-country-code-phone) | Country code select joined to a phone number field. | `npx shadcn@latest add @sameer/phone-input` |
+| [Popover](https://ds-psi-six.vercel.app/components/overlays-feedback-popover) | Lightest anchored overlay: free content, dismissed on outside press or Escape. | `npx shadcn@latest add @sameer/popover` |
+| [Progress](https://ds-psi-six.vercel.app/components/overlays-feedback-progress) | Determinate progress bar with optional percentage. | `npx shadcn@latest add @sameer/progress` |
+| [Radio](https://ds-psi-six.vercel.app/components/forms-radio) | React Aria radio group and radio. | `npx shadcn@latest add @sameer/radio` |
+| [Radio Card](https://ds-psi-six.vercel.app/components/forms-radio-card) | Bordered selectable card driven by a radio, in several layouts. | `npx shadcn@latest add @sameer/radio-card` |
+| [Search Input](https://ds-psi-six.vercel.app/components/forms-search) | Search field with a leading icon and clear button. | `npx shadcn@latest add @sameer/search-input` |
+| [Segmented Control](https://ds-psi-six.vercel.app/components/new-segmented-control) | Pick one of two to five views or modes. | `npx shadcn@latest add @sameer/segmented-control` |
+| [Select](https://ds-psi-six.vercel.app/components/forms-select) | React Aria select with label, hint, icons and states. | `npx shadcn@latest add @sameer/select` |
+| [Sentiment Scale](https://ds-psi-six.vercel.app/components/forms-sentiment-scale) | Five-face satisfaction scale as a radio group. | `npx shadcn@latest add @sameer/sentiment-scale` |
+| [Skeleton](https://ds-psi-six.vercel.app/components/overlays-feedback-skeleton) | Content-shaped loading placeholders with a sweep; static under reduced motion. | `npx shadcn@latest add @sameer/skeleton` |
+| [Slider](https://ds-psi-six.vercel.app/components/forms-slider) | Slider with keyboard control. | `npx shadcn@latest add @sameer/slider` |
+| [Spinner](https://ds-psi-six.vercel.app/components/overlays-feedback-spinner) | Indeterminate loading spinner in three sizes. | `npx shadcn@latest add @sameer/spinner` |
+| [Status Dot](https://ds-psi-six.vercel.app/components/new-status-dot-and-presence) | Presence (online, away, busy, offline) or tone dot with optional label. | `npx shadcn@latest add @sameer/status-dot` |
+| [Stepper](https://ds-psi-six.vercel.app/components/new-stepper-and-wizard) | Numbered progress through a fixed sequence of steps. | `npx shadcn@latest add @sameer/stepper` |
+| [Switch](https://ds-psi-six.vercel.app/components/forms-switch) | Toggle switch that takes effect immediately. | `npx shadcn@latest add @sameer/switch` |
+| [Tabs](https://ds-psi-six.vercel.app/components/navigation-tabs) | Text tabs with an underline indicator, built on React Aria. | `npx shadcn@latest add @sameer/tabs` |
+| [Tag](https://ds-psi-six.vercel.app/components/forms-tag) | Subtle or outline tag in three sizes with optional icon and remove. | `npx shadcn@latest add @sameer/tag` |
+| [Textarea](https://ds-psi-six.vercel.app/components/forms-textarea) | Multiline text field with label, hint, character count and states. | `npx shadcn@latest add @sameer/textarea` |
+| [Toast](https://ds-psi-six.vercel.app/components/overlays-feedback-toast) | Transient confirmation cards with actions, stacking and auto-dismiss. | `npx shadcn@latest add @sameer/toast` |
+| [Token Input](https://ds-psi-six.vercel.app/components/new-token-input) | Several values in one field (recipients, tags) with suggestions and validation. | `npx shadcn@latest add @sameer/token-input` |
+| [Tooltip](https://ds-psi-six.vercel.app/components/overlays-feedback-tooltip) | Short explanation on hover and keyboard focus. | `npx shadcn@latest add @sameer/tooltip` |
+| [Tree](https://ds-psi-six.vercel.app/components/new-tree-view) | Nested, expandable rows (territories, folders, account hierarchies) on React Aria Tree. | `npx shadcn@latest add @sameer/tree` |
 
 ### AI
 
-- The Patterns page reserves the AI gradient for active generation, but the Generate page shows the gradient on the idle CTA. Code follows the Generate page.
-- The Patterns page counts 26 AI components, but there are 27 pages (AI Actions is a preset catalogue).
+The assistant layer: composer, messages, streaming, thinking and AI actions.
 
-## Token gaps (not added)
+| Component | What it is | Install |
+| --- | --- | --- |
+| [Agent Log](https://ds-psi-six.vercel.app/components/ai-agent-log) | The assistant's work steps drawn down the page one at a time, with a guide line and blur-in. | `npx shadcn@latest add @sameer/agent-log` |
+| [Agent Thinking](https://ds-psi-six.vercel.app/components/ai-agent-thinking) | Live "working on it" line with a dot-grid glyph, shimmering label and elapsed timer. | `npx shadcn@latest add @sameer/agent-thinking` |
+| [AI Action Button](https://ds-psi-six.vercel.app/components/ai-ai-action-button) | Quick AI shortcut button (Ask AI, Summarize, Rewrite) in filled, outline and ghost styles. | `npx shadcn@latest add @sameer/ai-action-button` |
+| [AI Action Card](https://ds-psi-six.vercel.app/components/ai-action-card) | Proposed CRM change inside an answer (create task, update stage) with confirm and dismiss. | `npx shadcn@latest add @sameer/ai-action-card` |
+| [AI Assisted Input](https://ds-psi-six.vercel.app/components/ai-ai-assisted-input) | Text field with an inline sparkle trigger that drafts or improves the value. | `npx shadcn@latest add @sameer/ai-assisted-input` |
+| [AI Chat Demo](https://ds-psi-six.vercel.app/components/ai-ai-chat-interactive) | The whole AI layer working together: a scripted chat that runs without a model. | `npx shadcn@latest add @sameer/ai-chat-demo` |
+| [Answer Feedback](https://ds-psi-six.vercel.app/components/new-answer-feedback) | Thumbs up / down on an answer, with reason chips, an optional note and undo. | `npx shadcn@latest add @sameer/answer-feedback` |
+| [Answer Table](https://ds-psi-six.vercel.app/components/ai-assistant-message) | Compact data table rendered inside an assistant answer, with caption and column alignment. | `npx shadcn@latest add @sameer/answer-table` |
+| [Assistant Message](https://ds-psi-six.vercel.app/components/ai-assistant-message) | The assistant's answer: no bubble, full reading column, streaming, error and stopped states. | `npx shadcn@latest add @sameer/assistant-message` |
+| [Attachment](https://ds-psi-six.vercel.app/components/ai-context-chip-attachment) | File or image tile in the composer with uploading, failed and too-large states. | `npx shadcn@latest add @sameer/attachment` |
+| [Autofill](https://ds-psi-six.vercel.app/components/ai-autofill) | Form-level control that fills several AI-assisted inputs at once from CRM context. | `npx shadcn@latest add @sameer/autofill` |
+| [Chat Container](https://ds-psi-six.vercel.app/components/ai-chat-container) | The assistant surface: header, scrolling message log and docked composer, as page, side panel or mobile. | `npx shadcn@latest add @sameer/chat-container` |
+| [Code Block](https://ds-psi-six.vercel.app/components/ai-assistant-message) | Monospace code block with language label and copy button, for answers. | `npx shadcn@latest add @sameer/code-block` |
+| [Composer Rim](components/ai/composer-rim.tsx) | Busy state for the composer: a light band travelling round its border while the assistant answers. | `npx shadcn@latest add @sameer/composer-rim` |
+| [Context Chip](https://ds-psi-six.vercel.app/components/ai-context-chip-attachment) | Removable chip for a deal, contact, company, task, email or meeting attached to a prompt. | `npx shadcn@latest add @sameer/context-chip` |
+| [Conversation History](https://ds-psi-six.vercel.app/components/ai-conversation-history) | Pinned and recent conversations list with active, hover and inline-rename rows. | `npx shadcn@latest add @sameer/conversation-history` |
+| [Follow Up Suggestions](https://ds-psi-six.vercel.app/components/ai-follow-up-suggestions) | Two or three dismissible next questions under the latest answer. | `npx shadcn@latest add @sameer/follow-up-suggestions` |
+| [Generate Button](https://ds-psi-six.vercel.app/components/ai-generate) | The one gradient AI button: the hero call to action when generation is the main action. | `npx shadcn@latest add @sameer/generate-button` |
+| [Generation Progress](https://ds-psi-six.vercel.app/components/ai-generation-progress) | Named stages of a longer generation: done, active and pending. | `npx shadcn@latest add @sameer/generation-progress` |
+| [Message Actions](https://ds-psi-six.vercel.app/components/ai-message-actions) | Row under a message: copy, regenerate, share, read aloud, version switcher and timestamp. | `npx shadcn@latest add @sameer/message-actions` |
+| [Prompt Input](https://ds-psi-six.vercel.app/components/ai-prompt-input) | The chat composer: auto-growing text, context chips, attachments, drag-and-drop, voice and stop. | `npx shadcn@latest add @sameer/prompt-input` |
+| [Reasoning Status](https://ds-psi-six.vercel.app/components/ai-reasoning-status-indicator) | Inline or chip status line for what the assistant is doing ("Searching deals"). | `npx shadcn@latest add @sameer/reasoning-status` |
+| [Regenerate](https://ds-psi-six.vercel.app/components/ai-regenerate-response) | Regenerate button and version switcher for an answer. | `npx shadcn@latest add @sameer/regenerate` |
+| [Response Completion](https://ds-psi-six.vercel.app/components/ai-response-completion) | Settles a finished answer: shows message actions and the AI disclaimer. | `npx shadcn@latest add @sameer/response-completion` |
+| [Response Error](https://ds-psi-six.vercel.app/components/ai-response-error) | Inline error for a failed answer (offline, rate-limited, filtered, too long) with retry. | `npx shadcn@latest add @sameer/response-error` |
+| [Response Interruption](https://ds-psi-six.vercel.app/components/ai-response-interruption) | Marks an answer that was stopped part-way, with continue and regenerate. | `npx shadcn@latest add @sameer/response-interruption` |
+| [Retry Button](https://ds-psi-six.vercel.app/components/ai-retry-response) | Retry button with a busy state, used by response errors. | `npx shadcn@latest add @sameer/retry-button` |
+| [Source](https://ds-psi-six.vercel.app/components/ai-assistant-message) | Source list (email, deal, call, document) and inline numbered citations for answers. | `npx shadcn@latest add @sameer/source` |
+| [Stop Generation](https://ds-psi-six.vercel.app/components/ai-stop-generation) | Stop button shown in the composer while an answer streams; icon-only or labelled. | `npx shadcn@latest add @sameer/stop-generation` |
+| [Streamed Text](https://ds-psi-six.vercel.app/components/ai-streamed-text) | An answer arriving over the wire: words blur in as they stream. | `npx shadcn@latest add @sameer/streamed-text` |
+| [Streaming Response](https://ds-psi-six.vercel.app/components/ai-streaming-response-partial-response) | Partial answer with a status line and optional cursor while text streams in. | `npx shadcn@latest add @sameer/streaming-response` |
+| [Suggested Prompts](https://ds-psi-six.vercel.app/components/ai-suggested-prompts) | Starter prompts for an empty chat, as cards or a list. | `npx shadcn@latest add @sameer/suggested-prompts` |
+| [Thinking](https://ds-psi-six.vercel.app/components/ai-thinking-processing) | Thinking block above an answer: live while processing, then collapses to "Thought for N seconds". | `npx shadcn@latest add @sameer/thinking` |
+| [Thread](https://ds-psi-six.vercel.app/components/ai-thread) | Groups the alternate versions of a regenerated answer with a version switcher. | `npx shadcn@latest add @sameer/thread` |
+| [Transform Menu](https://ds-psi-six.vercel.app/components/ai-transform) | AI menu for rewriting text: change tone, translate, shorter, longer, simplify. | `npx shadcn@latest add @sameer/transform-menu` |
+| [User Message](https://ds-psi-six.vercel.app/components/ai-user-message) | The person's turn as an end-aligned bubble with context chips, attachments, show more and copy. | `npx shadcn@latest add @sameer/user-message` |
+| [Voice Indicator](components/ai/voice-indicator.tsx) | Recording / transcribing indicator for voice input with elapsed time. | `npx shadcn@latest add @sameer/voice-indicator` |
 
-- No Mapped category-colour variables exist in Figma (see above), so none were added.
-- **Switch track:** Figma binds the Info/Success/Inverse ON tracks to Icon/Info, Icon/Success and Icon/Inverse (there is no Action/Info, Action/Success or toggle-track token). Code uses the same icon tokens. The OFF track is Surface/Disabled.
-- **Disabled opacity:** Switch, Slider, File Upload and cards use raw layer opacity (40% / 50%) in Figma; there is no opacity token.
-- **Skeleton and Loading Dots:** use `animate-pulse`, because Figma defines no keyframes.
-- **Overlays:** use `z-100` and `z-130`, because there is no z-index scale.
+### Foundations
+
+Tokens, type, direction and the small helpers components share.
+
+| Component | What it is | Install |
+| --- | --- | --- |
+| [Theme](https://ds-psi-six.vercel.app/components/foundations-colour-semantic-tokens) | Tokens (light/dark), type scale, Radix-style shadows, global base styles and the cx() class helper. Install first; every component depends on it. | `npx shadcn@latest add @sameer/theme` |
+| [Chevrons](components/foundations/icons/chevrons.tsx) | Small custom chevron glyphs used by selects, menus and tables. | `npx shadcn@latest add @sameer/chevrons` |
+| [Direction](components/foundations/direction/direction.tsx) | DirectionProvider and useDirection(): sets dir, lang and React Aria locale for RTL. | `npx shadcn@latest add @sameer/direction` |
+| [Directional Icon](utils/directional-icon.ts) | Mirrors navigation icons in RTL; leaves logos and media icons alone. | `npx shadcn@latest add @sameer/directional-icon` |
+| [Logo](https://ds-psi-six.vercel.app/components/foundations-logo) | Sameer CRM logo: wordmark or compact initials badge. | `npx shadcn@latest add @sameer/logo` |
+| [Scroll Direction](utils/scroll-direction.ts) | Helpers that normalise horizontal scroll offsets across LTR and RTL. | `npx shadcn@latest add @sameer/scroll-direction` |
+| [Use Dismiss On Outside Press](utils/use-dismiss-on-outside-press.ts) | Hooks that close a non-modal popover on outside press and toggle it from its trigger. | `npx shadcn@latest add @sameer/use-dismiss-on-outside-press` |
+
+## Docs
+
+- [Live gallery](https://ds-psi-six.vercel.app): every component, light and dark
+- [Before / after](https://ds-psi-six.vercel.app/compare): screenshots from the polish pass
+- [Shadows](https://ds-psi-six.vercel.app/shadows): the elevation scale
+- [CHANGELOG.md](CHANGELOG.md): what changed and when
+- [UNSLOP.md](UNSLOP.md): the polish pass, its direction and every deviation from Figma
+- [AI_PATTERNS.md](AI_PATTERNS.md): the AI live layer (streamed text, agent thinking, agent log, composer rim)
+- [TOKENS.md](TOKENS.md): token-to-utility cheat sheet and the Material Symbols to Remix icon map
+- [FIGMA_NOTES.md](FIGMA_NOTES.md): where the code and the Figma file disagree, and what is not built

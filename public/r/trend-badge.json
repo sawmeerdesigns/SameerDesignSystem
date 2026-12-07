@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trend-badge",
+  "type": "registry:block",
+  "title": "Trend Badge",
+  "description": "Up / down / flat trend chip toned by what the change means.",
+  "dependencies": [
+    "@remixicon/react@^4.9.0"
+  ],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/application/cards/trend-badge.tsx",
+      "type": "registry:block",
+      "target": "components/application/cards/trend-badge.tsx",
+      "content": "import { RiArrowRightDownLine, RiArrowRightLine, RiArrowRightUpLine } from \"@remixicon/react\";\n\nimport { cx } from \"@/utils/cx\";\n\n/** Metric trend tone (Figma \"Metric Content\" Tone). Never colour-only: the arrow carries direction. */\nexport type TrendTone = \"success\" | \"error\" | \"neutral\";\n\nconst styles: Record<TrendTone, { pill: string; icon: typeof RiArrowRightUpLine; label: string }> = {\n  success: { pill: \"bg-status-success-surface text-status-success-text\", icon: RiArrowRightUpLine, label: \"Up\" },\n  error: { pill: \"bg-status-error-surface text-status-error-text\", icon: RiArrowRightDownLine, label: \"Down\" },\n  neutral: { pill: \"bg-surface-secondary text-text-secondary\", icon: RiArrowRightLine, label: \"Flat\" },\n};\n\n/** Trend Badge from Chart Card v2: pill, 12px trending icon, label-2 value. */\nexport function TrendBadge({ tone = \"success\", children, className }: { tone?: TrendTone; children: string; className?: string }) {\n  const { pill, icon: Icon, label } = styles[tone];\n  return (\n    <span className={cx(\"inline-flex shrink-0 items-center gap-1.5 rounded-full px-1.5 py-1 text-label-2-medium tabular-nums\", pill, className)}>\n      <Icon aria-hidden className=\"size-3\" />\n      <span className=\"sr-only\">{label} </span>\n      {children}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

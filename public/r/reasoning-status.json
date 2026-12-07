@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reasoning-status",
+  "type": "registry:ui",
+  "title": "Reasoning Status",
+  "description": "Inline or chip status line for what the assistant is doing (\"Searching deals\").",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ds-psi-six.vercel.app/r/agent-thinking.json",
+    "https://ds-psi-six.vercel.app/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "components/ai/reasoning-status.tsx",
+      "type": "registry:ui",
+      "target": "components/ai/reasoning-status.tsx",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\nimport { DotGrid } from \"./agent-thinking\";\nimport { cx } from \"@/utils/cx\";\n\n/**\n * Reasoning / Status Indicator (Figma 1398:5). Names what the assistant is doing right now\n * (\"Searching deals…\") with the travelling dot grid and a shimmering status line (BoardUI agent-thinking pattern).\n *   Inline — bare form nested in Thinking and Streaming Response.\n *   Chip   — pilled AI/Surface form for standalone use (e.g. above a form being autofilled).\n * No accent dot here: the dots already mark it live. Announced politely so status changes are read out.\n */\nexport interface ReasoningStatusProps {\n  children: string;\n  variant?: \"inline\" | \"chip\";\n  className?: string;\n}\n\nexport function ReasoningStatus({ children, variant = \"inline\", className }: ReasoningStatusProps) {\n  return (\n    <span\n      role=\"status\"\n      aria-live=\"polite\"\n      className={cx(\n        \"inline-flex items-center gap-2 text-label-2-medium text-ai-text\",\n        variant === \"chip\" && \"h-6 rounded-full bg-ai-surface-mid ps-2 pe-3\",\n        className,\n      )}\n    >\n      <DotGrid className=\"text-ai-icon\" />\n      <span className=\"ai-shimmer-text truncate\" style={{ \"--ai-shimmer-tone\": \"var(--ai-text)\" } as CSSProperties}>\n        {children}\n      </span>\n    </span>\n  );\n}\n\n/** Solid AI accent dot that marks the active step (Generation Progress). Static: the dots beside it carry the motion. */\nexport function AiAccentDot({ className }: { className?: string }) {\n  return (\n    <span aria-hidden className={cx(\"size-2.5 shrink-0 rounded-full bg-ai-accent\", className)} />\n  );\n}\n"
+    }
+  ]
+}
