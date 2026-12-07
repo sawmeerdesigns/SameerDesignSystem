@@ -179,46 +179,52 @@
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
 
-  /* ----- Shadows (Figma Shadow/<Family>/<Tier>): neumorphic 4-layer recipe.
-   * White = default (surfaces on dark ground). Colour families currently share
-   * the same neutral recipe in Figma; kept separate so they can diverge. ----- */
-  --shadow-white-1: inset -4.62px -4.62px 6.44px #ffffff0f, inset 3.92px 3.92px 7.56px #00000033, -4.62px -4.62px 6.44px #ffffff11, 3.92px 3.92px 7.56px #00000042;
-  --shadow-white-2: inset -9.24px -9.24px 12.88px #ffffff10, inset 7.84px 7.84px 15.12px #00000039, -9.24px -9.24px 12.88px #ffffff14, 7.84px 7.84px 15.12px #00000049;
-  --shadow-white-3: inset -16.5px -16.5px 23px #ffffff13, inset 14px 14px 27px #00000043, -16.5px -16.5px 23px #ffffff17, 14px 14px 27px #00000056;
-  --shadow-white-4: inset -23.76px -23.76px 33.12px #ffffff16, inset 20.16px 20.16px 38.88px #0000004d, -23.76px -23.76px 33.12px #ffffff1a, 20.16px 20.16px 38.88px #00000063;
-  --shadow-white-5: inset -33px -33px 46px #ffffff1a, inset 28px 28px 54px #00000059, -33px -33px 46px #ffffff1f, 28px 28px 54px #00000073;
-
-  --shadow-brand-1: inset -4.62px -4.62px 6.44px #ffffff24, inset 3.92px 3.92px 7.56px #00000024, -4.62px -4.62px 6.44px #ffffff83, 3.92px 3.92px 7.56px #00000017;
-  --shadow-brand-2: inset -9.24px -9.24px 12.88px #ffffff29, inset 7.84px 7.84px 15.12px #00000029, -9.24px -9.24px 12.88px #ffffff93, 7.84px 7.84px 15.12px #0000001a;
-  --shadow-brand-3: inset -16.5px -16.5px 23px #ffffff30, inset 14px 14px 27px #00000030, -16.5px -16.5px 23px #ffffffac, 14px 14px 27px #0000001f;
-  --shadow-brand-4: inset -23.76px -23.76px 33.12px #ffffff37, inset 20.16px 20.16px 38.88px #00000037, -23.76px -23.76px 33.12px #ffffffc5, 20.16px 20.16px 38.88px #00000023;
-  --shadow-brand-5: inset -33px -33px 46px #ffffff40, inset 28px 28px 54px #00000040, -33px -33px 46px #ffffffe5, 28px 28px 54px #00000029;
-
-  --shadow-success-1: var(--shadow-brand-1);
-  --shadow-success-2: var(--shadow-brand-2);
-  --shadow-success-3: var(--shadow-brand-3);
-  --shadow-success-4: var(--shadow-brand-4);
-  --shadow-success-5: var(--shadow-brand-5);
-  --shadow-warning-1: var(--shadow-brand-1);
-  --shadow-warning-2: var(--shadow-brand-2);
-  --shadow-warning-3: var(--shadow-brand-3);
-  --shadow-warning-4: var(--shadow-brand-4);
-  --shadow-warning-5: var(--shadow-brand-5);
-  --shadow-error-1: var(--shadow-brand-1);
-  --shadow-error-2: var(--shadow-brand-2);
-  --shadow-error-3: var(--shadow-brand-3);
-  --shadow-error-4: var(--shadow-brand-4);
-  --shadow-error-5: var(--shadow-brand-5);
-  --shadow-info-1: var(--shadow-brand-1);
-  --shadow-info-2: var(--shadow-brand-2);
-  --shadow-info-3: var(--shadow-brand-3);
-  --shadow-info-4: var(--shadow-brand-4);
-  --shadow-info-5: var(--shadow-brand-5);
-  --shadow-ai-1: var(--shadow-brand-1);
-  --shadow-ai-2: var(--shadow-brand-2);
-  --shadow-ai-3: var(--shadow-brand-3);
-  --shadow-ai-4: var(--shadow-brand-4);
-  --shadow-ai-5: var(--shadow-brand-5);
+  /* ----- Shadows: one elevation scale, layered (direct + ambient), warm-tinted, no inset.
+   * Replaces the Figma neumorphic 4-layer recipe (inner shadows removed everywhere).
+   * Tier: 1 resting cards/controls · 2 menus, popovers, toasts · 3 raised panels ·
+   * 4 modals, sheets · 5 top-most. Colour families alias the same scale; dark mode
+   * deepens the alpha in the .dark block. ----- */
+  --shadow-white-1: 0 1px 2px 0 rgb(38 30 18 / 0.05), 0 1px 3px 0 rgb(38 30 18 / 0.04);
+  --shadow-white-2: 0 2px 4px -1px rgb(38 30 18 / 0.06), 0 6px 12px -2px rgb(38 30 18 / 0.08);
+  --shadow-white-3: 0 4px 8px -2px rgb(38 30 18 / 0.06), 0 12px 24px -4px rgb(38 30 18 / 0.10);
+  --shadow-white-4: 0 8px 16px -4px rgb(38 30 18 / 0.08), 0 24px 40px -8px rgb(38 30 18 / 0.14);
+  --shadow-white-5: 0 12px 24px -6px rgb(38 30 18 / 0.10), 0 32px 64px -12px rgb(38 30 18 / 0.18);
+  --shadow-brand-1: var(--shadow-white-1);
+  --shadow-brand-2: var(--shadow-white-2);
+  --shadow-brand-3: var(--shadow-white-3);
+  --shadow-brand-4: var(--shadow-white-4);
+  --shadow-brand-5: var(--shadow-white-5);
+  --shadow-success-1: var(--shadow-white-1);
+  --shadow-success-2: var(--shadow-white-2);
+  --shadow-success-3: var(--shadow-white-3);
+  --shadow-success-4: var(--shadow-white-4);
+  --shadow-success-5: var(--shadow-white-5);
+  --shadow-warning-1: var(--shadow-white-1);
+  --shadow-warning-2: var(--shadow-white-2);
+  --shadow-warning-3: var(--shadow-white-3);
+  --shadow-warning-4: var(--shadow-white-4);
+  --shadow-warning-5: var(--shadow-white-5);
+  --shadow-error-1: var(--shadow-white-1);
+  --shadow-error-2: var(--shadow-white-2);
+  --shadow-error-3: var(--shadow-white-3);
+  --shadow-error-4: var(--shadow-white-4);
+  --shadow-error-5: var(--shadow-white-5);
+  --shadow-info-1: var(--shadow-white-1);
+  --shadow-info-2: var(--shadow-white-2);
+  --shadow-info-3: var(--shadow-white-3);
+  --shadow-info-4: var(--shadow-white-4);
+  --shadow-info-5: var(--shadow-white-5);
+  /* AI keeps the previous Figma recipe until the AI pass (not part of the shadow change). */
+  --shadow-legacy-1: inset -4.62px -4.62px 6.44px #ffffff0f, inset 3.92px 3.92px 7.56px #00000033, -4.62px -4.62px 6.44px #ffffff11, 3.92px 3.92px 7.56px #00000042;
+  --shadow-legacy-2: inset -9.24px -9.24px 12.88px #ffffff10, inset 7.84px 7.84px 15.12px #00000039, -9.24px -9.24px 12.88px #ffffff14, 7.84px 7.84px 15.12px #00000049;
+  --shadow-legacy-3: inset -16.5px -16.5px 23px #ffffff13, inset 14px 14px 27px #00000043, -16.5px -16.5px 23px #ffffff17, 14px 14px 27px #00000056;
+  --shadow-legacy-4: inset -23.76px -23.76px 33.12px #ffffff16, inset 20.16px 20.16px 38.88px #0000004d, -23.76px -23.76px 33.12px #ffffff1a, 20.16px 20.16px 38.88px #00000063;
+  --shadow-legacy-5: inset -33px -33px 46px #ffffff1a, inset 28px 28px 54px #00000059, -33px -33px 46px #ffffff1f, 28px 28px 54px #00000073;
+  --shadow-ai-1: var(--shadow-legacy-1);
+  --shadow-ai-2: var(--shadow-legacy-2);
+  --shadow-ai-3: var(--shadow-legacy-3);
+  --shadow-ai-4: var(--shadow-legacy-4);
+  --shadow-ai-5: var(--shadow-legacy-5);
 }
 
 /* ===== Mapped · Light ===================================================== */
@@ -498,6 +504,13 @@
   --data-emphasis: var(--color-brand-400);
 
   /* AI (BoardUI model): neutral at rest; gold only for the AI action and the busy/live state. */
+  /* Shadows read on dark ground only with deeper alpha. */
+  --shadow-white-1: 0 1px 2px 0 rgb(0 0 0 / 0.30), 0 1px 3px 0 rgb(0 0 0 / 0.20);
+  --shadow-white-2: 0 2px 4px -1px rgb(0 0 0 / 0.30), 0 6px 12px -2px rgb(0 0 0 / 0.35);
+  --shadow-white-3: 0 4px 8px -2px rgb(0 0 0 / 0.30), 0 12px 24px -4px rgb(0 0 0 / 0.40);
+  --shadow-white-4: 0 8px 16px -4px rgb(0 0 0 / 0.35), 0 24px 40px -8px rgb(0 0 0 / 0.45);
+  --shadow-white-5: 0 12px 24px -6px rgb(0 0 0 / 0.40), 0 32px 64px -12px rgb(0 0 0 / 0.50);
+
   --ai-accent: var(--color-brand-400);
   --ai-surface: var(--surface-secondary);
   --ai-surface-start: var(--surface-secondary-hover);

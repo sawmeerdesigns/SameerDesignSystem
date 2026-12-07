@@ -344,18 +344,19 @@ export default function DataDisplayGallery() {
 
       <Section title="Feature comparison">
         <FeatureComparison
-          className="max-w-2xl"
+          className="max-w-3xl"
           plans={[
             { id: "basic", name: "Starter", price: "$9" },
             { id: "pro", name: "Pro", price: "$29", highlighted: true },
             { id: "enterprise", name: "Enterprise", price: "$79" },
           ]}
           features={[
-            { label: "Seats", values: { basic: "Up to 3", pro: "Up to 10", enterprise: "Unlimited" } },
-            { label: "Pipelines", values: { basic: "1", pro: "Unlimited", enterprise: "Unlimited" } },
-            { label: "Revenue forecasts", values: { basic: false, pro: true, enterprise: true } },
-            { label: "Deal assistant", values: { basic: false, pro: true, enterprise: true } },
-            { label: "SSO and audit log", values: { basic: false, pro: false, enterprise: true } },
+            { group: "Workspace", label: "Seats", values: { basic: "Up to 3", pro: "Up to 10", enterprise: "Unlimited" } },
+            { group: "Workspace", label: "Pipelines", values: { basic: "1", pro: "Unlimited", enterprise: "Unlimited" } },
+            { group: "Insights", label: "Revenue forecasts", values: { basic: false, pro: true, enterprise: true } },
+            { group: "Insights", label: "Deal assistant", values: { basic: false, pro: true, enterprise: true } },
+            { group: "Security", label: "SSO and audit log", values: { basic: false, pro: false, enterprise: true } },
+            { group: "Security", label: "Data residency", values: { basic: false, pro: false, enterprise: "EU or US" } },
           ]}
         />
       </Section>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import { RiCheckLine, RiSubtractLine } from "@remixicon/react";
 import { PopularTag } from "@/components/application/pricing/pricing-card";
 import { Button } from "@/components/base/buttons/button";
@@ -12,6 +13,8 @@ import { cx } from "@/utils/cx";
  * Rows: Border/Subtle top divider, feature label Body-2 secondary (180 wide), cells centred:
  * text Label-2 primary · included = Status/Success check · not included = Icon/Tertiary dash.
  * Scrolls horizontally on narrow screens instead of squashing columns.
+ * Spacing (grouped): plan header = name + price as one group (4px), CTA apart (16px); features with a `group`
+ * sit under a group heading row (Label-2 primary, 24px above it), rows are 12px tall-padded.
  */
 
 export interface ComparisonPlan {
@@ -26,6 +29,8 @@ export interface ComparisonPlan {
 
 export interface ComparisonFeature {
   label: string;
+  /** Section heading the feature sits under (e.g. "Pipeline", "Security"); consecutive features share it. */
+  group?: string;
   /** Keyed by plan id: text, or true / false for included / not included. */
   values: Record<string, string | boolean>;
 }
@@ -70,20 +75,22 @@ export function FeatureComparison({
                 key={plan.id}
                 scope="col"
                 className={cx(
-                  "w-40 px-2 py-3 text-start align-top font-normal",
+                  "w-44 px-4 pt-4 pb-5 text-start align-top font-normal",
                   plan.highlighted && "border-t-2 border-t-border-focus bg-surface-icon",
                   highlightSides(plan),
                 )}
               >
-                <div className="flex flex-col gap-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-label-1-medium text-text-primary">{plan.name}</span>
-                    {plan.highlighted && <PopularTag>{plan.highlightLabel ?? "Recommended"}</PopularTag>}
+                <div className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-label-1-medium text-text-primary">{plan.name}</span>
+                      {plan.highlighted && <PopularTag>{plan.highlightLabel ?? "Recommended"}</PopularTag>}
+                    </div>
+                    <p className="flex items-baseline gap-0.5">
+                      <span className="text-heading-3-semibold text-text-primary tabular-nums">{plan.price}</span>
+                      <span className="text-body-3-regular text-text-tertiary">{plan.period ?? "/month"}</span>
+                    </p>
                   </div>
-                  <p className="flex items-baseline gap-0.5">
-                    <span className="text-heading-3-semibold text-text-primary tabular-nums">{plan.price}</span>
-                    <span className="text-body-3-regular text-text-tertiary">{plan.period ?? "/month"}</span>
-                  </p>
                   <Button
                     variant={plan.highlighted ? "primary" : "secondary"}
                     onPress={() => onSelectPlan?.(plan.id)}
@@ -98,21 +105,34 @@ export function FeatureComparison({
           </tr>
         </thead>
         <tbody>
-          {features.map((feature) => (
-            <tr key={feature.label} className="border-t border-border-subtle">
-              <th scope="row" className="py-2 ps-3 text-start text-body-2-regular font-normal text-text-secondary">
-                {feature.label}
-              </th>
-              {plans.map((plan) => (
-                <td
-                  key={plan.id}
-                  className={cx("py-2 text-center", highlightSides(plan))}
-                >
-                  <Value value={feature.values[plan.id]} />
-                </td>
-              ))}
-            </tr>
-          ))}
+          {features.map((feature, i) => {
+            const startsGroup = feature.group && feature.group !== features[i - 1]?.group;
+            return (
+              <Fragment key={feature.label}>
+                {startsGroup && (
+                  <tr className="border-t border-border-subtle">
+                    <th scope="rowgroup" className="px-4 pt-6 pb-2 text-start text-label-2-medium font-medium text-text-primary">
+                      {feature.group}
+                    </th>
+                    {/* Empty cells keep the highlighted column's side borders continuous. */}
+                    {plans.map((plan) => (
+                      <td key={plan.id} className={cx(highlightSides(plan))} />
+                    ))}
+                  </tr>
+                )}
+                <tr className={cx(!startsGroup && "border-t border-border-subtle")}>
+                  <th scope="row" className="py-3 ps-4 pe-2 text-start text-body-2-regular font-normal text-text-secondary">
+                    {feature.label}
+                  </th>
+                  {plans.map((plan) => (
+                    <td key={plan.id} className={cx("py-3 text-center", highlightSides(plan))}>
+                      <Value value={feature.values[plan.id]} />
+                    </td>
+                  ))}
+                </tr>
+              </Fragment>
+            );
+          })}
         </tbody>
       </table>
     </div>

@@ -84,13 +84,16 @@ export function Alert({ variant = "banner", tone = "info", title, children, onCl
 
   if (variant === "card") {
     return (
-      <div role={role} className={cx("flex w-[340px] max-w-full flex-col gap-1 rounded-large border p-3", t.surface, t.border, t.shadow, className)}>
-        <div className="flex items-center gap-1">
-          <Icon aria-hidden className={cx("size-5 shrink-0", t.iconColor)} />
-          {title && <p className={cx("min-w-0 flex-1 text-label-1-medium", t.text)}>{title}</p>}
-          {onClose && <CloseButton onPress={onClose} />}
+      <div role={role} className={cx("flex w-[340px] max-w-full flex-col gap-3 rounded-large border p-3", t.surface, t.border, t.shadow, className)}>
+        {/* Header and body read as one group (4px); the next-step link sits apart (12px). */}
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center gap-1">
+            <Icon aria-hidden className={cx("size-5 shrink-0", t.iconColor)} />
+            {title && <p className={cx("min-w-0 flex-1 text-label-1-medium", t.text)}>{title}</p>}
+            {onClose && <CloseButton onPress={onClose} />}
+          </div>
+          <div className="text-body-3-regular text-text-secondary tabular-nums">{children}</div>
         </div>
-        <div className="text-body-3-regular text-text-secondary tabular-nums">{children}</div>
         {link && (
           <AriaLink
             href={link.href}

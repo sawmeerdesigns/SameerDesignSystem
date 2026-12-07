@@ -71,7 +71,7 @@ export function ActionCard({
     <article
       aria-label={title ?? defaultTitle}
       className={cx(
-        "flex w-full max-w-105 flex-col rounded-large border bg-surface-raised shadow-white-1",
+        "flex w-full max-w-105 flex-col rounded-large border bg-surface-raised shadow-legacy-1",
         state === "failed" ? "border-status-error-border" : "border-border-subtle",
         dismissed && "bg-surface-disabled",
         className,

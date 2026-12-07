@@ -1,18 +1,20 @@
 "use client";
 
-import { RiArrowRightDownLine, RiArrowRightUpLine, RiMore2Line } from "@remixicon/react";
+import { RiArrowRightLine, RiMore2Line } from "@remixicon/react";
+import { Link } from "react-aria-components";
 
 import { BarChart } from "@/components/application/charts/bar-chart";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Card } from "@/components/base/card/card";
 import { cx } from "@/utils/cx";
+import { TrendBadge } from "./trend-badge";
 
 /**
- * Figma: Chart Card v1 (1518:3701): compact KPI card, a headline number over a mini Bar Chart
- * (Highlight Last). Header: Label-1 title, Heading-3 value + trend chip (14px trending icon, Label-3
- * status text), Label-3 Text/Tertiary comparison; more_vert menu at the end. Card: Radius/Large, XL padding,
- * LG gap. Pass `href` / `onPress` to make it pressable: Hover = Default (no change), Focus = Border/Focus
- * ring, Disabled = 50%. The menu sits outside the link so it is not nested.
+ * Chart Card v1 (Figma 1518:3701), rebuilt on the Chart Card v2 patterns: compact KPI card, a headline number
+ * over a mini Bar Chart (Highlight Last). v2 padding (16 / 24 from md), Label-1 title, Heading-2 value with the
+ * v2 Trend Badge pill, Label-3 Text/Tertiary comparison, more_vert menu at the end, and v2's "See details" footer
+ * link when `href` is set. `onPress` makes the whole card pressable instead (Focus = Border/Focus ring).
+ * Disabled = 50%. The menu sits outside the card's press target so nothing is nested.
  */
 export function MiniChartCard({
   title,
@@ -42,37 +44,39 @@ export function MiniChartCard({
   isDisabled?: boolean;
   className?: string;
 }) {
-  const pressable = href !== undefined || onPress !== undefined;
-  const TrendIcon = trendTone === "success" ? RiArrowRightUpLine : RiArrowRightDownLine;
+  const pressable = onPress !== undefined;
   return (
     <div className={cx("relative", className)}>
       <Card
-        {...(pressable ? { href, onPress } : {})}
+        {...(pressable ? { onPress } : {})}
         isDisabled={isDisabled}
-        className="w-full gap-3 data-hovered:border-border-subtle data-hovered:bg-surface-raised"
+        className="w-full gap-0 overflow-hidden p-0 data-hovered:border-border-subtle data-hovered:bg-surface-raised"
       >
-        <div className={cx("flex min-w-0 flex-col gap-0.5", onMenuPress && "pe-8")}>
-          <h3 className="truncate text-label-1-medium text-text-primary">{title}</h3>
-          <p className="flex items-center gap-1">
-            <span className="text-heading-3-semibold text-text-primary tabular-nums">{value}</span>
-            {trend && (
-              <span
-                className={cx(
-                  "inline-flex items-center gap-0.5 text-label-3-medium tabular-nums",
-                  trendTone === "success" ? "text-status-success-text" : "text-status-error-text",
-                )}
-              >
-                <TrendIcon aria-hidden className="size-3.5" />
-                <span className="sr-only">{trendTone === "success" ? "Up" : "Down"} </span>
-                {trend}
-              </span>
-            )}
-          </p>
-          {compareText && <p className="text-label-3-medium text-text-tertiary">{compareText}</p>}
+        <div className="flex w-full flex-col gap-4 p-4 md:p-6">
+          <div className={cx("flex min-w-0 flex-col gap-1", onMenuPress && "pe-8")}>
+            <h3 className="truncate text-label-1-medium text-text-primary">{title}</h3>
+            <p className="flex items-center gap-2">
+              <span className="text-heading-2-semibold text-text-primary tabular-nums">{value}</span>
+              {trend && <TrendBadge tone={trendTone}>{trend}</TrendBadge>}
+            </p>
+            {compareText && <p className="text-label-3-medium text-text-tertiary">{compareText}</p>}
+          </div>
+          <div className="flex w-full justify-center">
+            <BarChart data={data} highlightLast label={title} />
+          </div>
         </div>
-        <div className="flex w-full justify-center pt-1">
-          <BarChart data={data} highlightLast label={title} />
-        </div>
+        {href !== undefined && (
+          <div className="flex w-full justify-center border-t border-border-default px-4 py-3 md:px-6">
+            <Link
+              href={href}
+              isDisabled={isDisabled}
+              className="inline-flex items-center gap-1 rounded-small text-body-2-regular text-text-brand outline-none data-hovered:underline data-focus-visible:ring-2 data-focus-visible:ring-focus-ring"
+            >
+              See details
+              <RiArrowRightLine aria-hidden className="size-4 rtl:-scale-x-100" />
+            </Link>
+          </div>
+        )}
       </Card>
       {onMenuPress && (
         <IconButton
@@ -82,7 +86,7 @@ export function MiniChartCard({
           size="sm"
           isDisabled={isDisabled}
           onPress={onMenuPress}
-          className="absolute end-4 top-4"
+          className="absolute end-4 top-4 md:end-6 md:top-6"
         />
       )}
     </div>

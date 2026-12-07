@@ -52,7 +52,7 @@ export function SuggestedPrompts({ prompts, variant = "card", onSelect, classNam
               <Button
                 onPress={() => onSelect(p)}
                 className={cx(
-                  "flex w-full flex-col items-start gap-2 rounded-large border border-border-subtle bg-surface-secondary p-3 text-start shadow-white-1",
+                  "flex w-full flex-col items-start gap-2 rounded-large border border-border-subtle bg-surface-secondary p-3 text-start shadow-legacy-1",
                   interactive,
                 )}
               >

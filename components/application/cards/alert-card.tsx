@@ -45,12 +45,15 @@ export function AlertCard({
 }) {
   const { icon: Icon, text, role } = toneStyles[tone];
   return (
-    <Card tone={tone} role={role} className={cx("gap-2 p-3", className)}>
-      <div className="flex w-full items-center gap-1">
-        <Icon aria-hidden className={cx("size-5 shrink-0", text)} />
-        <p className={cx("min-w-0 flex-1 text-label-1-medium", text)}>{title}</p>
+    <Card tone={tone} role={role} className={cx("gap-3 p-3", className)}>
+      {/* Header and body read as one group (4px); the next-step link sits apart (12px). */}
+      <div className="flex w-full flex-col gap-1">
+        <div className="flex w-full items-center gap-1">
+          <Icon aria-hidden className={cx("size-5 shrink-0", text)} />
+          <p className={cx("min-w-0 flex-1 text-label-1-medium", text)}>{title}</p>
+        </div>
+        <p className="text-body-2-regular text-text-secondary">{message}</p>
       </div>
-      <p className="text-body-2-regular text-text-secondary">{message}</p>
       {linkLabel && (
         <Link
           href={href}
