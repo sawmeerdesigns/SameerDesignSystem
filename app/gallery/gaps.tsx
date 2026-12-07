@@ -1,9 +1,16 @@
+import type { ComponentType } from "react";
 import { Badge } from "@/components/base/badge/badge";
+import { PREVIEWS as CRM_AI_PREVIEWS } from "./gap-previews/crm-ai";
+import { PREVIEWS as BASE_PREVIEWS } from "./gap-previews/base";
+import { PREVIEWS as STATE_PREVIEWS } from "./gap-previews/states";
+
+/** Mock previews of open gaps, keyed by gap name: how each would look, to decide whether to build it. */
+const PREVIEWS: Record<string, ComponentType> = { ...CRM_AI_PREVIEWS, ...BASE_PREVIEWS, ...STATE_PREVIEWS };
 
 /**
  * Gaps: components and states the design system (Figma + code) does not have yet.
  * Sources: a component-by-component comparison with BoardUI, the CRM's own needs, and the gaps logged while
- * building from Figma (README "Not checked" / "Not implemented"). Built items link to their preview under "New components"; the rest is the backlog.
+ * building from Figma (README "Not checked" / "Not implemented"). Built items link to their preview under "New components"; the rest is the backlog, each with a mock preview of how it would look so it can be judged before building.
  */
 type Priority = "High" | "Medium" | "Low";
 type Source = "CRM need" | "BoardUI has it" | "Figma gap";
@@ -77,6 +84,17 @@ const STATES: Gap[] = [
   { name: "RTL and reduced-motion frames", why: "Code supports both; Figma shows neither, so mirrored layouts and static fallbacks are unreviewed", priority: "Low", source: "Figma gap" },
 ];
 
+function Preview({ name, Component }: { name: string; Component: ComponentType }) {
+  return (
+    <figure className="flex flex-col gap-2">
+      <figcaption className="text-caption-1-medium text-text-tertiary">Preview · not built yet</figcaption>
+      <div role="group" aria-label={`${name} preview`} className="overflow-x-auto rounded-default border border-dashed border-border-default bg-surface-primary p-4">
+        <Component />
+      </div>
+    </figure>
+  );
+}
+
 function GapList({ title, intro, gaps }: { title: string; intro: string; gaps: Gap[] }) {
   const count = (p: Priority) => gaps.filter((g) => g.priority === p && !g.built).length;
   const built = gaps.filter((g) => g.built).length;
@@ -88,21 +106,24 @@ function GapList({ title, intro, gaps }: { title: string; intro: string; gaps: G
       </p>
       <ul className="flex flex-col rounded-large border border-border-subtle bg-surface-raised">
         {gaps.map((g) => (
-          <li key={g.name} className="flex flex-col gap-1 border-b border-border-subtle px-4 py-3 last:border-b-0 md:flex-row md:items-baseline md:gap-4">
-            <h3 className="shrink-0 text-label-1-medium text-text-primary md:w-72">{g.name}</h3>
-            <p className="min-w-0 flex-1 text-body-2-regular text-text-secondary">{g.why}</p>
-            <span className="flex shrink-0 items-center gap-2">
-              <span className="text-caption-1-medium text-text-tertiary">{g.source}</span>
-              {g.built ? (
-                <a href={`#${anchor(g.built)}`} className="rounded-small text-label-2-medium text-text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-focus-ring">
-                  Built · see preview
-                </a>
-              ) : (
-                <Badge color={PRIORITY_COLOR[g.priority]} size="sm">
-                  {g.priority}
-                </Badge>
-              )}
-            </span>
+          <li key={g.name} className="flex flex-col gap-3 border-b border-border-subtle px-4 py-3 last:border-b-0">
+            <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:gap-4">
+              <h3 className="shrink-0 text-label-1-medium text-text-primary md:w-72">{g.name}</h3>
+              <p className="min-w-0 flex-1 text-body-2-regular text-text-secondary">{g.why}</p>
+              <span className="flex shrink-0 items-center gap-2">
+                <span className="text-caption-1-medium text-text-tertiary">{g.source}</span>
+                {g.built ? (
+                  <a href={`#${anchor(g.built)}`} className="rounded-small text-label-2-medium text-text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-focus-ring">
+                    Built · see preview
+                  </a>
+                ) : (
+                  <Badge color={PRIORITY_COLOR[g.priority]} size="sm">
+                    {g.priority}
+                  </Badge>
+                )}
+              </span>
+            </div>
+            {!g.built && PREVIEWS[g.name] && <Preview name={g.name} Component={PREVIEWS[g.name]} />}
           </li>
         ))}
       </ul>

@@ -3,6 +3,32 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Gallery: `/`. Side-by-side screenshots: `/compare`.
 
+## 2026-12-07 · Shadow system v2 (layered elevation) and gap previews
+
+### Shadows (code: `styles/theme.css`, `scripts/shadows.mjs`; compare: `/shadows`)
+- **How others do it.**
+  - Material 3: five levels at 1, 3, 6, 8 and 12dp. Blur grows with height and opacity follows a curve.
+  - Josh Comeau and Tobias Ahlin: stack layers that each double in offset and blur, use one consistent light source, and tint the shadow toward the background instead of using flat black.
+  - Atlassian: pair each elevation with a surface. In dark mode surfaces lighten with height, because shadows barely read there.
+- **What we now do.** `scripts/shadows.mjs` generates the scale from those rules, and the rules are written at the top of that file.
+  - Light comes from straight above (x = 0, so nothing to mirror in RTL).
+  - Heights follow Material's scale, 1/3/6/8/12px.
+  - Layers run y = h, h/2, h/4 … 0.5px with blur = 2y. Layers of 4px and up get a negative spread of y/4, so the shadow falls down rather than sideways.
+  - Each layer carries the level's alpha: 0.05, 0.08, 0.11, 0.12, 0.14.
+  - Light mode is tinted `hsl(30 30% 18%)`. Dark mode uses black at 2.5× alpha.
+- **Theme-aware tokens.** Values live in `--elevation-1…5` in `:root` and `.dark`. `shadow-white-*` and every colour family read them, so a theme switch (or a scoped override) changes every shadow. Before, Tailwind inlined the light values into each utility.
+- **`/shadows` page.** The same real components (cards, alert card, chart card, menu, toast, calendar, modal and the 1–5 scale) under Before (Figma neumorphic), v1 (two-layer fix) and After, in light and dark.
+- AI components still use `shadow-legacy-*` and are unchanged.
+- Figma effect styles are not updated yet; they still hold v1.
+
+### Gap previews (code: `app/gallery/gaps.tsx`, `app/gallery/gap-previews/*`)
+- Every open gap (32) now shows a mock preview under its row, labelled "Preview · not built yet", so it can be judged before building.
+  - CRM: email composer, calendar / scheduler, stepper (CSV import), notification center.
+  - AI (neutral): edit and resend, source preview, mode picker, live model wiring.
+  - Base: segmented control, context menu, meter, presence and stage dots, time field, keycap, OTP, tree view, announcement bar, app shell / settings / sign-in, scroll fade, colour picker.
+  - States: input counter and async check, toast action / stack / timer, avatar presence and logos, long and mobile modal, tabs overflow and counts, error and no-access empty states, rich tooltip, switch tones, expandable card states, file upload rows, skeleton shimmer and tag colours, RTL and reduced-motion frames.
+- Found while building: a standalone `TimeField` already exists in `components/base/date-picker`, so that gap is mostly covered.
+
 ## 2026-12-07 · UI/UX playbook pass (normal components)
 
 Checked the non-AI components against the checkable rules in the UI/UX Skills and Guidelines Playbook. Already compliant, so nothing to change: no `transition: all`; every focusable control has a visible focus ring; `…` instead of `...`; disabled opacity 40–50%; smallest target 24px (Button sm); toasts announced through a polite live region (errors use `role="alert"`); `lang` set; tabular figures on numbers; drag on the pipeline board has a keyboard "Move to" alternative.

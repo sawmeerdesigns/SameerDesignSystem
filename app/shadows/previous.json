@@ -1,0 +1,34 @@
+{
+ "before": {
+  "light": [
+   "inset -4.62px -4.62px 6.44px #ffffff0f, inset 3.92px 3.92px 7.56px #00000033, -4.62px -4.62px 6.44px #ffffff11, 3.92px 3.92px 7.56px #00000042",
+   "inset -9.24px -9.24px 12.88px #ffffff10, inset 7.84px 7.84px 15.12px #00000039, -9.24px -9.24px 12.88px #ffffff14, 7.84px 7.84px 15.12px #00000049",
+   "inset -16.5px -16.5px 23px #ffffff13, inset 14px 14px 27px #00000043, -16.5px -16.5px 23px #ffffff17, 14px 14px 27px #00000056",
+   "inset -23.76px -23.76px 33.12px #ffffff16, inset 20.16px 20.16px 38.88px #0000004d, -23.76px -23.76px 33.12px #ffffff1a, 20.16px 20.16px 38.88px #00000063",
+   "inset -33px -33px 46px #ffffff1a, inset 28px 28px 54px #00000059, -33px -33px 46px #ffffff1f, 28px 28px 54px #00000073"
+  ],
+  "dark": [
+   "inset -4.62px -4.62px 6.44px #ffffff0f, inset 3.92px 3.92px 7.56px #00000033, -4.62px -4.62px 6.44px #ffffff11, 3.92px 3.92px 7.56px #00000042",
+   "inset -9.24px -9.24px 12.88px #ffffff10, inset 7.84px 7.84px 15.12px #00000039, -9.24px -9.24px 12.88px #ffffff14, 7.84px 7.84px 15.12px #00000049",
+   "inset -16.5px -16.5px 23px #ffffff13, inset 14px 14px 27px #00000043, -16.5px -16.5px 23px #ffffff17, 14px 14px 27px #00000056",
+   "inset -23.76px -23.76px 33.12px #ffffff16, inset 20.16px 20.16px 38.88px #0000004d, -23.76px -23.76px 33.12px #ffffff1a, 20.16px 20.16px 38.88px #00000063",
+   "inset -33px -33px 46px #ffffff1a, inset 28px 28px 54px #00000059, -33px -33px 46px #ffffff1f, 28px 28px 54px #00000073"
+  ]
+ },
+ "v1": {
+  "light": [
+   "0 1px 2px 0 rgb(38 30 18 / 0.05), 0 1px 3px 0 rgb(38 30 18 / 0.04)",
+   "0 2px 4px -1px rgb(38 30 18 / 0.06), 0 6px 12px -2px rgb(38 30 18 / 0.08)",
+   "0 4px 8px -2px rgb(38 30 18 / 0.06), 0 12px 24px -4px rgb(38 30 18 / 0.10)",
+   "0 8px 16px -4px rgb(38 30 18 / 0.08), 0 24px 40px -8px rgb(38 30 18 / 0.14)",
+   "0 12px 24px -6px rgb(38 30 18 / 0.10), 0 32px 64px -12px rgb(38 30 18 / 0.18)"
+  ],
+  "dark": [
+   "0 1px 2px 0 rgb(0 0 0 / 0.30), 0 1px 3px 0 rgb(0 0 0 / 0.20)",
+   "0 2px 4px -1px rgb(0 0 0 / 0.30), 0 6px 12px -2px rgb(0 0 0 / 0.35)",
+   "0 4px 8px -2px rgb(0 0 0 / 0.30), 0 12px 24px -4px rgb(0 0 0 / 0.40)",
+   "0 8px 16px -4px rgb(0 0 0 / 0.35), 0 24px 40px -8px rgb(0 0 0 / 0.45)",
+   "0 12px 24px -6px rgb(0 0 0 / 0.40), 0 32px 64px -12px rgb(0 0 0 / 0.50)"
+  ]
+ }
+}
