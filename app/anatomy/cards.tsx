@@ -238,7 +238,6 @@ export const ANATOMY: AnatomyRegistry = {
     example: (
       <SelectionCardGroup
         label="Plan"
-        defaultValue="pro"
         options={[
           { value: "starter", title: "Starter", description: "Up to 3 seats, 1 pipeline", icon: RiUserAddLine },
           { value: "pro", title: "Pro", description: "Up to 10 seats, unlimited pipelines", icon: RiRocketLine },
@@ -247,14 +246,12 @@ export const ANATOMY: AnatomyRegistry = {
     ),
     parts: [
       { name: "Group label", description: "Names the choice", token: "text-label-2-medium text-text-primary", target: "[role=radiogroup] > :first-child" },
-      { name: "Selected card", description: "Whole card is the radio", token: "rounded-large border-border-selected ring-1 bg-surface-primary", target: "[role=radiogroup] label[data-selected]" },
-      { name: "Icon", description: "Optional, top-start", token: "size-6 text-icon-primary", target: "label[data-selected] > div:nth-of-type(1) > svg" },
-      { name: "Check", description: "Appears only when selected", token: "size-6 text-icon-brand", target: "label[data-selected] > div:nth-of-type(1) > div > svg" },
-      { name: "Title", description: "Option name", token: "text-heading-4-semibold text-text-primary", target: "label[data-selected] > div:last-child span:first-child" },
-      { name: "Description", description: "Optional detail", token: "text-body-3-regular text-text-secondary", target: "label[data-selected] > div:last-child span:last-child" },
-      { name: "Unselected card", description: "Hover steps the border to strong", token: "border-border-default", target: "[role=radiogroup] > div > label:not([data-selected])" },
+      { name: "Card", description: "Whole card is the radio", token: "rounded-large border-border-default bg-surface-primary", target: "[role=radiogroup] label" },
+      { name: "Icon", description: "Optional, top-start", token: "size-6 text-icon-primary", target: "[role=radiogroup] label > div:nth-of-type(1) > svg" },
+      { name: "Title", description: "Option name", token: "text-heading-4-semibold text-text-primary", target: "[role=radiogroup] label > div:last-child span:first-child" },
+      { name: "Description", description: "Optional detail", token: "text-body-3-regular text-text-secondary", target: "[role=radiogroup] label > div:last-child span:last-child" },
     ],
-    note: "Radio Card with variant=selection; one card selected per group",
+    note: "Radio Card with variant=selection; one card selected per group. Shown unselected; the selected card (border-border-selected ring and a brand check), hover and focus are shown under Examples.",
   },
 
   "cards-status-card": {

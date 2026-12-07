@@ -10,11 +10,11 @@ import {
   RiKanbanView,
   RiListUnordered,
   RiCalendarLine,
+  RiContactsBook2Line,
   RiMailLine,
   RiMapPin2Line,
   RiPencilLine,
   RiPhoneLine,
-  RiRefreshLine,
   RiUserAddLine,
 } from "@remixicon/react";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -36,14 +36,14 @@ import { TimeField, TimeSelect } from "@/components/base/date-picker/date-picker
 import { DropdownSeparator } from "@/components/base/dropdown/dropdown";
 import { EmptyState } from "@/components/base/empty-state/empty-state";
 import { FileUploadItem } from "@/components/base/file-upload/file-upload";
-import { ComboboxItem, ComboboxSection, ListEmptyState } from "@/components/base/input/combobox";
+import { ComboboxItem, ComboboxSection } from "@/components/base/input/combobox";
 import { fieldStyles } from "@/components/base/input/field";
 import { NumberField } from "@/components/base/input/number-field";
 import { TokenInput } from "@/components/base/input/token-input";
 import { InlineEdit } from "@/components/base/inline-edit/inline-edit";
 import { Menu, MenuItem } from "@/components/base/menu/menu";
 import { SegmentedControl } from "@/components/base/segmented-control/segmented-control";
-import { Select } from "@/components/base/select/select";
+import { Select, SelectItem } from "@/components/base/select/select";
 import { StatusDot } from "@/components/base/status-dot/status-dot";
 import { Wizard } from "@/components/base/stepper/stepper";
 import { Toast } from "@/components/base/toast/toast";
@@ -155,7 +155,7 @@ export const ANATOMY: AnatomyRegistry = {
 
   "new-inline-edit-field": {
     example: (
-      <div className="flex w-[360px] flex-col gap-1 [&_button_svg]:opacity-100">
+      <div className="flex w-[360px] flex-col gap-1">
         {[
           ["Email", "grace.lin@summitbank.com"],
           ["Next step", ""],
@@ -170,10 +170,9 @@ export const ANATOMY: AnatomyRegistry = {
     parts: [
       { name: "Read state", description: "The whole value is one button; hover and focus add a fill", token: "h-8 · rounded-small · px-2 · hover:bg-surface-primary-hover", target: "[data-anatomy=filled] button" },
       { name: "Value", description: "Truncates to one line", token: "text-body-2-regular text-text-primary", target: "[data-anatomy=filled] button > span" },
-      { name: "Edit icon", description: "Shows on hover and focus only (forced visible here)", token: "size-4 text-icon-secondary", target: "[data-anatomy=filled] button svg" },
       { name: "Empty value", description: "Placeholder when there is no value, default \"Empty\"", token: "text-text-tertiary", target: "[data-anatomy=empty] button > span" },
     ],
-    note: "Pressing the field swaps in a small Input with Save and Cancel. Enter saves, Escape cancels; a spinner shows while saving and a failed save keeps the editor open with its message under the input",
+    note: "Shown at rest. Hover and focus add a fill and a pencil icon (size-4 text-icon-secondary); editing, saving and failed-save states are shown under Examples. Pressing the field swaps in a small Input with Save and Cancel. Enter saves, Escape cancels; a spinner shows while saving and a failed save keeps the editor open with its message under the input",
   },
 
   "new-filter-builder-and-saved-views": {
@@ -228,9 +227,9 @@ export const ANATOMY: AnatomyRegistry = {
       <TokenInput
         className="w-80"
         label="To"
-        defaultValue={["grace.lin@acme.com", "marcus@acme"]}
+        defaultValue={["grace.lin@acme.com", "marcus@acme.com"]}
         validate={isEmail}
-        invalidMessage="marcus@acme is not a valid email"
+        invalidMessage="Enter a valid email"
       />
     ),
     parts: [
@@ -238,10 +237,9 @@ export const ANATOMY: AnatomyRegistry = {
       { name: "Field", description: "Wraps to more lines as tokens are added", token: "fieldStyles.shell · min-h-9 · px-1.5 py-1 · gap-1", target: ":scope > div > :first-child > div" },
       { name: "Token", description: "One value per tag; Enter or comma adds one", token: "Tag sm neutral · rounded-small", target: ":scope > div > :first-child > div > span:first-child" },
       { name: "Remove", description: "Each token has its own remove button; Backspace removes the last", token: "RiCloseLine size-3", target: ":scope > div > :first-child > div > span:first-child button" },
-      { name: "Invalid token", description: "Tokens that fail validate turn red", token: "Tag sm red · bg-status-error-surface", target: ":scope > div > :first-child > div > span:nth-child(2)" },
       { name: "Text input", description: "Placeholder only while there are no tokens", token: "text-body-2-regular · h-6 · min-w-24", target: "input" },
-      { name: "Error message", description: "Names what is wrong, not colour alone", token: "text-label-3-medium text-text-destructive", target: ":scope > div > :first-child > :last-child" },
     ],
+    note: "Shown with valid tokens. Tokens that fail validate turn red (Tag sm red) with an error message under the field; that state is shown under Examples.",
   },
 
   "new-date-range-picker-field": {
@@ -264,17 +262,13 @@ export const ANATOMY: AnatomyRegistry = {
   },
 
   "new-answer-feedback": {
-    example: <AnswerFeedback className="w-[400px]" defaultStep="reasons" />,
+    example: <AnswerFeedback className="w-[400px]" />,
     parts: [
       { name: "Rating buttons", description: "Thumbs up goes straight to thanks; neutral, no AI accent", token: "IconButton sm", target: ":scope > div > :first-child > div:first-child" },
-      { name: "Thumbs down, pressed", description: "Stays pressed while the reasons are open", token: "bg-surface-primary-pressed text-text-primary", target: "button[aria-expanded=true]" },
-      { name: "Reasons panel", description: "Opens under the buttons after a thumbs down", token: "bg-surface-primary · border-border-subtle · rounded-large · p-3", target: "form" },
-      { name: "Prompt", description: "What went wrong", token: "text-label-2-medium text-text-primary", target: "form > p" },
-      { name: "Reason chips", description: "Filter chips, pick any number", token: "Chip filter", target: "form [role=group]" },
-      { name: "Note", description: "Optional free text", token: "Textarea · 2 rows", target: "textarea" },
-      { name: "Actions", description: "Cancel, then Submit", token: "Button sm ghost · Button sm neutral", target: "form > div:last-child" },
+      { name: "Thumbs up", description: "Goes straight to thanks", token: "IconButton sm · text-icon-secondary", target: "[aria-label='Good answer']" },
+      { name: "Thumbs down", description: "Opens the reasons panel and stays pressed while it is open", token: "IconButton sm · text-icon-secondary", target: "[aria-label='Bad answer']" },
     ],
-    note: "After a rating the row shows \"Thanks for the feedback\" with Undo, announced through a polite live region",
+    note: "Shown at rest. The reasons panel (prompt, reason chips, note, Cancel and Submit) and the thanks state are shown under Examples. After a rating the row shows \"Thanks for the feedback\" with Undo, announced through a polite live region",
   },
 
   "new-data-table-states": {
@@ -282,11 +276,13 @@ export const ANATOMY: AnatomyRegistry = {
       <DataTable
         className="w-[560px]"
         label="Open deals"
-        data={[{ id: "1", company: "Acme Corp", stage: "Negotiation", value: 48000 }]}
+        data={[
+          { id: "1", company: "Acme Corp", stage: "Negotiation", value: 48000 },
+          { id: "2", company: "Northwind Traders", stage: "Proposal", value: 32500 },
+          { id: "3", company: "Halden Logistics", stage: "Qualified", value: 18000 },
+        ]}
         columns={TABLE_COLUMNS}
         getRowId={(d) => d.id}
-        error="Couldn't load deals"
-        onRetry={noop}
         selectable={false}
       />
     ),
@@ -294,18 +290,18 @@ export const ANATOMY: AnatomyRegistry = {
       { name: "Container", description: "Toolbar and header stay in every state", token: "bg-surface-primary · border-border-subtle · rounded-large", target: ":scope > div > :first-child" },
       { name: "Toolbar", description: "Search stays visible; actions are disabled while there are no rows", token: "bg-surface-raised · min-h-14 · border-b border-border-subtle", target: ":scope > div > :first-child > div:first-child" },
       { name: "Header row", description: "Column headers keep their sort affordance", token: "h-12 · text-label-2-medium · bg-surface-raised", target: "thead" },
-      { name: "Error row", description: "One row in place of the data, role alert", token: "text-body-2-regular text-text-primary · py-6", target: "[role=alert]" },
-      { name: "Error icon", description: "Paired with the message, not colour alone", token: "size-5 text-icon-destructive", target: "[role=alert] svg" },
-      { name: "Retry", description: "Shown when onRetry is set", token: "Button sm secondary · RiRefreshLine", target: "[role=alert] button" },
+      { name: "Row", description: "One record per row", token: "border-b border-border-subtle", target: "tbody tr" },
+      { name: "Numeric cell", description: "End-aligned, tabular figures", token: "CellText numeric · tabular-nums", target: "tbody tr td:last-child" },
     ],
-    note: "Loading shows 5 skeleton rows and aria-busy. Empty shows the passed EmptyState; a search with no matches says No results. Priority: loading, then error, then empty",
+    note: "Shown loaded, the default. Loading, error (one alert row with Retry) and empty states are shown under Examples. Loading shows 5 skeleton rows and aria-busy. Empty shows the passed EmptyState; a search with no matches says No results. Priority: loading, then error, then empty",
   },
 
   "new-select-and-combobox-states": {
     example: (
       <div className="flex items-start gap-6">
-        <Select className="w-56" label="Stage" isLoading placeholder="Loading stages">
-          {[]}
+        <Select className="w-56" label="Stage" defaultSelectedKey="negotiation">
+          <SelectItem id="proposal">Proposal</SelectItem>
+          <SelectItem id="negotiation">Negotiation</SelectItem>
         </Select>
         <div className="flex w-56 flex-col gap-3">
           <div data-anatomy="list" className={fieldStyles.popover}>
@@ -319,20 +315,16 @@ export const ANATOMY: AnatomyRegistry = {
               </ComboboxSection>
             </ListBox>
           </div>
-          <div data-anatomy="empty" className={fieldStyles.popover}>
-            <ListEmptyState>No accounts match &lsquo;Acme&rsquo;</ListEmptyState>
-          </div>
         </div>
       </div>
     ),
     parts: [
-      { name: "Loading trigger", description: "Options are being fetched; the trigger stays usable and is aria-busy", token: "fieldStyles.shell · h-9", target: "button" },
-      { name: "Spinner", description: "Sits before the chevron; the open list says Loading", token: "Spinner sm · text-icon-secondary", target: "button [role=status]" },
+      { name: "Trigger", description: "Field shell showing the chosen value", token: "fieldStyles.shell · h-9", target: "button" },
       { name: "Options panel", description: "Same panel for Select and Combobox", token: "bg-surface-raised · border-border-subtle · rounded-large · shadow-white-3 · p-1", target: "[data-anatomy=list]" },
       { name: "Section header", description: "Groups options; a rule separates sections", token: "text-label-3-medium text-text-tertiary", target: "[data-anatomy=list] header" },
       { name: "Selected option", description: "Selected fill and a brand check", token: "bg-surface-raised-selected · RiCheckLine text-icon-brand", target: "[role=option][aria-selected=true]" },
-      { name: "No results", description: "Says what found nothing, e.g. the typed text", token: "text-body-2-regular text-text-secondary · px-3 py-2", target: "[data-anatomy=empty] > div" },
     ],
+    note: "Shown at rest with a value. Loading (spinner in the trigger, aria-busy) and no-results states are shown under Examples.",
   },
 
   "new-chart-card-states": {
@@ -342,20 +334,20 @@ export const ANATOMY: AnatomyRegistry = {
         type="bar"
         title="Closed revenue"
         selectLabel="This quarter"
-        data={[{ label: "Dec", current: 340, previous: 290 }]}
-        state="error"
-        onRetry={noop}
+        data={[
+          { label: "Oct", current: 280, previous: 240 },
+          { label: "Nov", current: 310, previous: 260 },
+          { label: "Dec", current: 340, previous: 290 },
+        ]}
       />
     ),
     parts: [
       { name: "Card", description: "Header stays in every state", token: "bg-surface-raised · border-border-subtle · rounded-large · shadow-white-1", target: ":scope > div > :first-child" },
       { name: "Title", description: "Chart name", token: "text-label-2-medium text-text-secondary", target: "h3" },
       { name: "Period button", description: "Stays usable in every state", token: "Button sm secondary", target: ":scope > div > :first-child button" },
-      { name: "State area", description: "Same height as the plot, so a state swap doesn't move the layout", token: "h-48 md:h-56", target: "[aria-live=polite]" },
-      { name: "Error icon and title", description: "Couldn't load and the chart name by default", token: "EmptyState · text-label-1-medium", target: "[role=alert] > div" },
-      { name: "Retry", description: "Shown when onRetry is set", token: "Button sm secondary · RiRefreshLine", target: "[role=alert] button" },
+      { name: "Plot", description: "The chart; loading, empty and error states swap only this area at the same height", token: "h-48 md:h-56", target: "figure" },
     ],
-    note: "Loading swaps the plot for bar-shaped skeletons; empty shows an EmptyState with emptyMessage",
+    note: "Shown loaded, the default. Loading, empty and error (with Retry) states are shown under Examples. Loading swaps the plot for bar-shaped skeletons; empty shows an EmptyState with emptyMessage",
   },
 
   "new-scheduler": {
@@ -541,7 +533,7 @@ export const ANATOMY: AnatomyRegistry = {
 
   "new-time-field-and-time-select": {
     example: (
-      <div className="flex items-start gap-6">
+      <div className="flex flex-col gap-6">
         <div data-anatomy="field">
           <TimeField className="w-48" label="Call starts" defaultValue={new Time(14, 30)} hint="Your time zone, CET" />
         </div>
@@ -565,8 +557,7 @@ export const ANATOMY: AnatomyRegistry = {
       <Tree
         aria-label="Territories"
         className="w-72 rounded-large border border-border-subtle bg-surface-primary p-1.5"
-        defaultExpandedKeys={["emea", "uki"]}
-        defaultSelectedKeys={["london"]}
+        defaultExpandedKeys={["emea"]}
         items={[
           {
             id: "emea",
@@ -598,8 +589,8 @@ export const ANATOMY: AnatomyRegistry = {
       { name: "Label", description: "Truncates to one line", token: "text-body-2-regular text-text-primary · h-8 row", target: "[role=gridcell] > span > span:nth-last-child(2)" },
       { name: "Count", description: "Optional, tabular figures", token: "text-body-3-regular text-text-tertiary tabular-nums", target: "[role=gridcell] > span > span:last-child" },
       { name: "Guide line", description: "One per ancestor level, 20px indent per level", token: "w-px bg-border-subtle", target: "[aria-level='2'] [role=gridcell] > span[aria-hidden]" },
-      { name: "Selected row", description: "Selected fill and medium weight", token: "bg-surface-primary-selected · text-body-2-medium", target: "[role=row][aria-selected=true]" },
     ],
+    note: "Shown with nothing selected and one branch open to show nesting. Selected rows (selected fill, medium weight), hover and focus are shown under Examples.",
   },
 
   "new-announcement-bar": {
@@ -635,47 +626,39 @@ export const ANATOMY: AnatomyRegistry = {
 
   "new-empty-state-error-and-no-access": {
     example: (
-      <div className="flex w-[300px] items-center justify-center rounded-large border border-border-subtle bg-surface-primary px-6 py-8">
+      <div data-anatomy="frame" className="flex w-[300px] items-center justify-center rounded-large border border-border-subtle bg-surface-primary px-6 py-8">
         <EmptyState
-          variant="error"
-          title="Couldn't load contacts"
-          description="The connection timed out. Your contacts are safe; try again"
-          action={
-            <Button variant="secondary" leadingIcon={RiRefreshLine}>
-              Retry
-            </Button>
-          }
+          icon={RiContactsBook2Line}
+          title="No contacts yet"
+          description="Add a contact or import them from a spreadsheet"
+          action={<Button leadingIcon={RiUserAddLine}>Add contact</Button>}
         />
       </div>
     ),
     parts: [
-      { name: "Icon", description: "Error: warning icon in the error colour. No access: lock in Icon/Secondary", token: "size-6 text-status-error-icon", target: "[role=alert] > svg" },
-      { name: "Title", description: "The only required part", token: "text-label-1-medium text-text-primary", target: "[role=alert] > div > p:first-child" },
-      { name: "Description", description: "What happened and what is safe, 4px under the title", token: "text-body-2-regular text-text-secondary", target: "[role=alert] > div > p:last-child" },
-      { name: "Action", description: "Retry for errors, Request access for no access", token: "Button md · mt-3", target: "[role=alert] button" },
+      { name: "Icon", description: "Optional; error swaps in a warning icon in the error colour, no access a lock", token: "size-6 text-icon-secondary", target: "[data-anatomy=frame] > div > svg" },
+      { name: "Title", description: "The only required part", token: "text-label-1-medium text-text-primary", target: "[data-anatomy=frame] > div > div > p:first-child" },
+      { name: "Description", description: "What is missing and what to do, 4px under the title", token: "text-body-2-regular text-text-secondary", target: "[data-anatomy=frame] > div > div > p:last-child" },
+      { name: "Action", description: "The next step; Retry for errors, Request access for no access", token: "Button md · mt-3", target: "[data-anatomy=frame] button" },
     ],
-    note: "The error variant has role alert; no access is a plain message",
+    note: "Shown as the default empty variant. The error variant (role alert, Retry) and no-access variant (lock, Request access) are shown under Examples.",
   },
 
   "new-file-upload-item-states": {
     example: (
       <div className="flex w-[400px] flex-col gap-3">
-        <div data-anatomy="uploading">
-          <FileUploadItem name="Acme Corp – order form.pdf" size={2_936_000} status="uploading" progress={64} onCancel={noop} onRemove={noop} />
-        </div>
-        <div data-anatomy="failed">
-          <FileUploadItem name="Call recording – Oct 9.m4a" size={18_400_000} status="failed" error="Upload failed: connection lost" onRetry={noop} onRemove={noop} />
+        <div data-anatomy="item">
+          <FileUploadItem name="Acme Corp – order form.pdf" size={2_936_000} onRemove={noop} />
         </div>
       </div>
     ),
     parts: [
-      { name: "Item", description: "Takes a destructive border when the upload fails", token: "bg-surface-raised · border-border-subtle · rounded-large · p-3", target: "[data-anatomy=uploading] > div" },
-      { name: "File tile", description: "File icon; error icon and error surface when failed", token: "size-9 · rounded-default · bg-surface-icon", target: "[data-anatomy=uploading] > div > span" },
-      { name: "File name", description: "Truncates; a check follows it when complete", token: "text-label-1-medium text-text-primary", target: "[data-anatomy=uploading] > div > div > span:first-child" },
-      { name: "Progress text", description: "Uploaded of total and percent", token: "text-body-3-regular text-text-secondary tabular-nums", target: "[data-anatomy=uploading] > div > div > span:nth-child(2)" },
-      { name: "Progress bar", description: "Only while uploading", token: "h-1.5 · bg-surface-tertiary · fill bg-action-primary", target: "[role=progressbar]" },
-      { name: "Cancel or remove", description: "Cancel while uploading, bin when complete, close when failed", token: "size-8 · rounded-default · text-icon-secondary", target: "[data-anatomy=uploading] button" },
-      { name: "Failure message", description: "Says why, with Retry", token: "text-label-3-medium text-text-destructive", target: "[data-anatomy=failed] [role=alert]" },
+      { name: "Item", description: "Takes a destructive border when the upload fails", token: "bg-surface-raised · border-border-subtle · rounded-large · p-3", target: "[data-anatomy=item] > div" },
+      { name: "File tile", description: "File icon; error icon and error surface when failed", token: "size-9 · rounded-default · bg-surface-icon", target: "[data-anatomy=item] > div > span" },
+      { name: "File name", description: "Truncates; a check follows it when complete", token: "text-label-1-medium text-text-primary", target: "[data-anatomy=item] > div > div > span:first-child" },
+      { name: "Size", description: "File size; uploaded of total and percent while uploading", token: "text-body-3-regular text-text-secondary tabular-nums", target: "[data-anatomy=item] > div > div > span:nth-child(2)" },
+      { name: "Remove", description: "Close at rest, bin when complete, cancel while uploading", token: "size-8 · rounded-default · text-icon-secondary", target: "[data-anatomy=item] button" },
     ],
+    note: "Shown at rest, the default status. Uploading (progress text and bar, cancel), complete (check, bin) and failed (destructive border, message with Retry) are shown under Examples.",
   },
 };

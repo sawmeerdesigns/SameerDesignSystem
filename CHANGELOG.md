@@ -3,6 +3,23 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Gallery: `/`. Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Anatomy: clean callouts, default state only
+
+- **Callout routing rebuilt:** every callout is now one straight line from the part's edge out to its marker, on the top, bottom, start or end side of the example.
+  - **What a route must clear:** a side is used only if its line passes no visible text, icon, image or control other than the part itself, crosses no other callout, and keeps its marker 26px from the others on that side.
+  - **Order:** smallest parts are placed first; containers take what's left.
+  - **Fallback:** when no straight route is clear, the line leaves the component straight and bends 90° only outside it.
+  - **Ignored:** screen-reader-only text and hidden inputs.
+  - **Charts and icons:** callouts land on the drawn shape, not the SVG's empty box.
+  - **Verified:** all 127 anatomies pass with no crossings.
+- **Default state only:** every anatomy shows the component at rest: enabled, not loading, generating or regenerating, no error, collapsed, nothing selected or checked. Each note says which other states exist and that Examples shows them. Changed:
+  - **AI:** action button, assisted input, autofill, thinking, retry, regenerate, thread.
+  - **Navigation:** tabs, menu, command menu, accordion.
+  - **Forms:** switch, helper text, checkbox, radio, radio card, sentiment scale, file upload.
+  - **New components:** data table, select and combobox, chart card, tree, empty state, file upload item, inline edit, answer feedback, token input.
+  - **Cards:** selection card.
+- **Tokens:** the anatomy highlight used `border-brand`, which isn't a token. It now uses `border-focus` and `icon-brand`. Everything else uses existing tokens.
+
 ## 2026-12-08 · Usage screens, orthogonal anatomy, four states everywhere, no inner shadows
 
 - **Component detail pages, in this order:**

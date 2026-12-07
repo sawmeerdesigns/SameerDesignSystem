@@ -125,15 +125,15 @@ export const ANATOMY: AnatomyRegistry = {
 
   "forms-helper-text": {
     example: (
-      <HelperText tone="warning">
-        <span data-anatomy="message">Close date is in the past</span>
+      <HelperText>
+        <span data-anatomy="message">Use the date the contract is signed</span>
       </HelperText>
     ),
     parts: [
       { name: "Container", description: "Sits 4px under its field; wired up as the field's description", token: "flex gap-1 · text-label-3-medium", target: `${ROOT}` },
-      { name: "Tone icon", description: "Error, success and warning only, so tone is never colour-only", token: "size-3.5", target: `${ROOT} > svg` },
-      { name: "Message", description: "One short line saying what to do", token: "text-text-warning", target: "[data-anatomy=message]" },
+      { name: "Message", description: "One short line saying what to do", token: "text-text-secondary", target: "[data-anatomy=message]" },
     ],
+    note: "Shown in the default tone. Error, success and warning tones add a leading icon so tone is never colour-only; they are shown under Examples.",
   },
 
   "forms-textarea": {
@@ -250,7 +250,7 @@ export const ANATOMY: AnatomyRegistry = {
 
   "forms-checkbox": {
     example: (
-      <CheckboxGroup label="Notify me when" defaultValue={["stage"]} hint="Choose any">
+      <CheckboxGroup label="Notify me when" hint="Choose any">
         <Checkbox value="stage">
           <span data-anatomy="label">A deal changes stage</span>
         </Checkbox>
@@ -259,16 +259,16 @@ export const ANATOMY: AnatomyRegistry = {
     ),
     parts: [
       { name: "Group label", description: "Names the set of options", token: "text-label-2-medium text-text-primary", target: `${ROOT} > :first-child` },
-      { name: "Box", description: "24px; fills with the accent when checked", token: "bg-action-primary · border-border-default · rounded-small · size-6", target: "label span[aria-hidden]" },
-      { name: "Check mark", description: "Check, or a dash when indeterminate", token: "size-4 text-icon-inverse", target: "label span[aria-hidden] svg" },
+      { name: "Box", description: "24px; fills with the accent when checked", token: "bg-surface-primary · border-border-default · rounded-small · size-6", target: "label span[aria-hidden]" },
       { name: "Label", description: "Clicking it toggles the box", token: "text-label-3-medium text-text-primary", target: "[data-anatomy=label]" },
       { name: "Helper text", description: "Hint, or the error message in its place", token: "text-label-3-medium text-text-secondary", target: `${ROOT} > :last-child` },
     ],
+    note: "Shown unchecked, its default. Checked (accent fill and check mark), indeterminate (dash), hover, focus, disabled and error states are shown under Examples.",
   },
 
   "forms-radio": {
     example: (
-      <RadioGroup label="Deal visibility" defaultValue="team" hint="Admins can always see deals">
+      <RadioGroup label="Deal visibility" hint="Admins can always see deals">
         <Radio value="team">
           <span data-anatomy="label">My team</span>
         </Radio>
@@ -277,16 +277,16 @@ export const ANATOMY: AnatomyRegistry = {
     ),
     parts: [
       { name: "Group label", description: "Names the choice", token: "text-label-2-medium text-text-primary", target: `${ROOT} > :first-child` },
-      { name: "Ring", description: "24px circle", token: "border-border-selected · rounded-full · size-6", target: "label span[aria-hidden]" },
-      { name: "Selected dot", description: "Scales in on select", token: "size-3 bg-action-primary", target: "label span[aria-hidden] > span" },
+      { name: "Ring", description: "24px circle", token: "border-border-default · rounded-full · size-6", target: "label span[aria-hidden]" },
       { name: "Label", description: "Clicking it selects the option", token: "text-label-3-medium text-text-primary", target: "[data-anatomy=label]" },
       { name: "Helper text", description: "Hint, or the error message in its place", token: "text-label-3-medium text-text-secondary", target: `${ROOT} > :last-child` },
     ],
+    note: "Shown with nothing selected. Selected (an accent dot scales in), hover, focus, disabled and error states are shown under Examples.",
   },
 
   "forms-radio-card": {
     example: (
-      <RadioCardGroup aria-label="Plan" defaultValue="growth" className="w-85">
+      <RadioCardGroup aria-label="Plan" className="w-85">
         <RadioCard
           value="growth"
           icon={RiTeamLine}
@@ -298,27 +298,29 @@ export const ANATOMY: AnatomyRegistry = {
       </RadioCardGroup>
     ),
     parts: [
-      { name: "Card", description: "The whole card is the target. Selected gets a 2px border", token: "bg-surface-primary · border-border-selected · rounded-large · p-5", target: "label" },
+      { name: "Card", description: "The whole card is the target. Selected gets a 2px border", token: "bg-surface-primary · border-border-default · rounded-large · p-5", target: "label" },
       { name: "Leading icon", description: "Optional", token: "size-6 text-icon-primary", target: "label svg" },
       { name: "Eyebrow", description: "Optional context above the title", token: "text-label-3-medium text-text-secondary", target: "[data-anatomy=eyebrow]" },
       { name: "Title", description: "The option name", token: "text-heading-4-semibold text-text-primary", target: "[data-anatomy=title]" },
       { name: "Description", description: "Price or detail, read as the radio's description", token: "text-body-3-regular text-text-secondary", target: "[data-anatomy=description]" },
       { name: "Help icon", description: "Optional; its text is read to screen readers", token: "size-5 text-icon-secondary", target: "label > div:last-child > svg" },
-      { name: "Radio", description: "End by default; start or a check mark in other variants", token: "size-6 · border-border-selected", target: "label > div:last-child > span[aria-hidden]" },
+      { name: "Radio", description: "End by default; start or a check mark in other variants", token: "size-6 · border-border-default", target: "label > div:last-child > span[aria-hidden]" },
     ],
+    note: "Shown unselected. The selected card (2px border, filled radio), hover, focus and disabled states are shown under Examples.",
   },
 
   "forms-switch": {
     example: (
-      <Switch defaultSelected>
+      <Switch>
         <span data-anatomy="label">Notify owner on stage change</span>
       </Switch>
     ),
     parts: [
-      { name: "Track", description: "Intent colour when on, neutral when off. Takes effect immediately", token: "bg-action-primary · rounded-full · h-6 w-11", target: "label > span[aria-hidden]" },
-      { name: "Thumb", description: "Slides to the end when on", token: "size-4 bg-surface-primary · rounded-full", target: "label > span[aria-hidden] > span" },
+      { name: "Track", description: "Intent colour when on, neutral when off. Takes effect immediately", token: "bg-surface-disabled · rounded-full · h-6 w-11", target: "label > span[aria-hidden]" },
+      { name: "Thumb", description: "Slides to the end when on", token: "size-4 bg-border-strong · rounded-full", target: "label > span[aria-hidden] > span" },
       { name: "Label", description: "Names the setting, not the action", token: "text-label-3-medium text-text-primary", target: "[data-anatomy=label]" },
     ],
+    note: "Shown off, its default. On (intent-coloured track, thumb at the end), hover, focus and disabled states are shown under Examples.",
   },
 
   "forms-select": {
@@ -412,7 +414,7 @@ export const ANATOMY: AnatomyRegistry = {
           <FileUpload hint="or click to browse · PDF up to 10 MB" onFiles={noop} />
         </div>
         <div data-anatomy="item">
-          <FileUploadItem name="acme-contract.pdf" size={2_400_000} progress={64} onCancel={noop} />
+          <FileUploadItem name="acme-contract.pdf" size={2_400_000} onRemove={noop} />
         </div>
       </div>
     ),
@@ -422,18 +424,18 @@ export const ANATOMY: AnatomyRegistry = {
       { name: "Heading", description: "Says what to do", token: "text-label-1-medium text-text-primary", target: "[data-anatomy=zone] button > span > span:first-child" },
       { name: "Hint", description: "Accepted types and size limit", token: "text-body-2-regular text-text-secondary", target: "[data-anatomy=zone] button > span > span:last-child" },
       { name: "File row", description: "One per file: name, size and upload state", token: "bg-surface-raised · border-border-subtle · rounded-large", target: "[data-anatomy=item] > div" },
-      { name: "Progress bar", description: "While uploading", token: "h-1.5 bg-action-primary", target: "[role=progressbar]" },
-      { name: "Cancel button", description: "Cancels the upload; a remove button once done", token: "size-8 text-icon-secondary", target: "[data-anatomy=item] button" },
+      { name: "Remove button", description: "Removes the file; cancels the upload while uploading", token: "size-8 text-icon-secondary", target: "[data-anatomy=item] button" },
     ],
+    note: "Shown at rest. Drag-over, uploading (progress bar and cancel), complete and failed states are shown under Examples.",
   },
 
   "forms-sentiment-scale": {
-    example: <SentimentScale label="How did the demo go?" defaultValue="4" minLabel="Poor" maxLabel="Great" />,
+    example: <SentimentScale label="How did the demo go?" minLabel="Poor" maxLabel="Great" />,
     parts: [
       { name: "Label", description: "The question", token: "text-label-3-medium text-text-secondary", target: `${ROOT} > :first-child` },
       { name: "Face", description: "48px round target; each has a text name for screen readers", token: "size-12 rounded-full text-icon-secondary", target: "label" },
-      { name: "Selected face", description: "2px accent ring", token: "border-action-primary text-icon-primary", target: `${ROOT} > div:nth-child(2) > label:nth-child(4)` },
       { name: "End captions", description: "Optional words for the two ends", token: "text-label-3-medium text-text-secondary", target: `${ROOT} > div:last-child` },
     ],
+    note: "Shown with no face chosen. The selected face (2px accent ring), hover and focus states are shown under Examples.",
   },
 };

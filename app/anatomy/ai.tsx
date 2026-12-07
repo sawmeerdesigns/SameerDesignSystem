@@ -68,8 +68,8 @@ const TRANSFORMS = [
 
 const ANSWER_P = (
   <p>
-    Acme Corp is in <strong>Negotiation</strong> at $48,000. Dana Lee sent pricing notes two days ago
-    <Citation index={1} />.
+    Acme Corp is in <strong>Negotiation</strong> at $48,000. Dana Lee sent pricing notes two days ago.
+    <Citation index={1} />
   </p>
 );
 
@@ -142,17 +142,14 @@ export const ANATOMY: AnatomyRegistry = {
         <AiActionButton appearance="filled" size="md">
           <span>Ask AI</span>
         </AiActionButton>
-        <AiActionButton appearance="filled" size="md" isLoading>
-          Ask AI
-        </AiActionButton>
       </div>
     ),
     parts: [
       { name: "Container", description: "Neutral surface and border; filled, outline or ghost; never the gold accent", token: "bg-ai-surface-mid · border-ai-border · rounded-default", target: `${R} > button:first-child` },
       { name: "Sparkle", description: "Marks the action as AI; swap for a task icon in configurations", token: "text-ai-icon · size-4.5 (md)", target: `${R} > button:first-child > svg` },
       { name: "Label", description: "Short verb. Hidden with iconOnly, where it becomes the accessible name", token: "text-label-1-medium text-ai-text", target: `${R} > button:first-child > span` },
-      { name: "Loading dots", description: "Replace the sparkle while the action runs", token: "LoadingDots · text-ai-icon", target: `${R} > button:last-child > span` },
     ],
+    note: "Shown at rest. Loading swaps the sparkle for loading dots; hover, focus and disabled states are shown under Examples.",
   },
 
   "ai-ai-actions-configurations": {
@@ -211,7 +208,7 @@ export const ANATOMY: AnatomyRegistry = {
 
   "ai-ai-assisted-input": {
     example: (
-      <AiAssistedInput className="w-100" label="Deal summary" status="suggested" defaultValue="Enterprise renewal, 3-year term, legal review open." />
+      <AiAssistedInput className="w-100" label="Deal summary" defaultValue="Enterprise renewal, 3-year term, legal review open." />
     ),
     parts: [
       { name: "Label", description: "Field name, always visible", token: "text-label-3-medium text-text-secondary", target: `${R} > label` },
@@ -220,22 +217,23 @@ export const ANATOMY: AnatomyRegistry = {
       { name: "Sparkle trigger", description: "Drafts or improves the value; dots while generating", token: "text-ai-icon · hover bg-ai-surface-mid", target: `${R} button` },
       { name: "Helper", description: "Hint at rest, AI provenance after a suggestion, error when invalid", token: "text-caption-1-medium text-text-tertiary", target: `${R} > :last-child` },
     ],
+    note: "Shown idle. Generating (focus border, dots on the trigger) and suggested (AI provenance helper) states are shown under Examples.",
   },
 
   "ai-autofill": {
     example: (
-      <Autofill className="w-110" title="New deal" status="filling" onAutofill={noop}>
-        <AiAssistedInput label="Company" status="generating" />
-        <AiAssistedInput label="Deal value" status="generating" />
+      <Autofill className="w-110" title="New deal" status="idle" onAutofill={noop}>
+        <AiAssistedInput label="Company" />
+        <AiAssistedInput label="Deal value" />
       </Autofill>
     ),
     parts: [
       { name: "Form section", description: "Busy while filling", token: "aria-busy · gap-4", target: R },
       { name: "Title", description: "Name of the form being filled", token: "text-heading-4-semibold text-text-primary", target: `${R} h3` },
       { name: "Trigger", description: "Autofill from CRM, then Autofilling…, then Autofilled", token: "AiActionButton outline → filled", target: `${R} header button` },
-      { name: "Status chip", description: "Says where the values come from, only while filling", token: "ReasoningStatus chip · bg-ai-surface-mid", target: `${R} > [role=status]` },
       { name: "Fields", description: "AI-assisted inputs driven by the same status; values stay editable", token: "AiAssistedInput · gap-3", target: `${R} > div:last-child` },
     ],
+    note: "Shown idle. Filling (Autofilling… with a status chip and generating fields) and filled states are shown under Examples.",
   },
 
   "ai-reasoning-status-indicator": {
@@ -249,7 +247,7 @@ export const ANATOMY: AnatomyRegistry = {
 
   "ai-thinking-processing": {
     example: (
-      <Thinking className="w-120" duration={6} defaultExpanded>
+      <Thinking className="w-120" duration={6}>
         <p>Checked the Acme Corp deal stage, the last three emails and two open tasks.</p>
       </Thinking>
     ),
@@ -257,8 +255,8 @@ export const ANATOMY: AnatomyRegistry = {
       { name: "Summary", description: "Thought for N seconds once done; Agent Thinking while processing", token: "text-label-2-medium text-text-secondary", target: `${R} > button` },
       { name: "Icon", description: "Neutral brain glyph, no gold once done", token: "text-icon-secondary · size-4", target: `${R} > button > svg:first-child` },
       { name: "Chevron", description: "Turns over when expanded. Collapsed by default", token: "text-icon-secondary", target: `${R} > button > svg:last-child` },
-      { name: "Reasoning", description: "The steps behind the answer, behind a start rule", token: "border-s-2 border-border-default · text-body-2-regular text-text-secondary", target: `${R} > div` },
     ],
+    note: "Shown collapsed, its default. Expanded reveals the reasoning behind a start rule; processing shows Agent Thinking. Both are shown under Examples.",
   },
 
   "ai-generation-progress": {
@@ -320,22 +318,20 @@ export const ANATOMY: AnatomyRegistry = {
     example: (
       <div className="flex items-center gap-3">
         <RetryButton />
-        <RetryButton isRetrying />
       </div>
     ),
     parts: [
       { name: "Control", description: "Compact inline link-style button", token: "text-label-1-medium text-text-link · h-6 · rounded-small", target: `${R} > button:first-child` },
       { name: "Refresh icon", description: "Leads the label", token: "size-4", target: `${R} > button:first-child > svg` },
-      { name: "Retrying", description: "Blocks presses and goes secondary", token: "data-pending · text-text-secondary", target: `${R} > button:last-child` },
-      { name: "Dots", description: "Replace the icon while retrying", token: "LoadingDots", target: `${R} > button:last-child > span` },
     ],
+    note: "Shown at rest. Retrying blocks presses, goes secondary and swaps the icon for loading dots; it is shown under Examples.",
   },
 
   "ai-regenerate-response": {
     example: (
       <div className="flex items-center gap-3">
         <VersionSwitcher current={2} total={3} onChange={noop} />
-        <RegenerateButton isRegenerating />
+        <RegenerateButton />
       </div>
     ),
     parts: [
@@ -344,8 +340,8 @@ export const ANATOMY: AnatomyRegistry = {
       { name: "Count", description: "Current of total", token: "text-label-3-medium text-text-secondary tabular-nums", target: `${R} [role=group] > span` },
       { name: "Next", description: "Disabled on the last version", token: "IconButton sm · text-icon-secondary", target: '[aria-label="Next version"]' },
       { name: "Regenerate", description: "24px ghost icon button; disabled while regenerating", token: "text-icon-secondary · hover text-icon-primary", target: "[aria-label=Regenerate]" },
-      { name: "Regenerating", description: "Dots and label while a new version is made", token: "text-label-2-medium text-text-secondary", target: `${R} [role=status]` },
     ],
+    note: "Shown at rest. Regenerating disables the button and adds dots with Regenerating…; it is shown under Examples.",
   },
 
   "ai-response-interruption": {
@@ -485,7 +481,7 @@ export const ANATOMY: AnatomyRegistry = {
 
   "ai-thread": {
     example: (
-      <Thread className="w-120" current={2} total={3} onVersionChange={noop} defaultExpanded>
+      <Thread className="w-120" current={2} total={3} onVersionChange={noop}>
         <AssistantMessage disclaimer={null}>{ANSWER_P}</AssistantMessage>
       </Thread>
     ),
@@ -495,8 +491,8 @@ export const ANATOMY: AnatomyRegistry = {
       { name: "Count", description: "N versions. Use only with more than one", token: "text-label-2-medium text-text-primary", target: `${R} > div:first-child > span:first-of-type` },
       { name: "Version switcher", description: "Moves between versions", token: "VersionSwitcher", target: `${R} [role=group]` },
       { name: "Toggle", description: "Shows or hides the active version", token: "text-icon-secondary · size-6", target: '[aria-label="Show version"]' },
-      { name: "Connector", description: "Start rule beside the active version, no tinted surface", token: "border-s-2 border-ai-border", target: `${R} > div:last-child` },
     ],
+    note: "Shown collapsed, its default: a slim bar. Expanded reveals the active version behind an AI accent connector; it is shown under Examples.",
   },
 
   "ai-follow-up-suggestions": {

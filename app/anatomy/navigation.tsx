@@ -55,7 +55,6 @@ export const ANATOMY: AnatomyRegistry = {
           <Tab id="overview">Overview</Tab>
           <Tab id="details">Details</Tab>
           <Tab id="activity">Activity</Tab>
-          <Tab id="archived" isDisabled>Archived</Tab>
         </TabList>
         <TabPanel id="overview" className="text-body-2-regular text-text-secondary tabular-nums">
           Northwind renewal · $48,000 · Proposal stage
@@ -67,9 +66,9 @@ export const ANATOMY: AnatomyRegistry = {
       { name: "Selected tab", description: "Brand label. Only one tab is selected", token: "text-label-2-medium text-text-brand", target: "[role=tab][aria-selected=true]" },
       { name: "Indicator", description: "2px bar under the selected tab. Hover shows a Border/Default bar", token: "h-0.5 bg-action-primary", target: "[role=tab][aria-selected=true] > span:last-child" },
       { name: "Tab", description: "Unselected tab, secondary text, no indicator", token: "text-label-2-medium text-text-secondary", target: "[role=tab][aria-selected=false]" },
-      { name: "Disabled tab", description: "40% opacity, skipped by arrow keys", token: "opacity-40", target: "[role=tab][aria-disabled=true]" },
       { name: "Panel", description: "Content of the selected tab, 16px below the list", token: "gap-4", target: "[role=tabpanel]" },
     ],
+    note: "Shown at rest with the first tab selected. Hover, focus and disabled tabs (40% opacity, skipped by arrow keys) are shown under Examples.",
   },
 
   "navigation-pagination": {
@@ -159,7 +158,7 @@ export const ANATOMY: AnatomyRegistry = {
 
   "navigation-menu": {
     example: (
-      <Menu aria-label="Deal actions" title="Deal actions" onBack={noop} selectionMode="single" defaultSelectedKeys={["duplicate"]}>
+      <Menu aria-label="Deal actions" title="Deal actions" onBack={noop}>
         <MenuItem id="edit" leadingIcon={RiPencilLine} shortcut="⌘E">Edit</MenuItem>
         <MenuItem id="duplicate" leadingIcon={RiFileCopyLine}>Duplicate</MenuItem>
         <MenuItem id="delete" leadingIcon={RiDeleteBinLine} isDestructive>Delete</MenuItem>
@@ -170,9 +169,9 @@ export const ANATOMY: AnatomyRegistry = {
       { name: "Header", description: "Optional 40px row: back arrow and title over a bottom rule", token: "h-10 border-b · text-label-2-medium", target: ":scope > div > :first-child > div:first-child > span" },
       { name: "Item", description: "36px row: 16px leading icon and label", token: "h-9 px-3 rounded-small text-body-2-regular", target: "[role=menu] > :first-child" },
       { name: "Shortcut", description: "One keycap per key. Display only, bind the key yourself", token: "border-border-subtle text-caption-1-medium text-text-secondary", target: "kbd" },
-      { name: "Selected item", description: "Selected fill and a trailing brand check", token: "bg-surface-primary-selected · text-icon-brand", target: "[aria-checked=true]" },
       { name: "Destructive item", description: "For delete and remove. Destructive label and icon", token: "text-text-destructive", target: "[role=menu] > :last-child" },
     ],
+    note: "Shown with nothing selected. Selectable menus add a selected fill and trailing brand check; hover, focus and disabled items are shown under Examples.",
   },
 
   "navigation-command-menu": {
@@ -181,17 +180,17 @@ export const ANATOMY: AnatomyRegistry = {
         <CommandItem id="search" icon={RiSearchLine} shortcut="⌘K">Search deals</CommandItem>
         <CommandItem id="deal" icon={RiAddLine} shortcut="⌘N">New deal</CommandItem>
         <CommandItem id="export" icon={RiDownload2Line} shortcut="⌘E">Export report</CommandItem>
-        <CommandItem id="delete" icon={RiDeleteBinLine} isDisabled>Delete deal</CommandItem>
+        <CommandItem id="delete" icon={RiDeleteBinLine}>Delete deal</CommandItem>
       </CommandMenuPanel>
     ),
     parts: [
       { name: "Panel", description: "340px raised panel. Opens with ⌘K or Ctrl+K", token: "rounded-large bg-surface-raised p-2 shadow-white-4 md:w-85", target: ":scope > div > :first-child" },
       { name: "Search", description: "Filters items as you type; focus stays here while arrows move the highlight", token: "border-border-default bg-surface-primary rounded-default px-3 py-2", target: ":scope > div > :first-child > div:first-child" },
       { name: "Item", description: "Command row. Hover and highlight fill Surface/Primary/Hover", token: "px-2.5 py-2 rounded-small text-body-3-regular", target: "[role=menuitem]" },
-      { name: "Icon", description: "Optional 16px leading icon", token: "size-4 text-icon-secondary", target: "[role=menuitem] svg" },
+      { name: "Icon", description: "Optional 16px leading icon", token: "size-4 text-icon-secondary", target: "[role=menuitem]:last-of-type svg" },
       { name: "Shortcut", description: "One keycap per key. Display only", token: "border-border-subtle text-caption-1-medium text-text-secondary", target: "kbd" },
-      { name: "Disabled item", description: "Secondary text, not runnable", token: "text-text-secondary", target: "[aria-disabled=true]" },
     ],
+    note: "Shown at rest. Highlighted and disabled items (secondary text, not runnable) are shown under Examples.",
   },
 
   "navigation-divider": {
@@ -215,7 +214,7 @@ export const ANATOMY: AnatomyRegistry = {
 
   "navigation-accordion": {
     example: (
-      <Accordion defaultExpandedKeys={["security"]} className="w-[420px]">
+      <Accordion className="w-[420px]">
         <AccordionItem id="security" title="Security settings">
           Require two-factor sign-in, set session length and review active devices.
         </AccordionItem>
@@ -227,7 +226,7 @@ export const ANATOMY: AnatomyRegistry = {
       { name: "Item", description: "Full-width section with a bottom rule. One item open at a time", token: "border-b border-border-subtle", target: ":scope > div > :first-child > :nth-child(2)" },
       { name: "Header", description: "Button that toggles the item", token: "ps-3 pe-2 py-2 text-label-2-medium text-text-primary", target: "h3 button" },
       { name: "Chevron", description: "20px, flips when the item is open", token: "size-5 text-icon-secondary", target: "h3 svg" },
-      { name: "Content", description: "Shown only while open", token: "px-3 pb-2 text-body-3-regular text-text-secondary", target: "[role=group]" },
     ],
+    note: "Shown with every item collapsed, its default. An open item reveals its content below the header; it is shown under Examples.",
   },
 };
