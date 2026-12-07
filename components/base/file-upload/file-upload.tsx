@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { Button as AriaButton, DropZone, FileTrigger, type DropItem } from "react-aria-components";
-import { RiCloseLine, RiFileTextLine, RiUploadLine } from "@remixicon/react";
+import { RiCheckboxCircleLine, RiCloseLine, RiDeleteBinLine, RiErrorWarningLine, RiFileTextLine, RiUploadLine } from "@remixicon/react";
 import { cx } from "@/utils/cx";
 
 /**
@@ -93,56 +93,96 @@ export function FileUpload({
   );
 }
 
-/** A file row under the dropzone: name, size, optional progress and remove. */
+/**
+ * A file row under the dropzone: name, size, and its upload state.
+ *   uploading → "1.8 MB of 2.8 MB · 64%" + progress bar; trailing X cancels (`onCancel`)
+ *   complete  → check after the name; trailing bin removes (`onRemove`)
+ *   failed    → error tile + Status/Error border, message + Retry (`onRetry`); trailing X removes
+ * `status` defaults from the legacy props: `error` → failed, `progress` → uploading, otherwise plain.
+ */
 export interface FileUploadItemProps {
   name: string;
   size: number;
-  /** 0–100; omit when complete. */
+  status?: "uploading" | "complete" | "failed";
+  /** 0–100 while uploading. */
   progress?: number;
+  /** Failure message. @default "Upload failed" when status is "failed" */
   error?: ReactNode;
   onRemove?: () => void;
+  /** Shows a cancel button while uploading. */
+  onCancel?: () => void;
+  /** Shows Retry next to the failure message. */
+  onRetry?: () => void;
 }
 
 const formatSize = (bytes: number) =>
   bytes < 1024 ? `${bytes} B` : bytes < 1024 ** 2 ? `${(bytes / 1024).toFixed(0)} KB` : `${(bytes / 1024 ** 2).toFixed(1)} MB`;
 
-export function FileUploadItem({ name, size, progress, error, onRemove }: FileUploadItemProps) {
+const iconButton =
+  "-m-1 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-default text-icon-secondary outline-none hover:bg-surface-raised-hover focus-visible:ring-2 focus-visible:ring-focus-ring";
+
+export function FileUploadItem({ name, size, status: statusProp, progress, error, onRemove, onCancel, onRetry }: FileUploadItemProps) {
+  const status = statusProp ?? (error ? "failed" : progress !== undefined ? "uploading" : undefined);
+  const failed = status === "failed";
+  const uploading = status === "uploading";
+  const pct = Math.round(progress ?? 0);
   return (
-    <div className={cx("flex w-full items-start gap-3 rounded-large border border-border-subtle bg-surface-raised p-3", error && "border-border-destructive")}>
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-default bg-surface-icon text-icon-secondary">
-        <RiFileTextLine aria-hidden className="size-5" />
+    <div className={cx("flex w-full items-start gap-3 rounded-large border border-border-subtle bg-surface-raised p-3", failed && "border-border-destructive")}>
+      <span
+        className={cx(
+          "flex size-9 shrink-0 items-center justify-center rounded-default",
+          failed ? "bg-status-error-surface text-status-error-icon" : "bg-surface-icon text-icon-secondary",
+        )}
+      >
+        {failed ? <RiErrorWarningLine aria-hidden className="size-5" /> : <RiFileTextLine aria-hidden className="size-5" />}
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="truncate text-label-1-medium text-text-primary">{name}</span>
-        <span className="text-body-3-regular text-text-secondary tabular-nums">
-          {formatSize(size)}
-          {progress !== undefined && ` · ${Math.round(progress)}%`}
+        <span className="flex items-center gap-1.5">
+          <span className="truncate text-label-1-medium text-text-primary">{name}</span>
+          {status === "complete" && <RiCheckboxCircleLine role="img" aria-label="Uploaded" className="size-4 shrink-0 text-icon-success" />}
         </span>
-        {progress !== undefined && (
+        <span className="text-body-3-regular text-text-secondary tabular-nums">
+          {uploading ? `${formatSize((size * pct) / 100)} of ${formatSize(size)} · ${pct}%` : formatSize(size)}
+        </span>
+        {uploading && (
           <div
             role="progressbar"
             aria-label={`Uploading ${name}`}
-            aria-valuenow={Math.round(progress)}
+            aria-valuenow={pct}
             aria-valuemin={0}
             aria-valuemax={100}
             className="h-1.5 w-full overflow-hidden rounded-full bg-surface-tertiary"
           >
             <div
-              className="h-full w-full rounded-full bg-action-primary transition-transform duration-200 ease-standard motion-reduce:transition-none"
-              style={{ transform: `translateX(${progress - 100}%)` }}
+              className="h-full w-full rounded-full bg-action-primary transition-transform duration-200 ease-standard motion-reduce:transition-none rtl:scale-x-[-1]"
+              style={{ transform: `translateX(${pct - 100}%)` }}
             />
           </div>
         )}
-        {error && <span className="text-label-3-medium text-text-destructive">{error}</span>}
+        {failed && (
+          <span role="alert" className="flex flex-wrap items-center gap-1.5 text-label-3-medium text-text-destructive">
+            {error ?? "Upload failed"}
+            {onRetry && (
+              <AriaButton
+                onPress={onRetry}
+                className="cursor-pointer rounded-small text-label-3-medium text-text-primary underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+              >
+                Retry
+              </AriaButton>
+            )}
+          </span>
+        )}
       </div>
-      {onRemove && (
-        <AriaButton
-          aria-label={`Remove ${name}`}
-          onPress={onRemove}
-          className="-m-1 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-default text-icon-secondary outline-none hover:bg-surface-raised-hover focus-visible:ring-2 focus-visible:ring-focus-ring"
-        >
+      {uploading && onCancel ? (
+        <AriaButton aria-label={`Cancel upload of ${name}`} onPress={onCancel} className={iconButton}>
           <RiCloseLine aria-hidden className="size-5" />
         </AriaButton>
+      ) : (
+        onRemove && (
+          <AriaButton aria-label={`Remove ${name}`} onPress={onRemove} className={iconButton}>
+            {status === "complete" ? <RiDeleteBinLine aria-hidden className="size-5" /> : <RiCloseLine aria-hidden className="size-5" />}
+          </AriaButton>
+        )
       )}
     </div>
   );

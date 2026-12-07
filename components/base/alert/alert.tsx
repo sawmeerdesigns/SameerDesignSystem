@@ -2,7 +2,7 @@
 
 import type { ComponentType, ReactNode } from "react";
 import { Button as AriaButton, Link as AriaLink } from "react-aria-components";
-import { RiAlertLine, RiArrowRightLine, RiCheckLine, RiCloseLine, RiErrorWarningLine, RiInformationLine } from "@remixicon/react";
+import { RiAlertLine, RiArrowRightLine, RiCheckLine, RiCloseLine, RiErrorWarningLine, RiInformationLine, RiMegaphoneLine } from "@remixicon/react";
 import { cx } from "@/utils/cx";
 
 /**
@@ -12,6 +12,9 @@ import { cx } from "@/utils/cx";
  *   (Text/Secondary), optional close.
  * - Card: elevated, Radius/Large, 12 padding, 4 gap, Shadow/{Tone}/1; icon + title row, message,
  *   optional Label-2 link with arrow for the next step.
+ * - Announcement: app-wide bar above the header. Full width, no radius, bottom border only, 40 min height;
+ *   centred 16px icon + Body-3 message in the tone's text colour + underlined `link`, dismiss at the end.
+ *   Use tone info / warning / brand (brand = Surface/Primary/Selected + Text/Brand for product news).
  *
  *   <Alert tone="error" title="Payment failed" onClose={hide}>The card was declined.</Alert>
  *   <Alert variant="card" tone="info" title="New import" link={{ label: "Review", href: "/imports" }}>…</Alert>
@@ -22,8 +25,10 @@ import { cx } from "@/utils/cx";
 type IconComponent = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
 
 export type AlertTone = "success" | "warning" | "error" | "info";
+/** Brand is for announcements (product news), not status, so it stays out of AlertTone. */
+type Tone = AlertTone | "brand";
 
-const tones: Record<AlertTone, { icon: IconComponent; surface: string; border: string; text: string; iconColor: string; shadow: string }> = {
+const tones: Record<Tone, { icon: IconComponent; surface: string; border: string; text: string; iconColor: string; shadow: string }> = {
   success: {
     icon: RiCheckLine,
     surface: "bg-status-success-surface",
@@ -56,11 +61,19 @@ const tones: Record<AlertTone, { icon: IconComponent; surface: string; border: s
     iconColor: "text-status-info-icon",
     shadow: "shadow-info-1",
   },
+  brand: {
+    icon: RiMegaphoneLine,
+    surface: "bg-surface-primary-selected",
+    border: "border-border-selected",
+    text: "text-text-brand",
+    iconColor: "text-icon-brand",
+    shadow: "shadow-white-1",
+  },
 };
 
 export interface AlertProps {
-  variant?: "banner" | "card";
-  tone?: AlertTone;
+  variant?: "banner" | "card" | "announcement";
+  tone?: Tone;
   title?: ReactNode;
   /** The message (required in Figma). */
   children: ReactNode;
@@ -70,7 +83,7 @@ export interface AlertProps {
   leadingIcon?: IconComponent;
   /** Banner only: extra 16px icon after the text. */
   trailingIcon?: IconComponent;
-  /** Card only: next-step link. */
+  /** Card and announcement: next-step link. */
   link?: { label: string; href?: string; onPress?: () => void };
   className?: string;
 }
@@ -81,6 +94,30 @@ export function Alert({ variant = "banner", tone = "info", title, children, onCl
   const t = tones[tone];
   const Icon = t.icon;
   const role = tone === "error" || tone === "warning" ? "alert" : "status";
+
+  if (variant === "announcement") {
+    return (
+      <div role={role} className={cx("flex min-h-10 w-full items-center gap-2 border-b px-4 py-2", t.surface, t.border, className)}>
+        {/* Balances the dismiss button so the message stays centred. */}
+        {onClose && <span aria-hidden className="w-5 shrink-0" />}
+        <div className={cx("flex min-w-0 flex-1 flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-center text-body-3-regular tabular-nums", t.text)}>
+          <Icon aria-hidden className={cx("size-4 shrink-0", t.iconColor)} />
+          {title && <span className="text-label-2-medium">{title}</span>}
+          <span>{children}</span>
+          {link && (
+            <AriaLink
+              href={link.href}
+              onPress={link.onPress}
+              className={cx("cursor-pointer rounded-small text-body-3-medium underline underline-offset-2", t.text, focusRing)}
+            >
+              {link.label}
+            </AriaLink>
+          )}
+        </div>
+        {onClose && <CloseButton onPress={onClose} />}
+      </div>
+    );
+  }
 
   if (variant === "card") {
     return (

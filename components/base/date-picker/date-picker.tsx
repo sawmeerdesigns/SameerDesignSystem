@@ -41,9 +41,11 @@ import {
   RiArrowLeftSLine,
   RiArrowRightSLine,
   RiCalendarLine,
+  RiTimeLine,
 } from "@remixicon/react";
-import type { Time } from "@internationalized/date";
+import { Time } from "@internationalized/date";
 import { cx } from "@/utils/cx";
+import { Select, SelectItem, type SelectProps } from "@/components/base/select/select";
 import {
   FieldLabel,
   FieldMessage,
@@ -538,5 +540,75 @@ export function TimeField<T extends TimeValue>({
         warning={warning}
       />
     </AriaTimeField>
+  );
+}
+
+/* ---------- Time select ---------- */
+
+export interface TimeSelectProps
+  extends Omit<SelectProps<{ id: string; time: Time }>, "children" | "items" | "value" | "defaultValue" | "onChange" | "selectionMode"> {
+  value?: Time | null;
+  defaultValue?: Time | null;
+  onChange?: (value: Time | null) => void;
+  /** Minutes between options. Default 15. */
+  interval?: number;
+  /** First option (inclusive). Default 00:00. */
+  minTime?: Time;
+  /** Last option (inclusive). Default 23:59. */
+  maxTime?: Time;
+}
+
+const timeKey = (t: Time) => `${t.hour}:${t.minute}`;
+
+/**
+ * Time select: a Select of fixed time slots (meeting starts, reminders) when typing a time is overkill.
+ * Same field chrome as <Select>; options are formatted in the user's locale (9:30 AM / 09:30).
+ * Use <TimeField> when any minute is valid.
+ *
+ *   <TimeSelect label="Meeting time" interval={30} minTime={new Time(8)} maxTime={new Time(18)} />
+ */
+export function TimeSelect({
+  value,
+  defaultValue,
+  onChange,
+  interval = 15,
+  minTime = new Time(0, 0),
+  maxTime = new Time(23, 59),
+  placeholder = "Select a time",
+  leadingIcon = RiTimeLine,
+  ...props
+}: TimeSelectProps) {
+  const format = useDateFormatter({ hour: "numeric", minute: "2-digit" });
+  const minKey = timeKey(minTime);
+  const maxKey = timeKey(maxTime);
+  const slots = useMemo(() => {
+    const out: { id: string; time: Time }[] = [];
+    const step = Math.max(1, interval);
+    for (let m = minTime.hour * 60 + minTime.minute; m <= maxTime.hour * 60 + maxTime.minute; m += step) {
+      const time = new Time(Math.floor(m / 60), m % 60);
+      out.push({ id: timeKey(time), time });
+    }
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [interval, minKey, maxKey]);
+
+  const toKey = (t: Time | null | undefined) => (t === undefined ? undefined : t && timeKey(t));
+
+  return (
+    <Select
+      {...props}
+      placeholder={placeholder}
+      leadingIcon={leadingIcon}
+      items={slots}
+      value={toKey(value)}
+      defaultValue={toKey(defaultValue)}
+      onChange={(key) => onChange?.(slots.find((s) => s.id === key)?.time ?? null)}
+    >
+      {(slot) => (
+        <SelectItem id={slot.id} textValue={format.format(new Date(2000, 0, 1, slot.time.hour, slot.time.minute))}>
+          <span className="tabular-nums">{format.format(new Date(2000, 0, 1, slot.time.hour, slot.time.minute))}</span>
+        </SelectItem>
+      )}
+    </Select>
   );
 }

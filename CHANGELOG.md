@@ -3,6 +3,25 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Gallery: `/`. Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · 12 gap components built (code)
+
+Existing components were extended (optional props, backwards compatible) wherever the gap was a state of something that already existed; the rest are new. The Gaps list links each to its gallery section under New components.
+
+- **Extended:**
+  - **Toast:** `action` (Undo), `duration` auto-dismiss that pauses on hover and focus, `showProgress` timer bar. `Toaster` stacks the newest on top, collapses older ones, expands on hover. `toast()` defaults to 5s and errors stay until closed.
+  - **Empty state:** `variant` `error` / `no-access`.
+  - **File upload item:** `status` uploading / complete / failed, with `onCancel` and `onRetry`.
+  - **Avatar:** `presence` and `shape="square"`.
+  - **Menu item:** `shortcut` and `isDestructive`.
+  - **Alert:** `variant="announcement"` and a `brand` tone.
+  - **Date picker:** `TimeSelect` (interval list) next to the existing `TimeField`.
+- **New:**
+  - `Scheduler` (week and day view, current-time line, overlaps side by side) and `SlotPicker`.
+  - `Stepper` and `Wizard`.
+  - `NotificationCenter` and `NotificationTrigger`.
+  - `SegmentedControl`, `ContextMenu` (right-click and Shift+F10), `StatusDot`, `Tree`.
+- Not done: the context menu's "Move to stage" doesn't open a submenu yet.
+
 ## 2026-12-07 · Shadow system v2 (layered elevation) and gap previews
 
 ### Shadows (code: `styles/theme.css`, `scripts/shadows.mjs`; compare: `/shadows`)

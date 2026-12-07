@@ -3,6 +3,7 @@
 import type { ComponentType, ReactNode } from "react";
 import {
   Button as AriaButton,
+  Keyboard as AriaKeyboard,
   Menu as AriaMenu,
   MenuItem as AriaMenuItem,
   Popover as AriaPopover,
@@ -75,10 +76,14 @@ export interface MenuItemProps extends Omit<AriaMenuItemProps, "children" | "cla
   showDrag?: boolean;
   /** Show selection as a checkbox instead of a trailing check (multi-select menus). */
   showCheckbox?: boolean;
+  /** Keyboard shortcut hint, e.g. "⌘L" or "Ctrl+L"; each key renders as a keycap. Display only. */
+  shortcut?: string;
+  /** Text/Destructive label and icon, for delete and remove actions. */
+  isDestructive?: boolean;
   className?: string;
 }
 
-export function MenuItem({ children, leadingIcon: Leading, trailingIcon: Trailing, showDrag, showCheckbox, className, ...props }: MenuItemProps) {
+export function MenuItem({ children, leadingIcon: Leading, trailingIcon: Trailing, showDrag, showCheckbox, shortcut, isDestructive, className, ...props }: MenuItemProps) {
   const textValue = props.textValue ?? (typeof children === "string" ? children : undefined);
   return (
     <AriaMenuItem
@@ -87,6 +92,7 @@ export function MenuItem({ children, leadingIcon: Leading, trailingIcon: Trailin
       className={({ isFocused, isSelected, isDisabled, isFocusVisible }) =>
         cx(
           "flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-small px-3 py-1 text-body-2-regular text-text-primary outline-none",
+          isDestructive && "text-text-destructive",
           isSelected && !showCheckbox && "bg-surface-primary-selected",
           isFocused && "bg-surface-primary-hover",
           isFocusVisible && "ring-2 ring-focus-ring ring-inset",
@@ -112,12 +118,24 @@ export function MenuItem({ children, leadingIcon: Leading, trailingIcon: Trailin
               </span>
             </span>
           )}
-          {Leading && <Leading className="size-4 shrink-0 text-icon-secondary" aria-hidden />}
+          {Leading && <Leading className={cx("size-4 shrink-0 text-icon-secondary", isDestructive && "text-icon-destructive")} aria-hidden />}
           <span className="min-w-0 flex-1 truncate">{children}</span>
           {selectionMode !== "none" && !showCheckbox && isSelected && (
             <RiCheckLine className="size-4 shrink-0 text-icon-brand" aria-hidden />
           )}
           {Trailing && <Trailing className="size-4 shrink-0 text-icon-secondary" aria-hidden />}
+          {shortcut && (
+            <AriaKeyboard className="flex shrink-0 gap-1">
+              {(shortcut.includes("+") ? shortcut.split("+") : [...shortcut.replace(/\s+/g, "")]).map((key, i) => (
+                <kbd
+                  key={i}
+                  className="flex h-5 min-w-5 items-center justify-center rounded-small border border-border-subtle bg-surface-primary px-1 font-sans text-caption-1-medium text-text-secondary"
+                >
+                  {key}
+                </kbd>
+              ))}
+            </AriaKeyboard>
+          )}
         </>
       )}
     </AriaMenuItem>
