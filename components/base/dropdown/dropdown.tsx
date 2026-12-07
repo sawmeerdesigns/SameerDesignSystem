@@ -48,7 +48,7 @@ export function Dropdown<T extends object>({ trigger, placement = "bottom start"
       <Popover
         placement={placement}
         offset={4}
-        className="min-w-(--trigger-width) overflow-auto rounded-default border border-border-default bg-surface-raised shadow-white-2 outline-none transition-opacity duration-120 ease-standard data-entering:opacity-0 data-exiting:opacity-0 motion-reduce:transition-none"
+        className="min-w-(--trigger-width) overflow-auto rounded-default border border-border-default bg-surface-raised shadow-white-3 outline-none transition-opacity duration-120 ease-standard data-entering:opacity-0 data-exiting:opacity-0 motion-reduce:transition-none"
       >
         <Menu {...menuProps} className={cx("max-h-[inherit] outline-none", className)}>
           {children}
@@ -66,7 +66,7 @@ export function DropdownTrigger({ children, placeholder = "Select an option", cl
       className={cx(
         "group flex w-60 cursor-pointer items-center justify-between gap-2 rounded-default border border-border-default bg-surface-primary px-3 py-2 text-start text-body-2-regular text-text-primary outline-none",
         "transition-[background-color,box-shadow] duration-120 ease-standard motion-reduce:transition-none",
-        "data-pressed:bg-surface-raised data-pressed:shadow-white-2",
+        "data-pressed:bg-surface-raised data-pressed:shadow-white-3",
         "data-focus-visible:ring-2 data-focus-visible:ring-focus-ring data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-surface-primary",
         "data-disabled:cursor-not-allowed data-disabled:opacity-40",
         className,

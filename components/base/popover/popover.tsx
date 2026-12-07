@@ -32,7 +32,7 @@ export function Popover({ children, "aria-label": ariaLabel, className, offset =
       offset={offset}
       {...props}
       className={cx(
-        "w-70 max-w-[calc(100vw-2rem)] rounded-default border border-border-default bg-surface-raised p-3 text-body-2-regular text-text-primary shadow-white-2",
+        "w-70 max-w-[calc(100vw-2rem)] rounded-default border border-border-default bg-surface-raised p-3 text-body-2-regular text-text-primary shadow-white-3",
         "transition-[opacity,translate] duration-120 ease-standard data-[entering]:opacity-0 data-[exiting]:opacity-0",
         // Opens from the trigger: starts 4px toward it, then settles.
         "motion-safe:data-[entering]:data-[placement=bottom]:-translate-y-1 motion-safe:data-[entering]:data-[placement=top]:translate-y-1",

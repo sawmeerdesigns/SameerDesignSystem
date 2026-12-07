@@ -66,8 +66,8 @@ export function Select<T extends object, M extends "single" | "multiple" = "sing
           fieldStyles.shell,
           fieldStyles.size[size],
           "cursor-pointer text-start outline-none",
-          "data-focus-visible:border-border-focus data-focus-visible:ring-1 data-focus-visible:ring-border-focus data-focus-visible:shadow-white-2",
-          "group-data-open:border-border-focus group-data-open:ring-1 group-data-open:ring-border-focus group-data-open:shadow-white-2",
+          "data-focus-visible:border-border-focus data-focus-visible:ring-1 data-focus-visible:ring-border-focus data-focus-visible:shadow-white-3",
+          "group-data-open:border-border-focus group-data-open:ring-1 group-data-open:ring-border-focus group-data-open:shadow-white-3",
           "group-data-invalid:border-status-error-border data-disabled:cursor-not-allowed data-disabled:border-border-default data-disabled:bg-surface-primary",
           success && !error && fieldStyles.success,
         )}

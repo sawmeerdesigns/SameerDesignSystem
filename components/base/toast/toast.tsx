@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import type { ComponentType, ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { ComponentType, CSSProperties, ReactNode } from "react";
 import { Button as AriaButton } from "react-aria-components";
 import { RiAlertLine, RiCheckLine, RiCloseLine, RiErrorWarningLine, RiInformationLine } from "@remixicon/react";
 import { cx } from "@/utils/cx";
@@ -28,10 +28,10 @@ type IconComponent = ComponentType<{ className?: string; "aria-hidden"?: boolean
 export type ToastType = "success" | "warning" | "error" | "info";
 
 const tones: Record<ToastType, { icon: IconComponent; iconColor: string; border: string; shadow: string; bar: string }> = {
-  success: { icon: RiCheckLine, iconColor: "text-status-success-icon", border: "border-status-success-border", shadow: "shadow-success-4", bar: "bg-status-success-border" },
-  warning: { icon: RiAlertLine, iconColor: "text-status-warning-icon", border: "border-status-warning-border", shadow: "shadow-warning-4", bar: "bg-status-warning-border" },
-  error: { icon: RiErrorWarningLine, iconColor: "text-status-error-icon", border: "border-status-error-border", shadow: "shadow-error-4", bar: "bg-status-error-border" },
-  info: { icon: RiInformationLine, iconColor: "text-status-info-icon", border: "border-status-info-border", shadow: "shadow-info-4", bar: "bg-status-info-border" },
+  success: { icon: RiCheckLine, iconColor: "text-status-success-icon", border: "border-status-success-border", shadow: "shadow-success-3", bar: "bg-status-success-border" },
+  warning: { icon: RiAlertLine, iconColor: "text-status-warning-icon", border: "border-status-warning-border", shadow: "shadow-warning-3", bar: "bg-status-warning-border" },
+  error: { icon: RiErrorWarningLine, iconColor: "text-status-error-icon", border: "border-status-error-border", shadow: "shadow-error-3", bar: "bg-status-error-border" },
+  info: { icon: RiInformationLine, iconColor: "text-status-info-icon", border: "border-status-info-border", shadow: "shadow-info-3", bar: "bg-status-info-border" },
 };
 
 export interface ToastProps {
@@ -190,7 +190,13 @@ export interface ToasterProps {
 }
 
 // Collapsed stack: each older toast peeks 8px above the one in front, 5% smaller. Depth 3+ is hidden until expanded.
-const depthClass = ["", "-translate-y-2 scale-95", "-translate-y-4 scale-90"];
+/** Sonner's collapsed stack (sonner 2.0.8 styles.css): each toast behind the front one lifts 14px and shrinks 5%,
+ * takes the front toast's height and hides its content, so only its edge shows. */
+const depthClass = [
+  "",
+  "-translate-y-3.5 scale-95 max-h-(--front-h) overflow-hidden *:opacity-0",
+  "-translate-y-7 scale-90 max-h-(--front-h) overflow-hidden *:opacity-0",
+];
 
 /** Fixed region at the bottom-end of the viewport that renders queued toasts. Mount once. */
 export function Toaster({ limit = 3, className }: ToasterProps) {
@@ -198,8 +204,19 @@ export function Toaster({ limit = 3, className }: ToasterProps) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const expanded = hovered || focused || list.length < 2;
+  const ref = useRef<HTMLElement>(null);
+  const [frontHeight, setFrontHeight] = useState(0);
+  useLayoutEffect(() => {
+    const front = ref.current?.lastElementChild as HTMLElement | null;
+    if (!front) return;
+    const ro = new ResizeObserver(() => setFrontHeight(front.offsetHeight));
+    ro.observe(front);
+    return () => ro.disconnect();
+  }, [list.length]);
   return (
     <section
+      ref={ref}
+      style={{ "--front-h": `${frontHeight}px` } as CSSProperties}
       aria-label="Notifications"
       aria-live="polite"
       onMouseEnter={() => setHovered(true)}
@@ -208,7 +225,7 @@ export function Toaster({ limit = 3, className }: ToasterProps) {
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocused(false)}
       className={cx(
         "pointer-events-none fixed end-4 bottom-4 z-130 *:pointer-events-auto",
-        expanded ? "flex flex-col items-end gap-3" : "grid justify-items-end",
+        expanded ? "flex flex-col items-end gap-3.5" : "grid justify-items-end",
         className,
       )}
     >
@@ -223,7 +240,7 @@ export function Toaster({ limit = 3, className }: ToasterProps) {
             paused={expanded && list.length > 1}
             onClose={() => dismissToast(id)}
             className={cx(
-              "origin-bottom motion-safe:transition-[transform,opacity] motion-safe:duration-200 motion-safe:ease-standard",
+              "origin-bottom motion-safe:transition-[transform,opacity,max-height] motion-safe:duration-400 motion-safe:ease-standard *:motion-safe:transition-opacity *:motion-safe:duration-400",
               !expanded && "col-start-1 row-start-1 self-end",
               !expanded && (depthClass[depth] ?? "invisible opacity-0"),
             )}

@@ -10,6 +10,8 @@
   ::selection { background-color: var(--color-brand-200); color: var(--color-neutral-950); }
   :root { caret-color: var(--border-focus); scrollbar-color: var(--border-default) transparent; scrollbar-width: thin; }
   h1, h2, h3, h4 { text-wrap: balance; }
+  /* Every number in the UI lines up (scores, timers, tables, prices, dates). Long prose can opt out with proportional-nums. */
+  body { font-variant-numeric: tabular-nums; }
 }
 
 /* ---------------------------------------------------------------------------

@@ -42,7 +42,7 @@ export function Menu<T extends object>({ title, onBack, footer, className, ...pr
   return (
     <div
       className={cx(
-        "flex w-70 max-w-full flex-col overflow-hidden rounded-large border border-border-subtle bg-surface-raised shadow-white-2",
+        "flex w-70 max-w-full flex-col overflow-hidden rounded-large border border-border-subtle bg-surface-raised shadow-white-3",
         className,
       )}
     >

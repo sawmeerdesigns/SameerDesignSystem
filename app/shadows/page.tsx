@@ -16,15 +16,15 @@ import previous from "./previous.json";
 /**
  * Shadow comparison: the same real components under three shadow systems, side by side.
  * Each column overrides --elevation-1…5 (which every shadow-white-* utility reads), so nothing is mocked:
- * Before = the Figma neumorphic recipe (inner shadow), v1 = this morning's two-layer fix, After = the generated system.
+ * Before = the Figma neumorphic recipe (inner shadow), Previous = the generated layered scale, After = Radix Themes' values.
  */
 type Theme = "light" | "dark";
-type SetId = "before" | "v1" | "after";
+type SetId = "before" | "generated" | "after";
 
 const SETS: { id: SetId; title: string; note: string }[] = [
   { id: "before", title: "Before · Figma", note: "Neumorphic 4 layers, 2 of them inset. Grey halo on every side, inner shadow on every surface" },
-  { id: "v1", title: "v1 · flat fix", note: "2 outer layers, no inset. Clean, but each tier is a guess: no shared light, ratio or curve" },
-  { id: "after", title: "After · layered system", note: "Generated: light from above, layers double, Material heights 1/3/6/8/12dp, warm tint" },
+  { id: "generated", title: "Previous · generated", note: "Our own recipe from yesterday: doubling layers on Material heights. Correct maths, but reads flat and has no edge" },
+  { id: "after", title: "After · Radix Themes", note: "Radix's recipe with its warm sand grey, values verbatim: a 1px ring for the edge, a wide soft layer and a tight negative-spread layer for depth" },
 ];
 
 function columnVars(set: SetId, theme: Theme): CSSProperties | undefined {
@@ -131,7 +131,7 @@ export default function ShadowsPage() {
           )}
         </Row>
 
-        <Row theme={theme} title="Menu and toast · elevation 2">
+        <Row theme={theme} title="Menu and toast · elevation 3">
           {() => (
             <>
               <Menu aria-label="Deal actions">

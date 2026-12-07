@@ -3,6 +3,29 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Gallery: `/`. Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Shadows replicate Radix Themes; toast stack replicates Sonner
+
+- **Research** (values pulled verbatim from the npm packages): Tailwind v4, Radix Themes 3.3, Polaris tokens 9.4, Atlassian tokens 20.15, Primer primitives 11.10, Sonner 2.0.8.
+  - The mature systems share three traits:
+    - A 1px ring (`0 0 0 1px`) for the edge.
+    - A wide, faint ambient layer.
+    - A tight layer with negative spread under the bottom edge.
+  - Dark mode uses a light translucent ring and 3–6× darker black layers.
+- **Adopted Radix Themes' recipe with its warm sand grey, values unchanged** (`styles/theme.css`, `--elevation-1…5`, light and dark).
+  - Tier 1 = Radix shadow-2 (cards, controls).
+  - Tier 2 = shadow-4 (tooltips, hover cards).
+  - Tier 3 = shadow-5 (menus, popovers, selects, date picker, toasts).
+  - Tier 4 = shadow-6 (modals, sheets, command menu).
+  - Tier 5 is one step past shadow-6.
+  - Menus, dropdowns, popovers and selects moved from tier 2 to tier 3, and toasts from 4 to 3, to match how Radix uses them.
+  - Removed `scripts/shadows.mjs`, the generator from yesterday.
+- **Toast stack = Sonner's** (`Toaster`):
+  - Each toast behind the front lifts 14px and shrinks 5%, takes the front toast's height and hides its content.
+  - The stack expands on hover with a 14px gap.
+  - 400ms transitions.
+- `/shadows` compares Before (Figma), Previous (generated) and After (Radix) in light and dark.
+- **Tabular numbers by default:** `body { font-variant-numeric: tabular-nums }`, so every number in every component lines up.
+
 ## 2026-12-08 · 12 gap components built (code)
 
 Existing components were extended (optional props, backwards compatible) wherever the gap was a state of something that already existed; the rest are new. The Gaps list links each to its gallery section under New components.
