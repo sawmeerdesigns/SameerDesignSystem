@@ -71,3 +71,45 @@ What it lacked was the **live layer**:
 - **Iridescent 4-colour rim, bloom, sparkle and comet thinking variants:** they conflict with the unslop direction (one accent, no glow).
 - **Read aloud in the demo:** our `MessageActions` already has read-aloud states. The demo shows Copy and Regenerate only, so it carries no fake control.
 - **Live model wiring (`/api/chat`, AI SDK):** this is a component library with no keys. To connect it, replace the scripted timers in `send()` in `ai-chat-demo.tsx` for `useChat` and map message parts to `AgentLog` steps and `StreamedText`.
+
+## Colour: BoardUI's AI layer vs the brand
+
+### How BoardUI colours AI
+
+- **AI has no colour of its own.** The chat, the composer, messages, thinking and the agent log use only neutral tokens (`text-primary/secondary/tertiary`, `background-primary/secondary`, `foreground-icon-*`). Its only AI-named tokens (`ai-chat-composer-add-*`) are neutral-100/200.
+- **The brand hue appears in two places:** the Send button (`bg-button-primary`, accent-500 → 600) and the focus ring. Everything else stays grey. The sparkle glyph is neutral too.
+- **The brand is re-tintable.** Every interactive surface reads from 11 `accent-*` variables (default blue). Because the AI layer uses only neutrals plus accent, it follows a re-tint automatically.
+- **"AI-ness" comes from motion, not colour:** a shimmering label, a travelling rim light and a growing-edge caret. Colour shows up only *while busy*, as light.
+- **Two places break their own rule:**
+  - `ComposerLoader` hard-codes four hex colours (`#5eead4` teal, `#46baec` cyan, `#e633a4` magenta, `#00faa7` mint), so the rim stays iridescent whatever the brand is.
+  - `AgentThinking`'s `accent` tone is raw `--color-blue-500`, not `accent-500`, so it stays blue after a re-tint.
+
+### How ours colours AI
+
+- **Figma** had its own AI family: a violet → magenta → teal gradient, the same iridescent style as BoardUI's rim.
+- **The unslop pass** pointed every `ai-*` token at the gold brand ramp. The AI tokens are now exact aliases of interaction tokens:
+
+| AI token | Value | Same value as | Effect |
+|---|---|---|---|
+| `ai-border` | brand-700 | `border-focus`, `focus-default` | an AI chip's border looks like a focus ring |
+| `ai-surface(-start/-mid)` | brand-50 | `surface-primary-selected`, `surface-raised-selected` | an AI card looks like a selected row |
+| `bg-ai-gradient` (`ai-accent-*`) | brand-400 | `action-primary` | Generate looks the same as every primary button |
+| `ai-accent-start/mid/end` | all brand-400 | each other | three tokens for one value; the "gradient" is flat |
+
+- **What works:** the rim and caret read `ai-border`, so they re-tint with the brand. That is better than BoardUI's hard-coded rim. Contrast passes: `ai-text` on `ai-surface` is 6.1:1 in light and 5.8:1 in dark, and `ai-border` on the surface is 4.0:1 (non-text needs 3:1). `icon-on-ai` is dark because white on brand-400 is only 1.9:1.
+
+### Recommendation (not applied)
+
+Follow BoardUI's model and keep the brand for interaction.
+- **AI at rest is neutral:**
+  - `ai-surface` → `surface-secondary`
+  - `ai-border` → `border-subtle`
+  - `ai-text` → `text-primary`
+  - `ai-icon` → `icon-secondary`
+- **Gold marks only the AI action and the busy state:** Generate, the rim and the caret.
+- **The sparkle and motion say "AI".**
+- **Collapse `ai-accent-start/mid/end` into one `ai-accent`.**
+
+This keeps one accent (unslop), ends the focus and selected collisions, and keeps the re-tint path.
+
+**Alternative:** if AI content should stay tinted, use the muted `gold-*` taupe ramp (gold-50 surface, gold-300 border) instead of `brand-*`. Brand then means "you can act or this is selected", and gold means "AI wrote this". It needs no new hue.
