@@ -1,0 +1,414 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+import { parseDate, Time } from "@internationalized/date";
+import {
+  RiAddLine,
+  RiArrowRightLine,
+  RiDeleteBinLine,
+  RiExternalLinkLine,
+  RiFileCopyLine,
+  RiMailLine,
+  RiMore2Line,
+  RiPencilLine,
+  RiRocketLine,
+  RiSettings3Line,
+  RiShakeHandsLine,
+  RiStarLine,
+} from "@remixicon/react";
+import { Button, type ButtonVariant } from "@/components/base/buttons/button";
+import { IconButton } from "@/components/base/buttons/icon-button";
+import { ButtonGroup } from "@/components/base/buttons/button-group";
+import { Link } from "@/components/base/buttons/link";
+import { Input } from "@/components/base/input/input";
+import { Textarea } from "@/components/base/input/textarea";
+import { SearchInput } from "@/components/base/input/search-input";
+import { Combobox, ComboboxItem } from "@/components/base/input/combobox";
+import { PhoneInput } from "@/components/base/input/phone-input";
+import { HelperText } from "@/components/base/input/field";
+import { Badge, type BadgeColor } from "@/components/base/badge/badge";
+import { CountBadge } from "@/components/base/badge/count-badge";
+import { Tag, type TagColor } from "@/components/base/label/tag";
+import { Chip } from "@/components/base/label/chip";
+import { Checkbox, CheckboxGroup } from "@/components/base/checkbox/checkbox";
+import { Radio, RadioGroup } from "@/components/base/radio/radio";
+import { RadioCard, RadioCardGroup } from "@/components/base/radio-card/radio-card";
+import { Switch } from "@/components/base/switch/switch";
+import { Select, SelectItem } from "@/components/base/select/select";
+import { Dropdown, DropdownItem, DropdownSection, DropdownSeparator } from "@/components/base/dropdown/dropdown";
+import { DatePicker, TimeField, Calendar } from "@/components/base/date-picker/date-picker";
+import { Slider } from "@/components/base/slider/slider";
+import { FileUpload, FileUploadItem } from "@/components/base/file-upload/file-upload";
+import { SentimentScale } from "@/components/base/sentiment-scale/sentiment-scale";
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="flex flex-col gap-4">
+      <h2 className="text-heading-3-semibold text-text-primary">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+const Row = ({ children }: { children: ReactNode }) => <div className="flex flex-wrap items-center gap-3">{children}</div>;
+
+const VARIANTS: ButtonVariant[] = ["primary", "secondary", "tertiary", "neutral", "ghost", "destructive", "link"];
+const BADGE_COLORS: BadgeColor[] = ["neutral", "brand", "info", "success", "warning", "error"];
+const TAG_COLORS: TagColor[] = ["neutral", "brand", "red", "amber", "green", "blue"];
+const FRUITS = ["Apple", "Banana", "Cherry", "Mango", "Orange", "Peach"];
+
+function ButtonsDemo() {
+  return (
+    <>
+      {VARIANTS.map((v) => (
+        <Row key={v}>
+          <span className="w-24 text-label-2-medium text-text-secondary">{v}</span>
+          {(["sm", "md", "lg"] as const).map((s) => (
+            <Button key={s} variant={v} size={s} leadingIcon={RiArrowRightLine}>
+              Button
+            </Button>
+          ))}
+          <Button variant={v} isDisabled>
+            Disabled
+          </Button>
+          {v === "primary" && <Button isLoading>Saving</Button>}
+          {v === "primary" && <Button trailingIcon={RiExternalLinkLine}>Open</Button>}
+        </Row>
+      ))}
+    </>
+  );
+}
+
+function FilesDemo() {
+  const [files, setFiles] = useState<File[]>([]);
+  return (
+    <div className="flex max-w-md flex-col gap-3">
+      <FileUpload hint="PNG, JPG or PDF · up to 10 MB" onFiles={(f) => setFiles((prev) => [...prev, ...f])} />
+      {files.map((f, i) => (
+        <FileUploadItem key={`${f.name}-${i}`} name={f.name} size={f.size} onRemove={() => setFiles((prev) => prev.filter((_, j) => j !== i))} />
+      ))}
+      <FileUploadItem name="contract-final.pdf" size={2_400_000} progress={64} onRemove={() => {}} />
+      <FileUploadItem name="huge-video.mov" size={240_000_000} error="File is larger than 10 MB" onRemove={() => {}} />
+      <FileUpload hint="Disabled" isDisabled onFiles={() => {}} />
+      <FileUpload hint="PDF only" error="That file type isn't supported. Upload a PDF." onFiles={() => {}} />
+    </div>
+  );
+}
+
+export default function FormsGallery() {
+  const [tags, setTags] = useState(["Design", "Research", "Ops"]);
+  return (
+    <div className="flex flex-col gap-12 p-8">
+      <Section title="Button">
+        <ButtonsDemo />
+      </Section>
+
+      <Section title="Icon Button">
+        {(["primary", "secondary", "tertiary", "neutral", "ghost", "destructive"] as const).map((v) => (
+          <Row key={v}>
+            {(["sm", "md", "lg"] as const).map((s) => (
+              <IconButton key={s} variant={v} size={s} icon={v === "destructive" ? RiDeleteBinLine : RiAddLine} label="Add item" />
+            ))}
+            <IconButton variant={v} icon={RiAddLine} label="Add item" isDisabled />
+          </Row>
+        ))}
+      </Section>
+
+      <Section title="Button Group">
+        <ButtonGroup aria-label="Form actions">
+          <Button variant="ghost">Cancel</Button>
+          <Button variant="secondary">Save draft</Button>
+          <Button>Publish</Button>
+        </ButtonGroup>
+      </Section>
+
+      <Section title="Link">
+        <Row>
+          <Link href="#">Learn more</Link>
+          <Link href="#" icon={RiArrowRightLine}>
+            View details
+          </Link>
+          <Link href="https://example.com" target="_blank" icon={RiExternalLinkLine}>
+            Docs
+          </Link>
+          <Link isDisabled>Disabled</Link>
+        </Row>
+      </Section>
+
+      <Section title="Text Input">
+        <div className="grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
+          <Input label="Email" placeholder="name@company.com" leadingIcon={RiMailLine} hint="We'll never share it." />
+          <Input label="Full name" placeholder="Sameer Charya" isRequired />
+          <Input label="Disabled" placeholder="Not editable" isDisabled />
+          <Input label="Email" defaultValue="name@" error="Enter a valid email, like name@company.com" />
+          <Input label="Username" defaultValue="sameer" success="Username is available" />
+          <Input label="Budget" defaultValue="120000" warning="Above the usual range for this stage" />
+          <Input label="Password" type="password" placeholder="At least 8 characters" />
+          <Input label="Small" size="sm" placeholder="Compact field" />
+        </div>
+      </Section>
+
+      <Section title="Helper Text">
+        <div className="flex flex-col gap-2">
+          <HelperText>Default guidance</HelperText>
+          <HelperText tone="error">Something needs fixing</HelperText>
+          <HelperText tone="success">Looks good</HelperText>
+          <HelperText tone="warning">Heads up</HelperText>
+        </div>
+      </Section>
+
+      <Section title="Textarea">
+        <div className="grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
+          <Textarea label="Notes" placeholder="Add context for your team…" hint="Markdown supported" />
+          <Textarea label="Notes" defaultValue="Too short" error="Write at least 20 characters" />
+          <Textarea label="Notes" isDisabled placeholder="Disabled" />
+        </div>
+      </Section>
+
+      <Section title="Search">
+        <div className="grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
+          <SearchInput placeholder="Search deals" />
+          <SearchInput label="Search" defaultValue="Acme" />
+          <SearchInput placeholder="Disabled" isDisabled />
+        </div>
+      </Section>
+
+      <Section title="Combobox">
+        <div className="grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
+          <Combobox label="Fruit" placeholder="Type to filter">
+            {FRUITS.map((f) => (
+              <ComboboxItem key={f} id={f}>
+                {f}
+              </ComboboxItem>
+            ))}
+          </Combobox>
+          <Combobox label="Fruit" error="Pick a fruit from the list">
+            {FRUITS.map((f) => (
+              <ComboboxItem key={f} id={f}>
+                {f}
+              </ComboboxItem>
+            ))}
+          </Combobox>
+          <Combobox label="Fruit" isDisabled>
+            <ComboboxItem id="a">Apple</ComboboxItem>
+          </Combobox>
+        </div>
+      </Section>
+
+      <Section title="Country Code / Phone">
+        <div className="grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
+          <PhoneInput label="Phone" placeholder="555 000 1234" />
+          <PhoneInput label="Phone" defaultCountry="NP" defaultValue="98" error="Enter a 10-digit number" />
+          <PhoneInput label="Phone" isDisabled />
+        </div>
+      </Section>
+
+      <Section title="Badge (Status Badge)">
+        {(["default", "subtle"] as const).map((e) => (
+          <Row key={e}>
+            {BADGE_COLORS.map((c) => (
+              <Badge key={c} color={c} emphasis={e} dot>
+                {c}
+              </Badge>
+            ))}
+          </Row>
+        ))}
+        <Row>
+          {(["sm", "md", "lg"] as const).map((s) => (
+            <Badge key={s} color="success" size={s} icon={RiStarLine}>
+              Size {s}
+            </Badge>
+          ))}
+        </Row>
+      </Section>
+
+      <Section title="Count Badge">
+        {(["sm", "md", "lg"] as const).map((s) => (
+          <Row key={s}>
+            {(["neutral", "primary", "positive", "warning", "negative"] as const).map((a) => (
+              <CountBadge key={a} appearance={a} size={s} value={a === "negative" ? 120 : 8} />
+            ))}
+            {(["neutral", "primary", "positive", "warning", "negative"] as const).map((a) => (
+              <CountBadge key={`dot-${a}`} appearance={a} size={s} label={`${a} status`} />
+            ))}
+          </Row>
+        ))}
+      </Section>
+
+      <Section title="Tag">
+        {(["subtle", "outline"] as const).map((a) => (
+          <Row key={a}>
+            {TAG_COLORS.map((c) => (
+              <Tag key={c} color={c} appearance={a}>
+                {c}
+              </Tag>
+            ))}
+          </Row>
+        ))}
+        <Row>
+          {(["sm", "md", "lg"] as const).map((s) => (
+            <Tag key={s} size={s} icon={RiShakeHandsLine}>
+              Partner
+            </Tag>
+          ))}
+          {tags.map((t) => (
+            <Tag key={t} color="brand" onRemove={() => setTags((prev) => prev.filter((x) => x !== t))}>
+              {t}
+            </Tag>
+          ))}
+          <Tag onRemove={() => {}} isDisabled>
+            Disabled
+          </Tag>
+        </Row>
+      </Section>
+
+      <Section title="Chip">
+        <Row>
+          <Chip icon={RiSettings3Line}>Assist</Chip>
+          <Chip type="filter">Filter</Chip>
+          <Chip type="filter" defaultSelected>
+            Selected filter
+          </Chip>
+          <Chip type="input" onRemove={() => {}}>
+            Input
+          </Chip>
+          <Chip type="suggestion">Suggestion</Chip>
+          <Chip isDisabled>Disabled</Chip>
+        </Row>
+      </Section>
+
+      <Section title="Checkbox">
+        <Row>
+          <Checkbox>Unchecked</Checkbox>
+          <Checkbox defaultSelected>Checked</Checkbox>
+          <Checkbox isIndeterminate>Indeterminate</Checkbox>
+          <Checkbox isDisabled>Disabled</Checkbox>
+          <Checkbox isDisabled defaultSelected>
+            Disabled checked
+          </Checkbox>
+          <Checkbox isInvalid>Error</Checkbox>
+          <Checkbox aria-label="Select row" />
+        </Row>
+        <CheckboxGroup label="Notifications" defaultValue={["email"]} hint="Pick any number.">
+          <Checkbox value="email">Email</Checkbox>
+          <Checkbox value="sms">SMS</Checkbox>
+          <Checkbox value="push">Push</Checkbox>
+        </CheckboxGroup>
+      </Section>
+
+      <Section title="Radio">
+        <RadioGroup label="Plan" defaultValue="pro">
+          <Radio value="free">Free</Radio>
+          <Radio value="pro">Pro</Radio>
+          <Radio value="team" isDisabled>
+            Team (disabled)
+          </Radio>
+        </RadioGroup>
+        <RadioGroup label="Contact method" orientation="horizontal" error="Choose how we should reach you">
+          <Radio value="email">Email</Radio>
+          <Radio value="phone">Phone</Radio>
+        </RadioGroup>
+      </Section>
+
+      <Section title="Radio Card">
+        <RadioCardGroup label="Shipping" defaultValue="standard">
+          <RadioCard value="standard" eyebrow="3–5 days" title="Standard" description="Free on orders over $50" icon={RiRocketLine} help="Tracked delivery" />
+          <RadioCard value="express" variant="radio-start" eyebrow="Next day" title="Express" description="$14.00" icon={RiRocketLine} />
+          <RadioCard value="pickup" title="Store pickup" description="Unavailable in your area" isDisabled />
+        </RadioCardGroup>
+        <RadioCardGroup label="Workspace" orientation="horizontal" defaultValue="team">
+          <RadioCard value="solo" layout="vertical" title="Solo" description="Just you" icon={RiStarLine} help="One seat" />
+          <RadioCard value="team" layout="vertical" variant="radio-start" title="Team" description="Up to 20 seats" icon={RiShakeHandsLine} />
+          <RadioCard value="org" layout="vertical" variant="selection" title="Organisation" description="Unlimited seats, SSO" icon={RiSettings3Line} />
+        </RadioCardGroup>
+        <RadioCardGroup label="Billing" error="Select a billing option to continue">
+          <RadioCard value="card" title="Card" description="Visa, Mastercard, Amex" />
+        </RadioCardGroup>
+      </Section>
+
+      <Section title="Switch">
+        <Row>
+          <Switch>Off</Switch>
+          <Switch defaultSelected>On</Switch>
+          <Switch size="sm" defaultSelected>
+            Small
+          </Switch>
+          <Switch isDisabled>Disabled</Switch>
+          <Switch isDisabled defaultSelected>
+            Disabled on
+          </Switch>
+        </Row>
+      </Section>
+
+      <Section title="Select">
+        <div className="grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
+          <Select label="Stage" hint="Where the deal is today">
+            <SelectItem id="lead">Lead</SelectItem>
+            <SelectItem id="qualified">Qualified</SelectItem>
+            <SelectItem id="won">Won</SelectItem>
+          </Select>
+          <Select label="Stage" error="Choose a stage" defaultSelectedKey="lead">
+            <SelectItem id="lead">Lead</SelectItem>
+            <SelectItem id="won">Won</SelectItem>
+          </Select>
+          <Select label="Stage" isDisabled>
+            <SelectItem id="lead">Lead</SelectItem>
+          </Select>
+        </div>
+      </Section>
+
+      <Section title="Dropdown">
+        <Row>
+          <Dropdown trigger={<Button variant="secondary" trailingIcon={RiMore2Line}>Actions</Button>}>
+            <DropdownSection title="Deal">
+              <DropdownItem icon={RiPencilLine} shortcut="⌘E">
+                Edit
+              </DropdownItem>
+              <DropdownItem icon={RiFileCopyLine} description="Creates a copy in Draft">
+                Duplicate
+              </DropdownItem>
+            </DropdownSection>
+            <DropdownSeparator />
+            <DropdownItem icon={RiDeleteBinLine} isDestructive>
+              Delete
+            </DropdownItem>
+          </Dropdown>
+          <Dropdown trigger={<IconButton icon={RiMore2Line} label="More options" variant="secondary" />} selectionMode="single" defaultSelectedKeys={["list"]}>
+            <DropdownItem id="list">List view</DropdownItem>
+            <DropdownItem id="board">Board view</DropdownItem>
+          </Dropdown>
+        </Row>
+      </Section>
+
+      <Section title="Date & Time Picker">
+        <div className="grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
+          <DatePicker label="Close date" hint="MM/DD/YYYY" />
+          <DatePicker label="Close date" defaultValue={parseDate("2026-12-07")} error="Date must be in the future" />
+          <TimeField label="Meeting time" defaultValue={new Time(9, 30)} />
+          <DatePicker label="Disabled" isDisabled />
+        </div>
+        <div className="w-fit rounded-large border border-border-subtle bg-surface-raised p-3">
+          <Calendar aria-label="Calendar" defaultValue={parseDate("2026-12-07")} />
+        </div>
+      </Section>
+
+      <Section title="Slider">
+        <div className="flex max-w-md flex-col gap-6">
+          <Slider label="Probability" defaultValue={60} formatOptions={{ style: "unit", unit: "percent" }} />
+          <Slider label="Deal size" defaultValue={[20, 80]} />
+          <Slider label="Disabled" defaultValue={40} isDisabled />
+        </div>
+      </Section>
+
+      <Section title="File Upload Dropzone">
+        <FilesDemo />
+      </Section>
+
+      <Section title="Sentiment Scale">
+        <SentimentScale label="How was your onboarding?" defaultValue="4" />
+        <SentimentScale label="Disabled" isDisabled />
+      </Section>
+
+    </div>
+  );
+}

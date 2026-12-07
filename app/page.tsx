@@ -1,0 +1,104 @@
+"use client";
+
+import { useEffect, useRef, useState, type ComponentType } from "react";
+import { RiMoonLine, RiSunLine } from "@remixicon/react";
+import { Logo } from "@/components/foundations/brand/logo";
+import { IconButton } from "@/components/base/buttons/icon-button";
+import FoundationsGallery from "./gallery/foundations";
+import FormsGallery from "./gallery/forms";
+import NavigationGallery from "./gallery/navigation";
+import OverlaysFeedbackGallery from "./gallery/overlays-feedback";
+import DataDisplayGallery from "./gallery/data-display";
+import CardsGallery from "./gallery/cards";
+import AiGallery from "./gallery/ai";
+
+const GROUPS: { id: string; title: string; Gallery: ComponentType }[] = [
+  { id: "foundations", title: "Foundations", Gallery: FoundationsGallery },
+  { id: "forms", title: "Forms & Inputs", Gallery: FormsGallery },
+  { id: "navigation", title: "Navigation", Gallery: NavigationGallery },
+  { id: "overlays-feedback", title: "Overlays & Feedback", Gallery: OverlaysFeedbackGallery },
+  { id: "data-display", title: "Data Display", Gallery: DataDisplayGallery },
+  { id: "cards", title: "Cards", Gallery: CardsGallery },
+  { id: "ai", title: "AI", Gallery: AiGallery },
+];
+
+type NavEntry = { id: string; title: string; items: { id: string; title: string }[] };
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+export default function GalleryPage() {
+  const mainRef = useRef<HTMLElement>(null);
+  const [nav, setNav] = useState<NavEntry[]>(GROUPS.map(({ id, title }) => ({ id, title, items: [] })));
+  const [dark, setDark] = useState(false);
+
+  // Each gallery renders one <section><h2> per component (other h2s belong to demo components); give them anchor ids and list them in the side nav.
+  useEffect(() => {
+    setNav(
+      GROUPS.map(({ id, title }) => {
+        const headings = mainRef.current?.querySelectorAll<HTMLHeadingElement>(`#${id} section > h2:first-child`) ?? [];
+        const items = Array.from(headings, (h, i) => {
+          const base = `${id}-${slug(h.textContent ?? "")}`;
+          h.id ||= document.getElementById(base) ? `${base}-${i}` : base;
+          h.classList.add("scroll-mt-6");
+          return { id: h.id, title: h.textContent ?? "" };
+        });
+        return { id, title, items };
+      }),
+    );
+    setDark(document.documentElement.classList.contains("dark"));
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !dark;
+    document.documentElement.classList.toggle("dark", next);
+    setDark(next);
+  };
+
+  return (
+    <div className="flex min-h-screen">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-e border-border-subtle bg-surface-raised md:flex">
+        <div className="flex items-center justify-between gap-2 border-b border-border-subtle p-4">
+          <Logo type="wordmark" />
+          <IconButton icon={dark ? RiSunLine : RiMoonLine} label={dark ? "Switch to light mode" : "Switch to dark mode"} onPress={toggleTheme} />
+        </div>
+        <nav aria-label="Components" className="flex-1 overflow-y-auto p-4">
+          <ul className="flex flex-col gap-4">
+            {nav.map((group) => (
+              <li key={group.id}>
+                <a href={`#${group.id}`} className="block rounded-small text-label-1-semibold text-text-primary outline-none hover:text-text-brand focus-visible:ring-2 focus-visible:ring-focus-ring">
+                  {group.title}
+                </a>
+                <ul className="mt-1 flex flex-col border-s border-border-subtle">
+                  {group.items.map((item) => (
+                    <li key={item.id}>
+                      <a href={`#${item.id}`} className="block rounded-small py-1 ps-3 text-body-3-regular text-text-secondary outline-none hover:text-text-primary focus-visible:ring-2 focus-visible:ring-focus-ring">
+                        {item.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+
+      <main ref={mainRef} className="min-w-0 flex-1">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border-subtle bg-surface-raised p-3 md:hidden">
+          <Logo type="wordmark" />
+          <IconButton icon={dark ? RiSunLine : RiMoonLine} label={dark ? "Switch to light mode" : "Switch to dark mode"} onPress={toggleTheme} />
+        </div>
+        <div className="mx-auto flex max-w-300 flex-col gap-20 p-6 md:p-10">
+          {GROUPS.map(({ id, title, Gallery }) => (
+            <section key={id} id={id} aria-labelledby={`${id}-title`} className="flex scroll-mt-6 flex-col gap-8">
+              <h1 id={`${id}-title`} className="border-b border-border-default pb-3 text-title-2-bold text-text-primary">
+                {title}
+              </h1>
+              <Gallery />
+            </section>
+          ))}
+        </div>
+      </main>
+    </div>
+  );
+}

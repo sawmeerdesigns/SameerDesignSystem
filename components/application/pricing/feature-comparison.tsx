@@ -1,0 +1,120 @@
+"use client";
+
+import { RiCheckLine, RiSubtractLine } from "@remixicon/react";
+import { PopularTag } from "@/components/application/pricing/pricing-card";
+import { Button } from "@/components/base/buttons/button";
+import { cx } from "@/utils/cx";
+
+/**
+ * Figma: Feature Comparison (1551:8223). Surface/Raised table, 1px Border/Subtle, Radius/Large.
+ * Header: plan name Label-1, price Heading-3 + Body-3 tertiary suffix, full-width CTA (primary on the
+ * highlighted plan, secondary otherwise). Highlighted column: Surface/Icon header and 2px Border/Focus sides.
+ * Rows: Border/Subtle top divider, feature label Body-2 secondary (180 wide), cells centred:
+ * text Label-2 primary · included = Status/Success check · not included = Icon/Tertiary dash.
+ * Scrolls horizontally on narrow screens instead of squashing columns.
+ */
+
+export interface ComparisonPlan {
+  id: string;
+  name: string;
+  price: string;
+  period?: string;
+  highlighted?: boolean;
+  highlightLabel?: string;
+  ctaLabel?: string;
+}
+
+export interface ComparisonFeature {
+  label: string;
+  /** Keyed by plan id: text, or true / false for included / not included. */
+  values: Record<string, string | boolean>;
+}
+
+function Value({ value }: { value: string | boolean | undefined }) {
+  if (typeof value === "string") return <span className="text-label-2-medium text-text-primary">{value}</span>;
+  return value ? (
+    <>
+      <RiCheckLine aria-hidden className="mx-auto size-4.5 text-icon-success" />
+      <span className="sr-only">Included</span>
+    </>
+  ) : (
+    <>
+      <RiSubtractLine aria-hidden className="mx-auto size-4.5 text-icon-tertiary" />
+      <span className="sr-only">Not included</span>
+    </>
+  );
+}
+
+export function FeatureComparison({
+  plans,
+  features,
+  onSelectPlan,
+  className,
+}: {
+  plans: ComparisonPlan[];
+  features: ComparisonFeature[];
+  onSelectPlan?: (planId: string) => void;
+  className?: string;
+}) {
+  const highlightSides = (plan: ComparisonPlan) => plan.highlighted && "border-x-2 border-x-border-focus";
+
+  return (
+    <div className={cx("overflow-x-auto rounded-large border border-border-subtle bg-surface-raised", className)}>
+      <table className="w-full min-w-max border-collapse">
+        <caption className="sr-only">Plan feature comparison</caption>
+        <thead>
+          <tr>
+            <td className="w-45" />
+            {plans.map((plan) => (
+              <th
+                key={plan.id}
+                scope="col"
+                className={cx(
+                  "w-40 px-2 py-3 text-start align-top font-normal",
+                  plan.highlighted && "border-t-2 border-t-border-focus bg-surface-icon",
+                  highlightSides(plan),
+                )}
+              >
+                <div className="flex flex-col gap-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-label-1-medium text-text-primary">{plan.name}</span>
+                    {plan.highlighted && <PopularTag>{plan.highlightLabel ?? "Most popular"}</PopularTag>}
+                  </div>
+                  <p className="flex items-baseline gap-0.5">
+                    <span className="text-heading-3-semibold text-text-primary">{plan.price}</span>
+                    <span className="text-body-3-regular text-text-tertiary">{plan.period ?? "/month"}</span>
+                  </p>
+                  <Button
+                    variant={plan.highlighted ? "primary" : "secondary"}
+                    onPress={() => onSelectPlan?.(plan.id)}
+                    aria-label={`${plan.ctaLabel ?? "Get started"}: ${plan.name}`}
+                    className="w-full"
+                  >
+                    {plan.ctaLabel ?? "Get started"}
+                  </Button>
+                </div>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {features.map((feature) => (
+            <tr key={feature.label} className="border-t border-border-subtle">
+              <th scope="row" className="py-2 ps-3 text-start text-body-2-regular font-normal text-text-secondary">
+                {feature.label}
+              </th>
+              {plans.map((plan) => (
+                <td
+                  key={plan.id}
+                  className={cx("py-2 text-center", highlightSides(plan))}
+                >
+                  <Value value={feature.values[plan.id]} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}

@@ -1,0 +1,21 @@
+node_modules
+.next
+out
+dist
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# Keys stay out of git. .env.example documents what goes in .env.local.
+.env*
+!.env.example
+
+# OS / editor / secrets
+.DS_Store
+*.pem
+*.key
+*.p12
+.vercel
+coverage
+npm-debug.log*
+.claude/settings.local.json
