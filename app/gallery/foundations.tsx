@@ -25,7 +25,7 @@ const COLORS: { group: string; tokens: { name: string; className: string }[] }[]
   { group: "focus", tokens: [{ name: "focus-default", className: "bg-focus-default" }, { name: "focus-inverse", className: "bg-focus-inverse" }, { name: "focus-destructive", className: "bg-focus-destructive" }] },
   { group: "status", tokens: [{ name: "status-success-surface", className: "bg-status-success-surface" }, { name: "status-success-text", className: "bg-status-success-text" }, { name: "status-success-icon", className: "bg-status-success-icon" }, { name: "status-success-border", className: "bg-status-success-border" }, { name: "status-error-surface", className: "bg-status-error-surface" }, { name: "status-error-text", className: "bg-status-error-text" }, { name: "status-error-icon", className: "bg-status-error-icon" }, { name: "status-error-border", className: "bg-status-error-border" }, { name: "status-warning-surface", className: "bg-status-warning-surface" }, { name: "status-warning-text", className: "bg-status-warning-text" }, { name: "status-warning-icon", className: "bg-status-warning-icon" }, { name: "status-warning-border", className: "bg-status-warning-border" }, { name: "status-info-surface", className: "bg-status-info-surface" }, { name: "status-info-text", className: "bg-status-info-text" }, { name: "status-info-icon", className: "bg-status-info-icon" }, { name: "status-info-border", className: "bg-status-info-border" }] },
   { group: "data", tokens: [{ name: "data-categorical-1", className: "bg-data-categorical-1" }, { name: "data-categorical-2", className: "bg-data-categorical-2" }, { name: "data-categorical-3", className: "bg-data-categorical-3" }, { name: "data-categorical-4", className: "bg-data-categorical-4" }, { name: "data-categorical-5", className: "bg-data-categorical-5" }, { name: "data-categorical-6", className: "bg-data-categorical-6" }, { name: "data-categorical-7", className: "bg-data-categorical-7" }, { name: "data-categorical-8", className: "bg-data-categorical-8" }, { name: "data-positive", className: "bg-data-positive" }, { name: "data-negative", className: "bg-data-negative" }, { name: "data-neutral", className: "bg-data-neutral" }, { name: "data-emphasis", className: "bg-data-emphasis" }] },
-  { group: "ai", tokens: [{ name: "ai-accent-start", className: "bg-ai-accent-start" }, { name: "ai-accent-mid", className: "bg-ai-accent-mid" }, { name: "ai-accent-end", className: "bg-ai-accent-end" }, { name: "ai-surface", className: "bg-ai-surface" }, { name: "ai-surface-start", className: "bg-ai-surface-start" }, { name: "ai-surface-mid", className: "bg-ai-surface-mid" }, { name: "ai-surface-end", className: "bg-ai-surface-end" }, { name: "ai-text", className: "bg-ai-text" }, { name: "ai-icon", className: "bg-ai-icon" }, { name: "ai-border", className: "bg-ai-border" }] },
+  { group: "ai", tokens: [{ name: "ai-accent", className: "bg-ai-accent" }, { name: "ai-surface", className: "bg-ai-surface" }, { name: "ai-surface-start", className: "bg-ai-surface-start" }, { name: "ai-surface-mid", className: "bg-ai-surface-mid" }, { name: "ai-surface-end", className: "bg-ai-surface-end" }, { name: "ai-text", className: "bg-ai-text" }, { name: "ai-icon", className: "bg-ai-icon" }, { name: "ai-border", className: "bg-ai-border" }] },
 ];
 
 // Size / line-height in px (titles: desktop step of the responsive scale).
@@ -110,14 +110,6 @@ export default function FoundationsGallery() {
         <div className="grid gap-6 lg:grid-cols-2">
           <Swatches mode="light" />
           <Swatches mode="dark" />
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {["bg-ai-gradient", "bg-ai-surface-gradient"].map((className) => (
-            <div key={className} className="flex flex-col gap-1">
-              <div className={cx("h-12 rounded-default border border-border-subtle", className)} />
-              <code className="text-code-2-regular text-text-secondary">{className}</code>
-            </div>
-          ))}
         </div>
       </section>
 

@@ -70,7 +70,7 @@ export function AiAssistedInput({
               aria-label={props.value ? `Improve ${label} with AI` : `Draft ${label} with AI`}
               onPress={onGenerate}
               isDisabled={props.isDisabled}
-              className="flex size-6 cursor-pointer items-center justify-center rounded-small text-ai-icon outline-none hover:bg-ai-surface-mid data-pressed:bg-ai-surface-start focus-visible:ring-2 focus-visible:ring-ai-border disabled:cursor-not-allowed disabled:text-icon-disabled"
+              className="flex size-6 cursor-pointer items-center justify-center rounded-small text-ai-icon outline-none hover:bg-ai-surface-mid data-pressed:bg-ai-surface-start focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed disabled:text-icon-disabled"
             >
               <RiSparklingLine aria-hidden className="size-4" />
             </Button>

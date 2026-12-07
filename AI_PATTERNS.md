@@ -98,7 +98,7 @@ What it lacked was the **live layer**:
 
 - **What works:** the rim and caret read `ai-border`, so they re-tint with the brand. That is better than BoardUI's hard-coded rim. Contrast passes: `ai-text` on `ai-surface` is 6.1:1 in light and 5.8:1 in dark, and `ai-border` on the surface is 4.0:1 (non-text needs 3:1). `icon-on-ai` is dark because white on brand-400 is only 1.9:1.
 
-### Recommendation (not applied)
+### Recommendation (applied)
 
 Follow BoardUI's model and keep the brand for interaction.
 - **AI at rest is neutral:**
@@ -111,5 +111,7 @@ Follow BoardUI's model and keep the brand for interaction.
 - **Collapse `ai-accent-start/mid/end` into one `ai-accent`.**
 
 This keeps one accent (unslop), ends the focus and selected collisions, and keeps the re-tint path.
+
+**Applied:** `ai-*` now point at neutral tokens. `ai-accent` (gold) colours Generate, the composer rim, the stream caret and the live dots. AI focus rings use `focus-ring`. The `bg-ai-gradient` and `bg-ai-surface-gradient` utilities are gone. `/compare` → AI shows three columns: Figma, unslop gold and neutral.
 
 **Alternative:** if AI content should stay tinted, use the muted `gold-*` taupe ramp (gold-50 surface, gold-300 border) instead of `brand-*`. Brand then means "you can act or this is selected", and gold means "AI wrote this". It needs no new hue.

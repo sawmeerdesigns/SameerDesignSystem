@@ -39,6 +39,6 @@ export function ReasoningStatus({ children, variant = "inline", className }: Rea
 /** Solid AI accent dot that marks the active step (Generation Progress). Static: the dots beside it carry the motion. */
 export function AiAccentDot({ className }: { className?: string }) {
   return (
-    <span aria-hidden className={cx("size-2.5 shrink-0 rounded-full bg-ai-icon", className)} />
+    <span aria-hidden className={cx("size-2.5 shrink-0 rounded-full bg-ai-accent", className)} />
   );
 }

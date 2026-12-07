@@ -6,7 +6,10 @@ import { cx } from "@/utils/cx";
 import manifest from "./manifest.json";
 
 // `after` is the matching section id after the pass (a renamed heading changes the id).
-type Shot = { id: string; title: string; group: string; after?: string | null };
+// `new` is the AI colour pass (neutral at rest, gold only for the AI action and live states); `before: false` = not in Figma.
+type Shot = { id: string; title: string; group: string; after?: string | null; new?: string; before?: false };
+type When = "before" | "after" | "new";
+const CAPTION: Record<When, string> = { before: "Before · Figma", after: "After · unslop (gold AI)", new: "After new · neutral AI" };
 type Theme = "light" | "dark";
 
 const GROUPS: Record<string, string> = {
@@ -52,7 +55,7 @@ export default function ComparePage() {
       <header className="sticky top-0 z-10 border-b border-border-subtle bg-surface-raised">
         <div className="mx-auto flex max-w-360 flex-wrap items-center gap-4 px-6 py-3">
           <Logo type="wordmark" />
-          <span className="text-body-2-regular text-text-secondary">Unslop pass · before and after</span>
+          <span className="text-body-2-regular text-text-secondary">Unslop pass · before and after, plus the AI colour pass</span>
           <div className="ms-auto flex flex-wrap items-center gap-3">
             <label className="flex items-center gap-2 text-label-2-medium text-text-secondary">
               Group
@@ -86,14 +89,18 @@ export default function ComparePage() {
               </h2>
               <span className="text-body-3-regular text-text-tertiary">{GROUPS[s.group] ?? s.group}</span>
             </div>
-            <div className="grid gap-4 lg:grid-cols-2">
-              {(["before", "after"] as const).map((when) => (
+            <div className={cx("grid gap-4", s.new ? "lg:grid-cols-3" : "lg:grid-cols-2")}>
+              {(s.new ? (["before", "after", "new"] as const) : (["before", "after"] as const)).map((when: When) => (
                 <figure key={when} className="flex flex-col gap-2">
-                  <figcaption className="text-label-2-medium text-text-secondary">{when === "before" ? "Before" : "After"}</figcaption>
+                  <figcaption className="text-label-2-medium text-text-secondary">{s.new ? CAPTION[when] : when === "before" ? "Before" : "After"}</figcaption>
                   {/* The .dark class flips the semantic tokens for this frame only, so it matches the screenshot's page ground. */}
                   <div className={cx("overflow-auto rounded-large border border-border-subtle bg-surface-primary p-4", theme === "dark" && "dark")}>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- static screenshots, no optimisation needed */}
-                    <img src={`/compare/${when}/${theme}/${when === "after" ? s.after ?? s.id : s.id}.webp`} alt={`${s.title}, ${when}, ${theme} mode`} loading="lazy" className="h-auto max-w-full" />
+                    {when === "before" && s.before === false ? (
+                      <p className="text-body-3-regular text-text-tertiary">Not in Figma: added with the live AI layer</p>
+                    ) : (
+                      // eslint-disable-next-line @next/next/no-img-element -- static screenshots, no optimisation needed
+                      <img src={`/compare/${when}/${theme}/${when === "before" ? s.id : when === "new" ? s.new : s.after ?? s.id}.webp`} alt={`${s.title}, ${CAPTION[when]}, ${theme} mode`} loading="lazy" className="h-auto max-w-full" />
+                    )}
                   </div>
                 </figure>
               ))}

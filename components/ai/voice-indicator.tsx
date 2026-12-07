@@ -34,7 +34,7 @@ export function VoiceIndicator({ status, elapsed, className }: VoiceIndicatorPro
         {BARS.map((h, i) => (
           <span
             key={i}
-            className="w-0.5 rounded-full bg-ai-icon motion-safe:animate-pulse"
+            className="w-0.5 rounded-full bg-ai-accent motion-safe:animate-pulse"
             style={{ height: `${h}%`, animationDelay: `${(i % 4) * 120}ms` }}
           />
         ))}

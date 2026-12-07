@@ -348,16 +348,15 @@
   --data-neutral: var(--color-neutral-500);
   --data-emphasis: var(--color-brand-600);
 
-  --ai-accent-start: var(--color-brand-400);
-  --ai-accent-mid: var(--color-brand-400);
-  --ai-accent-end: var(--color-brand-400);
-  --ai-surface: var(--color-brand-50);
-  --ai-surface-start: var(--color-brand-50);
-  --ai-surface-mid: var(--color-brand-50);
-  --ai-surface-end: var(--color-brand-100);
-  --ai-text: var(--color-brand-800);
-  --ai-icon: var(--color-brand-700);
-  --ai-border: var(--color-brand-700);
+  /* AI (BoardUI model): neutral at rest; gold only for the AI action and the busy/live state. */
+  --ai-accent: var(--color-brand-400);
+  --ai-surface: var(--surface-secondary);
+  --ai-surface-start: var(--surface-secondary-hover);
+  --ai-surface-mid: var(--surface-secondary);
+  --ai-surface-end: var(--surface-secondary-pressed);
+  --ai-text: var(--text-primary);
+  --ai-icon: var(--icon-secondary);
+  --ai-border: var(--border-default);
 
   /* ----- Responsive collection · Phone (base) ----- */
   --grid-columns: 4;
@@ -498,16 +497,15 @@
   --data-neutral: var(--color-neutral-400);
   --data-emphasis: var(--color-brand-400);
 
-  --ai-accent-start: var(--color-brand-400);
-  --ai-accent-mid: var(--color-brand-400);
-  --ai-accent-end: var(--color-brand-400);
-  --ai-surface: var(--color-brand-950);
-  --ai-surface-start: var(--color-brand-950);
-  --ai-surface-mid: var(--color-brand-950);
-  --ai-surface-end: var(--color-brand-900);
-  --ai-text: var(--color-brand-500);
-  --ai-icon: var(--color-brand-500);
-  --ai-border: var(--color-brand-500);
+  /* AI (BoardUI model): neutral at rest; gold only for the AI action and the busy/live state. */
+  --ai-accent: var(--color-brand-400);
+  --ai-surface: var(--surface-secondary);
+  --ai-surface-start: var(--surface-secondary-hover);
+  --ai-surface-mid: var(--surface-secondary);
+  --ai-surface-end: var(--surface-secondary-pressed);
+  --ai-text: var(--text-primary);
+  --ai-icon: var(--icon-secondary);
+  --ai-border: var(--border-default);
 }
 
 /* ===== Responsive · Tablet / Desktop ====================================== */
@@ -663,9 +661,7 @@
   --color-data-neutral: var(--data-neutral);
   --color-data-emphasis: var(--data-emphasis);
 
-  --color-ai-accent-start: var(--ai-accent-start);
-  --color-ai-accent-mid: var(--ai-accent-mid);
-  --color-ai-accent-end: var(--ai-accent-end);
+  --color-ai-accent: var(--ai-accent);
   --color-ai-surface: var(--ai-surface);
   --color-ai-surface-start: var(--ai-surface-start);
   --color-ai-surface-mid: var(--ai-surface-mid);
@@ -682,14 +678,6 @@
   --spacing-jumper-128-12: var(--jumper-128-12);
 }
 
-/* AI/Gradient Accent — unslop: no hue-to-hue gradient. The AI family rides the gold brand ramp and the
- * "gradient" is a small tone shift inside one hue (Figma still shows violet→magenta→teal). */
-@utility bg-ai-gradient {
-  background-image: linear-gradient(90deg, var(--ai-accent-start), var(--ai-accent-mid), var(--ai-accent-end));
-}
-@utility bg-ai-surface-gradient {
-  background-image: linear-gradient(90deg, var(--ai-surface-start), var(--ai-surface-mid), var(--ai-surface-end));
-}
 
 /* Grid & Container: Container caps at 1200 + breakpoint margin, centred. */
 @utility page-container {

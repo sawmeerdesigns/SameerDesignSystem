@@ -24,7 +24,7 @@ const styles = sortCx({
   base: [
     "inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-default text-ai-text select-none",
     "transition-colors duration-120 ease-standard motion-reduce:transition-none",
-    "outline-none focus-visible:ring-2 focus-visible:ring-ai-border focus-visible:ring-offset-2 focus-visible:ring-offset-surface-primary",
+    "outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-primary",
     "disabled:cursor-not-allowed disabled:text-text-disabled",
   ].join(" "),
   size: {

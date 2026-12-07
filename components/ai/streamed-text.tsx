@@ -53,7 +53,7 @@ const Line = memo(function Line({ text, animate, caret }: { text: string; animat
     >
       {text}
       {caret && (
-        <span aria-hidden className="ms-0.5 inline-block h-4 w-0.5 translate-y-0.5 rounded-full bg-ai-border motion-safe:animate-pulse" />
+        <span aria-hidden className="ms-0.5 inline-block h-4 w-0.5 translate-y-0.5 rounded-full bg-ai-accent motion-safe:animate-pulse" />
       )}
     </motion.p>
   );

@@ -46,7 +46,7 @@ export function ComposerRim({ active, radius = 12, className }: ComposerRimProps
       )}
     >
       {w > 0 && (
-        <svg width={w} height={h} className="absolute inset-0 overflow-visible text-ai-border">
+        <svg width={w} height={h} className="absolute inset-0 overflow-visible text-ai-accent">
           {[
             { width: 4, opacity: 0.25, blur: true },
             { width: 1.5, opacity: 1, blur: false },

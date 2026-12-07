@@ -477,162 +477,221 @@
   "id": "ai-ai-action-button",
   "title": "AI Action Button",
   "group": "ai",
-  "after": "ai-ai-action-button"
+  "after": "ai-ai-action-button",
+  "new": "ai-ai-action-button"
  },
  {
   "id": "ai-ai-actions-configurations",
   "title": "AI Actions (configurations)",
   "group": "ai",
-  "after": "ai-ai-actions-configurations"
+  "after": "ai-ai-actions-configurations",
+  "new": "ai-ai-actions-configurations"
  },
  {
   "id": "ai-transform",
   "title": "Transform",
   "group": "ai",
-  "after": "ai-transform"
+  "after": "ai-transform",
+  "new": "ai-transform"
  },
  {
   "id": "ai-generate",
   "title": "Generate",
   "group": "ai",
-  "after": "ai-generate"
+  "after": "ai-generate",
+  "new": "ai-generate"
  },
  {
   "id": "ai-ai-assisted-input",
   "title": "AI-assisted Input",
   "group": "ai",
-  "after": "ai-ai-assisted-input"
+  "after": "ai-ai-assisted-input",
+  "new": "ai-ai-assisted-input"
  },
  {
   "id": "ai-autofill",
   "title": "Autofill",
   "group": "ai",
-  "after": "ai-autofill"
+  "after": "ai-autofill",
+  "new": "ai-autofill"
  },
  {
   "id": "ai-reasoning-status-indicator",
   "title": "Reasoning Status Indicator",
   "group": "ai",
-  "after": "ai-reasoning-status-indicator"
+  "after": "ai-reasoning-status-indicator",
+  "new": "ai-reasoning-status-indicator"
  },
  {
   "id": "ai-thinking-processing",
   "title": "Thinking / Processing",
   "group": "ai",
-  "after": "ai-thinking-processing"
+  "after": "ai-thinking-processing",
+  "new": "ai-thinking-processing"
  },
  {
   "id": "ai-generation-progress",
   "title": "Generation Progress",
   "group": "ai",
-  "after": "ai-generation-progress"
+  "after": "ai-generation-progress",
+  "new": "ai-generation-progress"
  },
  {
   "id": "ai-streaming-response-partial-response",
   "title": "Streaming Response / Partial Response",
   "group": "ai",
-  "after": "ai-streaming-response-partial-response"
+  "after": "ai-streaming-response-partial-response",
+  "new": "ai-streaming-response-partial-response"
  },
  {
   "id": "ai-stop-generation",
   "title": "Stop Generation",
   "group": "ai",
-  "after": "ai-stop-generation"
+  "after": "ai-stop-generation",
+  "new": "ai-stop-generation"
  },
  {
   "id": "ai-response-error",
   "title": "Response Error",
   "group": "ai",
-  "after": "ai-response-error"
+  "after": "ai-response-error",
+  "new": "ai-response-error"
  },
  {
   "id": "ai-retry-response",
   "title": "Retry Response",
   "group": "ai",
-  "after": "ai-retry-response"
+  "after": "ai-retry-response",
+  "new": "ai-retry-response"
  },
  {
   "id": "ai-regenerate-response",
   "title": "Regenerate Response",
   "group": "ai",
-  "after": "ai-regenerate-response"
+  "after": "ai-regenerate-response",
+  "new": "ai-regenerate-response"
  },
  {
   "id": "ai-response-interruption",
   "title": "Response Interruption",
   "group": "ai",
-  "after": "ai-response-interruption"
+  "after": "ai-response-interruption",
+  "new": "ai-response-interruption"
  },
  {
   "id": "ai-response-completion",
   "title": "Response Completion",
   "group": "ai",
-  "after": "ai-response-completion"
+  "after": "ai-response-completion",
+  "new": "ai-response-completion"
  },
  {
   "id": "ai-message-actions",
   "title": "Message Actions",
   "group": "ai",
-  "after": "ai-message-actions"
+  "after": "ai-message-actions",
+  "new": "ai-message-actions"
  },
  {
   "id": "ai-context-chip-attachment",
   "title": "Context Chip & Attachment",
   "group": "ai",
-  "after": "ai-context-chip-attachment"
+  "after": "ai-context-chip-attachment",
+  "new": "ai-context-chip-attachment"
  },
  {
   "id": "ai-prompt-input",
   "title": "Prompt Input",
   "group": "ai",
-  "after": "ai-prompt-input"
+  "after": "ai-prompt-input",
+  "new": "ai-prompt-input"
  },
  {
   "id": "ai-user-message",
   "title": "User Message",
   "group": "ai",
-  "after": "ai-user-message"
+  "after": "ai-user-message",
+  "new": "ai-user-message"
  },
  {
   "id": "ai-assistant-message",
   "title": "Assistant Message",
   "group": "ai",
-  "after": "ai-assistant-message"
+  "after": "ai-assistant-message",
+  "new": "ai-assistant-message"
  },
  {
   "id": "ai-action-card",
   "title": "Action Card",
   "group": "ai",
-  "after": "ai-action-card"
+  "after": "ai-action-card",
+  "new": "ai-action-card"
  },
  {
   "id": "ai-thread",
   "title": "Thread",
   "group": "ai",
-  "after": "ai-thread"
+  "after": "ai-thread",
+  "new": "ai-thread"
  },
  {
   "id": "ai-follow-up-suggestions",
   "title": "Follow-up Suggestions",
   "group": "ai",
-  "after": "ai-follow-up-suggestions"
+  "after": "ai-follow-up-suggestions",
+  "new": "ai-follow-up-suggestions"
  },
  {
   "id": "ai-suggested-prompts",
   "title": "Suggested Prompts",
   "group": "ai",
-  "after": "ai-suggested-prompts"
+  "after": "ai-suggested-prompts",
+  "new": "ai-suggested-prompts"
  },
  {
   "id": "ai-conversation-history",
   "title": "Conversation History",
   "group": "ai",
-  "after": "ai-conversation-history"
+  "after": "ai-conversation-history",
+  "new": "ai-conversation-history"
  },
  {
   "id": "ai-chat-container",
   "title": "Chat Container",
   "group": "ai",
-  "after": "ai-chat-container"
+  "after": "ai-chat-container",
+  "new": "ai-chat-container"
+ },
+ {
+  "id": "ai-agent-log",
+  "title": "Agent log",
+  "group": "ai",
+  "after": "ai-agent-log",
+  "new": "ai-agent-log",
+  "before": false
+ },
+ {
+  "id": "ai-agent-thinking",
+  "title": "Agent thinking",
+  "group": "ai",
+  "after": "ai-agent-thinking",
+  "new": "ai-agent-thinking",
+  "before": false
+ },
+ {
+  "id": "ai-ai-chat-interactive",
+  "title": "AI chat (interactive)",
+  "group": "ai",
+  "after": "ai-ai-chat-interactive",
+  "new": "ai-ai-chat-interactive",
+  "before": false
+ },
+ {
+  "id": "ai-streamed-text",
+  "title": "Streamed text",
+  "group": "ai",
+  "after": "ai-streamed-text",
+  "new": "ai-streamed-text",
+  "before": false
  }
 ]
