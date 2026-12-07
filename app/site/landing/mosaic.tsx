@@ -105,7 +105,7 @@ function ContactCard() {
           ["Owner", "Ava Chen"],
           ["Open deals", "2 · $318,000"],
         ].map(([k, v]) => (
-          <div key={k} className="flex items-center justify-between gap-3 rounded-default bg-surface-secondary px-3 py-2">
+          <div key={k} className="flex items-center justify-between gap-3 rounded-default bg-surface-secondary dark:bg-surface-primary px-3 py-2">
             <dt className="text-label-3-medium text-text-tertiary">{k}</dt>
             <dd className="truncate text-label-2-medium text-text-primary tabular-nums">{v}</dd>
           </div>
@@ -157,7 +157,7 @@ function ActivityHeatmap() {
           ["9", "Meetings booked"],
           ["21 days", "Best streak"],
         ].map(([v, k]) => (
-          <div key={k} className="rounded-default bg-surface-secondary px-3 py-2">
+          <div key={k} className="rounded-default bg-surface-secondary dark:bg-surface-primary px-3 py-2">
             <p className="text-label-1-medium text-text-primary tabular-nums">{v}</p>
             <p className="text-label-3-medium text-text-tertiary">{k}</p>
           </div>

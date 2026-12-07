@@ -150,7 +150,7 @@ export function Tile({ href, title, text, children }: { href: string; title: str
 /** Grey inset panel the preview sits in; decorative, so inert. */
 export function Inset({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <div inert aria-hidden className={cx("pointer-events-none overflow-hidden rounded-2xl bg-surface-secondary", className)}>
+    <div inert aria-hidden className={cx("pointer-events-none overflow-hidden rounded-2xl bg-surface-secondary dark:bg-surface-primary", className)}>
       {children}
     </div>
   );

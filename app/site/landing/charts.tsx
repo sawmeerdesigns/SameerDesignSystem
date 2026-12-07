@@ -28,7 +28,7 @@ const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((label, i) =>
 function ChartTile({ title, text, children }: { title: string; text: string; children: ReactNode }) {
   return (
     <li className="flex flex-col rounded-3xl border border-border-subtle bg-surface-raised p-2">
-      <div className="rounded-2xl bg-surface-secondary p-3">{children}</div>
+      <div className="rounded-2xl bg-surface-secondary dark:bg-surface-primary p-3">{children}</div>
       <div className="flex flex-col gap-1 px-3 pt-4 pb-3">
         <h3 className="text-heading-4-medium text-text-primary">{title}</h3>
         <p className="text-body-2-regular text-text-secondary">{text}</p>

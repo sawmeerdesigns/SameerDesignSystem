@@ -16,7 +16,7 @@ export function SiteSearch({ className }: { className?: string }) {
         type="button"
         onClick={() => setOpen(true)}
         className={cx(
-          "flex h-9 cursor-pointer items-center gap-2 rounded-default bg-surface-secondary ps-3 pe-1.5 text-body-3-regular text-text-tertiary outline-none transition-colors hover:bg-surface-secondary-hover focus-visible:ring-2 focus-visible:ring-focus-ring",
+          "flex h-9 cursor-pointer items-center gap-2 rounded-default bg-surface-secondary ps-3 pe-1.5 text-body-3-regular text-text-tertiary outline-none transition-colors hover:bg-surface-secondary-hover dark:bg-surface-tertiary dark:hover:bg-surface-tertiary-hover focus-visible:ring-2 focus-visible:ring-focus-ring",
           className,
         )}
       >

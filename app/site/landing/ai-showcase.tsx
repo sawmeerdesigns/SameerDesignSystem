@@ -46,7 +46,7 @@ export function AiShowcase() {
 
         <div className="mt-14 rounded-3xl border border-border-subtle bg-surface-raised p-2 shadow-white-1">
           <div className="grid gap-2 lg:grid-cols-[15rem_minmax(0,1fr)_19rem]">
-            <div className="hidden flex-col gap-2 rounded-2xl bg-surface-secondary p-2 lg:flex">
+            <div className="hidden flex-col gap-2 rounded-2xl bg-surface-secondary dark:bg-surface-primary p-2 lg:flex">
               <Button variant="secondary" leadingIcon={RiAddLine} className="justify-start">
                 New chat
               </Button>
@@ -72,10 +72,10 @@ export function AiShowcase() {
             </div>
 
             {/* SuggestedPrompts picks its columns by viewport, not container; stack them in this panel */}
-            <AiChatDemo className="h-160 border-0 bg-surface-secondary [&_ul.grid]:grid-cols-1" />
+            <AiChatDemo className="h-160 border-0 bg-surface-secondary dark:bg-surface-primary [&_ul.grid]:grid-cols-1" />
 
             {/* The deal is scenery: static and hidden from assistive tech (RecordHeader renders its own h1) */}
-            <div inert aria-hidden className="hidden flex-col gap-2 rounded-2xl bg-surface-secondary p-2 lg:flex">
+            <div inert aria-hidden className="hidden flex-col gap-2 rounded-2xl bg-surface-secondary dark:bg-surface-primary p-2 lg:flex">
               <RecordHeader
                 name="Platform renewal"
                 subtitle="Northwind Traders"

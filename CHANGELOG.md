@@ -3,6 +3,12 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Dark mode: search and inset panels visible again
+
+- In dark mode `surface-secondary` and `surface-raised` are the same colour (neutral-900), so anything secondary on a raised surface vanished.
+- **Quick search** now uses `surface-tertiary` in dark (hover `surface-tertiary-hover`), so it shows on the sidebar and the header.
+- **Inset panels** inside raised cards (component tiles, chart tiles, screens frame, AI window, dashboard stat tiles, `/components` previews) sink to `surface-primary` in dark.
+
 ## 2026-12-08 · Site follows BoardUI's layout
 
 - **Landing page,** section by section like boardui.com, with every visual built from our components and CRM data:

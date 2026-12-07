@@ -346,7 +346,7 @@ export function ScreensSection() {
                 ))}
               </TabList>
             </div>
-            <div className="@container flex h-150 gap-2 overflow-hidden rounded-2xl bg-surface-secondary p-2">
+            <div className="@container flex h-150 gap-2 overflow-hidden rounded-2xl bg-surface-secondary dark:bg-surface-primary p-2">
               <div inert aria-hidden className="hidden @3xl:block">
                 <Sidebar collapsed className="h-full rounded-large">
                   <NavItem label="Dashboard" icon={RiDashboardLine} isSelected={tab === "reports"} />

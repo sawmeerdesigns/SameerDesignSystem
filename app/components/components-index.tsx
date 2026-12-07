@@ -101,7 +101,7 @@ function Preview({ id }: { id: string }) {
     return () => ro.disconnect();
   }, []);
   return (
-    <div ref={panel} className="relative flex h-48 items-center justify-center overflow-hidden rounded-2xl bg-surface-secondary">
+    <div ref={panel} className="relative flex h-48 items-center justify-center overflow-hidden rounded-2xl bg-surface-secondary dark:bg-surface-primary">
       <div ref={inner} inert aria-hidden className="pointer-events-none w-max shrink-0" style={{ transform: `scale(${scale})` }}>
         {content}
       </div>
