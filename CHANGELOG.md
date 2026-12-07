@@ -3,6 +3,29 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Gallery: `/`. Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Figma: 12 gap components added (file `rzif2bnHjKWQzRlVlqcfVF`, also on the Figma Change Log page)
+
+- **Extended existing sets:**
+  - **Toast (667:28):** Show Action and Action Label (Undo), Show Progress (timer bar). New Toast Stack (1784:117) built from 3 Toast instances.
+  - **Empty State:** now a set (1784:273) with Type Default / Error / No access.
+  - **Avatar (266:306):** Presence boolean with a nested Status Dot, and Shape Circle / Square.
+  - **Menu Item (920:27):** State Destructive, plus Show Shortcut and Shortcut. New Context Menu (1785:11596) built from Menu Item instances.
+  - **Alert (1622:38046):** Style Announcement (1786:195).
+  - **Date & Time Picker page:** new Time Field set (1787:621) and Time Select (1787:626).
+- **New pages and sets:**
+  - Status Dot (1783:26)
+  - Segmented Control (1788:2)
+  - Tree View (1789:2)
+  - Stepper / wizard (1790:2)
+  - Notification Center (1792:2)
+  - Scheduler and Slot Picker (1793:2)
+  - File Upload Item set (1785:131): Uploading / Complete / Failed
+- **Limits:**
+  - Figma text defaults are shared across variants, so the Error and No access empty states show generic copy; the example instances carry the real copy.
+  - There are no bell or folder icons in the file.
+  - Tree View has no indent guides.
+  - The Radix shadows and the 2026-12-08 hierarchy pass are code only; the Figma effect styles are not updated yet.
+
 ## 2026-12-08 · Visual hierarchy, proximity, optical alignment, skeletons (normal components)
 
 Rules adopted from Material 3, Atlassian, Polaris, Carbon, Geist and Refactoring UI:
