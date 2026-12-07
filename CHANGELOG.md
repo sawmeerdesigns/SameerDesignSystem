@@ -3,6 +3,15 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Gallery: `/`. Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Gallery search and hierarchy-pass before/after
+
+- **Search:** the gallery sidebar has a search box that filters components as you type. A matching group title keeps all its items, and Enter jumps to the first match.
+- **`/compare` has a "Hierarchy pass" view (the default):**
+  - 35 changed components, each with a note saying what changed.
+  - Before and after are both screenshots of the coded gallery: before is commit `48dce07`, after is the hierarchy pass.
+  - Light and dark, filterable by group.
+  - The earlier Figma → code comparison is the second option.
+
 ## 2026-12-08 · Figma: 12 gap components added (file `rzif2bnHjKWQzRlVlqcfVF`, also on the Figma Change Log page)
 
 - **Extended existing sets:**

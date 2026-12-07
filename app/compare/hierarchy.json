@@ -1,0 +1,212 @@
+[
+ {
+  "id": "forms-button",
+  "title": "Button",
+  "group": "forms",
+  "note": "Less padding on the side that holds an icon, so the icon and label look centred"
+ },
+ {
+  "id": "forms-badge-status-badge",
+  "title": "Badge (Status Badge)",
+  "group": "forms",
+  "note": "Badges with a dot or icon get less start padding"
+ },
+ {
+  "id": "forms-count-badge",
+  "title": "Count Badge",
+  "group": "forms",
+  "note": "New extra-small size; digits centred on cap height"
+ },
+ {
+  "id": "forms-tag",
+  "title": "Tag",
+  "group": "forms",
+  "note": "Tags with an icon get less start padding"
+ },
+ {
+  "id": "forms-chip",
+  "title": "Chip",
+  "group": "forms",
+  "note": "Chips with a leading icon or check get less start padding"
+ },
+ {
+  "id": "forms-text-input",
+  "title": "Text Input",
+  "group": "forms",
+  "note": "Label 6px above the field, helper text 4px below (was 6px for both)"
+ },
+ {
+  "id": "forms-select",
+  "title": "Select",
+  "group": "forms",
+  "note": "Removed an extra gap so the label and helper sit like other fields"
+ },
+ {
+  "id": "forms-slider",
+  "title": "Slider",
+  "group": "forms",
+  "note": "Label is now small and muted, the value stronger (they were the other way round)"
+ },
+ {
+  "id": "forms-sentiment-scale",
+  "title": "Sentiment Scale",
+  "group": "forms",
+  "note": "Label uses the shared small, muted field label"
+ },
+ {
+  "id": "overlays-feedback-progress",
+  "title": "Progress",
+  "group": "overlays-feedback",
+  "note": "Percentage has a fixed width, so the bar no longer jitters as the number changes"
+ },
+ {
+  "id": "navigation-accordion",
+  "title": "Accordion",
+  "group": "navigation",
+  "note": "Chevron sits closer to the edge"
+ },
+ {
+  "id": "forms-dropdown",
+  "title": "Dropdown",
+  "group": "forms",
+  "note": "Shortcuts show one keycap per key"
+ },
+ {
+  "id": "overlays-feedback-empty-state",
+  "title": "Empty state",
+  "group": "overlays-feedback",
+  "note": "Title stronger; title and description grouped 4px apart, more space before the action"
+ },
+ {
+  "id": "forms-file-upload-dropzone",
+  "title": "File Upload Dropzone",
+  "group": "forms",
+  "note": "Heading stronger and grouped tightly with the hint"
+ },
+ {
+  "id": "overlays-feedback-skeleton",
+  "title": "Skeleton",
+  "group": "overlays-feedback",
+  "note": "Skeleton was invisible on cards (same colour); now Surface/Secondary with a 1.5s shimmer"
+ },
+ {
+  "id": "data-display-avatar-content-size-light-dark",
+  "title": "Avatar · content × size (light / dark)",
+  "group": "data-display",
+  "note": "Avatar shimmers while its image loads"
+ },
+ {
+  "id": "cards-basic-card",
+  "title": "Basic card",
+  "group": "cards",
+  "note": "Uses the shared title + description group"
+ },
+ {
+  "id": "cards-card-with-icon",
+  "title": "Card with icon",
+  "group": "cards",
+  "note": "Title and description 4px apart, footer 16px below (was a flat 12px)"
+ },
+ {
+  "id": "cards-interactive-card-default-disabled",
+  "title": "Interactive card · default / disabled",
+  "group": "cards",
+  "note": "Title and description grouped; member icon sized to its text"
+ },
+ {
+  "id": "cards-action-card",
+  "title": "Action card",
+  "group": "cards",
+  "note": "Title and description grouped; buttons 16px below; title centred on the icon"
+ },
+ {
+  "id": "cards-card-with-image",
+  "title": "Card with image",
+  "group": "cards",
+  "note": "Text grouped, footer 12px below; image pulses until it loads; loading example"
+ },
+ {
+  "id": "cards-compact-card-default-disabled",
+  "title": "Compact card · default / disabled",
+  "group": "cards",
+  "note": "Muted meta row; loading example"
+ },
+ {
+  "id": "cards-list-card",
+  "title": "List card",
+  "group": "cards",
+  "note": "Meta row spacing; loading rows"
+ },
+ {
+  "id": "cards-metric-card",
+  "title": "Metric card",
+  "group": "cards",
+  "note": "Label and value grouped 4px apart, trend 12px below; loading example"
+ },
+ {
+  "id": "cards-status-card",
+  "title": "Status card",
+  "group": "cards",
+  "note": "Title and description grouped, time 12px below; loading example"
+ },
+ {
+  "id": "cards-chart-card-v1-default-disabled",
+  "title": "Chart card v1 · default / disabled",
+  "group": "cards",
+  "note": "Loading example with bar skeletons"
+ },
+ {
+  "id": "data-display-pricing-card-highlighted-off-on-disabled",
+  "title": "Pricing card · highlighted off / on / disabled",
+  "group": "data-display",
+  "note": "Name and description grouped; 16px between groups and 20px before the button"
+ },
+ {
+  "id": "navigation-top-navigation-bar",
+  "title": "Top Navigation Bar",
+  "group": "navigation",
+  "note": "Count pill text 8px to 10px, digits centred"
+ },
+ {
+  "id": "data-display-data-table-select-rows-for-the-bulk-toolbar-below-md-it-becomes-a-list",
+  "title": "Data table (select rows for the bulk toolbar; below md it becomes a list)",
+  "group": "data-display",
+  "note": "Bulk 'Clear' is a ghost button, so Add stays the only primary"
+ },
+ {
+  "id": "new-pipeline-board",
+  "title": "Pipeline board",
+  "group": "new",
+  "note": "Company, deal and value grouped; muted meta row; loading columns"
+ },
+ {
+  "id": "new-activity-timeline",
+  "title": "Activity timeline",
+  "group": "new",
+  "note": "Title, actor and body grouped; day groups 32px apart; loading rows"
+ },
+ {
+  "id": "new-record-header",
+  "title": "Record header",
+  "group": "new",
+  "note": "Labels small and muted, values stronger; loading example"
+ },
+ {
+  "id": "new-scheduler",
+  "title": "Scheduler",
+  "group": "new",
+  "note": "Event title above a quieter description; slot days grouped; loading example"
+ },
+ {
+  "id": "new-notification-center",
+  "title": "Notification center",
+  "group": "new",
+  "note": "Sections separate more than rows; count pill 10px; loading example"
+ },
+ {
+  "id": "new-tree-view",
+  "title": "Tree view",
+  "group": "new",
+  "note": "Loading example"
+ }
+]

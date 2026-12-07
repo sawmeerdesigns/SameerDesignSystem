@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ComponentType } from "react";
 import { RiMoonLine, RiSunLine } from "@remixicon/react";
 import { Logo } from "@/components/foundations/brand/logo";
 import { IconButton } from "@/components/base/buttons/icon-button";
+import { SearchInput } from "@/components/base/input/search-input";
 import FoundationsGallery from "./gallery/foundations";
 import FormsGallery from "./gallery/forms";
 import NavigationGallery from "./gallery/navigation";
@@ -35,6 +36,15 @@ export default function GalleryPage() {
   const [nav, setNav] = useState<NavEntry[]>(GROUPS.map(({ id, title }) => ({ id, title, items: [] })));
   const [dark, setDark] = useState(false);
   const [hash, setHash] = useState("");
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
+  // A group stays with all its items when its own title matches; otherwise only matching items show.
+  const shown = q
+    ? nav
+        .map((g) => (g.title.toLowerCase().includes(q) ? g : { ...g, items: g.items.filter((i) => i.title.toLowerCase().includes(q)) }))
+        .filter((g) => g.title.toLowerCase().includes(q) || g.items.length > 0)
+    : nav;
+  const firstMatch = shown[0]?.items[0]?.id ?? shown[0]?.id;
 
   // Mark the nav entry last jumped to (click or back/forward).
   useEffect(() => {
@@ -83,9 +93,19 @@ export default function GalleryPage() {
         <a href="/compare" className="mx-3 mt-3 rounded-default border border-border-subtle px-3 py-2 text-label-2-medium text-text-secondary outline-none transition-colors hover:bg-surface-raised-hover hover:text-text-primary focus-visible:ring-2 focus-visible:ring-focus-ring">
           Before and after
         </a>
+        <div className="px-3 pt-3">
+          <SearchInput
+            size="sm"
+            placeholder="Search components"
+            value={query}
+            onChange={setQuery}
+            onSubmit={() => firstMatch && (window.location.hash = firstMatch)}
+          />
+        </div>
         <nav aria-label="Components" className="flex-1 overflow-y-auto p-3">
+          {shown.length === 0 && <p className="px-2 py-1.5 text-body-3-regular text-text-tertiary">No components match &ldquo;{query.trim()}&rdquo;</p>}
           <ul className="flex flex-col gap-6">
-            {nav.map((group) => (
+            {shown.map((group) => (
               <li key={group.id}>
                 <a
                   href={`#${group.id}`}
