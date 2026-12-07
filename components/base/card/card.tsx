@@ -100,6 +100,43 @@ export function CardHeader({
   );
 }
 
+/**
+ * Title + optional description as one proximity group (4px apart), so the card's larger gaps (12–16px) only
+ * separate unrelated groups. `leading` (icon tile) and `action` (menu, chevron, tag) sit in the title row.
+ */
+export function CardText({
+  title,
+  description,
+  leading,
+  action,
+  titleClassName,
+  className,
+}: {
+  title: ReactNode;
+  description?: ReactNode;
+  leading?: ReactNode;
+  action?: ReactNode;
+  /** Overrides the title style, e.g. a tone colour or a larger heading. */
+  titleClassName?: string;
+  className?: string;
+}) {
+  const heading = <h3 className={cx("min-w-0 flex-1 text-label-1-medium text-text-primary", titleClassName)}>{title}</h3>;
+  return (
+    <div className={cx("flex w-full min-w-0 flex-col gap-1", className)}>
+      {leading || action ? (
+        <div className="flex w-full items-center gap-2">
+          {leading}
+          {heading}
+          {action}
+        </div>
+      ) : (
+        heading
+      )}
+      {description && <p className="w-full text-body-2-regular text-text-secondary">{description}</p>}
+    </div>
+  );
+}
+
 export function CardBody({ className, children }: { className?: string; children?: ReactNode }) {
   return <div className={cx("w-full text-body-2-regular text-text-secondary", className)}>{children}</div>;
 }

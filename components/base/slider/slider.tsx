@@ -1,15 +1,16 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Label, Slider as AriaSlider, SliderOutput, SliderThumb, SliderTrack, type SliderProps as AriaSliderProps } from "react-aria-components";
+import { Slider as AriaSlider, SliderOutput, SliderThumb, SliderTrack, type SliderProps as AriaSliderProps } from "react-aria-components";
 import { cx } from "@/utils/cx";
+import { FieldLabel } from "@/components/base/input/field";
 
 /**
  * Figma: Slider (795:2), set 795:28 — State = Enabled / Hover / Focus / Pressed / Disabled. 28px tall.
  * Track 4px Border/Subtle · fill Action/Primary from start to handle · 20px handle Action/Primary + 2px Border/Strong.
  * Hover → Action/Primary/Hover, Pressed (dragging) → Action/Primary/Pressed on fill + handle.
  * Focus → 28px Border/Focus ring (2px, 2px gap). Disabled → 40% opacity. Radius/Full throughout.
- * Single value or range (pass an array value for two thumbs). Label + value row is a code extra (Label-2).
+ * Single value or range (pass an array value for two thumbs). Label + value row is a code extra: label muted (FieldLabel, Label-3 Text/Secondary), value strong (Label-2 Text/Primary).
  */
 export interface SliderProps<T extends number | number[]> extends Omit<AriaSliderProps<T>, "className" | "children"> {
   label?: ReactNode;
@@ -23,8 +24,8 @@ export function Slider<T extends number | number[]>({ label, hideValue, classNam
     <AriaSlider {...props} className={cx("group flex w-full flex-col gap-2 data-disabled:opacity-40", className)}>
       {(label || !hideValue) && (
         <div className="flex items-center justify-between gap-2">
-          {label && <Label className="text-label-2-medium text-text-primary group-data-disabled:text-text-disabled">{label}</Label>}
-          {!hideValue && <SliderOutput className="text-label-2-medium text-text-secondary tabular-nums" />}
+          {label && <FieldLabel className="mb-0">{label}</FieldLabel>}
+          {!hideValue && <SliderOutput className="ms-auto text-label-2-medium text-text-primary tabular-nums" />}
         </div>
       )}
       <SliderTrack className="group/track relative flex h-7 w-full items-center">

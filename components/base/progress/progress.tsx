@@ -36,7 +36,7 @@ export function Progress({ value, minValue = 0, maxValue = 100, showLabel = true
               style={{ "--rest": `${100 - percentage}%` } as CSSProperties}
             />
           </div>
-          {showLabel && <span className="shrink-0 text-label-2-medium text-text-primary tabular-nums">{valueText}</span>}
+          {showLabel && <span className="min-w-[4ch] shrink-0 text-end text-label-2-medium text-text-primary tabular-nums">{valueText}</span>}
         </>
       )}
     </AriaProgressBar>

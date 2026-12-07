@@ -9,6 +9,7 @@ import { IconButton } from "@/components/base/buttons/icon-button";
 import { Avatar } from "@/components/base/avatar/avatar";
 import { CountBadge } from "@/components/base/badge/count-badge";
 import { EmptyState } from "@/components/base/empty-state/empty-state";
+import { SkeletonBlock } from "@/components/base/skeleton/skeleton";
 import { Popover, PopoverTrigger } from "@/components/base/popover/popover";
 import { Tab, TabList, TabPanel, Tabs } from "@/components/base/tabs/tabs";
 import { cx } from "@/utils/cx";
@@ -16,7 +17,8 @@ import { cx } from "@/utils/cx";
 /**
  * NotificationCenter: tabbed list of notifications grouped by `group` (in order of first
  * appearance), unread items marked with a gold dot. Each tab filters the items and has its own
- * empty state. Items without an actor show an icon for their `type`.
+ * empty state. Items without an actor show an icon for their `type`. Groups sit 16px apart, rows 0;
+ * within a row title / body / time are 2px apart. `isLoading` shows four row-shaped skeletons (aria-busy).
  *
  * NotificationTrigger: bell IconButton with an unread count that opens the panel in a popover.
  */
@@ -61,6 +63,7 @@ export interface NotificationCenterProps {
   /** Shows "Mark all as read" in the header; disabled when nothing is unread. */
   onMarkAllRead?: () => void;
   onItemPress?: (item: NotificationItem) => void;
+  isLoading?: boolean;
   className?: string;
 }
 
@@ -72,6 +75,7 @@ export function NotificationCenter({
   showHeader = true,
   onMarkAllRead,
   onItemPress,
+  isLoading,
   className,
 }: NotificationCenterProps) {
   const hasUnread = items.some((n) => n.unread);
@@ -99,7 +103,9 @@ export function NotificationCenter({
           const list = t.filter ? items.filter(t.filter) : items;
           return (
             <TabPanel key={t.id} id={t.id} className="max-h-110 overflow-y-auto pb-2">
-              {list.length ? (
+              {isLoading ? (
+                <NotificationSkeleton />
+              ) : list.length ? (
                 <NotificationList items={list} onItemPress={onItemPress} />
               ) : (
                 <EmptyState icon={RiNotification3Line} title={t.emptyTitle ?? "Nothing here yet"} description={t.emptyDescription} className="px-6 py-10" />
@@ -112,13 +118,32 @@ export function NotificationCenter({
   );
 }
 
+function NotificationSkeleton() {
+  return (
+    <div aria-busy="true" className="flex flex-col pt-2">
+      <span role="status" className="sr-only">
+        Loading notifications
+      </span>
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} className="flex items-start gap-3 px-4 py-2">
+          <SkeletonBlock className="size-8 shrink-0 rounded-full" />
+          <div className="flex flex-1 flex-col gap-2 pt-0.5">
+            <SkeletonBlock className={i % 2 ? "w-3/5" : "w-4/5"} />
+            <SkeletonBlock className="h-3 w-1/4" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function NotificationList({ items, onItemPress }: { items: NotificationItem[]; onItemPress?: (item: NotificationItem) => void }) {
   const groups = [...new Set(items.map((n) => n.group))];
   return (
     <div className="flex flex-col">
       {groups.map((g) => (
-        <section key={g} aria-label={g} className="flex flex-col">
-          <h4 className="px-4 pt-2 pb-1 text-caption-1-medium text-text-tertiary">{g}</h4>
+        <section key={g} aria-label={g} className="flex flex-col pt-4 first:pt-2">
+          <h4 className="px-4 pb-1 text-caption-1-medium text-text-tertiary">{g}</h4>
           <ul className="flex flex-col">
             {items
               .filter((n) => n.group === g)
@@ -145,7 +170,7 @@ function NotificationRow({ item: n, onPress }: { item: NotificationItem; onPress
           <Icon aria-hidden className="size-4 text-icon-secondary" />
         </span>
       )}
-      <span className="flex min-w-0 flex-1 flex-col">
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className={cx("text-body-2-regular", n.unread ? "text-text-primary" : "text-text-secondary")}>{n.title}</span>
         {n.body && <span className="line-clamp-2 text-body-3-regular text-text-secondary">{n.body}</span>}
         <span className="text-caption-1-medium text-text-tertiary tabular-nums">{n.time}</span>
@@ -184,7 +209,7 @@ export function NotificationTrigger({ count, isOpen, onOpenChange, className, ..
         {unread > 0 && (
           <span
             aria-hidden
-            className="pointer-events-none absolute top-0.5 end-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-action-primary px-1 text-caption-2-medium text-text-button-primary tabular-nums"
+            className="pointer-events-none absolute top-0.5 end-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-action-primary px-1 text-caption-1-medium leading-none text-text-button-primary [text-box:trim-both_cap_alphabetic]"
           >
             {unread > 99 ? "99+" : unread}
           </span>

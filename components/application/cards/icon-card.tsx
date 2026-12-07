@@ -5,7 +5,7 @@ import { RiArrowRightLine } from "@remixicon/react";
 import type { ReactNode } from "react";
 import { Link } from "react-aria-components";
 
-import { Card } from "@/components/base/card/card";
+import { Card, CardText } from "@/components/base/card/card";
 import { cx } from "@/utils/cx";
 import { IconTile } from "./icon-tile";
 
@@ -47,14 +47,9 @@ export function IconCard({
       href={wholeCard ? href : undefined}
       onPress={wholeCard ? onPress : undefined}
       isDisabled={isDisabled}
-      className={cx("gap-3", className)}
+      className={cx("gap-4", className)}
     >
-      <div className="flex w-full items-center gap-2">
-        <IconTile icon={icon} />
-        <h3 className="min-w-0 flex-1 text-label-1-medium text-text-primary">{title}</h3>
-        {menu}
-      </div>
-      {description && <p className="w-full text-body-2-regular text-text-secondary">{description}</p>}
+      <CardText leading={<IconTile icon={icon} />} title={title} action={menu} description={description} />
       {linkLabel &&
         (wholeCard ? (
           <span className={linkText}>

@@ -19,7 +19,8 @@ export type FieldSize = "sm" | "md";
 export type FieldTone = "default" | "error" | "success" | "warning";
 
 export const fieldStyles = {
-  root: "group flex w-full flex-col items-start gap-1.5",
+  // 4px between field and helper text; the label adds 2px below itself so label → field is 6px.
+  root: "group flex w-full flex-col items-start gap-1",
   shell: [
     "flex w-full items-center gap-2 rounded-default border border-border-default bg-surface-primary px-3 text-text-primary",
     "transition-[border-color,box-shadow] duration-120 ease-standard motion-reduce:transition-none",
@@ -47,7 +48,7 @@ export const fieldStyles = {
 
 export function FieldLabel({ children, isRequired, className }: { children: ReactNode; isRequired?: boolean; className?: string }) {
   return (
-    <Label className={cx("text-label-3-medium text-text-secondary group-data-disabled:text-text-disabled", className)}>
+    <Label className={cx("mb-0.5 text-label-3-medium text-text-secondary group-data-disabled:text-text-disabled", className)}>
       {children}
       {isRequired && (
         <span aria-hidden className="ms-0.5 text-text-destructive">

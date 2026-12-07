@@ -41,6 +41,9 @@ export const buttonStyles = sortCx({
     lg: "h-11 gap-1 px-6 text-label-1-medium",
   },
   iconOnly: { sm: "size-6 p-0", md: "size-9 p-0", lg: "size-11 p-0" },
+  // Optical padding: the side carrying an icon (or spinner) looks heavier, so it gets one step less padding.
+  leadingPad: { sm: "ps-2.5", md: "ps-3", lg: "ps-5" },
+  trailingPad: { sm: "pe-2.5", md: "pe-3", lg: "pe-5" },
   icon: { sm: "size-4 shrink-0", md: "size-5 shrink-0", lg: "size-5 shrink-0" },
   variant: {
     primary:
@@ -83,12 +86,20 @@ export function Button({
   ...props
 }: ButtonProps) {
   const iconClass = buttonStyles.icon[size];
+  const optical = variant !== "link" && children != null;
   return (
     <AriaButton
       {...props}
       isDisabled={isDisabled}
       isPending={isLoading}
-      className={cx(buttonStyles.base, buttonStyles.size[size], buttonStyles.variant[variant], className)}
+      className={cx(
+        buttonStyles.base,
+        buttonStyles.size[size],
+        buttonStyles.variant[variant],
+        optical && (isLoading || Leading) && buttonStyles.leadingPad[size],
+        optical && Trailing && buttonStyles.trailingPad[size],
+        className,
+      )}
     >
       {isLoading ? (
         <Spinner label={null} className={cx(iconClass, "text-current")} />

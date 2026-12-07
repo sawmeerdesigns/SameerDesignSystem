@@ -40,6 +40,8 @@ export type ChipProps =
 export function Chip(props: ChipProps) {
   const { icon: LeadingIcon, isDisabled, className, children } = props;
   const leadingIcon = LeadingIcon && <LeadingIcon aria-hidden className="size-4 shrink-0 text-icon-secondary" />;
+  // Optical: the leading-icon side gets one step less padding.
+  const lead = LeadingIcon && "ps-2.5";
 
   if (props.type === "filter") {
     return (
@@ -48,7 +50,7 @@ export function Chip(props: ChipProps) {
         defaultSelected={props.defaultSelected}
         onChange={props.onChange}
         isDisabled={isDisabled}
-        className={cx(base, className)}
+        className={({ isSelected }) => cx(base, (isSelected || LeadingIcon) && "ps-2.5", className)}
       >
         {({ isSelected }) => (
           <>
@@ -62,7 +64,7 @@ export function Chip(props: ChipProps) {
 
   if (props.type === "input") {
     return (
-      <span className={cx(base, "cursor-default pe-1 hover:bg-surface-primary", isDisabled && "border-border-disabled bg-surface-disabled text-text-disabled", className)}>
+      <span className={cx(base, "cursor-default pe-1 hover:bg-surface-primary", (props.leading || LeadingIcon) && "ps-2.5", isDisabled && "border-border-disabled bg-surface-disabled text-text-disabled", className)}>
         {props.leading ?? leadingIcon}
         {children}
         <Button
@@ -78,7 +80,7 @@ export function Chip(props: ChipProps) {
   }
 
   return (
-    <Button onPress={props.onPress} isDisabled={isDisabled} className={cx(base, className)}>
+    <Button onPress={props.onPress} isDisabled={isDisabled} className={cx(base, lead, className)}>
       {leadingIcon}
       {children}
     </Button>

@@ -120,7 +120,18 @@ export function DropdownItem({ icon: ItemIcon, trailingIcon: TrailingIcon, descr
             )}
           </span>
           {TrailingIcon && <TrailingIcon aria-hidden className="size-4 shrink-0 text-icon-secondary group-data-disabled:text-icon-disabled" />}
-          {shortcut && <Keyboard className="rounded-sm border border-border-subtle px-1 text-caption-1-medium text-text-tertiary">{shortcut}</Keyboard>}
+          {shortcut && (
+            <Keyboard className="flex shrink-0 gap-1">
+              {(shortcut.includes("+") ? shortcut.split("+") : (shortcut.replace(/\s+/g, "").match(/[⌘⇧⌥⌃]|[^⌘⇧⌥⌃]+/g) ?? [])).map((key, i) => (
+                <kbd
+                  key={i}
+                  className="flex h-5 min-w-5 items-center justify-center rounded-small border border-border-subtle bg-surface-primary px-1 font-sans text-caption-1-medium text-text-secondary"
+                >
+                  {key}
+                </kbd>
+              ))}
+            </Keyboard>
+          )}
           {selectionMode !== "none" && isSelected && <RiCheckLine aria-hidden className="size-4 shrink-0 text-icon-brand" />}
         </>
       )}

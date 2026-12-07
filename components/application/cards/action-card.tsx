@@ -3,7 +3,7 @@
 import type { RemixiconComponentType } from "@remixicon/react";
 
 import { Button } from "@/components/base/buttons/button";
-import { Card, CardBody, CardFooter } from "@/components/base/card/card";
+import { Card, CardFooter, CardText } from "@/components/base/card/card";
 import { cx } from "@/utils/cx";
 import { IconTile } from "./icon-tile";
 
@@ -28,12 +28,8 @@ export function ActionCard({
   className?: string;
 }) {
   return (
-    <Card isDisabled={isDisabled} className={cx("gap-3", className)}>
-      <div className="flex w-full items-start gap-2">
-        <IconTile icon={icon} />
-        <h3 className="min-w-0 flex-1 text-label-1-medium text-text-primary">{title}</h3>
-      </div>
-      <CardBody>{description}</CardBody>
+    <Card isDisabled={isDisabled} className={cx("gap-4", className)}>
+      <CardText leading={<IconTile icon={icon} />} title={title} description={description} />
       <CardFooter>
         <Button variant="primary" size="md" isDisabled={isDisabled} onPress={primaryAction.onPress}>
           {primaryAction.label}

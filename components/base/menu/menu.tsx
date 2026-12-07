@@ -126,7 +126,7 @@ export function MenuItem({ children, leadingIcon: Leading, trailingIcon: Trailin
           {Trailing && <Trailing className="size-4 shrink-0 text-icon-secondary" aria-hidden />}
           {shortcut && (
             <AriaKeyboard className="flex shrink-0 gap-1">
-              {(shortcut.includes("+") ? shortcut.split("+") : [...shortcut.replace(/\s+/g, "")]).map((key, i) => (
+              {(shortcut.includes("+") ? shortcut.split("+") : (shortcut.replace(/\s+/g, "").match(/[⌘⇧⌥⌃]|[^⌘⇧⌥⌃]+/g) ?? [])).map((key, i) => (
                 <kbd
                   key={i}
                   className="flex h-5 min-w-5 items-center justify-center rounded-small border border-border-subtle bg-surface-primary px-1 font-sans text-caption-1-medium text-text-secondary"

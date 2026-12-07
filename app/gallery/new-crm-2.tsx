@@ -68,6 +68,13 @@ function SchedulerDemo() {
       </p>
       <Caption>Day view, 8 to 18, no toolbar</Caption>
       <Scheduler events={EVENTS} defaultView="day" defaultDate={at(9, 0)} now={NOW} startHour={8} endHour={18} hourHeight={40} showToolbar={false} className="max-w-120" />
+      <Caption>Loading</Caption>
+      <div className="flex flex-wrap items-start gap-4">
+        <Scheduler events={[]} defaultDate={NOW} now={NOW} isLoading className="max-w-180 flex-1 basis-120" />
+        <div className="w-56 shrink-0 rounded-large border border-border-subtle bg-surface-raised p-3">
+          <SlotPicker slots={[]} label="Book a slot" description="30 min with Grace Lin" isLoading />
+        </div>
+      </div>
     </div>
   );
 }
@@ -201,6 +208,8 @@ function NotificationDemo() {
           <NotificationTrigger items={items} onMarkAllRead={markAll} onItemPress={open} />
         </div>
       </div>
+      <Caption>Loading</Caption>
+      <NotificationCenter items={[]} isLoading />
     </div>
   );
 }

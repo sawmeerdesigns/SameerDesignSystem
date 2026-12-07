@@ -3,7 +3,7 @@
 import type { RemixiconComponentType } from "@remixicon/react";
 import { RiArrowRightSLine, RiFileTextLine, RiGroupLine } from "@remixicon/react";
 
-import { Card } from "@/components/base/card/card";
+import { Card, CardText } from "@/components/base/card/card";
 import { Tag, type TagColor } from "@/components/base/label/tag";
 import { cx } from "@/utils/cx";
 import { IconTile } from "./icon-tile";
@@ -37,18 +37,18 @@ export function InteractiveCard({
   className?: string;
 }) {
   return (
-    <Card href={href} onPress={onPress ?? (() => {})} isDisabled={isDisabled} className={cx("gap-3", className)}>
-      <div className="flex w-full items-center gap-2">
-        <IconTile icon={icon} />
-        <h3 className="min-w-0 flex-1 text-label-1-medium text-text-primary">{title}</h3>
-        <RiArrowRightSLine aria-hidden className="size-5 shrink-0 text-icon-tertiary rtl:-scale-x-100" />
-      </div>
-      <p className="w-full text-body-2-regular text-text-secondary">{description}</p>
+    <Card href={href} onPress={onPress ?? (() => {})} isDisabled={isDisabled} className={cx("gap-4", className)}>
+      <CardText
+        leading={<IconTile icon={icon} />}
+        title={title}
+        action={<RiArrowRightSLine aria-hidden className="size-5 shrink-0 text-icon-tertiary rtl:-scale-x-100" />}
+        description={description}
+      />
       {(memberCount !== undefined || status) && (
         <div className="flex w-full items-center justify-between gap-2">
           {memberCount !== undefined && (
-            <span className="inline-flex items-center gap-0.5 text-label-3-medium text-text-tertiary tabular-nums">
-              <RiGroupLine aria-hidden className="size-4 text-icon-tertiary" />
+            <span className="inline-flex items-center gap-1 text-label-3-medium text-text-tertiary">
+              <RiGroupLine aria-hidden className="size-3.5 shrink-0 text-icon-tertiary" />
               {memberCount} {memberCount === 1 ? "member" : "members"}
             </span>
           )}

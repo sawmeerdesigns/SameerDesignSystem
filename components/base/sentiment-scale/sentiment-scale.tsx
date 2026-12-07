@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Label, Radio, RadioGroup, type RadioGroupProps } from "react-aria-components";
+import { Radio, RadioGroup, type RadioGroupProps } from "react-aria-components";
 import {
   RiEmotionHappyLine,
   RiEmotionLaughLine,
@@ -10,6 +10,7 @@ import {
   RiEmotionUnhappyLine,
 } from "@remixicon/react";
 import { cx } from "@/utils/cx";
+import { FieldLabel } from "@/components/base/input/field";
 
 /**
  * Figma: Sentiment Scale (798:2). Five Sentiment Items, gap 8 (Material sentiment_* → Remix emotion icons).
@@ -43,7 +44,7 @@ export interface SentimentScaleProps extends Omit<RadioGroupProps, "className" |
 export function SentimentScale({ label, minLabel, maxLabel, className, ...props }: SentimentScaleProps) {
   return (
     <RadioGroup {...props} orientation="horizontal" className={cx("flex w-fit flex-col gap-2", className)}>
-      {label && <Label className="text-label-2-medium text-text-primary">{label}</Label>}
+      {label && <FieldLabel className="mb-0">{label}</FieldLabel>}
       <div className="flex gap-2">
         {OPTIONS.map(({ value, label: name, icon: Icon }) => (
           <Radio

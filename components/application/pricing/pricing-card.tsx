@@ -2,11 +2,13 @@
 
 import { RiCheckLine } from "@remixicon/react";
 import { Button, type IconComponent } from "@/components/base/buttons/button";
+import { CardText } from "@/components/base/card/card";
 import { cx } from "@/utils/cx";
 
 /**
  * Figma: Pricing Card (1548:6505). Breakpoint × State (Default/Hover/Focus/Pressed/Disabled) × Highlighted.
- * Surface/Raised, Radius/Large, padding 16, gap 12. Off: 1px Border/Subtle + Shadow/White/1, secondary CTA.
+ * Surface/Raised, Radius/Large, padding 16. Groups (name + description, price, features, CTA) sit 16px apart;
+ * name and description 4px apart. Off: 1px Border/Subtle + Shadow/White/1, secondary CTA.
  * On (recommended): 2px Border/Focus + Shadow/Brand/2, a quiet "Recommended" label, primary CTA.
  * Hover → Border/Strong; keyboard focus inside → Border/Focus; Disabled → whole card dimmed, CTA disabled.
  * Plan name Heading-3, description Body-2 secondary, price Heading-1 + Body-2 tertiary suffix,
@@ -57,7 +59,7 @@ export function PricingCard({
       aria-label={`${name} plan`}
       aria-disabled={isDisabled || undefined}
       className={cx(
-        "flex w-full flex-col items-start gap-3 rounded-large bg-surface-raised p-4 transition-colors duration-120 ease-standard motion-reduce:transition-none md:w-80",
+        "flex w-full flex-col items-start gap-4 rounded-large bg-surface-raised p-4 transition-colors duration-120 ease-standard motion-reduce:transition-none md:w-80",
         highlighted
           ? "border-2 border-border-focus shadow-brand-2"
           : "border border-border-subtle shadow-white-1 hover:border-border-strong has-focus-visible:border-border-focus",
@@ -70,11 +72,12 @@ export function PricingCard({
           <Icon aria-hidden className="size-5" />
         </span>
       )}
-      <div className="flex w-full items-baseline justify-between gap-2">
-        <h3 className="text-heading-3-semibold text-text-primary">{name}</h3>
-        {highlighted && <PopularTag>{highlightLabel}</PopularTag>}
-      </div>
-      {description && <p className="text-body-2-regular text-text-secondary">{description}</p>}
+      <CardText
+        title={name}
+        titleClassName="text-heading-3-semibold"
+        action={highlighted && <PopularTag>{highlightLabel}</PopularTag>}
+        description={description}
+      />
       <p className="flex items-baseline gap-0.5">
         <span className="text-heading-1-semibold text-text-primary tabular-nums">{price}</span>
         <span className="text-body-2-regular text-text-tertiary">{period}</span>
@@ -92,7 +95,7 @@ export function PricingCard({
         onPress={onPress}
         isDisabled={isDisabled}
         aria-label={`${ctaLabel}: ${name}`}
-        className="w-full"
+        className="mt-1 w-full"
       >
         {ctaLabel}
       </Button>

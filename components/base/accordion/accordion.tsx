@@ -16,7 +16,7 @@ import { cx } from "@/utils/cx";
 /**
  * Figma: Accordion (379:469) + Accordion Item (379:445).
  *   Item     square, 1px Border/Subtle bottom rule, fills parent width
- *   Header   px 12 · py 8 · Label-2 Medium Text/Primary · expand_more 20px Icon/Secondary (Figma Icon/Primary)
+ *   Header   ps 12 · pe 8 (optical: the chevron side) · py 8 · Label-2 Medium Text/Primary · expand_more 20px Icon/Secondary (Figma Icon/Primary)
  *            (flipped when expanded, no rotation animation in V0.1)
  *   Content  px 12 · pb 8 · Body-3 Regular Text/Secondary · Expanded only
  * At most one item is expanded (React Aria DisclosureGroup default).
@@ -51,7 +51,7 @@ export function AccordionItem({ title, children, headingLevel = 3, className, ..
         <AriaButton
           slot="trigger"
           className={cx(
-            "flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-start outline-none",
+            "flex w-full cursor-pointer items-center justify-between gap-2 ps-3 pe-2 py-2 text-start outline-none",
             "text-label-2-medium text-text-primary disabled:cursor-not-allowed",
             "focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-inset",
           )}

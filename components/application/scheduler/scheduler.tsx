@@ -5,6 +5,7 @@ import { Button as AriaButton, Radio, RadioGroup, ToggleButton, ToggleButtonGrou
 import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
+import { SkeletonBlock } from "@/components/base/skeleton/skeleton";
 import { cx } from "@/utils/cx";
 
 /**
@@ -15,6 +16,7 @@ import { cx } from "@/utils/cx";
  *   <Scheduler events={meetings} defaultDate={new Date()} onEventPress={(e) => open(e.id)} />
  *
  * SlotPicker: free slots grouped by day, one selectable (radio semantics).
+ * Both take `isLoading`: event-shaped / slot-shaped skeletons in place of the data (aria-busy).
  */
 
 export type SchedulerView = "week" | "day";
@@ -51,6 +53,7 @@ export interface SchedulerProps {
   /** Pin "now" (tests, demos, server render). Defaults to the live clock after mount. */
   now?: Date;
   locale?: string;
+  isLoading?: boolean;
   className?: string;
 }
 
@@ -119,6 +122,7 @@ export function Scheduler({
   hourHeight = 48,
   now: nowProp,
   locale = "en-US",
+  isLoading,
   className,
 }: SchedulerProps) {
   const [view, setView] = useControlled(viewProp, defaultView, onViewChange);
@@ -149,7 +153,12 @@ export function Scheduler({
   const cols = { gridTemplateColumns: `3rem repeat(${days.length}, minmax(0, 1fr))` };
 
   return (
-    <div className={cx("flex min-w-0 flex-col rounded-large border border-border-subtle bg-surface-raised", className)}>
+    <div aria-busy={isLoading || undefined} className={cx("flex min-w-0 flex-col rounded-large border border-border-subtle bg-surface-raised", className)}>
+      {isLoading && (
+        <span role="status" className="sr-only">
+          Loading events
+        </span>
+      )}
       {showToolbar && (
         <div className="flex flex-wrap items-center gap-2 border-b border-border-subtle px-3 py-2">
           <Button size="sm" variant="secondary" onPress={() => setDate(nowProp ?? new Date())}>
@@ -212,7 +221,7 @@ export function Scheduler({
             </span>
           ))}
         </div>
-        {days.map((d) => {
+        {days.map((d, dayIndex) => {
           const dayStart = d.getTime() + startHour * 3_600_000;
           const dayEnd = d.getTime() + endHour * 3_600_000;
           const dayEvents = events.filter((e) => e.start.getTime() < dayEnd && e.end.getTime() > dayStart);
@@ -223,7 +232,23 @@ export function Scheduler({
               {hours.map((h) => (
                 <div key={h} style={{ height: hourHeight }} className="border-b border-border-subtle last:border-b-0" />
               ))}
-              {dayEvents.map((e) => {
+              {isLoading &&
+                // Two event-shaped blocks per day at staggered hours.
+                [0, 1].map((i) => {
+                  const startAt = ((dayIndex * 2 + i * 3) % Math.max(hours.length - 1, 1)) * hourHeight;
+                  return (
+                    <div
+                      key={i}
+                      aria-hidden
+                      style={{ top: startAt + 1, height: hourHeight - 2 }}
+                      className="absolute inset-x-0.5 flex flex-col gap-1 rounded-small border-s-2 border-border-default px-1.5 py-1"
+                    >
+                      <SkeletonBlock className="h-2.5 w-3/4" />
+                      <SkeletonBlock className="h-2.5 w-1/2" />
+                    </div>
+                  );
+                })}
+              {!isLoading && dayEvents.map((e) => {
                 const s = Math.max(e.start.getTime(), dayStart);
                 const en = Math.min(e.end.getTime(), dayEnd);
                 const top = ((s - dayStart) / 3_600_000) * hourHeight;
@@ -242,9 +267,9 @@ export function Scheduler({
                       toneStyles[e.tone ?? "default"],
                     )}
                   >
-                    <span className="truncate text-caption-1-medium text-text-primary">{e.title}</span>
+                    <span className="truncate text-label-3-medium text-text-primary">{e.title}</span>
                     {height >= 36 && (
-                      <span className="truncate text-caption-1-medium text-text-tertiary tabular-nums">{e.description ?? range}</span>
+                      <span className="truncate text-caption-1-regular text-text-secondary tabular-nums">{e.description ?? range}</span>
                     )}
                   </AriaButton>
                 );
@@ -279,10 +304,21 @@ export interface SlotPickerProps {
   label?: string;
   description?: string;
   locale?: string;
+  isLoading?: boolean;
   className?: string;
 }
 
-export function SlotPicker({ slots, value, defaultValue = null, onSelect, label = "Pick a time", description, locale = "en-US", className }: SlotPickerProps) {
+export function SlotPicker({
+  slots,
+  value,
+  defaultValue = null,
+  onSelect,
+  label = "Pick a time",
+  description,
+  locale = "en-US",
+  isLoading,
+  className,
+}: SlotPickerProps) {
   const [selected, setSelected] = useState<Date | null>(defaultValue);
   const current = value !== undefined ? value : selected;
   const key = (d: Date) => String(d.getTime());
@@ -304,15 +340,33 @@ export function SlotPicker({ slots, value, defaultValue = null, onSelect, label 
         setSelected(slot.start);
         onSelect?.(slot);
       }}
-      className={cx("flex flex-col gap-3", className)}
+      aria-busy={isLoading || undefined}
+      className={cx("flex flex-col gap-4", className)}
     >
       <div className="flex flex-col gap-0.5">
         <span className="text-label-1-medium text-text-primary">{label}</span>
         {description && <span className="text-caption-1-medium text-text-tertiary">{description}</span>}
       </div>
-      {groups.size === 0 && <p className="text-body-2-regular text-text-secondary">No free slots</p>}
-      {[...groups].map(([day, items]) => (
-        <div key={day} role="group" aria-label={dayFmt.format(new Date(day))} className="flex flex-col gap-1.5">
+      {isLoading && (
+        <>
+          <span role="status" className="sr-only">
+            Loading slots
+          </span>
+          {[0, 1].map((g) => (
+            <div key={g} className="flex flex-col gap-1">
+              <SkeletonBlock className="h-3 w-20" />
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(5rem,1fr))] gap-1.5">
+                {Array.from({ length: 4 }, (_, i) => (
+                  <SkeletonBlock key={i} className="h-7.5 rounded-small" />
+                ))}
+              </div>
+            </div>
+          ))}
+        </>
+      )}
+      {!isLoading && groups.size === 0 && <p className="text-body-2-regular text-text-secondary">No free slots</p>}
+      {!isLoading && [...groups].map(([day, items]) => (
+        <div key={day} role="group" aria-label={dayFmt.format(new Date(day))} className="flex flex-col gap-1">
           <span className="text-caption-1-medium text-text-tertiary tabular-nums">{dayFmt.format(new Date(day))}</span>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(5rem,1fr))] gap-1.5">
             {items.map((s) => (

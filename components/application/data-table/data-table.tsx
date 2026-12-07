@@ -86,11 +86,11 @@ export interface DataTableProps<T> {
   selectable?: boolean;
   isRowDisabled?: (row: T) => boolean;
   searchPlaceholder?: string;
-  /** Toolbar action buttons (Icon Buttons) shown before Add. */
+  /** Toolbar action buttons shown before Add: Icon Buttons or `variant="secondary"` / ghost Buttons. Add is the toolbar's only primary. */
   toolbarActions?: ReactNode;
   addLabel?: string;
   onAdd?: () => void;
-  /** Bulk actions shown in the Selected toolbar state. */
+  /** Bulk actions shown in the Selected toolbar state. At most one primary; Clear is ghost. */
   bulkActions?: (selected: T[]) => ReactNode;
   /** Record layout used below the md breakpoint. Without it the table scrolls horizontally on phones. */
   renderMobileRow?: (row: T) => ReactNode;
@@ -260,7 +260,7 @@ export function DataTable<T>({
             </p>
             <div className="flex items-center gap-2">
               {bulkActions?.(selected)}
-              <Button leadingIcon={RiCloseLine} onPress={() => table.resetRowSelection()}>
+              <Button variant="ghost" leadingIcon={RiCloseLine} onPress={() => table.resetRowSelection()}>
                 Clear
               </Button>
             </div>

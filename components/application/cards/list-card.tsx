@@ -6,6 +6,7 @@ import { Fragment } from "react";
 import { Link } from "react-aria-components";
 
 import { Card } from "@/components/base/card/card";
+import { SkeletonBlock } from "@/components/base/skeleton/skeleton";
 import { cx } from "@/utils/cx";
 
 /** Icon Circle tone. Default neutral; reserve the status tones for rows that report a status (Figma tints every row). */
@@ -46,7 +47,7 @@ export function ListRow({ item, inDisabledCard }: { item: ListRowItem; /** Card 
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="truncate text-label-2-medium text-text-primary">{item.title}</span>
         {meta.length > 0 && (
-          <span className="flex min-w-0 items-center gap-0.5 text-label-3-medium text-text-tertiary">
+          <span className="flex min-w-0 items-center gap-1 text-label-3-medium text-text-tertiary">
             {meta.map((part, i) => (
               <Fragment key={i}>
                 {i > 0 && <span aria-hidden className="size-0.75 shrink-0 rounded-full bg-icon-tertiary" />}
@@ -81,6 +82,19 @@ export function ListRow({ item, inDisabledCard }: { item: ListRowItem; /** Card 
   );
 }
 
+/** List Row placeholder: icon circle + title and meta lines, same geometry as ListRow. */
+export function ListRowSkeleton() {
+  return (
+    <div aria-hidden className="flex w-full items-center gap-2 p-0.5 sm:p-1">
+      <SkeletonBlock className="size-9 shrink-0 rounded-full" />
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <SkeletonBlock className="my-0.5 h-3 w-3/5" />
+        <SkeletonBlock className="my-px h-3 w-2/5" />
+      </span>
+    </div>
+  );
+}
+
 /** List Card (Figma 1516:2693): header (title + "View all" link) over a stack of List Rows. */
 export function ListCard({
   title,
@@ -89,6 +103,8 @@ export function ListCard({
   viewAllHref,
   onViewAll,
   isDisabled,
+  isLoading,
+  loadingRows = 3,
   className,
 }: {
   title: string;
@@ -98,10 +114,13 @@ export function ListCard({
   viewAllHref?: string;
   onViewAll?: () => void;
   isDisabled?: boolean;
+  /** Rows still loading: shows `loadingRows` row skeletons under the real header. */
+  isLoading?: boolean;
+  loadingRows?: number;
   className?: string;
 }) {
   return (
-    <Card isDisabled={isDisabled} className={cx("gap-1", className)}>
+    <Card isDisabled={isDisabled} aria-busy={isLoading || undefined} className={cx("gap-2", className)}>
       <div className="flex w-full items-center justify-between gap-1">
         <h3 className="min-w-0 truncate text-label-1-medium text-text-primary">{title}</h3>
         {(viewAllHref !== undefined || onViewAll) && (
@@ -116,11 +135,17 @@ export function ListCard({
         )}
       </div>
       <ul className="flex w-full flex-col gap-0.5" aria-label={title}>
-        {items.map((item) => (
-          <li key={item.id}>
-            <ListRow item={item} inDisabledCard={isDisabled} />
-          </li>
-        ))}
+        {isLoading
+          ? Array.from({ length: loadingRows }, (_, i) => (
+              <li key={i}>
+                <ListRowSkeleton />
+              </li>
+            ))
+          : items.map((item) => (
+              <li key={item.id}>
+                <ListRow item={item} inDisabledCard={isDisabled} />
+              </li>
+            ))}
       </ul>
     </Card>
   );

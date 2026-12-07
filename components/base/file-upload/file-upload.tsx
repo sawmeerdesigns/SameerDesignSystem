@@ -12,7 +12,7 @@ import { cx } from "@/utils/cx";
  *   Dragging → Surface/Primary/Hover + Border/Focus
  *   Disabled → 40% opacity
  *   Error    → Status/Error/Border (+ a message below, so the error is not colour-only)
- * Figma sets the copy in Inter 16/14; code uses the system font (Body-1 / Body-2 Regular).
+ * Figma sets the copy in Inter 16/14; code uses Label-1 Medium heading + Body-2 hint, grouped 2px apart.
  * The whole zone is a FileTrigger button, so keyboard and screen-reader users can browse for files.
  */
 export interface FileUploadProps {
@@ -77,10 +77,10 @@ export function FileUpload({
             className="flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-large p-6 text-center outline-none focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed"
           >
             {showIcon && <RiUploadLine aria-hidden className="size-8 text-icon-primary" />}
-            <span className="text-body-1-regular text-text-primary">{heading}</span>
-            {hint && (
-              <span className="text-body-2-regular text-text-secondary">{hint}</span>
-            )}
+            <span className="flex flex-col items-center gap-0.5">
+              <span className="text-label-1-medium text-text-primary">{heading}</span>
+              {hint && <span className="text-body-2-regular text-text-secondary">{hint}</span>}
+            </span>
           </AriaButton>
         </FileTrigger>
       </DropZone>

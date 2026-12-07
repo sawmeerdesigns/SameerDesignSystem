@@ -16,6 +16,8 @@ const styles = sortCx({
   base: "inline-flex w-max shrink-0 items-center gap-1 whitespace-nowrap rounded-full border py-1.5",
   size: { sm: "px-2 text-label-3-medium", md: "px-2.5 text-label-2-medium", lg: "px-3 text-label-1-medium" },
   icon: { sm: "size-3", md: "size-3.5", lg: "size-4" },
+  // Optical: a leading dot/icon side gets one step less padding.
+  lead: { sm: "ps-1.5", md: "ps-2", lg: "ps-2.5" },
   color: {
     neutral: { fill: "bg-surface-secondary text-text-secondary", border: "border-border-default", dot: "bg-icon-tertiary", icon: "text-icon-secondary" },
     brand: { fill: "bg-surface-primary-selected text-text-brand", border: "border-border-selected", dot: "bg-action-primary", icon: "text-icon-brand" },
@@ -39,7 +41,7 @@ export interface BadgeProps {
 export function Badge({ color = "neutral", size = "md", emphasis = "default", dot, icon: Icon, className, children }: BadgeProps) {
   const c = styles.color[color];
   return (
-    <span className={cx(styles.base, styles.size[size], c.fill, emphasis === "default" ? c.border : "border-transparent", className)}>
+    <span className={cx(styles.base, styles.size[size], (Icon || dot) && styles.lead[size], c.fill, emphasis === "default" ? c.border : "border-transparent", className)}>
       {Icon ? (
         <Icon aria-hidden className={cx(styles.icon[size], "shrink-0", c.icon)} />
       ) : (

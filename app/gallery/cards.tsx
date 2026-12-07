@@ -176,11 +176,13 @@ export default function CardsGallery() {
           className={W}
         />
         <ImageCard title="Q3 Pipeline Review" description="Disabled state" views="1,248 views" linkLabel="Open report" href="#" isDisabled className={W} />
+        <ImageCard title="Q3 Pipeline Review" isLoading className={W} />
       </Section>
 
       <Section title="Compact card · default / disabled">
         <CompactCard icon={RiBuildingLine} title="Acme Corp" meta={["Enterprise", "12 members"]} href="#" onMenuPress={noop} className="w-full max-w-80" />
         <CompactCard icon={RiBuildingLine} title="Acme Corp" meta={["Enterprise", "12 members"]} href="#" onMenuPress={noop} isDisabled className="w-full max-w-80" />
+        <CompactCard icon={RiBuildingLine} title="Acme Corp" meta={["Enterprise"]} isLoading className="w-full max-w-80" />
       </Section>
 
       <Section title="Expandable card · expanded / collapsed / disabled">
@@ -226,6 +228,7 @@ export default function CardsGallery() {
             { id: "3", title: "Contact added", meta: ["dana.reyes@halden.co", "28m ago"], icon: RiUserLine, href: "#", isDisabled: true },
           ]}
         />
+        <ListCard title="Recent activity" viewAllHref="#" items={[]} isLoading className={W} />
       </Section>
 
       <Section title="Metric card">
@@ -233,6 +236,8 @@ export default function CardsGallery() {
         <MetricCard label="Win rate" value="23.4%" tone="error" trend="1.8 pts" compareText="vs last quarter" href="#" className={W} />
         <MetricCard label="Active deals" value="142" tone="neutral" trend="0%" compareText="vs last month" isDisabled className={W} />
         <MetricCard label="Active contacts" value="12,548" icon={RiGroupLine} tone="success" trend="12%" compareText="vs last 7 days" sparkline className={W} />
+        <MetricCard label="Open pipeline" value="" isLoading className={W} />
+        <MetricCard label="Active contacts" value="" icon={RiGroupLine} sparkline isLoading className={W} />
       </Section>
 
       <Section title="Selection card">
@@ -254,11 +259,13 @@ export default function CardsGallery() {
         <StatusCard title="Email sync delayed" tone="warning" description="Messages arrive up to 10 min late" timestamp="Updated 5 min ago" href="#" className={W} />
         <StatusCard title="Maintenance scheduled" tone="info" description="Sunday 02:00–04:00 UTC" timestamp="Updated 1 h ago" className={W} />
         <StatusCard title="Backups paused" tone="neutral" description="Resume from settings" timestamp="Updated yesterday" isDisabled className={W} />
+        <StatusCard title="" isLoading className={W} />
       </Section>
 
       <Section title="Chart card v1 · default / disabled">
         <MiniChartCard title="Closed revenue" value="$248,600" trend="18%" compareText="vs last month" href="#" onMenuPress={noop} className="w-full max-w-95" />
         <MiniChartCard title="Closed revenue" value="$248,600" trend="18%" compareText="vs last month" href="#" onMenuPress={noop} isDisabled className="w-full max-w-95" />
+        <MiniChartCard title="Closed revenue" value="" compareText="vs last month" isLoading className="w-full max-w-95" />
       </Section>
 
       <Section title="Chart card v2">

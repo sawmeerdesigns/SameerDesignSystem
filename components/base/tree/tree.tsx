@@ -12,6 +12,7 @@ import {
   useLocale,
 } from "react-aria-components";
 import { RiArrowRightSLine } from "@remixicon/react";
+import { SkeletonBlock } from "@/components/base/skeleton/skeleton";
 import { cx } from "@/utils/cx";
 
 /**
@@ -21,6 +22,7 @@ import { cx } from "@/utils/cx";
  * Optional 16px icon (Icon/Secondary) and a tabular count (Text/Tertiary) at the end.
  * Selected = Surface/Primary/Selected + Body-2 Medium; hover = Surface/Primary/Hover.
  * Built on React Aria Tree: arrow keys move and expand/collapse, typeahead, single selection by default.
+ * `isLoading` shows indented row-shaped skeletons (aria-busy) instead of the tree.
  *
  *   <Tree aria-label="Territories" items={territories} defaultExpandedKeys={["emea"]} defaultSelectedKeys={["london"]} />
  */
@@ -38,14 +40,32 @@ export interface TreeNode {
 
 export interface TreeProps extends Omit<AriaTreeProps<TreeNode>, "items" | "children" | "className"> {
   items: TreeNode[];
+  isLoading?: boolean;
   className?: string;
 }
 
 const INDENT = 20;
 
-export function Tree({ items, selectionMode = "single", disabledKeys, className, ...props }: TreeProps) {
+const LOADING_LEVELS = [1, 2, 2, 3, 1, 2];
+
+export function Tree({ items, selectionMode = "single", disabledKeys, isLoading, className, ...props }: TreeProps) {
   const { locale } = useLocale();
   const numberFormat = new Intl.NumberFormat(locale);
+  if (isLoading) {
+    return (
+      <div aria-busy="true" className={cx("flex flex-col", className)}>
+        <span role="status" className="sr-only">
+          Loading {props["aria-label"] ?? "tree"}
+        </span>
+        {LOADING_LEVELS.map((level, i) => (
+          <div key={i} className="flex h-8 items-center gap-1.5 pe-2" style={{ paddingInlineStart: (level - 1) * INDENT + 6 }}>
+            <SkeletonBlock className="size-4 shrink-0 rounded-sm" />
+            <SkeletonBlock className={i % 2 ? "w-1/2" : "w-2/3"} />
+          </div>
+        ))}
+      </div>
+    );
+  }
   return (
     <AriaTree
       {...props}

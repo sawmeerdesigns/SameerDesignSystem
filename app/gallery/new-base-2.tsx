@@ -302,6 +302,9 @@ export function NewBase2Gallery() {
           <Demo label="Plain">
             <Tree aria-label="Pipelines" items={PIPELINES} defaultExpandedKeys={["new"]} className="w-64 rounded-large border border-border-subtle bg-surface-primary p-1.5" />
           </Demo>
+          <Demo label="Loading">
+            <Tree aria-label="Pipelines" items={[]} isLoading className="w-64 rounded-large border border-border-subtle bg-surface-primary p-1.5" />
+          </Demo>
         </div>
       </Section>
 

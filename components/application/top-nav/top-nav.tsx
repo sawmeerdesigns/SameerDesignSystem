@@ -93,7 +93,7 @@ export function TopNav({
             {!!notificationCount && (
               <span
                 aria-hidden
-                className="pointer-events-none absolute top-0.5 end-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-action-primary px-1 text-caption-2-medium text-text-button-primary tabular-nums"
+                className="pointer-events-none absolute top-0.5 end-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-action-primary px-1 text-caption-1-medium leading-none text-text-button-primary [text-box:trim-both_cap_alphabetic]"
               >
                 {notificationCount > 99 ? "99+" : notificationCount}
               </span>

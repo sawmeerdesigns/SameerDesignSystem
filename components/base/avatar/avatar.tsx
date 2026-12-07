@@ -11,7 +11,7 @@ import { PRESENCE_LABELS, StatusDot, type Presence } from "@/components/base/sta
  * (xs 20 is a code-only extra for dense rows). Circular; `shape="square"` (Radius/Default) is for company logos.
  * `presence` adds a status dot at the bottom-end, ringed in Surface/Primary, and appends it to the accessible name.
  * Container Surface/Secondary (Figma: Surface/Raised, which vanished on raised panels) · initials Text/Primary Manrope Medium · icon glyph Text/Primary.
- * Content resolves: `src` (falls back if it fails to load) → initials from `name` → person icon.
+ * Content resolves: `src` (falls back if it fails to load; shimmers on Surface/Secondary until loaded) → initials from `name` → person icon.
  */
 
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
@@ -64,7 +64,10 @@ export interface AvatarProps extends Omit<HTMLAttributes<HTMLSpanElement>, "chil
 
 export function Avatar({ name, src, size = "md", decorative = false, presence, shape = "circle", className, ref, ...props }: AvatarProps) {
   const [failedSrc, setFailedSrc] = useState<string>();
+  const [loadedSrc, setLoadedSrc] = useState<string>();
   const showImage = src && failedSrc !== src;
+  // Until the image decodes, the container shows its shimmer placeholder; the img is absolutely placed so nothing shifts.
+  const loading = showImage && loadedSrc !== src;
   const initials = getInitials(name);
 
   const label = (name || "Unknown user") + (presence ? `, ${PRESENCE_LABELS[presence].toLowerCase()}` : "");
@@ -75,11 +78,21 @@ export function Avatar({ name, src, size = "md", decorative = false, presence, s
       role={decorative ? undefined : "img"}
       aria-label={decorative ? undefined : label}
       aria-hidden={decorative || undefined}
-      className={cx(styles.base, styles.size[size], shape === "square" ? styles.shape[size] : "rounded-full", !presence && className)}
+      className={cx(styles.base, styles.size[size], shape === "square" ? styles.shape[size] : "rounded-full", loading && "skeleton-shimmer", !presence && className)}
       {...(presence ? {} : props)}
     >
       {showImage ? (
-        <img src={src} alt="" onError={() => setFailedSrc(src)} className="size-full object-cover" />
+        <img
+          src={src}
+          alt=""
+          // Cached images can finish before hydration attaches onLoad; `complete` catches those.
+          ref={(img) => {
+            if (img?.complete && img.naturalWidth > 0 && loadedSrc !== src) setLoadedSrc(src);
+          }}
+          onLoad={() => setLoadedSrc(src)}
+          onError={() => setFailedSrc(src)}
+          className={cx("absolute inset-0 size-full object-cover transition-opacity duration-120 ease-standard motion-reduce:transition-none", loading && "opacity-0")}
+        />
       ) : initials ? (
         <span aria-hidden>{initials}</span>
       ) : (

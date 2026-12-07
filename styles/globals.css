@@ -57,3 +57,25 @@
 @media (prefers-reduced-motion: no-preference) {
   .ai-rim-segment { animation: ai-rim-travel 2.4s linear infinite; }
 }
+
+/* Skeleton shimmer: a neutral highlight sweeping start→end over the block, 1.5s loop.
+ * Surface/Primary-Hover equals Surface/Secondary in light mode, so the peak mixes toward Surface/Primary instead (no hue).
+ * Static block under reduced motion. */
+@keyframes skeleton-shimmer {
+  from { background-position: -100% 0; }
+  to { background-position: 200% 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-shimmer {
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklab, var(--surface-primary) 70%, transparent) 50%,
+      transparent 100%
+    );
+    background-size: 50% 100%;
+    background-repeat: no-repeat;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  }
+  .skeleton-shimmer:dir(rtl) { animation-direction: reverse; }
+}

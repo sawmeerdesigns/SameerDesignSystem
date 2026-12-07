@@ -3,6 +3,41 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Gallery: `/`. Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Visual hierarchy, proximity, optical alignment, skeletons (normal components)
+
+Rules adopted from Material 3, Atlassian, Polaris, Carbon, Geist and Refactoring UI:
+- **Spacing:** 4px inside a group (label→value, title→description), 12–16px between groups, 16–20px before a footer or CTA.
+- **Hierarchy:** labels small and muted, values stronger. Each view has one primary button.
+- **Optical alignment:** the side of a button or badge that holds an icon gets one step less padding. Small icons are sized to the text beside them. Digits sit at cap-height centre.
+- **Numbers:** tabular everywhere (global).
+- **Skeletons:** shaped like the content, 1.5s shimmer that stays still under reduced motion, `aria-busy`.
+
+Changes:
+- **Skeleton:** blocks were invisible inside cards (same colour). They now use Surface/Secondary with a shimmer. New `SkeletonText` and `SkeletonRow`.
+- **`isLoading` added to:**
+  - Cards: metric, mini chart, list, compact, status, image (the image area also pulses until the picture loads).
+  - CRM components: record header, activity timeline, pipeline board, notification center, scheduler, slot picker.
+  - Base: tree.
+  - Avatar shimmers while its image loads.
+- **Proximity:**
+  - New `CardText` (title and description 4px apart), used in the icon, action, interactive, status, image and pricing cards. The footer or CTA sits 16px below.
+  - The metric card groups label and value.
+  - Empty state, file upload, activity timeline (day groups 32px apart, entries 16px), notification center (sections separate more than rows), pipeline card (company, name and value grouped), slot picker.
+  - Form fields: label 6px above the input, helper 4px below. The select's extra gap was removed.
+- **Hierarchy:**
+  - The slider's label and value were inverted; the label is now small and muted.
+  - The sentiment scale uses the shared field label.
+  - Record header values are stronger than their labels, and empty-state titles are stronger.
+  - The data table's bulk "Clear" is now a ghost button, so only one primary remains.
+- **Optical alignment:**
+  - Less padding on the icon side of buttons, badges, tags and chips.
+  - The accordion chevron sits closer to the edge.
+  - Small icons in cards and pipeline cards are 12–14px.
+  - Count pills: text up from 8px to 10px, digits trimmed to cap height.
+  - The progress value is a fixed width, so it no longer jitters.
+  - Menu and dropdown shortcuts show one keycap per key ("Esc" stays one cap).
+- Known: the record header's editable close date reads larger than the other values.
+
 ## 2026-12-08 · Shadows replicate Radix Themes; toast stack replicates Sonner
 
 - **Research** (values pulled verbatim from the npm packages): Tailwind v4, Radix Themes 3.3, Polaris tokens 9.4, Atlassian tokens 20.15, Primer primitives 11.10, Sonner 2.0.8.

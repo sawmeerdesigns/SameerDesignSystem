@@ -4,8 +4,8 @@ import { cx } from "@/utils/cx";
 
 /**
  * Empty State (Figma 396:41). Why nothing is here + the next action.
- * Centred stack, 12px gap: optional 24px Icon/Secondary glyph, Body-1 title (Text/Primary, the only
- * required part), optional Body-2 description (Text/Secondary), optional CTA (a md primary Button, Figma: Label-1 + 20px arrow).
+ * Centred stack: optional 24px Icon/Secondary glyph · 12px · Label-1 Medium title (Text/Primary, the only
+ * required part) + 4px + optional Body-2 description (one group) (Text/Secondary) · 12px · optional CTA (a md primary Button, Figma: Label-1 + 20px arrow).
  *
  *   <EmptyState icon={RiStackLine} title="No deals in this stage"
  *     description="Move a deal here from Qualified, or create one"
@@ -44,11 +44,13 @@ export function EmptyState({ variant = "empty", icon, title, description, action
   const v = variants[variant];
   const Icon = icon ?? v.icon;
   return (
-    <div role={variant === "error" ? "alert" : undefined} className={cx("flex flex-col items-center gap-3 text-center", className)}>
-      {Icon && <Icon aria-hidden className={cx("size-6", v.iconColor)} />}
-      <p className="text-body-1-regular text-text-primary">{title}</p>
-      {description && <p className="text-body-2-regular text-text-secondary">{description}</p>}
-      {action}
+    <div role={variant === "error" ? "alert" : undefined} className={cx("flex flex-col items-center text-center", className)}>
+      {Icon && <Icon aria-hidden className={cx("mb-3 size-6", v.iconColor)} />}
+      <div className="flex flex-col items-center gap-1">
+        <p className="text-label-1-medium text-text-primary">{title}</p>
+        {description && <p className="text-body-2-regular text-text-secondary">{description}</p>}
+      </div>
+      {action && <div className="mt-3">{action}</div>}
     </div>
   );
 }

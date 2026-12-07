@@ -5,6 +5,7 @@ import { RiArrowRightDownLine, RiArrowRightLine, RiArrowRightUpLine } from "@rem
 
 import { Sparkline, type SparklineTone } from "@/components/application/charts/sparkline";
 import { Card } from "@/components/base/card/card";
+import { SkeletonBlock } from "@/components/base/skeleton/skeleton";
 import { cx } from "@/utils/cx";
 import type { TrendTone } from "./trend-badge";
 
@@ -55,6 +56,7 @@ export function MetricCard({
   href,
   onPress,
   isDisabled,
+  isLoading,
   className,
 }: {
   label: string;
@@ -71,22 +73,44 @@ export function MetricCard({
   href?: string;
   onPress?: () => void;
   isDisabled?: boolean;
+  /** Value still loading: label, value and trend skeletons in the same layout. */
+  isLoading?: boolean;
   className?: string;
 }) {
   const s = toneStyles[tone];
   const TrendIcon = s.trendIcon;
   const Icon = icon;
+  if (isLoading) {
+    return (
+      <Card aria-busy="true" className={cx("gap-3", className)}>
+        <span className="sr-only">Loading {label}</span>
+        <div className="flex w-full flex-col gap-1">
+          <div className="flex w-full items-center justify-between gap-2">
+            <SkeletonBlock className="my-0.5 h-3 w-24" />
+            {Icon && <SkeletonBlock className="size-9 shrink-0 rounded-full" />}
+          </div>
+          <SkeletonBlock className="h-7 w-32" />
+        </div>
+        <div className="flex w-full items-center justify-between gap-1">
+          <SkeletonBlock className="my-0.5 h-3 w-28" />
+          {sparkline && <SkeletonBlock className="h-6 w-18 shrink-0" />}
+        </div>
+      </Card>
+    );
+  }
   return (
     <Card href={href} onPress={onPress} isDisabled={isDisabled} className={cx("gap-3", className)}>
-      <div className="flex w-full items-center justify-between gap-2">
-        <p className="truncate text-label-2-medium text-text-secondary">{label}</p>
-        {Icon && (
-          <span className={cx("flex size-9 shrink-0 items-center justify-center rounded-full", s.tile)}>
-            <Icon aria-hidden className="size-4.5" />
-          </span>
-        )}
+      <div className="flex w-full flex-col gap-1">
+        <div className="flex w-full items-center justify-between gap-2">
+          <p className="truncate text-label-2-medium text-text-secondary">{label}</p>
+          {Icon && (
+            <span className={cx("flex size-9 shrink-0 items-center justify-center rounded-full", s.tile)}>
+              <Icon aria-hidden className="size-4.5" />
+            </span>
+          )}
+        </div>
+        <p className="text-heading-2-semibold text-text-primary">{value}</p>
       </div>
-      <p className="text-heading-2-semibold text-text-primary tabular-nums">{value}</p>
       {(trend || compareText || sparkline) && (
         <div className="flex w-full items-center justify-between gap-1">
           <div className="flex min-w-0 items-center gap-0.5">
@@ -94,10 +118,10 @@ export function MetricCard({
               <>
                 <TrendIcon aria-hidden className={cx("size-4 shrink-0", s.trend)} />
                 <span className="sr-only">{s.label} </span>
-                <span className={cx("text-label-2-medium tabular-nums", s.trend)}>{trend}</span>
+                <span className={cx("text-label-2-medium", s.trend)}>{trend}</span>
               </>
             )}
-            {compareText && <span className="truncate text-label-3-medium text-text-tertiary">{compareText}</span>}
+            {compareText && <span className="ms-1 truncate text-label-3-medium text-text-tertiary">{compareText}</span>}
           </div>
           {sparkline && <Sparkline tone={s.spark} data={sparkline === true ? undefined : sparkline} width={72} height={24} />}
         </div>

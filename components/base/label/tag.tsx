@@ -18,6 +18,8 @@ const styles = sortCx({
   base: "inline-flex w-max shrink-0 items-center gap-1 whitespace-nowrap rounded-small border",
   size: { sm: "h-6 px-2 text-label-3-medium", md: "h-8 px-2.5 text-label-2-medium", lg: "h-9 px-3 text-label-1-medium" },
   icon: { sm: "size-3", md: "size-3.5", lg: "size-4" },
+  // Optical: the leading-icon side gets one step less padding.
+  lead: { sm: "ps-1.5", md: "ps-2", lg: "ps-2.5" },
   subtle: {
     neutral: "border-transparent bg-surface-secondary text-text-secondary",
     brand: "border-transparent bg-surface-primary-selected text-text-brand",
@@ -55,6 +57,7 @@ export function Tag({ color = "neutral", appearance = "subtle", size = "md", ico
         styles.base,
         styles.size[size],
         styles[appearance][color],
+        Icon && styles.lead[size],
         onRemove && "pe-1",
         isDisabled && "border-border-disabled bg-surface-disabled text-text-disabled",
         className,

@@ -185,11 +185,17 @@ export default function NewCrmGallery() {
       <Section title="Pipeline board">
         <p className="text-body-2-regular text-text-secondary">Drag a deal to another stage, or use its menu to move it with the keyboard</p>
         <PipelineDemo />
+        <p className="text-body-2-regular text-text-secondary">Loading</p>
+        <PipelineBoard stages={STAGES.slice(0, 3)} deals={[]} onMove={() => {}} isLoading />
       </Section>
 
       <Section title="Activity timeline">
         <div className="max-w-xl">
           <ActivityTimeline activities={ACTIVITIES} now={NOW} />
+        </div>
+        <p className="text-body-2-regular text-text-secondary">Loading</p>
+        <div className="max-w-xl">
+          <ActivityTimeline activities={[]} now={NOW} isLoading />
         </div>
       </Section>
 
@@ -231,6 +237,8 @@ export default function NewCrmGallery() {
           actions={<Button variant="secondary">Edit contact</Button>}
           className="max-w-xl"
         />
+        <p className="text-body-2-regular text-text-secondary">Loading</p>
+        <RecordHeader name="" owner="" isLoading className="max-w-xl" />
       </Section>
 
       <Section title="Inline edit field">

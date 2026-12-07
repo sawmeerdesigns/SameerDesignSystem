@@ -6,6 +6,7 @@ import { Link } from "react-aria-components";
 import { BarChart } from "@/components/application/charts/bar-chart";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Card } from "@/components/base/card/card";
+import { SkeletonBlock } from "@/components/base/skeleton/skeleton";
 import { cx } from "@/utils/cx";
 import { TrendBadge } from "./trend-badge";
 
@@ -27,6 +28,7 @@ export function MiniChartCard({
   onPress,
   onMenuPress,
   isDisabled,
+  isLoading,
   className,
 }: {
   title: string;
@@ -42,9 +44,31 @@ export function MiniChartCard({
   onPress?: () => void;
   onMenuPress?: () => void;
   isDisabled?: boolean;
+  /** Data still loading: title, value, comparison and bar skeletons in the same layout. */
+  isLoading?: boolean;
   className?: string;
 }) {
   const pressable = onPress !== undefined;
+  if (isLoading) {
+    return (
+      <Card aria-busy="true" className={cx("gap-0 overflow-hidden p-0", className)}>
+        <span className="sr-only">Loading {title}</span>
+        <div className="flex w-full flex-col gap-4 p-4 md:p-6">
+          <div className="flex flex-col gap-1">
+            <SkeletonBlock className="my-1 h-3 w-24" />
+            <SkeletonBlock className="h-7 w-32" />
+            {compareText && <SkeletonBlock className="my-px h-3 w-20" />}
+          </div>
+          <div className="flex h-14.5 w-full items-end justify-center gap-1">
+            {/* Fixed illustrative heights: BarChart draws six bars by default. */}
+            {["h-6", "h-10", "h-8", "h-12", "h-9", "h-14.5"].map((h) => (
+              <SkeletonBlock key={h} className={cx("w-4 rounded-sm", h)} />
+            ))}
+          </div>
+        </div>
+      </Card>
+    );
+  }
   return (
     <div className={cx("relative", className)}>
       <Card

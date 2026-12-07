@@ -58,7 +58,7 @@ export function Select<T extends object, M extends "single" | "multiple" = "sing
   ...props
 }: SelectProps<T, M>) {
   return (
-    <AriaSelect {...props} placeholder={placeholder} isInvalid={isInvalid || !!error} className={cx(fieldStyles.root, "gap-2 data-disabled:opacity-40", className)}>
+    <AriaSelect {...props} placeholder={placeholder} isInvalid={isInvalid || !!error} className={cx(fieldStyles.root, "data-disabled:opacity-40", className)}>
       {label && <FieldLabel isRequired={props.isRequired} className="group-data-disabled:text-text-secondary">{label}</FieldLabel>}
       <Button
         aria-busy={isLoading || undefined}
