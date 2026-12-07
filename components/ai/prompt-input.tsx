@@ -17,6 +17,7 @@ import {
 import { cx } from "@/utils/cx";
 import { StopGenerationButton } from "./stop-generation";
 import { VoiceIndicator } from "./voice-indicator";
+import { ComposerRim } from "./composer-rim";
 
 /**
  * Prompt Input (Figma 1275:3). The chat composer. Controlled: the parent owns value, files and state.
@@ -24,7 +25,7 @@ import { VoiceIndicator } from "./voice-indicator";
  *   Context    Context Chips and Attachments above the text (pass <ContextChip/> / <Attachment/>)
  *   Drag over  dashed Border/Focus drop target (files via onDropFiles)
  *   Voice      Listening (waveform + stop recording) · Transcribing (chip beside send)
- *   Responding Generating: Send becomes Stop (Esc also stops)
+ *   Responding Generating: Send becomes Stop (Esc also stops); a ComposerRim segment travels the border while busy
  *   Errors     send-failed (Try again) · too-large · offline · rate-limited (send disabled)
  * Wide composers (container ≥ 448) show attach / mention / camera; narrower ones (side panel, mobile) collapse them
  * into one + button. Container query, not viewport, so a side panel on desktop collapses too.
@@ -222,6 +223,7 @@ export function PromptInput({
                   </Button>
                 )}
               </div>
+              <ComposerRim active={isGenerating} radius={12} />
             </>
           )
         }

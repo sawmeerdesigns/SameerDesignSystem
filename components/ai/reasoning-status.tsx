@@ -1,9 +1,12 @@
-import { LoadingDots } from "@/components/base/loading-dots/loading-dots";
+"use client";
+
+import type { CSSProperties } from "react";
+import { DotGrid } from "./agent-thinking";
 import { cx } from "@/utils/cx";
 
 /**
  * Reasoning / Status Indicator (Figma 1398:5). Names what the assistant is doing right now
- * ("Searching deals…") with calm animated dots and a status line.
+ * ("Searching deals…") with the travelling dot grid and a shimmering status line (BoardUI agent-thinking pattern).
  *   Inline — bare form nested in Thinking and Streaming Response.
  *   Chip   — pilled AI/Surface form for standalone use (e.g. above a form being autofilled).
  * No accent dot here: the dots already mark it live. Announced politely so status changes are read out.
@@ -20,13 +23,15 @@ export function ReasoningStatus({ children, variant = "inline", className }: Rea
       role="status"
       aria-live="polite"
       className={cx(
-        "inline-flex items-center gap-1 text-label-2-medium text-ai-text",
+        "inline-flex items-center gap-2 text-label-2-medium text-ai-text",
         variant === "chip" && "h-6 rounded-full bg-ai-surface-mid ps-2 pe-3",
         className,
       )}
     >
-      <LoadingDots label={null} className="w-5 gap-1 text-ai-icon" />
-      <span className="truncate">{children}</span>
+      <DotGrid className="text-ai-icon" />
+      <span className="ai-shimmer-text truncate" style={{ "--ai-shimmer-tone": "var(--ai-text)" } as CSSProperties}>
+        {children}
+      </span>
     </span>
   );
 }

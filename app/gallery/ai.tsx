@@ -28,6 +28,11 @@ import { Citation, InlineCode, SourceList } from "@/components/ai/source";
 import { StopGenerationButton } from "@/components/ai/stop-generation";
 import { StreamingResponse } from "@/components/ai/streaming-response";
 import { SuggestedPrompts, type SuggestedPrompt } from "@/components/ai/suggested-prompts";
+import { AiChatDemo } from "@/components/ai/ai-chat-demo";
+import { Button } from "@/components/base/buttons/button";
+import { AgentThinking } from "@/components/ai/agent-thinking";
+import { AgentLog, useRevealTicker, type AgentStep } from "@/components/ai/agent-log";
+import { StreamedText } from "@/components/ai/streamed-text";
 import { Thinking } from "@/components/ai/thinking";
 import { Thread } from "@/components/ai/thread";
 import { TransformMenu } from "@/components/ai/transform-menu";
@@ -86,6 +91,60 @@ const ANSWER = (
   </>
 );
 
+
+const LOG_STEPS = [
+  { label: "Searched open deals", detail: "42 deals" },
+  { label: "Read the last 3 emails", detail: "Dana Lee" },
+  { label: "Checked the close date", detail: "20 Dec" },
+  { label: "Drafting the answer" },
+];
+const STREAM =
+  "Acme Corp is in Negotiation at $48,000, with a close date of 20 Dec.\n" +
+  "Legal review is still open; Marco Ruiz owns it on their side.\n" +
+  "Send the revised order form by Friday and book 30 minutes with their legal team.";
+
+function LiveDemos() {
+  const [run, setRun] = useState(0);
+  const revealed = useRevealTicker({ total: LOG_STEPS.length + 1, resetKey: run, stepInterval: 900 });
+  const steps: AgentStep[] = LOG_STEPS.map((s, i) => ({
+    id: String(i),
+    ...s,
+    status: i < revealed - 1 ? "done" : i === revealed - 1 ? (revealed > LOG_STEPS.length ? "done" : "running") : "pending",
+  }));
+  const words = STREAM.split(/(\s+)/);
+  const shown = useRevealTicker({ total: words.length, resetKey: run, stepInterval: 30, startDelay: 600 });
+  return (
+    <>
+      <Section title="Agent thinking">
+        <Row>
+          <AgentThinking label="Thinking" />
+          <AgentThinking label="Searching deals" variant="spin" tone="ai" />
+          <AgentThinking label="Reading emails" tone="subtle" showTimer={false} />
+          <AgentThinking label="Static label" shimmer={false} />
+        </Row>
+        <Caption>3×3 dot grid (wave or spin), a highlight passing over the label, and an elapsed timer. Freezes under reduced motion</Caption>
+      </Section>
+      <Section title="Agent log">
+        <Col>
+          <AgentLog steps={steps} title={revealed > LOG_STEPS.length ? "Worked for 4s" : undefined} />
+          <Row>
+            <Button variant="secondary" size="sm" onPress={() => setRun((n) => n + 1)}>
+              Replay
+            </Button>
+          </Row>
+        </Col>
+        <Caption>Steps grow in one at a time while the guide draws itself; the running step shimmers, finished steps go quiet</Caption>
+      </Section>
+      <Section title="Streamed text">
+        <Col>
+          <StreamedText text={words.slice(0, shown).join("")} isStreaming={shown < words.length} />
+        </Col>
+        <Caption>Animates per line, never per word: a line softens in once, then only grows</Caption>
+      </Section>
+    </>
+  );
+}
+
 function Composer() {
   const [value, setValue] = useState("");
   return <PromptInput value={value} onChange={setValue} onSubmit={() => setValue("")} onAttach={noop} onMention={noop} onMicPress={noop} />;
@@ -112,6 +171,11 @@ export default function AiGallery() {
 
   return (
     <div className="flex flex-col gap-12 p-8">
+      <Section title="AI chat (interactive)">
+        <AiChatDemo />
+        <Caption>Everything together: thinking, agent log, streamed answer, working actions and the composer's busy rim. Stop works at any stage</Caption>
+      </Section>
+      <LiveDemos />
       <Section title="AI Action Button">
         {(["filled", "outline", "ghost"] as const).map((a) => (
           <Row key={a}>

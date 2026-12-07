@@ -4,11 +4,11 @@ import type { ReactNode } from "react";
 import { Button, Disclosure, DisclosurePanel } from "react-aria-components";
 import { RiArrowDownSLine, RiBrainLine } from "@remixicon/react";
 import { cx } from "@/utils/cx";
-import { ReasoningStatus } from "./reasoning-status";
+import { AgentThinking } from "./agent-thinking";
 
 /**
  * Thinking / Processing (Figma 1357:2). Sits above the answer.
- *   Processing — live: nests the inline Reasoning Status (AI accent, dots, rotating status line).
+ *   Processing — live: Agent Thinking (dot grid, shimmering status line, elapsed timer — BoardUI pattern).
  *   Done       — collapses to "Thought for N seconds"; expands to the reasoning behind a subtle start rule.
  * Collapsed by default. No gradient once done.
  */
@@ -28,7 +28,7 @@ export interface ThinkingProps {
 
 export function Thinking({
   isProcessing = false,
-  status = "Thinking…",
+  status = "Thinking",
   duration,
   children,
   isExpanded,
@@ -36,7 +36,7 @@ export function Thinking({
   onExpandedChange,
   className,
 }: ThinkingProps) {
-  if (isProcessing) return <ReasoningStatus className={className}>{status}</ReasoningStatus>;
+  if (isProcessing) return <AgentThinking label={status} tone="ai" className={className} />;
 
   return (
     <Disclosure
