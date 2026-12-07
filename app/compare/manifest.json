@@ -2,696 +2,555 @@
  {
   "id": "foundations-logo",
   "title": "Logo",
-  "group": "foundations",
-  "after": "foundations-logo"
+  "group": "foundations"
  },
  {
   "id": "foundations-colour-semantic-tokens",
-  "title": "Colour \u00b7 semantic tokens",
-  "group": "foundations",
-  "after": "foundations-colour-semantic-tokens"
+  "title": "Colour · semantic tokens",
+  "group": "foundations"
  },
  {
   "id": "foundations-type-scale",
   "title": "Type scale",
-  "group": "foundations",
-  "after": "foundations-type-scale"
+  "group": "foundations"
  },
  {
   "id": "foundations-radius",
   "title": "Radius",
-  "group": "foundations",
-  "after": "foundations-radius"
+  "group": "foundations"
  },
  {
   "id": "foundations-shadows",
   "title": "Shadows",
-  "group": "foundations",
-  "after": "foundations-shadows"
+  "group": "foundations"
  },
  {
   "id": "foundations-grid-container",
   "title": "Grid & container",
-  "group": "foundations",
-  "after": "foundations-grid-container"
+  "group": "foundations"
  },
  {
   "id": "forms-button",
   "title": "Button",
-  "group": "forms",
-  "after": "forms-button"
+  "group": "forms"
  },
  {
   "id": "forms-icon-button",
   "title": "Icon Button",
-  "group": "forms",
-  "after": "forms-icon-button"
+  "group": "forms"
  },
  {
   "id": "forms-button-group",
   "title": "Button Group",
-  "group": "forms",
-  "after": "forms-button-group"
+  "group": "forms"
  },
  {
   "id": "forms-link",
   "title": "Link",
-  "group": "forms",
-  "after": "forms-link"
+  "group": "forms"
  },
  {
   "id": "forms-text-input",
   "title": "Text Input",
-  "group": "forms",
-  "after": "forms-text-input"
+  "group": "forms"
  },
  {
   "id": "forms-helper-text",
   "title": "Helper Text",
-  "group": "forms",
-  "after": "forms-helper-text"
+  "group": "forms"
  },
  {
   "id": "forms-textarea",
   "title": "Textarea",
-  "group": "forms",
-  "after": "forms-textarea"
+  "group": "forms"
  },
  {
   "id": "forms-search",
   "title": "Search",
-  "group": "forms",
-  "after": "forms-search"
+  "group": "forms"
  },
  {
   "id": "forms-combobox",
   "title": "Combobox",
-  "group": "forms",
-  "after": "forms-combobox"
+  "group": "forms"
  },
  {
   "id": "forms-country-code-phone",
   "title": "Country Code / Phone",
-  "group": "forms",
-  "after": "forms-country-code-phone"
+  "group": "forms"
  },
  {
   "id": "forms-badge-status-badge",
   "title": "Badge (Status Badge)",
-  "group": "forms",
-  "after": "forms-badge-status-badge"
+  "group": "forms"
  },
  {
   "id": "forms-count-badge",
   "title": "Count Badge",
-  "group": "forms",
-  "after": "forms-count-badge"
+  "group": "forms"
  },
  {
   "id": "forms-tag",
   "title": "Tag",
-  "group": "forms",
-  "after": "forms-tag"
+  "group": "forms"
  },
  {
   "id": "forms-chip",
   "title": "Chip",
-  "group": "forms",
-  "after": "forms-chip"
+  "group": "forms"
  },
  {
   "id": "forms-checkbox",
   "title": "Checkbox",
-  "group": "forms",
-  "after": "forms-checkbox"
+  "group": "forms"
  },
  {
   "id": "forms-radio",
   "title": "Radio",
-  "group": "forms",
-  "after": "forms-radio"
+  "group": "forms"
  },
  {
   "id": "forms-radio-card",
   "title": "Radio Card",
-  "group": "forms",
-  "after": "forms-radio-card"
+  "group": "forms"
  },
  {
   "id": "forms-switch",
   "title": "Switch",
-  "group": "forms",
-  "after": "forms-switch"
+  "group": "forms"
  },
  {
   "id": "forms-select",
   "title": "Select",
-  "group": "forms",
-  "after": "forms-select"
+  "group": "forms"
  },
  {
   "id": "forms-dropdown",
   "title": "Dropdown",
-  "group": "forms",
-  "after": "forms-dropdown"
+  "group": "forms"
  },
  {
   "id": "forms-date-time-picker",
   "title": "Date & Time Picker",
-  "group": "forms",
-  "after": "forms-date-time-picker"
+  "group": "forms"
  },
  {
   "id": "forms-slider",
   "title": "Slider",
-  "group": "forms",
-  "after": "forms-slider"
+  "group": "forms"
  },
  {
   "id": "forms-file-upload-dropzone",
   "title": "File Upload Dropzone",
-  "group": "forms",
-  "after": "forms-file-upload-dropzone"
+  "group": "forms"
  },
  {
   "id": "forms-sentiment-scale",
   "title": "Sentiment Scale",
-  "group": "forms",
-  "after": "forms-sentiment-scale"
+  "group": "forms"
  },
  {
   "id": "navigation-breadcrumbs",
   "title": "Breadcrumbs",
-  "group": "navigation",
-  "after": "navigation-breadcrumbs"
+  "group": "navigation"
  },
  {
   "id": "navigation-tabs",
   "title": "Tabs",
-  "group": "navigation",
-  "after": "navigation-tabs"
+  "group": "navigation"
  },
  {
   "id": "navigation-pagination",
   "title": "Pagination",
-  "group": "navigation",
-  "after": "navigation-pagination"
+  "group": "navigation"
  },
  {
   "id": "navigation-sidebar",
   "title": "Sidebar",
-  "group": "navigation",
-  "after": "navigation-sidebar"
+  "group": "navigation"
  },
  {
   "id": "navigation-top-navigation-bar",
   "title": "Top Navigation Bar",
-  "group": "navigation",
-  "after": "navigation-top-navigation-bar"
+  "group": "navigation"
  },
  {
   "id": "navigation-page-header",
   "title": "Page Header",
-  "group": "navigation",
-  "after": "navigation-page-header"
+  "group": "navigation"
  },
  {
   "id": "navigation-menu",
   "title": "Menu",
-  "group": "navigation",
-  "after": "navigation-menu"
+  "group": "navigation"
  },
  {
   "id": "navigation-command-menu",
   "title": "Command Menu",
-  "group": "navigation",
-  "after": "navigation-command-menu"
+  "group": "navigation"
  },
  {
   "id": "navigation-divider",
   "title": "Divider",
-  "group": "navigation",
-  "after": "navigation-divider"
+  "group": "navigation"
  },
  {
   "id": "navigation-accordion",
   "title": "Accordion",
-  "group": "navigation",
-  "after": "navigation-accordion"
+  "group": "navigation"
  },
  {
   "id": "overlays-feedback-modal",
   "title": "Modal",
-  "group": "overlays-feedback",
-  "after": "overlays-feedback-modal"
+  "group": "overlays-feedback"
  },
  {
   "id": "overlays-feedback-drawer",
   "title": "Drawer",
-  "group": "overlays-feedback",
-  "after": "overlays-feedback-drawer"
+  "group": "overlays-feedback"
  },
  {
   "id": "overlays-feedback-bottom-sheet",
   "title": "Bottom sheet",
-  "group": "overlays-feedback",
-  "after": "overlays-feedback-bottom-sheet"
+  "group": "overlays-feedback"
  },
  {
   "id": "overlays-feedback-popover",
   "title": "Popover",
-  "group": "overlays-feedback",
-  "after": "overlays-feedback-popover"
+  "group": "overlays-feedback"
  },
  {
   "id": "overlays-feedback-tooltip",
   "title": "Tooltip",
-  "group": "overlays-feedback",
-  "after": "overlays-feedback-tooltip"
+  "group": "overlays-feedback"
  },
  {
   "id": "overlays-feedback-toast",
   "title": "Toast",
-  "group": "overlays-feedback",
-  "after": "overlays-feedback-toast"
+  "group": "overlays-feedback"
  },
  {
   "id": "overlays-feedback-alert-banner",
-  "title": "Alert \u2014 banner",
-  "group": "overlays-feedback",
-  "after": "overlays-feedback-alert-banner"
+  "title": "Alert — banner",
+  "group": "overlays-feedback"
  },
  {
   "id": "overlays-feedback-alert-card",
-  "title": "Alert \u2014 card",
-  "group": "overlays-feedback",
-  "after": "overlays-feedback-alert-card"
+  "title": "Alert — card",
+  "group": "overlays-feedback"
  },
  {
   "id": "overlays-feedback-progress",
   "title": "Progress",
-  "group": "overlays-feedback",
-  "after": "overlays-feedback-progress"
+  "group": "overlays-feedback"
  },
  {
   "id": "overlays-feedback-spinner",
   "title": "Spinner",
-  "group": "overlays-feedback",
-  "after": "overlays-feedback-spinner"
+  "group": "overlays-feedback"
  },
  {
   "id": "overlays-feedback-loading-dots",
   "title": "Loading dots",
-  "group": "overlays-feedback",
-  "after": "overlays-feedback-loading-dots"
+  "group": "overlays-feedback"
  },
  {
   "id": "overlays-feedback-skeleton",
   "title": "Skeleton",
-  "group": "overlays-feedback",
-  "after": "overlays-feedback-skeleton"
+  "group": "overlays-feedback"
  },
  {
   "id": "overlays-feedback-empty-state",
   "title": "Empty state",
-  "group": "overlays-feedback",
-  "after": "overlays-feedback-empty-state"
+  "group": "overlays-feedback"
  },
  {
   "id": "data-display-avatar-content-size-light-dark",
-  "title": "Avatar \u00b7 content \u00d7 size (light / dark)",
-  "group": "data-display",
-  "after": "data-display-avatar-content-size-light-dark"
+  "title": "Avatar · content × size (light / dark)",
+  "group": "data-display"
  },
  {
   "id": "data-display-avatar-images-avatar-image-01-25",
-  "title": "Avatar images (Avatar/Image/01\u201325)",
-  "group": "data-display",
-  "after": "data-display-avatar-images-avatar-image-01-25"
+  "title": "Avatar images (Avatar/Image/01–25)",
+  "group": "data-display"
  },
  {
   "id": "data-display-avatar-group",
   "title": "Avatar group",
-  "group": "data-display",
-  "after": "data-display-avatar-group"
+  "group": "data-display"
  },
  {
   "id": "data-display-bar-chart-highlight-last",
-  "title": "Bar chart \u00b7 highlight last",
-  "group": "data-display",
-  "after": "data-display-bar-chart-highlight-last"
+  "title": "Bar chart · highlight last",
+  "group": "data-display"
  },
  {
   "id": "data-display-sparkline-tone",
-  "title": "Sparkline \u00b7 tone",
-  "group": "data-display",
-  "after": "data-display-sparkline-tone"
+  "title": "Sparkline · tone",
+  "group": "data-display"
  },
  {
   "id": "data-display-table-cells",
   "title": "Table cells",
-  "group": "data-display",
-  "after": "data-display-table-cells"
+  "group": "data-display"
  },
  {
   "id": "data-display-data-table-select-rows-to-see-the-selected-toolbar-resize-below-md-for-the-mobile-list",
   "title": "Data table (select rows for the bulk toolbar; below md it becomes a list)",
-  "group": "data-display",
-  "after": "data-display-data-table-select-rows-for-the-bulk-toolbar-below-md-it-becomes-a-list"
+  "group": "data-display"
  },
  {
   "id": "data-display-pricing-card-highlighted-off-on-disabled",
-  "title": "Pricing card \u00b7 highlighted off / on / disabled",
-  "group": "data-display",
-  "after": "data-display-pricing-card-highlighted-off-on-disabled"
+  "title": "Pricing card · highlighted off / on / disabled",
+  "group": "data-display"
  },
  {
   "id": "data-display-billing-toggle",
   "title": "Billing toggle",
-  "group": "data-display",
-  "after": "data-display-billing-toggle"
+  "group": "data-display"
  },
  {
   "id": "data-display-pricing-with-toggle",
   "title": "Pricing with toggle",
-  "group": "data-display",
-  "after": "data-display-pricing-with-toggle"
+  "group": "data-display"
  },
  {
   "id": "data-display-feature-comparison",
   "title": "Feature comparison",
-  "group": "data-display",
-  "after": "data-display-feature-comparison"
+  "group": "data-display"
  },
  {
   "id": "cards-card-base-tones",
-  "title": "Card (base) \u00b7 tones",
-  "group": "cards",
-  "after": "cards-card-base-tones"
+  "title": "Card (base) · tones",
+  "group": "cards"
  },
  {
   "id": "cards-variants-by-tone-alert-card",
   "title": "Variants by tone (alert card)",
-  "group": "cards",
-  "after": "cards-variants-by-tone-alert-card"
+  "group": "cards"
  },
  {
   "id": "cards-basic-card",
   "title": "Basic card",
-  "group": "cards",
-  "after": "cards-basic-card"
+  "group": "cards"
  },
  {
   "id": "cards-action-card",
   "title": "Action card",
-  "group": "cards",
-  "after": "cards-action-card"
+  "group": "cards"
  },
  {
   "id": "cards-card-with-icon",
   "title": "Card with icon",
-  "group": "cards",
-  "after": "cards-card-with-icon"
+  "group": "cards"
  },
  {
   "id": "cards-card-with-image",
   "title": "Card with image",
-  "group": "cards",
-  "after": "cards-card-with-image"
+  "group": "cards"
  },
  {
   "id": "cards-compact-card-default-disabled",
-  "title": "Compact card \u00b7 default / disabled",
-  "group": "cards",
-  "after": "cards-compact-card-default-disabled"
+  "title": "Compact card · default / disabled",
+  "group": "cards"
  },
  {
   "id": "cards-expandable-card-expanded-collapsed-disabled",
-  "title": "Expandable card \u00b7 expanded / collapsed / disabled",
-  "group": "cards",
-  "after": "cards-expandable-card-expanded-collapsed-disabled"
+  "title": "Expandable card · expanded / collapsed / disabled",
+  "group": "cards"
  },
  {
   "id": "cards-interactive-card-default-disabled",
-  "title": "Interactive card \u00b7 default / disabled",
-  "group": "cards",
-  "after": "cards-interactive-card-default-disabled"
+  "title": "Interactive card · default / disabled",
+  "group": "cards"
  },
  {
   "id": "cards-list-card",
   "title": "List card",
-  "group": "cards",
-  "after": "cards-list-card"
+  "group": "cards"
  },
  {
   "id": "cards-metric-card",
   "title": "Metric card",
-  "group": "cards",
-  "after": "cards-metric-card"
+  "group": "cards"
  },
  {
   "id": "cards-selection-card",
   "title": "Selection card",
-  "group": "cards",
-  "after": "cards-selection-card"
+  "group": "cards"
  },
  {
   "id": "cards-status-card",
   "title": "Status card",
-  "group": "cards",
-  "after": "cards-status-card"
+  "group": "cards"
  },
  {
   "id": "cards-chart-card-v1-default-disabled",
-  "title": "Chart card v1 \u00b7 default / disabled",
-  "group": "cards",
-  "after": "cards-chart-card-v1-default-disabled"
+  "title": "Chart card v1 · default / disabled",
+  "group": "cards"
  },
  {
   "id": "cards-chart-card-v2",
   "title": "Chart card v2",
-  "group": "cards",
-  "after": "cards-chart-card-v2"
+  "group": "cards"
  },
  {
   "id": "ai-ai-action-button",
   "title": "AI Action Button",
-  "group": "ai",
-  "after": "ai-ai-action-button",
-  "new": "ai-ai-action-button"
+  "group": "ai"
  },
  {
   "id": "ai-ai-actions-configurations",
   "title": "AI Actions (configurations)",
-  "group": "ai",
-  "after": "ai-ai-actions-configurations",
-  "new": "ai-ai-actions-configurations"
+  "group": "ai"
  },
  {
   "id": "ai-transform",
   "title": "Transform",
-  "group": "ai",
-  "after": "ai-transform",
-  "new": "ai-transform"
+  "group": "ai"
  },
  {
   "id": "ai-generate",
   "title": "Generate",
-  "group": "ai",
-  "after": "ai-generate",
-  "new": "ai-generate"
+  "group": "ai"
  },
  {
   "id": "ai-ai-assisted-input",
   "title": "AI-assisted Input",
-  "group": "ai",
-  "after": "ai-ai-assisted-input",
-  "new": "ai-ai-assisted-input"
+  "group": "ai"
  },
  {
   "id": "ai-autofill",
   "title": "Autofill",
-  "group": "ai",
-  "after": "ai-autofill",
-  "new": "ai-autofill"
+  "group": "ai"
  },
  {
   "id": "ai-reasoning-status-indicator",
   "title": "Reasoning Status Indicator",
-  "group": "ai",
-  "after": "ai-reasoning-status-indicator",
-  "new": "ai-reasoning-status-indicator"
+  "group": "ai"
  },
  {
   "id": "ai-thinking-processing",
   "title": "Thinking / Processing",
-  "group": "ai",
-  "after": "ai-thinking-processing",
-  "new": "ai-thinking-processing"
+  "group": "ai"
  },
  {
   "id": "ai-generation-progress",
   "title": "Generation Progress",
-  "group": "ai",
-  "after": "ai-generation-progress",
-  "new": "ai-generation-progress"
+  "group": "ai"
  },
  {
   "id": "ai-streaming-response-partial-response",
   "title": "Streaming Response / Partial Response",
-  "group": "ai",
-  "after": "ai-streaming-response-partial-response",
-  "new": "ai-streaming-response-partial-response"
+  "group": "ai"
  },
  {
   "id": "ai-stop-generation",
   "title": "Stop Generation",
-  "group": "ai",
-  "after": "ai-stop-generation",
-  "new": "ai-stop-generation"
+  "group": "ai"
  },
  {
   "id": "ai-response-error",
   "title": "Response Error",
-  "group": "ai",
-  "after": "ai-response-error",
-  "new": "ai-response-error"
+  "group": "ai"
  },
  {
   "id": "ai-retry-response",
   "title": "Retry Response",
-  "group": "ai",
-  "after": "ai-retry-response",
-  "new": "ai-retry-response"
+  "group": "ai"
  },
  {
   "id": "ai-regenerate-response",
   "title": "Regenerate Response",
-  "group": "ai",
-  "after": "ai-regenerate-response",
-  "new": "ai-regenerate-response"
+  "group": "ai"
  },
  {
   "id": "ai-response-interruption",
   "title": "Response Interruption",
-  "group": "ai",
-  "after": "ai-response-interruption",
-  "new": "ai-response-interruption"
+  "group": "ai"
  },
  {
   "id": "ai-response-completion",
   "title": "Response Completion",
-  "group": "ai",
-  "after": "ai-response-completion",
-  "new": "ai-response-completion"
+  "group": "ai"
  },
  {
   "id": "ai-message-actions",
   "title": "Message Actions",
-  "group": "ai",
-  "after": "ai-message-actions",
-  "new": "ai-message-actions"
+  "group": "ai"
  },
  {
   "id": "ai-context-chip-attachment",
   "title": "Context Chip & Attachment",
-  "group": "ai",
-  "after": "ai-context-chip-attachment",
-  "new": "ai-context-chip-attachment"
+  "group": "ai"
  },
  {
   "id": "ai-prompt-input",
   "title": "Prompt Input",
-  "group": "ai",
-  "after": "ai-prompt-input",
-  "new": "ai-prompt-input"
+  "group": "ai"
  },
  {
   "id": "ai-user-message",
   "title": "User Message",
-  "group": "ai",
-  "after": "ai-user-message",
-  "new": "ai-user-message"
+  "group": "ai"
  },
  {
   "id": "ai-assistant-message",
   "title": "Assistant Message",
-  "group": "ai",
-  "after": "ai-assistant-message",
-  "new": "ai-assistant-message"
+  "group": "ai"
  },
  {
   "id": "ai-action-card",
   "title": "Action Card",
-  "group": "ai",
-  "after": "ai-action-card",
-  "new": "ai-action-card"
+  "group": "ai"
  },
  {
   "id": "ai-thread",
   "title": "Thread",
-  "group": "ai",
-  "after": "ai-thread",
-  "new": "ai-thread"
+  "group": "ai"
  },
  {
   "id": "ai-follow-up-suggestions",
   "title": "Follow-up Suggestions",
-  "group": "ai",
-  "after": "ai-follow-up-suggestions",
-  "new": "ai-follow-up-suggestions"
+  "group": "ai"
  },
  {
   "id": "ai-suggested-prompts",
   "title": "Suggested Prompts",
-  "group": "ai",
-  "after": "ai-suggested-prompts",
-  "new": "ai-suggested-prompts"
+  "group": "ai"
  },
  {
   "id": "ai-conversation-history",
   "title": "Conversation History",
-  "group": "ai",
-  "after": "ai-conversation-history",
-  "new": "ai-conversation-history"
+  "group": "ai"
  },
  {
   "id": "ai-chat-container",
   "title": "Chat Container",
-  "group": "ai",
-  "after": "ai-chat-container",
-  "new": "ai-chat-container"
+  "group": "ai"
  },
  {
   "id": "ai-agent-log",
   "title": "Agent log",
   "group": "ai",
-  "after": "ai-agent-log",
-  "new": "ai-agent-log",
   "before": false
  },
  {
   "id": "ai-agent-thinking",
   "title": "Agent thinking",
   "group": "ai",
-  "after": "ai-agent-thinking",
-  "new": "ai-agent-thinking",
   "before": false
  },
  {
   "id": "ai-ai-chat-interactive",
   "title": "AI chat (interactive)",
   "group": "ai",
-  "after": "ai-ai-chat-interactive",
-  "new": "ai-ai-chat-interactive",
   "before": false
  },
  {
   "id": "ai-streamed-text",
   "title": "Streamed text",
   "group": "ai",
-  "after": "ai-streamed-text",
-  "new": "ai-streamed-text",
   "before": false
  }
 ]
