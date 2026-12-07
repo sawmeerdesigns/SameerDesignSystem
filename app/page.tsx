@@ -69,6 +69,12 @@ export default function GalleryPage() {
 
   return (
     <div className="flex min-h-screen">
+      <a
+        href="#content"
+        className="sr-only z-50 rounded-default bg-surface-raised px-3 py-2 text-label-1-medium text-text-primary shadow-white-2 focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:ring-2 focus:ring-focus-ring"
+      >
+        Skip to content
+      </a>
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-e border-border-subtle bg-surface-raised md:flex">
         <div className="flex items-center justify-between gap-2 border-b border-border-subtle p-4">
           <Logo type="wordmark" />
@@ -107,7 +113,7 @@ export default function GalleryPage() {
         </nav>
       </aside>
 
-      <main ref={mainRef} className="min-w-0 flex-1">
+      <main ref={mainRef} id="content" tabIndex={-1} className="min-w-0 flex-1 outline-none">
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border-subtle bg-surface-raised p-3 md:hidden">
           <Logo type="wordmark" />
           <IconButton icon={dark ? RiSunLine : RiMoonLine} label={dark ? "Switch to light mode" : "Switch to dark mode"} onPress={toggleTheme} />

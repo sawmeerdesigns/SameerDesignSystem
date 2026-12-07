@@ -5,6 +5,13 @@
 @custom-variant rtl (&:dir(rtl));
 @custom-variant ltr (&:dir(ltr));
 
+/* Browser surfaces themed (playbook: selection, caret, scrollbars) and short headings balanced. */
+@layer base {
+  ::selection { background-color: var(--color-brand-200); color: var(--color-neutral-950); }
+  :root { caret-color: var(--border-focus); scrollbar-color: var(--border-default) transparent; scrollbar-width: thin; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+}
+
 /* ---------------------------------------------------------------------------
  * AI live states (pattern from BoardUI's agent-thinking / composer-loader,
  * re-toned for this system: one hue, quiet, motion-safe).

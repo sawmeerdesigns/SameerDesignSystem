@@ -27,6 +27,8 @@ export const fieldStyles = {
     "data-focus-within:border-border-focus data-focus-within:ring-1 data-focus-within:ring-border-focus",
     "data-invalid:border-status-error-border data-invalid:ring-status-error-border",
     "data-disabled:cursor-not-allowed data-disabled:border-border-disabled data-disabled:bg-surface-disabled data-disabled:text-text-disabled",
+    // Read-only (playbook: must differ from disabled): no box, quiet fill, full-contrast text, still focusable.
+    "in-data-readonly:border-transparent in-data-readonly:bg-surface-secondary in-data-readonly:data-hovered:border-transparent",
   ].join(" "),
   success: "border-status-success-border data-hovered:border-status-success-border data-focus-within:border-status-success-border data-focus-within:ring-status-success-border",
   size: { sm: "h-8", md: "h-9" } satisfies Record<FieldSize, string>,

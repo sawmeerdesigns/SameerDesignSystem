@@ -266,6 +266,7 @@ export default function FormsGallery() {
           />
           <Input label="Full name" placeholder="Priya Shah" isRequired />
           <Input label="Disabled" placeholder="Not editable" isDisabled />
+          <Input label="Read-only" value="Northwind Traders" isReadOnly />
           <Input
             label="Email"
             defaultValue="name@"

@@ -29,7 +29,9 @@ export type IconComponent = ComponentType<{ className?: string; "aria-hidden"?: 
 export const buttonStyles = sortCx({
   base: [
     "relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-default border border-transparent select-none",
-    "transition-colors duration-120 ease-standard motion-reduce:transition-none",
+    // Press feedback (playbook motion rule): colours plus a 0.97 press scale, 120ms; off under reduced motion.
+    "transition-[color,background-color,border-color,transform] duration-120 ease-standard motion-reduce:transition-none",
+    "motion-safe:data-pressed:scale-[0.97] disabled:scale-100",
     "outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-primary",
     "disabled:cursor-not-allowed",
   ].join(" "),
@@ -53,7 +55,7 @@ export const buttonStyles = sortCx({
       "bg-transparent text-text-secondary hover:bg-surface-primary-hover hover:text-text-primary data-pressed:bg-surface-primary-pressed disabled:bg-transparent disabled:text-text-disabled",
     destructive:
       "bg-action-destructive text-text-button-destructive hover:bg-action-destructive-hover data-pressed:bg-action-destructive-pressed disabled:bg-action-destructive-disabled disabled:text-text-disabled focus-visible:ring-focus-destructive",
-    link: "h-auto rounded-small border-0 bg-transparent px-0 text-body-2-regular text-text-brand underline-offset-2 hover:underline disabled:text-text-disabled disabled:no-underline",
+    link: "h-auto rounded-small motion-safe:data-pressed:scale-100 border-0 bg-transparent px-0 text-body-2-regular text-text-brand underline-offset-2 hover:underline disabled:text-text-disabled disabled:no-underline",
   },
 });
 

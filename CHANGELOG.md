@@ -3,6 +3,23 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Gallery: `/`. Side-by-side screenshots: `/compare`.
 
+## 2026-12-07 · UI/UX playbook pass (normal components)
+
+Checked the non-AI components against the checkable rules in the UI/UX Skills and Guidelines Playbook. Already compliant, so nothing to change: no `transition: all`; every focusable control has a visible focus ring; `…` instead of `...`; disabled opacity 40–50%; smallest target 24px (Button sm); toasts announced through a polite live region (errors use `role="alert"`); `lang` set; tabular figures on numbers; drag on the pipeline board has a keyboard "Move to" alternative.
+
+Fixed:
+- **Read-only fields differ from disabled** (playbook §4): read-only inputs drop the border, use a quiet Surface/Secondary fill and keep full-contrast text, and stay focusable. Disabled stays greyed. Demo: Forms → Text input → "Read-only". (`components/base/input/field.tsx`)
+- **Press feedback** (playbook §7): buttons scale to 0.97 while pressed (120ms), with transform added to the transition list and switched off under reduced motion and for link buttons. (`components/base/buttons/button.tsx`)
+- **Browser surfaces themed** (pre-delivery checklist): text selection uses the brand-200 tint, the caret uses Border/Focus, scrollbars are thin with the Border/Default thumb. (`styles/globals.css`)
+- **Balanced headings** (playbook §2): `text-wrap: balance` on h1–h4.
+- **Skip link** (WCAG 2.4.1): "Skip to content" appears on first Tab in the gallery. (`app/page.tsx`)
+
+Not changed, on purpose:
+- Body text stays 14px (Body-2). The playbook's 16px minimum is for reading surfaces; this is a dense Operate-mode CRM. Inputs are also 14px, so iOS may zoom them on focus; raise inputs to 16px on mobile if that shows up in testing.
+- Easing stays the single `ease-standard` curve from UNSLOP. The playbook prefers a stronger ease-out for enter and exit; adopt it as a token if motion feels soft.
+- The gallery section titles "Alert — banner" / "Alert — card" keep the em dash because renaming them changes the `/compare` anchors.
+- Base `Button` is shared, so AI components that use it also get the press scale. No AI component file was edited.
+
 ## 2026-12-07 · Shadows, inner shadows, alert card, feature comparison, chart card v1 → v2 patterns
 
 Scope: the normal (non-AI) components. AI components are untouched and keep the previous shadow recipe until the AI pass.
