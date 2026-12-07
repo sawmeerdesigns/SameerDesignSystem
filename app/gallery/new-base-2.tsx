@@ -26,15 +26,8 @@ import { TimeField, TimeSelect } from "@/components/base/date-picker/date-picker
 import { Tree, type TreeNode } from "@/components/base/tree/tree";
 import { Alert } from "@/components/base/alert/alert";
 import { cx } from "@/utils/cx";
+import { Section } from "./section";
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-4">
-      <h2 className="text-heading-3-semibold text-text-primary">{title}</h2>
-      {children}
-    </section>
-  );
-}
 
 function Demo({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
   return (

@@ -6,15 +6,8 @@ import { Button } from "@/components/base/buttons/button";
 import { EmptyState } from "@/components/base/empty-state/empty-state";
 import { FileUploadItem } from "@/components/base/file-upload/file-upload";
 import { Toast, toast } from "@/components/base/toast/toast";
+import { Section } from "./section";
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-4">
-      <h2 className="text-heading-3-semibold text-text-primary">{title}</h2>
-      {children}
-    </section>
-  );
-}
 
 function Frame({ label, children }: { label: string; children: ReactNode }) {
   return (

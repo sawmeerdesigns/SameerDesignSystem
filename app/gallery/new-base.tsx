@@ -6,15 +6,8 @@ import { NumberField } from "@/components/base/input/number-field";
 import { TokenInput } from "@/components/base/input/token-input";
 import { DateRangePicker } from "@/components/base/date-picker/date-range-picker";
 import { AnswerFeedback } from "@/components/ai/answer-feedback";
+import { Section } from "./section";
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-4">
-      <h2 className="text-heading-3-semibold text-text-primary">{title}</h2>
-      {children}
-    </section>
-  );
-}
 
 function Grid({ children }: { children: ReactNode }) {
   return <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">{children}</div>;

@@ -26,15 +26,8 @@ import { AvatarGroup } from "@/components/base/avatar/avatar-group";
 import { Badge, type BadgeColor } from "@/components/base/badge/badge";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { cx } from "@/utils/cx";
+import { Section } from "./section";
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-4">
-      <h2 className="text-heading-3-semibold text-text-primary">{title}</h2>
-      {children}
-    </section>
-  );
-}
 
 function Labelled({ label, children }: { label: string; children: ReactNode }) {
   return (

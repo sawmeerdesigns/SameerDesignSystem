@@ -15,6 +15,7 @@ import { Skeleton, SkeletonBlock } from "@/components/base/skeleton/skeleton";
 import { Spinner } from "@/components/base/spinner/spinner";
 import { Toast, Toaster, toast, type ToastType } from "@/components/base/toast/toast";
 import { Tooltip } from "@/components/base/tooltip/tooltip";
+import { Section } from "./section";
 
 const TONES: AlertTone[] = ["success", "warning", "error", "info"];
 const MODAL_COPY: Record<ModalType, { title: string; body: string; confirm: string; cancel: string }> = {
@@ -53,14 +54,6 @@ const ALERT_COPY: Record<AlertTone, { title: string; message: string; link: stri
   info: { title: "Import in progress", message: "1,248 of 2,400 contacts imported from contacts.csv", link: "View import" },
 };
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-4">
-      <h2 className="text-heading-3-semibold text-text-primary">{title}</h2>
-      {children}
-    </section>
-  );
-}
 
 function Row({ children }: { children: ReactNode }) {
   return <div className="flex flex-wrap items-start gap-6">{children}</div>;

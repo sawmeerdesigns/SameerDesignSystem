@@ -187,42 +187,34 @@
   --shadow-white-3: var(--elevation-3);
   --shadow-white-4: var(--elevation-4);
   --shadow-white-5: var(--elevation-5);
-  --shadow-brand-1: var(--shadow-white-1);
-  --shadow-brand-2: var(--shadow-white-2);
-  --shadow-brand-3: var(--shadow-white-3);
-  --shadow-brand-4: var(--shadow-white-4);
-  --shadow-brand-5: var(--shadow-white-5);
-  --shadow-success-1: var(--shadow-white-1);
-  --shadow-success-2: var(--shadow-white-2);
-  --shadow-success-3: var(--shadow-white-3);
-  --shadow-success-4: var(--shadow-white-4);
-  --shadow-success-5: var(--shadow-white-5);
-  --shadow-warning-1: var(--shadow-white-1);
-  --shadow-warning-2: var(--shadow-white-2);
-  --shadow-warning-3: var(--shadow-white-3);
-  --shadow-warning-4: var(--shadow-white-4);
-  --shadow-warning-5: var(--shadow-white-5);
-  --shadow-error-1: var(--shadow-white-1);
-  --shadow-error-2: var(--shadow-white-2);
-  --shadow-error-3: var(--shadow-white-3);
-  --shadow-error-4: var(--shadow-white-4);
-  --shadow-error-5: var(--shadow-white-5);
-  --shadow-info-1: var(--shadow-white-1);
-  --shadow-info-2: var(--shadow-white-2);
-  --shadow-info-3: var(--shadow-white-3);
-  --shadow-info-4: var(--shadow-white-4);
-  --shadow-info-5: var(--shadow-white-5);
-  /* AI keeps the previous Figma recipe until the AI pass (not part of the shadow change). */
-  --shadow-legacy-1: inset -4.62px -4.62px 6.44px #ffffff0f, inset 3.92px 3.92px 7.56px #00000033, -4.62px -4.62px 6.44px #ffffff11, 3.92px 3.92px 7.56px #00000042;
-  --shadow-legacy-2: inset -9.24px -9.24px 12.88px #ffffff10, inset 7.84px 7.84px 15.12px #00000039, -9.24px -9.24px 12.88px #ffffff14, 7.84px 7.84px 15.12px #00000049;
-  --shadow-legacy-3: inset -16.5px -16.5px 23px #ffffff13, inset 14px 14px 27px #00000043, -16.5px -16.5px 23px #ffffff17, 14px 14px 27px #00000056;
-  --shadow-legacy-4: inset -23.76px -23.76px 33.12px #ffffff16, inset 20.16px 20.16px 38.88px #0000004d, -23.76px -23.76px 33.12px #ffffff1a, 20.16px 20.16px 38.88px #00000063;
-  --shadow-legacy-5: inset -33px -33px 46px #ffffff1a, inset 28px 28px 54px #00000059, -33px -33px 46px #ffffff1f, 28px 28px 54px #00000073;
-  --shadow-ai-1: var(--shadow-legacy-1);
-  --shadow-ai-2: var(--shadow-legacy-2);
-  --shadow-ai-3: var(--shadow-legacy-3);
-  --shadow-ai-4: var(--shadow-legacy-4);
-  --shadow-ai-5: var(--shadow-legacy-5);
+  /* Coloured elevation for status and AI surfaces (toasts, alerts, AI cards): the neutral --elevation-N for depth,
+   * plus a 1px ring in the component's own border colour and a soft layer in its hue, so the shadow matches the
+   * component. Tokens switch with the theme, so light and dark both follow. AI is quieter: neutral ring, faint accent. */
+  --shadow-success-1: 0 0 0 1px color-mix(in oklab, var(--border-success) 40%, transparent), 0 1px 3px 0px color-mix(in oklab, var(--icon-success) 14%, transparent), var(--elevation-1);
+  --shadow-success-2: 0 0 0 1px color-mix(in oklab, var(--border-success) 45%, transparent), 0 8px 32px -4px color-mix(in oklab, var(--icon-success) 14%, transparent), var(--elevation-2);
+  --shadow-success-3: 0 0 0 1px color-mix(in oklab, var(--border-success) 50%, transparent), 0 12px 40px -8px color-mix(in oklab, var(--icon-success) 20%, transparent), var(--elevation-3);
+  --shadow-success-4: 0 0 0 1px color-mix(in oklab, var(--border-success) 55%, transparent), 0 16px 48px -12px color-mix(in oklab, var(--icon-success) 24%, transparent), var(--elevation-4);
+  --shadow-success-5: 0 0 0 1px color-mix(in oklab, var(--border-success) 55%, transparent), 0 20px 60px -16px color-mix(in oklab, var(--icon-success) 28%, transparent), var(--elevation-5);
+  --shadow-warning-1: 0 0 0 1px color-mix(in oklab, var(--border-warning) 40%, transparent), 0 1px 3px 0px color-mix(in oklab, var(--icon-warning) 14%, transparent), var(--elevation-1);
+  --shadow-warning-2: 0 0 0 1px color-mix(in oklab, var(--border-warning) 45%, transparent), 0 8px 32px -4px color-mix(in oklab, var(--icon-warning) 14%, transparent), var(--elevation-2);
+  --shadow-warning-3: 0 0 0 1px color-mix(in oklab, var(--border-warning) 50%, transparent), 0 12px 40px -8px color-mix(in oklab, var(--icon-warning) 20%, transparent), var(--elevation-3);
+  --shadow-warning-4: 0 0 0 1px color-mix(in oklab, var(--border-warning) 55%, transparent), 0 16px 48px -12px color-mix(in oklab, var(--icon-warning) 24%, transparent), var(--elevation-4);
+  --shadow-warning-5: 0 0 0 1px color-mix(in oklab, var(--border-warning) 55%, transparent), 0 20px 60px -16px color-mix(in oklab, var(--icon-warning) 28%, transparent), var(--elevation-5);
+  --shadow-error-1: 0 0 0 1px color-mix(in oklab, var(--border-destructive) 40%, transparent), 0 1px 3px 0px color-mix(in oklab, var(--icon-destructive) 14%, transparent), var(--elevation-1);
+  --shadow-error-2: 0 0 0 1px color-mix(in oklab, var(--border-destructive) 45%, transparent), 0 8px 32px -4px color-mix(in oklab, var(--icon-destructive) 14%, transparent), var(--elevation-2);
+  --shadow-error-3: 0 0 0 1px color-mix(in oklab, var(--border-destructive) 50%, transparent), 0 12px 40px -8px color-mix(in oklab, var(--icon-destructive) 20%, transparent), var(--elevation-3);
+  --shadow-error-4: 0 0 0 1px color-mix(in oklab, var(--border-destructive) 55%, transparent), 0 16px 48px -12px color-mix(in oklab, var(--icon-destructive) 24%, transparent), var(--elevation-4);
+  --shadow-error-5: 0 0 0 1px color-mix(in oklab, var(--border-destructive) 55%, transparent), 0 20px 60px -16px color-mix(in oklab, var(--icon-destructive) 28%, transparent), var(--elevation-5);
+  --shadow-info-1: 0 0 0 1px color-mix(in oklab, var(--border-info) 40%, transparent), 0 1px 3px 0px color-mix(in oklab, var(--icon-info) 14%, transparent), var(--elevation-1);
+  --shadow-info-2: 0 0 0 1px color-mix(in oklab, var(--border-info) 45%, transparent), 0 8px 32px -4px color-mix(in oklab, var(--icon-info) 14%, transparent), var(--elevation-2);
+  --shadow-info-3: 0 0 0 1px color-mix(in oklab, var(--border-info) 50%, transparent), 0 12px 40px -8px color-mix(in oklab, var(--icon-info) 20%, transparent), var(--elevation-3);
+  --shadow-info-4: 0 0 0 1px color-mix(in oklab, var(--border-info) 55%, transparent), 0 16px 48px -12px color-mix(in oklab, var(--icon-info) 24%, transparent), var(--elevation-4);
+  --shadow-info-5: 0 0 0 1px color-mix(in oklab, var(--border-info) 55%, transparent), 0 20px 60px -16px color-mix(in oklab, var(--icon-info) 28%, transparent), var(--elevation-5);
+  --shadow-ai-1: 0 0 0 1px color-mix(in oklab, var(--ai-border) 100%, transparent), 0 1px 3px 0px color-mix(in oklab, var(--ai-accent) 8%, transparent), var(--elevation-1);
+  --shadow-ai-2: 0 0 0 1px color-mix(in oklab, var(--ai-border) 100%, transparent), 0 8px 32px -4px color-mix(in oklab, var(--ai-accent) 8%, transparent), var(--elevation-2);
+  --shadow-ai-3: 0 0 0 1px color-mix(in oklab, var(--ai-border) 100%, transparent), 0 12px 40px -8px color-mix(in oklab, var(--ai-accent) 12%, transparent), var(--elevation-3);
+  --shadow-ai-4: 0 0 0 1px color-mix(in oklab, var(--ai-border) 100%, transparent), 0 16px 48px -12px color-mix(in oklab, var(--ai-accent) 14%, transparent), var(--elevation-4);
+  --shadow-ai-5: 0 0 0 1px color-mix(in oklab, var(--ai-border) 100%, transparent), 0 20px 60px -16px color-mix(in oklab, var(--ai-accent) 17%, transparent), var(--elevation-5);
 }
 
 /* ===== Mapped · Light ===================================================== */

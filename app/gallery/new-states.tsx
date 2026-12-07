@@ -11,15 +11,8 @@ import { EmptyState } from "@/components/base/empty-state/empty-state";
 import { Combobox, ComboboxItem, ComboboxSection } from "@/components/base/input/combobox";
 import { Radio, RadioGroup } from "@/components/base/radio/radio";
 import { Select, SelectItem, SelectSection } from "@/components/base/select/select";
+import { Section } from "./section";
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-4">
-      <h2 className="text-heading-3-semibold text-text-primary">{title}</h2>
-      {children}
-    </section>
-  );
-}
 
 type Deal = { id: string; company: string; owner: string; stage: string; value: number; closeDate: string };
 

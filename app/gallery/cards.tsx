@@ -27,6 +27,7 @@ import { MiniChartCard } from "@/components/application/cards/mini-chart-card";
 import { MetricCard } from "@/components/application/cards/metric-card";
 import { SelectionCardGroup } from "@/components/application/cards/selection-card";
 import { StatusCard } from "@/components/application/cards/status-card";
+import { Section } from "./section";
 
 const noop = () => {};
 
@@ -67,21 +68,13 @@ const DONUT = [
   { label: "Meetings", value: 284 },
 ];
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-4">
-      <h2 className="text-heading-3-semibold text-text-primary">{title}</h2>
-      <div className="flex flex-wrap items-start gap-6">{children}</div>
-    </section>
-  );
-}
 
 const W = "w-full max-w-90";
 
 export default function CardsGallery() {
   return (
     <div className="flex flex-col gap-12">
-      <Section title="Card (base) · tones">
+      <Section bodyClassName="flex flex-wrap items-start gap-6" title="Card (base) · tones">
         {(["neutral", "info", "success", "warning", "error"] as CardTone[]).map((tone) => (
           <Card key={tone} tone={tone} className={W}>
             <CardHeader title={`Tone: ${tone}`} />
@@ -103,14 +96,14 @@ export default function CardsGallery() {
         </Card>
       </Section>
 
-      <Section title="Variants by tone (alert card)">
+      <Section bodyClassName="flex flex-wrap items-start gap-6" title="Variants by tone (alert card)">
         <AlertCard tone="info" title="Forecast updated" message="Q4 forecast now includes 6 new deals" linkLabel="View forecast" href="#" className="w-70" />
         <AlertCard tone="success" title="Deal won" message="Brightline Health signed for $240,000" linkLabel="View deal" href="#" className="w-70" />
         <AlertCard tone="warning" title="Deal stalled" message="Halden Logistics has had no activity for 14 days" linkLabel="Review" href="#" className="w-70" />
         <AlertCard tone="error" title="Sync failed" message="Gmail sync stopped at 09:42. Reconnect to resume." linkLabel="Retry" onLinkPress={noop} className="w-70" />
       </Section>
 
-      <Section title="Basic card">
+      <Section bodyClassName="flex flex-wrap items-start gap-6" title="Basic card">
         <BasicCard
           title="Closed revenue"
           description="$482,300 closed this quarter, up 12% vs last quarter"
@@ -121,7 +114,7 @@ export default function CardsGallery() {
         <BasicCard title="Closed revenue" description="Disabled state" onMenuPress={noop} isDisabled className={W} />
       </Section>
 
-      <Section title="Action card">
+      <Section bodyClassName="flex flex-wrap items-start gap-6" title="Action card">
         <ActionCard
           icon={RiUserAddLine}
           title="Invite your sales team"
@@ -141,7 +134,7 @@ export default function CardsGallery() {
         />
       </Section>
 
-      <Section title="Card with icon">
+      <Section bodyClassName="flex flex-wrap items-start gap-6" title="Card with icon">
         <IconCard
           icon={RiBarChartLine}
           title="New accounts"
@@ -166,7 +159,7 @@ export default function CardsGallery() {
         <IconCard icon={RiBarChartLine} title="New accounts" description="Disabled state" linkLabel="View details" href="#" isDisabled className={W} />
       </Section>
 
-      <Section title="Card with image">
+      <Section bodyClassName="flex flex-wrap items-start gap-6" title="Card with image">
         <ImageCard
           title="Q3 Pipeline Review"
           description="How deals moved through each stage this quarter, and where the team won and lost"
@@ -179,13 +172,13 @@ export default function CardsGallery() {
         <ImageCard title="Q3 Pipeline Review" isLoading className={W} />
       </Section>
 
-      <Section title="Compact card · default / disabled">
+      <Section bodyClassName="flex flex-wrap items-start gap-6" title="Compact card · default / disabled">
         <CompactCard icon={RiBuildingLine} title="Acme Corp" meta={["Enterprise", "12 members"]} href="#" onMenuPress={noop} className="w-full max-w-80" />
         <CompactCard icon={RiBuildingLine} title="Acme Corp" meta={["Enterprise", "12 members"]} href="#" onMenuPress={noop} isDisabled className="w-full max-w-80" />
         <CompactCard icon={RiBuildingLine} title="Acme Corp" meta={["Enterprise"]} isLoading className="w-full max-w-80" />
       </Section>
 
-      <Section title="Expandable card · expanded / collapsed / disabled">
+      <Section bodyClassName="flex flex-wrap items-start gap-6" title="Expandable card · expanded / collapsed / disabled">
         <ExpandableCard title="Customer Details" className="w-full max-w-95">
           <ExpandableCardContact name="Acme Corp" email="contact@acme.com" phone="+1 (415) 555-0123" />
         </ExpandableCard>
@@ -197,7 +190,7 @@ export default function CardsGallery() {
         </ExpandableCard>
       </Section>
 
-      <Section title="Interactive card · default / disabled">
+      <Section bodyClassName="flex flex-wrap items-start gap-6" title="Interactive card · default / disabled">
         <InteractiveCard
           title="Northwind renewal"
           description="3-year renewal with seat expansion, legal review in progress"
@@ -217,7 +210,7 @@ export default function CardsGallery() {
         />
       </Section>
 
-      <Section title="List card">
+      <Section bodyClassName="flex flex-wrap items-start gap-6" title="List card">
         <ListCard
           title="Recent activity"
           viewAllHref="#"
@@ -231,7 +224,7 @@ export default function CardsGallery() {
         <ListCard title="Recent activity" viewAllHref="#" items={[]} isLoading className={W} />
       </Section>
 
-      <Section title="Metric card">
+      <Section bodyClassName="flex flex-wrap items-start gap-6" title="Metric card">
         <MetricCard label="Open pipeline" value="$1,284,000" tone="success" trend="12%" compareText="vs last month" className={W} />
         <MetricCard label="Win rate" value="23.4%" tone="error" trend="1.8 pts" compareText="vs last quarter" href="#" className={W} />
         <MetricCard label="Active deals" value="142" tone="neutral" trend="0%" compareText="vs last month" isDisabled className={W} />
@@ -240,7 +233,7 @@ export default function CardsGallery() {
         <MetricCard label="Active contacts" value="" icon={RiGroupLine} sparkline isLoading className={W} />
       </Section>
 
-      <Section title="Selection card">
+      <Section bodyClassName="flex flex-wrap items-start gap-6" title="Selection card">
         <SelectionCardGroup
           label="Plan"
           defaultValue="pro"
@@ -253,7 +246,7 @@ export default function CardsGallery() {
         />
       </Section>
 
-      <Section title="Status card">
+      <Section bodyClassName="flex flex-wrap items-start gap-6" title="Status card">
         <StatusCard title="All syncs running" tone="success" description="Gmail, Outlook and calendar are up to date" timestamp="Updated 12 min ago" href="#" className={W} />
         <StatusCard title="Payments failing" tone="error" description="3 card payments failed since 09:00" timestamp="Updated 2 min ago" href="#" className={W} />
         <StatusCard title="Email sync delayed" tone="warning" description="Messages arrive up to 10 min late" timestamp="Updated 5 min ago" href="#" className={W} />
@@ -262,13 +255,13 @@ export default function CardsGallery() {
         <StatusCard title="" isLoading className={W} />
       </Section>
 
-      <Section title="Chart card v1 · default / disabled">
+      <Section bodyClassName="flex flex-wrap items-start gap-6" title="Chart card v1 · default / disabled">
         <MiniChartCard title="Closed revenue" value="$248,600" trend="18%" compareText="vs last month" href="#" onMenuPress={noop} className="w-full max-w-95" />
         <MiniChartCard title="Closed revenue" value="$248,600" trend="18%" compareText="vs last month" href="#" onMenuPress={noop} isDisabled className="w-full max-w-95" />
         <MiniChartCard title="Closed revenue" value="" compareText="vs last month" isLoading className="w-full max-w-95" />
       </Section>
 
-      <Section title="Chart card v2">
+      <Section bodyClassName="flex flex-wrap items-start gap-6" title="Chart card v2">
         <ChartCard
           type="bar"
           title="Closed revenue"

@@ -61,7 +61,7 @@ export function PricingCard({
       className={cx(
         "flex w-full flex-col items-start gap-4 rounded-large bg-surface-raised p-4 transition-colors duration-120 ease-standard motion-reduce:transition-none md:w-80",
         highlighted
-          ? "border-2 border-border-focus shadow-brand-2"
+          ? "border-2 border-border-focus shadow-white-2"
           : "border border-border-subtle shadow-white-1 hover:border-border-strong has-focus-visible:border-border-focus",
         isDisabled && "pointer-events-none opacity-50",
         className,

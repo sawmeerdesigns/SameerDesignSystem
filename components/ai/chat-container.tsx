@@ -125,7 +125,7 @@ export function JumpToLatest({ onPress, className }: { onPress?: () => void; cla
     <Button
       onPress={onPress}
       className={cx(
-        "inline-flex h-6 cursor-pointer items-center gap-1 rounded-full bg-surface-inverse px-3 text-label-2-medium text-text-inverse shadow-legacy-2 outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-primary",
+        "inline-flex h-6 cursor-pointer items-center gap-1 rounded-full bg-surface-inverse px-3 text-label-2-medium text-text-inverse shadow-ai-2 outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-primary",
         className,
       )}
     >

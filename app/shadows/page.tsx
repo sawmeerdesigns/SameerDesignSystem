@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { parseDate } from "@internationalized/date";
-import { Logo } from "@/components/foundations/brand/logo";
+import { BrandLink } from "@/app/gallery/brand-link";
 import { BasicCard } from "@/components/application/cards/basic-card";
 import { AlertCard } from "@/components/application/cards/alert-card";
 import { MiniChartCard } from "@/components/application/cards/mini-chart-card";
@@ -66,8 +66,8 @@ export default function ShadowsPage() {
   return (
     <div className="min-h-screen bg-surface-primary">
       <header className="sticky top-0 z-10 border-b border-border-subtle bg-surface-raised">
-        <div className="mx-auto flex max-w-360 flex-wrap items-center gap-4 px-6 py-3">
-          <Logo type="wordmark" />
+        <div className="mx-auto flex min-h-16 max-w-360 flex-wrap items-center gap-4 px-6 py-2">
+          <BrandLink />
           <span className="text-body-2-regular text-text-secondary">Shadow system · before and after</span>
           <div className="ms-auto flex items-center gap-3">
             <div role="radiogroup" aria-label="Theme" className="flex gap-0.5 rounded-default border border-border-default bg-surface-primary p-0.5">

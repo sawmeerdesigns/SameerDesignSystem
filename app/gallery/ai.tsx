@@ -38,15 +38,8 @@ import { Thread } from "@/components/ai/thread";
 import { TransformMenu } from "@/components/ai/transform-menu";
 import { UserMessage, Mention } from "@/components/ai/user-message";
 import { VoiceIndicator } from "@/components/ai/voice-indicator";
+import { Section } from "./section";
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-4">
-      <h2 className="text-heading-3-semibold text-text-primary">{title}</h2>
-      {children}
-    </section>
-  );
-}
 
 const Row = ({ children }: { children: ReactNode }) => <div className="flex flex-wrap items-center gap-3">{children}</div>;
 const Col = ({ children }: { children: ReactNode }) => <div className="flex max-w-180 flex-col gap-6">{children}</div>;

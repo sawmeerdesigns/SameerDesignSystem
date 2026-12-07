@@ -2,6 +2,7 @@
 
 import { Logo } from "@/components/foundations/brand/logo";
 import { cx } from "@/utils/cx";
+import { Section } from "./section";
 
 const COLORS: { group: string; tokens: { name: string; className: string }[] }[] = [
   { group: "white", tokens: [{ name: "white", className: "bg-white" }] },
@@ -61,7 +62,6 @@ const RADII: [string, string, string][] = [
 
 const SHADOWS: [string, string[]][] = [
   ["white", ["shadow-white-1", "shadow-white-2", "shadow-white-3", "shadow-white-4", "shadow-white-5"]],
-  ["brand", ["shadow-brand-1", "shadow-brand-2", "shadow-brand-3", "shadow-brand-4", "shadow-brand-5"]],
   ["success", ["shadow-success-1", "shadow-success-2", "shadow-success-3", "shadow-success-4", "shadow-success-5"]],
   ["warning", ["shadow-warning-1", "shadow-warning-2", "shadow-warning-3", "shadow-warning-4", "shadow-warning-5"]],
   ["error", ["shadow-error-1", "shadow-error-2", "shadow-error-3", "shadow-error-4", "shadow-error-5"]],
@@ -69,9 +69,6 @@ const SHADOWS: [string, string[]][] = [
   ["ai", ["shadow-ai-1", "shadow-ai-2", "shadow-ai-3", "shadow-ai-4", "shadow-ai-5"]],
 ];
 
-function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-heading-2-semibold text-text-primary">{children}</h2>;
-}
 
 function Swatches({ mode }: { mode: "light" | "dark" }) {
   return (
@@ -97,24 +94,21 @@ function Swatches({ mode }: { mode: "light" | "dark" }) {
 export default function FoundationsGallery() {
   return (
     <div className="flex flex-col gap-12">
-      <section className="flex flex-col gap-4">
-        <Heading>Logo</Heading>
+      <Section title="Logo">
         <div className="flex items-center gap-6">
           <Logo />
           <Logo type="wordmark" />
         </div>
-      </section>
+      </Section>
 
-      <section className="flex flex-col gap-4">
-        <Heading>Colour · semantic tokens</Heading>
+      <Section title="Colour · semantic tokens">
         <div className="grid gap-6 lg:grid-cols-2">
           <Swatches mode="light" />
           <Swatches mode="dark" />
         </div>
-      </section>
+      </Section>
 
-      <section className="flex flex-col gap-4">
-        <Heading>Type scale</Heading>
+      <Section title="Type scale">
         <div className="flex flex-col">
           {TYPE.map(([label, className, metrics]) => (
             <div key={className} className="flex items-baseline gap-6 border-b border-border-subtle py-3">
@@ -126,10 +120,9 @@ export default function FoundationsGallery() {
             </div>
           ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="flex flex-col gap-4">
-        <Heading>Radius</Heading>
+      <Section title="Radius">
         <div className="flex flex-wrap gap-6">
           {RADII.map(([label, className, px]) => (
             <div key={label} className="flex flex-col items-center gap-2">
@@ -141,10 +134,9 @@ export default function FoundationsGallery() {
             </div>
           ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="flex flex-col gap-4">
-        <Heading>Shadows</Heading>
+      <Section title="Shadows">
         {SHADOWS.map(([family, tiers]) => (
           <div
             key={family}
@@ -160,10 +152,9 @@ export default function FoundationsGallery() {
             </div>
           </div>
         ))}
-      </section>
+      </Section>
 
-      <section className="flex flex-col gap-4">
-        <Heading>Grid &amp; container</Heading>
+      <Section title="Grid &amp; container">
         <div className="page-container">
           <div className="page-grid">
             {Array.from({ length: 12 }, (_, i) => (
@@ -178,7 +169,7 @@ export default function FoundationsGallery() {
           Responsive spacing <code className="text-code-2-regular text-text-tertiary">p-jumper-64-48</code> · 24 / 48 / 64 px
         </p>
         </div>
-      </section>
+      </Section>
     </div>
   );
 }

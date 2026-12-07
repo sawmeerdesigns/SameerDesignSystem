@@ -8,15 +8,8 @@ import { AVATAR_IMAGES } from "@/components/base/avatar/avatar";
 import { Button } from "@/components/base/buttons/button";
 import { Checkbox } from "@/components/base/checkbox/checkbox";
 import { cx } from "@/utils/cx";
+import { Section } from "./section";
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-4">
-      <h2 className="text-heading-3-semibold text-text-primary">{title}</h2>
-      {children}
-    </section>
-  );
-}
 
 function Caption({ children }: { children: ReactNode }) {
   return <p className="text-body-2-regular text-text-secondary">{children}</p>;

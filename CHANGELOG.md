@@ -3,6 +3,23 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Gallery: `/`. Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Component pages, docs chrome, coloured shadows
+
+- **Every component has its own page at `/components/[id]`.** Each page shows the group, title, examples (only that component's section), and previous and next links. The sidebar links to these pages, and search jumps to the first match.
+  - Every gallery now uses one shared `Section` (`app/gallery/section.tsx`).
+  - `app/gallery/index.json` lists all sections.
+- **Docs chrome:**
+  - The top bar is 64px tall in the sidebar, the mobile bar, `/compare` and `/shadows`.
+  - The brand reads "Sameer Design System" and links home.
+- **Shadows:**
+  - Removed `shadow-brand-*`. It was an alias of `shadow-white-*` and looked identical. The highlighted pricing card uses `shadow-white-2`.
+  - `shadow-success/warning/error/info-*` now match their component:
+    - A 1px ring in the component's border colour.
+    - A soft layer in its hue.
+    - The neutral elevation underneath for depth.
+    - They follow light and dark through the tokens.
+  - `shadow-ai-*` no longer uses the neumorphic inset recipe. It is the neutral elevation with the AI border as the ring and a faint AI-accent layer. The three AI components that used `shadow-legacy-*` now use `shadow-ai-*`, and `shadow-legacy-*` is removed.
+
 ## 2026-12-08 · Gallery search; before/after is now first version vs current
 
 - **Search:** the gallery sidebar has a search box that filters components as you type. A matching group title keeps all its items, and Enter jumps to the first match.

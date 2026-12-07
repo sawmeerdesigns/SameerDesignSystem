@@ -29,15 +29,8 @@ import { Tab, TabList, TabPanel, Tabs } from "@/components/base/tabs/tabs";
 import { PageHeader } from "@/components/application/page-header/page-header";
 import { NavItem, NavSection, Sidebar } from "@/components/application/sidebar/sidebar";
 import { TopNav } from "@/components/application/top-nav/top-nav";
+import { Section } from "./section";
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-4">
-      <h2 className="text-heading-3-semibold text-text-primary">{title}</h2>
-      {children}
-    </section>
-  );
-}
 
 function Caption({ children }: { children: ReactNode }) {
   return <p className="text-caption-1-medium text-text-tertiary">{children}</p>;
