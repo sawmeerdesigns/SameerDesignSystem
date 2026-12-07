@@ -60,7 +60,7 @@ export function Card(props: CardProps) {
           classes,
           "cursor-pointer no-underline outline-none transition-colors duration-120 ease-standard motion-reduce:transition-none",
           "data-hovered:border-border-strong",
-          tone === "neutral" && "data-hovered:bg-surface-raised-hover",
+          tone === "neutral" && "data-hovered:bg-surface-raised-hover data-pressed:bg-surface-raised-pressed",
           "data-focus-visible:border-border-focus data-focus-visible:ring-2 data-focus-visible:ring-focus-ring data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-surface-primary",
           "data-disabled:cursor-not-allowed",
           className,

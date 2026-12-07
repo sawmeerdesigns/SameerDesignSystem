@@ -48,20 +48,24 @@ export interface PageNumberProps {
   page: number;
   isSelected?: boolean;
   onPress?: () => void;
+  isDisabled?: boolean;
 }
 
-export function PageNumber({ page, isSelected, onPress }: PageNumberProps) {
+export function PageNumber({ page, isSelected, onPress, isDisabled }: PageNumberProps) {
   return (
     <AriaButton
       onPress={onPress}
+      isDisabled={isDisabled}
       aria-label={`Page ${page}`}
       aria-current={isSelected ? "page" : undefined}
-      className={({ isHovered, isFocusVisible }) =>
+      className={({ isHovered, isPressed, isFocusVisible, isDisabled }) =>
         cx(
           "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-label-1-medium tabular-nums outline-none transition-colors",
-          isSelected
-            ? "bg-action-primary text-text-button-primary"
-            : cx("border border-border-subtle text-text-primary", isHovered ? "bg-surface-primary-hover" : "bg-surface-primary"),
+          isDisabled
+            ? cx("cursor-not-allowed text-text-disabled", isSelected ? "bg-action-primary-disabled" : "border border-border-disabled bg-surface-primary")
+            : isSelected
+              ? cx("text-text-button-primary", isPressed ? "bg-action-primary-pressed" : isHovered ? "bg-action-primary-hover" : "bg-action-primary")
+              : cx("border border-border-subtle text-text-primary", isPressed ? "bg-surface-primary-pressed" : isHovered ? "bg-surface-primary-hover" : "bg-surface-primary"),
           isFocusVisible && "ring-2 ring-focus-ring ring-offset-2 ring-offset-surface-primary",
         )
       }

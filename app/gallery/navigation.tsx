@@ -110,6 +110,12 @@ export default function NavigationGallery() {
           <BreadcrumbItem href="#">Deals</BreadcrumbItem>
           <BreadcrumbItem>Northwind renewal</BreadcrumbItem>
         </Breadcrumbs>
+        <Caption>Disabled crumb</Caption>
+        <Breadcrumbs>
+          <BreadcrumbItem href="#">Home</BreadcrumbItem>
+          <BreadcrumbItem href="#" isDisabled>Archive</BreadcrumbItem>
+          <BreadcrumbItem>Q3 deals</BreadcrumbItem>
+        </Breadcrumbs>
       </Section>
 
       <Section title="Tabs">
@@ -129,10 +135,11 @@ export default function NavigationGallery() {
       </Section>
 
       <Section title="Pagination">
-        <Caption>Page number: default · selected (hover a default chip for hover)</Caption>
+        <Caption>Page number: default · selected · disabled (hover a default chip for hover)</Caption>
         <div className="flex gap-4">
           <PageNumber page={1} />
           <PageNumber page={1} isSelected />
+          <PageNumber page={1} isDisabled />
         </div>
         <Caption>Pagination 1: prev · pages · next</Caption>
         <Pagination page={page1} totalPages={9} onChange={setPage1} />
@@ -303,6 +310,7 @@ export default function NavigationGallery() {
             Require two-factor sign-in, set session length and review active devices.
           </AccordionItem>
           <AccordionItem id="notifications" title="Notifications">Choose which events notify you by email or in-app.</AccordionItem>
+          <AccordionItem id="sso" title="Single sign-on" isDisabled>Available on the Enterprise plan.</AccordionItem>
         </Accordion>
       </Section>
     </div>

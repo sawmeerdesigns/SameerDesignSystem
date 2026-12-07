@@ -32,6 +32,7 @@ export function AlertCard({
   linkLabel,
   href,
   onLinkPress,
+  isLinkDisabled,
   className,
 }: {
   tone?: AlertCardTone;
@@ -41,6 +42,8 @@ export function AlertCard({
   linkLabel?: string;
   href?: string;
   onLinkPress?: () => void;
+  /** Disable the link action (e.g. while a retry is already running). */
+  isLinkDisabled?: boolean;
   className?: string;
 }) {
   const { icon: Icon, text, role } = toneStyles[tone];
@@ -58,9 +61,10 @@ export function AlertCard({
         <Link
           href={href}
           onPress={onLinkPress}
+          isDisabled={isLinkDisabled}
           className={cx(
-            "inline-flex w-fit cursor-pointer items-center gap-0.5 rounded-small text-label-2-medium outline-none data-hovered:underline data-focus-visible:ring-2 data-focus-visible:ring-focus-ring",
-            text,
+            "inline-flex w-fit cursor-pointer items-center gap-0.5 rounded-small text-label-2-medium outline-none data-hovered:underline data-focus-visible:ring-2 data-focus-visible:ring-focus-ring data-focus-visible:ring-offset-2",
+            isLinkDisabled ? "cursor-not-allowed text-text-disabled no-underline" : text,
           )}
         >
           {linkLabel}

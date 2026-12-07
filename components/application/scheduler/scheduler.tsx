@@ -29,6 +29,8 @@ export interface SchedulerEvent {
   end: Date;
   tone?: SchedulerTone;
   description?: string;
+  /** Shown but cannot be opened (e.g. a private or locked event). */
+  isDisabled?: boolean;
 }
 
 export interface SchedulerProps {
@@ -259,17 +261,19 @@ export function Scheduler({
                   <AriaButton
                     key={e.id}
                     onPress={() => onEventPress?.(e)}
+                    isDisabled={e.isDisabled}
                     aria-label={`${e.title}, ${fmt({ weekday: "long", month: "long", day: "numeric" }, e.start)}, ${range}`}
                     style={{ top: top + 1, height: height - 2, insetInlineStart: `calc(${(col / n) * 100}% + 2px)`, width: `calc(${100 / n}% - 4px)` }}
                     className={cx(
-                      "absolute flex cursor-pointer flex-col overflow-hidden rounded-small border-s-2 px-1.5 py-0.5 text-start outline-none",
+                      "group absolute flex cursor-pointer flex-col overflow-hidden rounded-small border-s-2 px-1.5 py-0.5 text-start outline-none",
                       "transition-colors duration-120 ease-standard data-focus-visible:ring-2 data-focus-visible:ring-focus-ring",
+                      "data-disabled:cursor-not-allowed data-disabled:border-border-disabled",
                       toneStyles[e.tone ?? "default"],
                     )}
                   >
-                    <span className="truncate text-label-3-medium text-text-primary">{e.title}</span>
+                    <span className="truncate text-label-3-medium text-text-primary underline-offset-2 group-data-hovered:underline group-data-disabled:text-text-disabled">{e.title}</span>
                     {height >= 36 && (
-                      <span className="truncate text-caption-1-regular text-text-secondary tabular-nums">{e.description ?? range}</span>
+                      <span className="truncate text-caption-1-regular text-text-secondary tabular-nums group-data-disabled:text-text-disabled">{e.description ?? range}</span>
                     )}
                   </AriaButton>
                 );
@@ -292,6 +296,8 @@ export function Scheduler({
 export interface Slot {
   start: Date;
   end?: Date;
+  /** Shown but not bookable. */
+  isDisabled?: boolean;
 }
 
 export interface SlotPickerProps {
@@ -373,12 +379,14 @@ export function SlotPicker({
               <Radio
                 key={key(s.start)}
                 value={key(s.start)}
+                isDisabled={s.isDisabled}
                 aria-label={`${dayFmt.format(s.start)}, ${timeFmt.format(s.start)}${s.end ? ` – ${timeFmt.format(s.end)}` : ""}`}
                 className={cx(
                   "cursor-pointer rounded-small border px-3 py-1.5 text-center text-label-2-medium tabular-nums outline-none",
                   "transition-colors duration-120 ease-standard data-focus-visible:ring-2 data-focus-visible:ring-focus-ring",
-                  "border-border-default text-text-primary hover:bg-surface-primary-hover",
+                  "border-border-default text-text-primary data-hovered:bg-surface-primary-hover data-pressed:bg-surface-primary-pressed",
                   "data-selected:border-border-selected data-selected:bg-surface-primary-selected data-selected:text-text-brand",
+                  "data-disabled:cursor-not-allowed data-disabled:border-border-disabled data-disabled:text-text-disabled",
                 )}
               >
                 {timeFmt.format(s.start)}

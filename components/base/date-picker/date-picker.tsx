@@ -67,9 +67,10 @@ import {
  *   Month Cell    — 3×4 grid, 44 tall, gap 8; Label-2 Medium Text/Primary; Selected Surface/Primary/Selected · Radius/Default;
  *                   Muted Text/Disabled
  *   Time row      — Border/Subtle divider, 44 row: "Time" Label-1 Medium + Time Selector
- *   Time Selector — Collapsed: 28 pill Surface/Primary/Selected · Radius/Default · px 12 · Label-2 Medium.
- *                   Expanded: HH / MM segments (24, Surface/Primary/Hover, Radius/Small, px 8), ":" Text/Secondary,
- *                   AM/PM toggle (Surface/Raised, p 2, gap 2; selected Surface/Primary/Selected + Text/Primary, else Text/Secondary)
+ *   Time Selector — Sized to the day cells (40 tall, Label-1 Medium) so it doesn't read as an afterthought next to the grid.
+ *                   Collapsed: 40 pill Surface/Primary/Selected · Radius/Default · px 16.
+ *                   Expanded: HH / MM segments (40, min 40 wide, Surface/Primary/Hover, Radius/Default, px 12), ":" Text/Secondary,
+ *                   AM/PM toggle (Surface/Raised, p 4, gap 2, 32 options; selected Surface/Primary/Selected + Text/Primary, else Text/Secondary)
  */
 
 const segment =
@@ -338,7 +339,7 @@ export function TimeSelector({
           setExpanded(true);
           setUserOpened(true);
         }}
-        className="flex h-7 cursor-pointer items-center justify-center rounded-default bg-surface-primary-selected px-3 py-0.5 text-label-2-medium text-text-primary outline-none tabular-nums focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed disabled:text-text-disabled"
+        className="flex h-10 cursor-pointer items-center justify-center rounded-default bg-surface-primary-selected px-4 text-label-1-medium text-text-primary outline-none tabular-nums focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed disabled:text-text-disabled"
       >
         {formatted}
       </Button>
@@ -370,12 +371,12 @@ export function TimeSelector({
             ) : seg.type === "literal" ? (
               <DateSegment
                 segment={seg}
-                className="text-label-2-medium text-text-secondary"
+                className="text-label-1-medium text-text-secondary"
               />
             ) : (
               <DateSegment
                 segment={seg}
-                className="flex h-6 items-center rounded-small bg-surface-primary-hover px-2 py-0.5 text-label-2-medium text-text-primary tabular-nums outline-none data-placeholder:text-text-secondary data-focused:ring-2 data-focused:ring-focus-ring data-disabled:text-text-disabled"
+                className="flex h-10 min-w-10 items-center justify-center rounded-default bg-surface-primary-hover px-3 text-label-1-medium text-text-primary tabular-nums outline-none data-placeholder:text-text-secondary data-focused:ring-2 data-focused:ring-focus-ring data-disabled:text-text-disabled"
               />
             )
           }
@@ -394,13 +395,13 @@ export function TimeSelector({
             }),
           )
         }
-        className="flex h-7 items-center gap-0.5 rounded-small bg-surface-raised p-0.5"
+        className="flex h-10 items-center gap-0.5 rounded-default bg-surface-raised p-1"
       >
         {(["am", "pm"] as const).map((p) => (
           <Radio
             key={p}
             value={p}
-            className="flex cursor-pointer items-center justify-center rounded-small px-2 py-0.5 text-label-2-medium text-text-secondary outline-none data-selected:bg-surface-primary-selected data-selected:text-text-primary data-focus-visible:ring-2 data-focus-visible:ring-focus-ring data-disabled:cursor-not-allowed data-disabled:text-text-disabled"
+            className="flex cursor-pointer items-center justify-center h-8 rounded-small px-3 text-label-1-medium text-text-secondary outline-none data-selected:bg-surface-primary-selected data-selected:text-text-primary data-focus-visible:ring-2 data-focus-visible:ring-focus-ring data-disabled:cursor-not-allowed data-disabled:text-text-disabled"
           >
             {p === "am" ? "AM" : "PM"}
           </Radio>
@@ -417,7 +418,7 @@ function PickerTimeRow() {
   return (
     <>
       <div className="h-px w-full bg-border-subtle" />
-      <div className="flex h-11 items-center justify-between">
+      <div className="flex min-h-14 items-center justify-between">
         <span className="text-label-1-medium text-text-primary">Time</span>
         <TimeSelector value={state.timeValue} onChange={state.setTimeValue} />
       </div>

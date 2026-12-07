@@ -41,6 +41,10 @@ export function Sparkline({
   className?: string;
 }) {
   const points = (data ?? DEFAULT_SHAPES[tone]).map((value, i) => ({ i, value }));
+  const values = points.map((p) => p.value);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const pad = Math.max(Math.abs(max) * 0.1, (max - min) / 2);
   return (
     <div
       role={label ? "img" : undefined}
@@ -50,7 +54,8 @@ export function Sparkline({
       style={{ width, height }}
     >
       <LineChart width={width} height={height} data={points} margin={{ top: 2, right: 2, bottom: 2, left: 2 }}>
-        <YAxis hide domain={["dataMin", "dataMax"]} />
+        {/* Pad the range to at least 20% of the peak so a near-flat series reads flat, not as a full-height zigzag. */}
+        <YAxis hide domain={[(min + max) / 2 - pad, (min + max) / 2 + pad]} />
         <Line
           type="linear"
           dataKey="value"

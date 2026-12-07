@@ -27,6 +27,7 @@ const EVENTS: SchedulerEvent[] = [
   { id: "e4", title: "Forecast sync", start: at(9, 10, 30), end: at(9, 11, 30), tone: "success", description: "Sales leads" },
   { id: "e5", title: "Pipeline review", start: at(10, 15), end: at(10, 16), description: "Sales team" },
   { id: "e6", title: "Kestrel intro", start: at(11, 11), end: at(11, 11, 30), tone: "warning" },
+  { id: "e8", title: "Private", start: at(11, 14), end: at(11, 15), description: "Disabled", isDisabled: true },
   { id: "e7", title: "Contract redlines", start: at(8, 9), end: at(8, 10), tone: "error", description: "Legal review overdue" },
 ];
 
@@ -38,7 +39,7 @@ const SLOTS: Slot[] = [
   [10, 16, 30],
   [11, 9, 0],
   [11, 10, 0],
-].map(([d, h, m]) => ({ start: at(d, h, m), end: at(d, h, m + 30) }));
+].map(([d, h, m], i) => ({ start: at(d, h, m), end: at(d, h, m + 30), isDisabled: i === 2 }));
 
 function SchedulerDemo() {
   const [pressed, setPressed] = useState<string | null>(null);
@@ -184,6 +185,7 @@ const NOTES: NotificationItem[] = [
   { id: "n2", type: "assigned", title: "Deal assigned: Halden Logistics · $72,500", time: "1 h ago", unread: true, group: "Today" },
   { id: "n3", type: "reminder", title: "Follow up with Grace Lin", time: "9:00", unread: false, group: "Today" },
   { id: "n4", type: "mention", actor: "Tom Reyes", title: "Tom Reyes mentioned you on Northwind pricing", time: "Fri", unread: false, group: "Earlier" },
+  { id: "n5", type: "assigned", title: "Deal archived: Kestrel Foods", time: "Thu", unread: false, group: "Earlier", isDisabled: true },
 ];
 
 function NotificationDemo() {

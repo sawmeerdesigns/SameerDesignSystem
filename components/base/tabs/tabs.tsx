@@ -21,7 +21,7 @@ import { cx } from "@/utils/cx";
  *             hover never reads as the current tab)
  *   Selected  Text/Brand + Action/Primary indicator
  *   Focus     focus ring (Border/Focus) on top of any state
- *   Disabled  40% opacity
+ *   Disabled  Text/Disabled, no hover
  * React Aria handles roving focus, arrow keys and tab/panel wiring.
  */
 export function Tabs({ className, ...props }: TabsProps) {
@@ -45,7 +45,7 @@ export function Tab({ children, className, ...props }: TabProps) {
         cx(
           "flex shrink-0 cursor-pointer flex-col rounded-sm outline-none",
           isFocusVisible && "ring-2 ring-focus-ring ring-inset",
-          isDisabled && "cursor-not-allowed opacity-40",
+          isDisabled && "cursor-not-allowed",
           className,
         )
       }
@@ -57,7 +57,7 @@ export function Tab({ children, className, ...props }: TabProps) {
             <span
               className={cx(
                 "px-3 pt-2 pb-1 text-label-2-medium whitespace-nowrap transition-colors",
-                isSelected ? "text-text-brand" : hovered ? "text-text-primary" : "text-text-secondary",
+                isDisabled ? "text-text-disabled" : isSelected ? "text-text-brand" : hovered ? "text-text-primary" : "text-text-secondary",
               )}
             >
               {children}

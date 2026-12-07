@@ -614,6 +614,7 @@ export default function FormsGallery() {
             )}
           </Dropdown>
           <DropdownSelectDemo />
+          <DropdownTrigger aria-label="Owner" isDisabled>Priya Shah</DropdownTrigger>
           <Dropdown
             trigger={
               <Button variant="secondary" trailingIcon={RiMore2Line}>
@@ -631,6 +632,7 @@ export default function FormsGallery() {
               >
                 Duplicate
               </DropdownItem>
+              <DropdownItem isDisabled>Move to pipeline</DropdownItem>
             </DropdownSection>
             <DropdownSeparator />
             <DropdownItem icon={RiDeleteBinLine} isDestructive>

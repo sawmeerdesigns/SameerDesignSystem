@@ -88,6 +88,10 @@ function InlineEditDemo() {
           <Editable label={label} initial={initial} />
         </div>
       ))}
+      <div className="grid grid-cols-[7rem_1fr] items-start gap-3">
+        <span className="pt-1.5 text-label-2-medium text-text-secondary">Owner</span>
+        <InlineEdit label="Owner" value="Priya Shah" onSave={async () => {}} isDisabled />
+      </div>
       <p className="pt-2 text-body-3-regular text-text-tertiary">Saving a value that contains &ldquo;fail&rdquo; shows the error state</p>
     </div>
   );

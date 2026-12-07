@@ -36,6 +36,8 @@ export interface NotificationItem {
   group: "Today" | "Earlier" | (string & {});
   unread: boolean;
   type?: "mention" | "assigned" | "reminder" | (string & {});
+  /** Row is shown but cannot be opened. */
+  isDisabled?: boolean;
 }
 
 export interface NotificationTab {
@@ -167,13 +169,13 @@ function NotificationRow({ item: n, onPress }: { item: NotificationItem; onPress
         <Avatar name={n.actor} src={n.avatar} size="md" decorative />
       ) : (
         <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-secondary">
-          <Icon aria-hidden className="size-4 text-icon-secondary" />
+          <Icon aria-hidden className="size-4 text-icon-secondary group-data-disabled:text-icon-disabled" />
         </span>
       )}
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className={cx("text-body-2-regular", n.unread ? "text-text-primary" : "text-text-secondary")}>{n.title}</span>
-        {n.body && <span className="line-clamp-2 text-body-3-regular text-text-secondary">{n.body}</span>}
-        <span className="text-caption-1-medium text-text-tertiary tabular-nums">{n.time}</span>
+        <span className={cx("text-body-2-regular group-data-disabled:text-text-disabled", n.unread ? "text-text-primary" : "text-text-secondary")}>{n.title}</span>
+        {n.body && <span className="line-clamp-2 text-body-3-regular text-text-secondary group-data-disabled:text-text-disabled">{n.body}</span>}
+        <span className="text-caption-1-medium text-text-tertiary tabular-nums group-data-disabled:text-text-disabled">{n.time}</span>
       </span>
       {n.unread && <CountBadge size="md" label="Unread" className="mt-1.5" />}
     </>
@@ -182,7 +184,14 @@ function NotificationRow({ item: n, onPress }: { item: NotificationItem; onPress
   return onPress ? (
     <AriaButton
       onPress={() => onPress(n)}
-      className={cx(rowClass, "cursor-pointer outline-none hover:bg-surface-raised-hover data-focus-visible:ring-2 data-focus-visible:ring-focus-ring data-focus-visible:ring-inset")}
+      isDisabled={n.isDisabled}
+      className={cx(
+        rowClass,
+        "group cursor-pointer outline-none transition-colors duration-120 ease-standard motion-reduce:transition-none",
+        "data-hovered:bg-surface-raised-hover data-pressed:bg-surface-raised-pressed",
+        "data-focus-visible:ring-2 data-focus-visible:ring-focus-ring data-focus-visible:ring-inset",
+        "data-disabled:cursor-not-allowed",
+      )}
     >
       {content}
     </AriaButton>

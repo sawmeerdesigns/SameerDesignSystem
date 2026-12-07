@@ -77,7 +77,7 @@ export function CommandMenuPanel({
           {onCancel && (
             <AriaButton
               onPress={onCancel}
-              className="cursor-pointer rounded-sm text-label-2-medium text-text-link outline-none focus-visible:ring-2 focus-visible:ring-focus-ring md:hidden"
+              className="cursor-pointer rounded-sm text-label-2-medium text-text-link underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-focus-ring md:hidden"
             >
               Cancel
             </AriaButton>
@@ -108,16 +108,17 @@ export function CommandItem({ children, icon: Icon, shortcut, className, ...prop
     <AriaMenuItem
       {...props}
       textValue={children}
-      className={({ isFocused, isDisabled }) =>
+      className={({ isFocused, isFocusVisible, isDisabled }) =>
         cx(
-          "flex cursor-pointer items-center gap-2 rounded-small px-2.5 py-2 outline-none",
+          "group flex cursor-pointer items-center gap-2 rounded-small px-2.5 py-2 outline-none",
           isFocused && "bg-surface-primary-hover",
-          isDisabled ? "cursor-not-allowed text-text-secondary" : "text-text-primary",
+          isFocusVisible && "ring-2 ring-focus-ring ring-inset",
+          isDisabled ? "cursor-not-allowed text-text-disabled" : "text-text-primary",
           className,
         )
       }
     >
-      {Icon && <Icon className="size-4 shrink-0 text-icon-secondary" aria-hidden />}
+      {Icon && <Icon className="size-4 shrink-0 text-icon-secondary group-data-disabled:text-icon-disabled" aria-hidden />}
       <span className="min-w-0 flex-1 truncate text-body-3-regular">{children}</span>
       {shortcut && (
         <AriaKeyboard className="flex shrink-0 gap-1">

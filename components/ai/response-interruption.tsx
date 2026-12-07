@@ -14,13 +14,14 @@ export interface ResponseInterruptionProps {
   children?: ReactNode;
   onContinue?: () => void;
   onRegenerate?: () => void;
+  isDisabled?: boolean;
   className?: string;
 }
 
 const linkClass =
-  "cursor-pointer rounded-small text-body-2-regular text-text-link underline underline-offset-2 outline-none hover:text-text-brand focus-visible:ring-2 focus-visible:ring-focus-ring";
+  "cursor-pointer rounded-small text-body-2-regular text-text-link underline underline-offset-2 outline-none hover:text-text-brand focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed disabled:text-text-disabled";
 
-export function ResponseInterruption({ children, onContinue, onRegenerate, className }: ResponseInterruptionProps) {
+export function ResponseInterruption({ children, onContinue, onRegenerate, isDisabled, className }: ResponseInterruptionProps) {
   return (
     <div className={cx("flex flex-col gap-4", className)}>
       {children && <div className="flex flex-col gap-3 text-body-1-regular text-text-primary [&_strong]:font-semibold">{children}</div>}
@@ -31,12 +32,12 @@ export function ResponseInterruption({ children, onContinue, onRegenerate, class
         </span>
         <span className="inline-flex items-center gap-2">
           {onContinue && (
-            <Button onPress={onContinue} className={linkClass}>
+            <Button onPress={onContinue} isDisabled={isDisabled} className={linkClass}>
               Continue
             </Button>
           )}
           {onRegenerate && (
-            <Button onPress={onRegenerate} className={linkClass}>
+            <Button onPress={onRegenerate} isDisabled={isDisabled} className={linkClass}>
               Regenerate
             </Button>
           )}

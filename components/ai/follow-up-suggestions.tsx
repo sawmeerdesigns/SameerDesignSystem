@@ -13,6 +13,7 @@ import { cx } from "@/utils/cx";
 export interface FollowUpSuggestion {
   id: string;
   question: string;
+  isDisabled?: boolean;
 }
 
 export interface FollowUpSuggestionsProps {
@@ -35,22 +36,26 @@ export function FollowUpSuggestions({ suggestions, onSelect, onDismiss, classNam
             key={s.id}
             className={cx(
               "flex h-9 items-center rounded-default border border-border-subtle bg-surface-secondary transition-colors duration-120 ease-standard motion-reduce:transition-none",
-              "has-[>button:first-child:hover]:bg-surface-secondary-hover has-[>button:first-child[data-pressed]]:bg-surface-secondary-pressed",
+              s.isDisabled
+                ? "border-border-disabled bg-surface-disabled"
+                : "has-[>button:first-child:hover]:bg-surface-secondary-hover has-[>button:first-child[data-pressed]]:bg-surface-secondary-pressed",
               "has-[>button:first-child[data-focus-visible]]:border-border-focus has-[>button:first-child[data-focus-visible]]:ring-1 has-[>button:first-child[data-focus-visible]]:ring-border-focus",
             )}
           >
             <Button
               onPress={() => onSelect(s)}
-              className="flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 ps-3 text-start text-body-2-regular text-text-primary outline-none"
+              isDisabled={s.isDisabled}
+              className="group flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 ps-3 text-start text-body-2-regular text-text-primary outline-none disabled:cursor-not-allowed disabled:text-text-disabled"
             >
-              <RiArrowRightLine aria-hidden className="size-4 shrink-0 text-icon-secondary rtl:rotate-180" />
+              <RiArrowRightLine aria-hidden className="size-4 shrink-0 text-icon-secondary group-disabled:text-icon-disabled rtl:rotate-180" />
               <span className="truncate">{s.question}</span>
             </Button>
             {onDismiss && (
               <Button
                 aria-label={`Dismiss “${s.question}”`}
                 onPress={() => onDismiss(s)}
-                className="me-1.5 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-small text-icon-tertiary outline-none hover:text-icon-primary focus-visible:ring-2 focus-visible:ring-focus-ring"
+                isDisabled={s.isDisabled}
+                className="me-1.5 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-small text-icon-tertiary outline-none hover:text-icon-primary focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed disabled:text-icon-disabled"
               >
                 <RiCloseLine aria-hidden className="size-4" />
               </Button>

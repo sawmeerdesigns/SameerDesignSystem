@@ -120,16 +120,18 @@ export function ChatContainer({
 }
 
 /** Jump To Latest (Figma 1319:85): inverse pill that scrolls back to the newest message. */
-export function JumpToLatest({ onPress, className }: { onPress?: () => void; className?: string }) {
+export function JumpToLatest({ onPress, isDisabled, className }: { onPress?: () => void; isDisabled?: boolean; className?: string }) {
   return (
     <Button
       onPress={onPress}
+      isDisabled={isDisabled}
       className={cx(
-        "inline-flex h-6 cursor-pointer items-center gap-1 rounded-full bg-surface-inverse px-3 text-label-2-medium text-text-inverse shadow-ai-2 outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-primary",
+        "group inline-flex h-6 cursor-pointer items-center gap-1 rounded-full bg-surface-inverse px-3 text-label-2-medium text-text-inverse shadow-ai-2 outline-none transition-colors duration-120 ease-standard hover:bg-action-neutral-hover data-pressed:bg-action-neutral-pressed focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-primary motion-reduce:transition-none",
+        "disabled:cursor-not-allowed disabled:bg-action-neutral-disabled disabled:text-text-disabled",
         className,
       )}
     >
-      <RiArrowDownLine aria-hidden className="size-3.5 text-icon-inverse" />
+      <RiArrowDownLine aria-hidden className="size-3.5 text-icon-inverse group-disabled:text-icon-disabled" />
       Jump to latest
     </Button>
   );

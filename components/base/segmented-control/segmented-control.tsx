@@ -54,7 +54,7 @@ export function SegmentedControl({ items, selectedKey, defaultSelectedKey, onSel
         const key = [...keys][0];
         if (key !== undefined) onSelectionChange?.(key);
       }}
-      className={cx("inline-flex w-fit rounded-default bg-surface-secondary p-0.5 data-disabled:opacity-40", className)}
+      className={cx("inline-flex w-fit rounded-default bg-surface-secondary p-0.5", className)}
     >
       {items.map(({ id, label, icon: Icon, iconOnly, isDisabled }) => (
         <ToggleButton
@@ -67,7 +67,7 @@ export function SegmentedControl({ items, selectedKey, defaultSelectedKey, onSel
             "transition-colors duration-120 ease-standard motion-reduce:transition-none",
             "hover:text-text-primary data-selected:bg-surface-primary data-selected:text-text-primary data-selected:shadow-white-1",
             "data-focus-visible:ring-2 data-focus-visible:ring-focus-ring",
-            "data-disabled:cursor-not-allowed data-disabled:hover:text-text-secondary",
+            "data-disabled:cursor-not-allowed data-disabled:text-text-disabled data-disabled:hover:text-text-disabled",
             iconOnly ? s.iconOnly : s.item,
           )}
         >

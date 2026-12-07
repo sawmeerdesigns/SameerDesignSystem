@@ -15,6 +15,7 @@ export interface SuggestedPrompt {
   icon: IconComponent;
   prompt: string;
   hint?: string;
+  isDisabled?: boolean;
 }
 
 export interface SuggestedPromptsProps {
@@ -25,7 +26,7 @@ export interface SuggestedPromptsProps {
 }
 
 const interactive =
-  "cursor-pointer outline-none transition-colors duration-120 ease-standard hover:bg-surface-secondary-hover data-pressed:bg-surface-secondary-pressed focus-visible:border-border-focus focus-visible:ring-1 focus-visible:ring-border-focus motion-reduce:transition-none";
+  "cursor-pointer outline-none transition-colors duration-120 ease-standard hover:bg-surface-secondary-hover data-pressed:bg-surface-secondary-pressed focus-visible:border-border-focus focus-visible:ring-1 focus-visible:ring-border-focus motion-reduce:transition-none group disabled:cursor-not-allowed disabled:border-border-disabled disabled:bg-surface-disabled disabled:text-text-disabled";
 
 export function SuggestedPrompts({ prompts, variant = "card", onSelect, className }: SuggestedPromptsProps) {
   return (
@@ -40,26 +41,28 @@ export function SuggestedPrompts({ prompts, variant = "card", onSelect, classNam
             {variant === "chip" ? (
               <Button
                 onPress={() => onSelect(p)}
+                isDisabled={p.isDisabled}
                 className={cx(
                   "inline-flex h-8 items-center gap-1.5 rounded-full border border-border-default bg-surface-secondary px-3 text-label-2-medium text-text-primary",
                   interactive,
                 )}
               >
-                <Icon aria-hidden className="size-4 shrink-0 text-icon-secondary" />
+                <Icon aria-hidden className="size-4 shrink-0 text-icon-secondary group-disabled:text-icon-disabled" />
                 {p.prompt}
               </Button>
             ) : (
               <Button
                 onPress={() => onSelect(p)}
+                isDisabled={p.isDisabled}
                 className={cx(
                   "flex w-full flex-col items-start gap-2 rounded-large border border-border-subtle bg-surface-secondary p-3 text-start shadow-ai-1",
                   interactive,
                 )}
               >
-                <Icon aria-hidden className="size-4 shrink-0 text-icon-secondary" />
+                <Icon aria-hidden className="size-4 shrink-0 text-icon-secondary group-disabled:text-icon-disabled" />
                 <span className="flex flex-col gap-0.5">
-                  <span className="text-body-2-medium text-text-primary">{p.prompt}</span>
-                  {p.hint && <span className="text-caption-1-medium text-text-tertiary">{p.hint}</span>}
+                  <span className="text-body-2-medium text-text-primary group-disabled:text-text-disabled">{p.prompt}</span>
+                  {p.hint && <span className="text-caption-1-medium text-text-tertiary group-disabled:text-text-disabled">{p.hint}</span>}
                 </span>
               </Button>
             )}

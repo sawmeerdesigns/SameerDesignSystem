@@ -59,7 +59,8 @@ export function Input({
           <AriaButton
             aria-label={revealed ? "Hide password" : "Show password"}
             onPress={() => setRevealed((r) => !r)}
-            className="-me-1 flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-small text-icon-secondary outline-none hover:text-icon-primary focus-visible:ring-2 focus-visible:ring-focus-ring"
+            isDisabled={props.isDisabled}
+            className="-me-1 flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-small text-icon-secondary outline-none hover:text-icon-primary focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed disabled:text-icon-disabled"
           >
             {revealed ? <RiEyeOffLine aria-hidden className="size-5" /> : <RiEyeLine aria-hidden className="size-5" />}
           </AriaButton>

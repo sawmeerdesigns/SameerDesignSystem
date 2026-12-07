@@ -3,6 +3,7 @@
 import { Logo } from "@/components/foundations/brand/logo";
 import { cx } from "@/utils/cx";
 import { Section } from "./section";
+import { ICON_MAP } from "./icon-map";
 
 const COLORS: { group: string; tokens: { name: string; className: string }[] }[] = [
   { group: "white", tokens: [{ name: "white", className: "bg-white" }] },
@@ -136,6 +137,28 @@ export default function FoundationsGallery() {
         </div>
       </Section>
 
+      <Section title="Icons">
+        <p className="max-w-180 text-body-2-regular text-text-secondary">
+          Icons are prebuilt, not drawn here. Figma uses Google&apos;s Material Symbols Outlined (weight 400, 20px glyph in a 24px
+          frame). Code uses the closest match from Remix Icon (<code className="text-code-2-regular">@remixicon/react</code>), passed
+          as a component (<code className="text-code-2-regular">leadingIcon={"{RiAddLine}"}</code>) and sized{" "}
+          <code className="text-code-2-regular">size-5</code>, or <code className="text-code-2-regular">size-4</code> in small
+          controls. Colour always comes from an <code className="text-code-2-regular">icon-*</code> token.
+        </p>
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+          {ICON_MAP.map(([material, remix, Icon]) => (
+            <li key={material + remix} className="flex items-center gap-3 rounded-default border border-border-subtle bg-surface-raised p-2">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-default bg-surface-icon">
+                <Icon aria-hidden className="size-5 text-icon-primary" />
+              </span>
+              <span className="flex min-w-0 flex-col">
+                <span className="truncate text-label-2-medium text-text-primary">{material}</span>
+                <code className="truncate text-caption-1-medium text-text-tertiary">{remix}</code>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Section>
       <Section title="Shadows">
         {SHADOWS.map(([family, tiers]) => (
           <div
@@ -154,22 +177,6 @@ export default function FoundationsGallery() {
         ))}
       </Section>
 
-      <Section title="Grid &amp; container">
-        <div className="page-container">
-          <div className="page-grid">
-            {Array.from({ length: 12 }, (_, i) => (
-              <div key={i} className="flex h-16 items-end justify-center rounded-small bg-surface-icon pb-2 text-code-2-regular text-text-tertiary tabular-nums max-md:[&:nth-child(n+5)]:hidden max-lg:[&:nth-child(n+9)]:hidden">
-                {i + 1}
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="flex flex-col gap-jumper-32-24 bg-surface-secondary p-jumper-64-48">
-          <p className="text-body-2-regular text-text-secondary tabular-nums">
-          Responsive spacing <code className="text-code-2-regular text-text-tertiary">p-jumper-64-48</code> · 24 / 48 / 64 px
-        </p>
-        </div>
-      </Section>
     </div>
   );
 }

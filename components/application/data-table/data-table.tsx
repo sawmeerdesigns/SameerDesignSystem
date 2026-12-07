@@ -359,7 +359,7 @@ export function DataTable<T>({
                     "border-b border-border-subtle transition-colors duration-120 ease-standard last:border-b-0 motion-reduce:transition-none",
                     isSelected
                       ? "bg-surface-primary-selected"
-                      : "hover:bg-surface-primary-hover has-[[data-focus-visible]]:bg-surface-primary-hover",
+                      : !disabled && "hover:bg-surface-primary-hover has-[[data-focus-visible]]:bg-surface-primary-hover",
                     disabled && "opacity-50",
                   )}
                 >

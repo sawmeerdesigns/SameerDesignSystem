@@ -74,7 +74,7 @@ export function MiniChartCard({
       <Card
         {...(pressable ? { onPress } : {})}
         isDisabled={isDisabled}
-        className="w-full gap-0 overflow-hidden p-0 data-hovered:border-border-subtle data-hovered:bg-surface-raised"
+        className="w-full gap-0 overflow-hidden p-0"
       >
         <div className="flex w-full flex-col gap-4 p-4 md:p-6">
           <div className={cx("flex min-w-0 flex-col gap-1", onMenuPress && "pe-8")}>

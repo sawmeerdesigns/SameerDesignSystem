@@ -63,7 +63,7 @@ export function FileUpload({
           "data-hovered:border-border-strong data-hovered:bg-surface-primary-hover",
           "data-drop-target:border-border-focus data-drop-target:bg-surface-primary-hover",
           "data-focus-visible:ring-2 data-focus-visible:ring-focus-ring data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-surface-primary",
-          "data-disabled:cursor-not-allowed data-disabled:opacity-40",
+          "data-disabled:cursor-not-allowed data-disabled:border-border-disabled data-disabled:bg-surface-disabled data-disabled:[&_span]:text-text-disabled data-disabled:[&_svg]:text-icon-disabled",
           error && "border-status-error-border data-hovered:border-status-error-border",
         )}
       >
@@ -119,7 +119,7 @@ const formatSize = (bytes: number) =>
   bytes < 1024 ? `${bytes} B` : bytes < 1024 ** 2 ? `${(bytes / 1024).toFixed(0)} KB` : `${(bytes / 1024 ** 2).toFixed(1)} MB`;
 
 const iconButton =
-  "-m-1 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-default text-icon-secondary outline-none hover:bg-surface-raised-hover focus-visible:ring-2 focus-visible:ring-focus-ring";
+  "-m-1 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-default text-icon-secondary outline-none hover:bg-surface-raised-hover data-pressed:bg-surface-raised-pressed focus-visible:ring-2 focus-visible:ring-focus-ring";
 
 export function FileUploadItem({ name, size, status: statusProp, progress, error, onRemove, onCancel, onRetry }: FileUploadItemProps) {
   const status = statusProp ?? (error ? "failed" : progress !== undefined ? "uploading" : undefined);
@@ -165,7 +165,7 @@ export function FileUploadItem({ name, size, status: statusProp, progress, error
             {onRetry && (
               <AriaButton
                 onPress={onRetry}
-                className="cursor-pointer rounded-small text-label-3-medium text-text-primary underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+                className="cursor-pointer rounded-small text-label-3-medium text-text-primary underline underline-offset-2 outline-none hover:text-text-secondary focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
                 Retry
               </AriaButton>

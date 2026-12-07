@@ -16,6 +16,7 @@ import { cx } from "@/utils/cx";
 export interface Conversation {
   id: string;
   title: string;
+  isDisabled?: boolean;
 }
 
 export interface ConversationHistoryProps {
@@ -103,21 +104,22 @@ export function ConversationRow({ conversation: c, isPinned, activeId, onSelect,
     <div
       className={cx(
         "group/row relative flex h-8 items-center rounded-small transition-colors duration-120 ease-standard motion-reduce:transition-none",
-        active ? "bg-surface-secondary" : "hover:bg-surface-secondary-hover",
+        active ? "bg-surface-secondary" : !c.isDisabled && "hover:bg-surface-secondary-hover",
         "has-[[data-focus-visible]]:ring-2 has-[[data-focus-visible]]:ring-focus-ring",
       )}
     >
       <Button
         aria-current={active ? "page" : undefined}
         onPress={() => onSelect(c.id)}
+        isDisabled={c.isDisabled}
         className={cx(
-          "flex h-full min-w-0 flex-1 cursor-pointer items-center px-2 text-start text-label-2-medium outline-none",
-          active ? "text-text-primary" : "text-text-secondary group-hover/row:text-text-primary",
+          "flex h-full min-w-0 flex-1 cursor-pointer items-center px-2 text-start text-label-2-medium outline-none disabled:cursor-not-allowed disabled:text-text-disabled",
+          active ? "text-text-primary" : cx("text-text-secondary", !c.isDisabled && "group-hover/row:text-text-primary"),
         )}
       >
         <span className="truncate">{c.title}</span>
       </Button>
-      {hasMenu && (
+      {hasMenu && !c.isDisabled && (
         <MenuTrigger>
           <Button
             aria-label={`More options for ${c.title}`}

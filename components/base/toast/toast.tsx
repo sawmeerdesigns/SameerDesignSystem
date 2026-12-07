@@ -138,7 +138,7 @@ export function Toast({
         <AriaButton
           aria-label="Dismiss notification"
           onPress={onClose}
-          className="-m-2.5 flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-icon-primary outline-none transition-colors duration-120 hover:bg-surface-raised-hover focus-visible:ring-2 focus-visible:ring-focus-ring"
+          className="-m-2.5 flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-icon-primary outline-none transition-colors duration-120 hover:bg-surface-raised-hover data-pressed:bg-surface-raised-pressed focus-visible:ring-2 focus-visible:ring-focus-ring"
         >
           <RiCloseLine aria-hidden className="size-5" />
         </AriaButton>

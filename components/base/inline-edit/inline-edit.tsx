@@ -21,10 +21,12 @@ export interface InlineEditProps {
   value: string;
   onSave: (value: string) => Promise<void>;
   placeholder?: string;
+  /** Read-only display: no hover, no pencil, not editable. */
+  isDisabled?: boolean;
   className?: string;
 }
 
-export function InlineEdit({ label, value, onSave, placeholder = "Empty", className }: InlineEditProps) {
+export function InlineEdit({ label, value, onSave, placeholder = "Empty", isDisabled, className }: InlineEditProps) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(value);
   const [saving, setSaving] = useState(false);
@@ -97,6 +99,7 @@ export function InlineEdit({ label, value, onSave, placeholder = "Empty", classN
       ) : (
         <AriaButton
           ref={readRef}
+          isDisabled={isDisabled}
           aria-label={`${label}: ${value || placeholder}. Edit`}
           onPress={() => {
             setDraft(value);
@@ -105,12 +108,13 @@ export function InlineEdit({ label, value, onSave, placeholder = "Empty", classN
           }}
           className={cx(
             "group -mx-2 flex h-8 w-[calc(100%+1rem)] cursor-pointer items-center justify-between gap-2 rounded-small px-2 text-start text-body-2-regular outline-none",
-            "transition-colors duration-120 ease-standard hover:bg-surface-primary-hover focus-visible:ring-2 focus-visible:ring-focus-ring motion-reduce:transition-none",
+            "transition-colors duration-120 ease-standard hover:bg-surface-primary-hover data-pressed:bg-surface-primary-pressed focus-visible:ring-2 focus-visible:ring-focus-ring motion-reduce:transition-none",
             value ? "text-text-primary" : "text-text-tertiary",
+            "disabled:cursor-not-allowed disabled:bg-transparent disabled:text-text-disabled",
           )}
         >
           <span className="truncate">{value || placeholder}</span>
-          <RiPencilLine aria-hidden className="size-4 shrink-0 text-icon-secondary opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" />
+          <RiPencilLine aria-hidden className="size-4 shrink-0 text-icon-secondary opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-disabled:opacity-0" />
         </AriaButton>
       )}
       <span aria-live="polite" className="sr-only">

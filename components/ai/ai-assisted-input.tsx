@@ -47,7 +47,7 @@ export function AiAssistedInput({
       isInvalid={!!error}
       className={cx("group flex w-full flex-col gap-1.5", className)}
     >
-      <Label className="text-label-3-medium text-text-secondary">{label}</Label>
+      <Label className="mb-0.5 text-label-3-medium text-text-secondary">{label}</Label>
       <div
         className={cx(
           "flex items-start gap-2 rounded-small border bg-surface-primary ps-3 pe-1.5 transition-colors duration-120 ease-standard motion-reduce:transition-none",
@@ -60,7 +60,7 @@ export function AiAssistedInput({
           rows={1}
           placeholder={generating ? generatingText : placeholder}
           aria-busy={generating}
-          className="min-h-9 flex-1 resize-none bg-transparent py-2 text-body-1-regular text-text-primary outline-none [field-sizing:content] placeholder:text-text-tertiary"
+          className="min-h-9 flex-1 resize-none bg-transparent py-2 text-body-2-regular text-text-primary outline-none [field-sizing:content] placeholder:text-text-tertiary"
         />
         <span className="flex h-9 items-center">
           {generating ? (
@@ -70,7 +70,7 @@ export function AiAssistedInput({
               aria-label={props.value ? `Improve ${label} with AI` : `Draft ${label} with AI`}
               onPress={onGenerate}
               isDisabled={props.isDisabled}
-              className="flex size-6 cursor-pointer items-center justify-center rounded-small text-ai-icon outline-none hover:bg-ai-surface-mid data-pressed:bg-ai-surface-start focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed disabled:text-icon-disabled"
+              className="flex size-6 cursor-pointer items-center justify-center rounded-small text-ai-icon outline-none hover:bg-ai-surface-mid data-pressed:bg-ai-surface-start focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed disabled:bg-transparent disabled:text-icon-disabled"
             >
               <RiSparklingLine aria-hidden className="size-4" />
             </Button>
@@ -78,7 +78,7 @@ export function AiAssistedInput({
         </span>
       </div>
       {error ? (
-        <FieldError className="flex items-center gap-1 text-label-2-medium text-status-error-text">
+        <FieldError className="flex items-center gap-1 text-label-3-medium text-status-error-text">
           <RiErrorWarningLine aria-hidden className="size-3.5 text-status-error-icon" />
           {error}
         </FieldError>

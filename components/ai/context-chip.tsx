@@ -35,10 +35,11 @@ export interface ContextChipProps {
   label: string | number;
   /** Shows the remove control (Editable mode). */
   onRemove?: () => void;
+  isDisabled?: boolean;
   className?: string;
 }
 
-export function ContextChip({ type, label, onRemove, className }: ContextChipProps) {
+export function ContextChip({ type, label, onRemove, isDisabled, className }: ContextChipProps) {
   const Icon = type === "overflow" ? null : icons[type];
   const text = type === "overflow" ? `+${label} more` : label;
   return (
@@ -46,16 +47,18 @@ export function ContextChip({ type, label, onRemove, className }: ContextChipPro
       className={cx(
         "inline-flex max-w-50 items-center gap-1 rounded-small border border-border-subtle bg-surface-secondary text-label-2-medium text-text-primary",
         onRemove ? "h-7.5 ps-2 pe-1" : "h-6.5 px-2",
+        isDisabled && "border-border-disabled text-text-disabled",
         className,
       )}
     >
-      {Icon && <Icon aria-hidden className="size-3.5 shrink-0 text-icon-secondary" />}
+      {Icon && <Icon aria-hidden className={cx("size-3.5 shrink-0", isDisabled ? "text-icon-disabled" : "text-icon-secondary")} />}
       <span className="truncate">{text}</span>
       {onRemove && (
         <Button
           aria-label={`Remove ${text}`}
           onPress={onRemove}
-          className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-sm text-icon-secondary outline-none hover:bg-surface-secondary-hover hover:text-icon-primary focus-visible:ring-2 focus-visible:ring-focus-ring"
+          isDisabled={isDisabled}
+          className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-sm text-icon-secondary outline-none hover:bg-surface-secondary-hover hover:text-icon-primary data-pressed:bg-surface-secondary-pressed focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed disabled:bg-transparent disabled:text-icon-disabled"
         >
           <RiCloseLine aria-hidden className="size-3.5" />
         </Button>

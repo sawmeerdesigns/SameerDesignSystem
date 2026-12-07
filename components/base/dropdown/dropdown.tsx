@@ -66,14 +66,14 @@ export function DropdownTrigger({ children, placeholder = "Select an option", cl
       className={cx(
         "group flex w-60 cursor-pointer items-center justify-between gap-2 rounded-default border border-border-default bg-surface-primary px-3 py-2 text-start text-body-2-regular text-text-primary outline-none",
         "transition-[background-color,box-shadow] duration-120 ease-standard motion-reduce:transition-none",
-        "data-pressed:bg-surface-raised data-pressed:shadow-white-3",
+        "data-hovered:bg-surface-primary-hover data-pressed:bg-surface-raised data-pressed:shadow-white-3",
         "data-focus-visible:ring-2 data-focus-visible:ring-focus-ring data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-surface-primary",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-40",
+        "data-disabled:cursor-not-allowed data-disabled:border-border-disabled data-disabled:bg-surface-disabled data-disabled:text-text-disabled",
         className,
       )}
     >
       <span className={cx("min-w-0 truncate", !children && "text-text-secondary")}>{children || placeholder}</span>
-      <RiArrowDownSLine aria-hidden className="size-4 shrink-0 text-icon-secondary transition-transform duration-120 ease-standard group-data-pressed:rotate-180 motion-reduce:transition-none" />
+      <RiArrowDownSLine aria-hidden className="size-4 shrink-0 text-icon-secondary group-data-disabled:text-icon-disabled transition-transform duration-120 ease-standard group-data-pressed:rotate-180 motion-reduce:transition-none" />
     </Button>
   );
 }
@@ -96,8 +96,8 @@ export function DropdownItem({ icon: ItemIcon, trailingIcon: TrailingIcon, descr
       className={cx(
         "group flex cursor-pointer items-center gap-2 px-3 py-2 text-body-2-regular text-text-primary outline-none",
         "data-focused:bg-surface-raised-hover data-pressed:bg-surface-raised-pressed",
-        "data-disabled:cursor-not-allowed data-disabled:text-text-disabled",
         isDestructive && "text-text-destructive",
+        "data-disabled:cursor-not-allowed data-disabled:text-text-disabled",
         className,
       )}
     >
@@ -106,7 +106,7 @@ export function DropdownItem({ icon: ItemIcon, trailingIcon: TrailingIcon, descr
           {ItemIcon && (
             <ItemIcon
               aria-hidden
-              className={cx("size-4 shrink-0 text-icon-secondary group-data-disabled:text-icon-disabled", isDestructive && "text-icon-destructive")}
+              className={cx("size-4 shrink-0 text-icon-secondary", isDestructive && "text-icon-destructive", "group-data-disabled:text-icon-disabled")}
             />
           )}
           <span className="flex min-w-0 flex-1 flex-col">

@@ -83,9 +83,9 @@ export function Tree({ items, selectionMode = "single", disabledKeys, isLoading,
             className={({ isSelected, isFocusVisible, isDisabled }) =>
               cx(
                 "group relative flex h-8 cursor-pointer items-center rounded-small pe-2 text-body-2-regular text-text-primary outline-none",
-                isSelected ? "bg-surface-primary-selected text-body-2-medium" : "hover:bg-surface-primary-hover",
+                isSelected ? "bg-surface-primary-selected text-body-2-medium" : !isDisabled && "hover:bg-surface-primary-hover",
                 isFocusVisible && "ring-2 ring-focus-ring ring-inset",
-                isDisabled && "cursor-not-allowed opacity-40",
+                isDisabled && "cursor-not-allowed text-text-disabled",
               )
             }
           >
@@ -118,7 +118,7 @@ export function Tree({ items, selectionMode = "single", disabledKeys, isLoading,
                     ) : (
                       <span aria-hidden className="size-5 shrink-0" />
                     )}
-                    {Icon && <Icon aria-hidden className="size-4 shrink-0 text-icon-secondary" />}
+                    {Icon && <Icon aria-hidden className="size-4 shrink-0 text-icon-secondary group-data-disabled:text-icon-disabled" />}
                     <span className="min-w-0 flex-1 truncate">{node.label}</span>
                     {node.count !== undefined && (
                       <span className="shrink-0 text-body-3-regular text-text-tertiary tabular-nums">{numberFormat.format(node.count)}</span>

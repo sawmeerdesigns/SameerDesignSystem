@@ -190,22 +190,22 @@
   /* Coloured elevation for status and AI surfaces (toasts, alerts, AI cards): the neutral --elevation-N for depth,
    * plus a 1px ring in the component's own border colour and a soft layer in its hue, so the shadow matches the
    * component. Tokens switch with the theme, so light and dark both follow. AI is quieter: neutral ring, faint accent. */
-  --shadow-success-1: 0 0 0 1px color-mix(in oklab, var(--border-success) 40%, transparent), 0 1px 3px 0px color-mix(in oklab, var(--icon-success) 14%, transparent), var(--elevation-1);
+  --shadow-success-1: 0 0 0 1px color-mix(in oklab, var(--border-success) 40%, transparent), 0 4px 12px -2px color-mix(in oklab, var(--icon-success) 28%, transparent), var(--elevation-1);
   --shadow-success-2: 0 0 0 1px color-mix(in oklab, var(--border-success) 45%, transparent), 0 8px 32px -4px color-mix(in oklab, var(--icon-success) 14%, transparent), var(--elevation-2);
   --shadow-success-3: 0 0 0 1px color-mix(in oklab, var(--border-success) 50%, transparent), 0 12px 40px -8px color-mix(in oklab, var(--icon-success) 20%, transparent), var(--elevation-3);
   --shadow-success-4: 0 0 0 1px color-mix(in oklab, var(--border-success) 55%, transparent), 0 16px 48px -12px color-mix(in oklab, var(--icon-success) 24%, transparent), var(--elevation-4);
   --shadow-success-5: 0 0 0 1px color-mix(in oklab, var(--border-success) 55%, transparent), 0 20px 60px -16px color-mix(in oklab, var(--icon-success) 28%, transparent), var(--elevation-5);
-  --shadow-warning-1: 0 0 0 1px color-mix(in oklab, var(--border-warning) 40%, transparent), 0 1px 3px 0px color-mix(in oklab, var(--icon-warning) 14%, transparent), var(--elevation-1);
+  --shadow-warning-1: 0 0 0 1px color-mix(in oklab, var(--border-warning) 40%, transparent), 0 4px 12px -2px color-mix(in oklab, var(--icon-warning) 28%, transparent), var(--elevation-1);
   --shadow-warning-2: 0 0 0 1px color-mix(in oklab, var(--border-warning) 45%, transparent), 0 8px 32px -4px color-mix(in oklab, var(--icon-warning) 14%, transparent), var(--elevation-2);
   --shadow-warning-3: 0 0 0 1px color-mix(in oklab, var(--border-warning) 50%, transparent), 0 12px 40px -8px color-mix(in oklab, var(--icon-warning) 20%, transparent), var(--elevation-3);
   --shadow-warning-4: 0 0 0 1px color-mix(in oklab, var(--border-warning) 55%, transparent), 0 16px 48px -12px color-mix(in oklab, var(--icon-warning) 24%, transparent), var(--elevation-4);
   --shadow-warning-5: 0 0 0 1px color-mix(in oklab, var(--border-warning) 55%, transparent), 0 20px 60px -16px color-mix(in oklab, var(--icon-warning) 28%, transparent), var(--elevation-5);
-  --shadow-error-1: 0 0 0 1px color-mix(in oklab, var(--border-destructive) 40%, transparent), 0 1px 3px 0px color-mix(in oklab, var(--icon-destructive) 14%, transparent), var(--elevation-1);
+  --shadow-error-1: 0 0 0 1px color-mix(in oklab, var(--border-destructive) 40%, transparent), 0 4px 12px -2px color-mix(in oklab, var(--icon-destructive) 28%, transparent), var(--elevation-1);
   --shadow-error-2: 0 0 0 1px color-mix(in oklab, var(--border-destructive) 45%, transparent), 0 8px 32px -4px color-mix(in oklab, var(--icon-destructive) 14%, transparent), var(--elevation-2);
   --shadow-error-3: 0 0 0 1px color-mix(in oklab, var(--border-destructive) 50%, transparent), 0 12px 40px -8px color-mix(in oklab, var(--icon-destructive) 20%, transparent), var(--elevation-3);
   --shadow-error-4: 0 0 0 1px color-mix(in oklab, var(--border-destructive) 55%, transparent), 0 16px 48px -12px color-mix(in oklab, var(--icon-destructive) 24%, transparent), var(--elevation-4);
   --shadow-error-5: 0 0 0 1px color-mix(in oklab, var(--border-destructive) 55%, transparent), 0 20px 60px -16px color-mix(in oklab, var(--icon-destructive) 28%, transparent), var(--elevation-5);
-  --shadow-info-1: 0 0 0 1px color-mix(in oklab, var(--border-info) 40%, transparent), 0 1px 3px 0px color-mix(in oklab, var(--icon-info) 14%, transparent), var(--elevation-1);
+  --shadow-info-1: 0 0 0 1px color-mix(in oklab, var(--border-info) 40%, transparent), 0 4px 12px -2px color-mix(in oklab, var(--icon-info) 28%, transparent), var(--elevation-1);
   --shadow-info-2: 0 0 0 1px color-mix(in oklab, var(--border-info) 45%, transparent), 0 8px 32px -4px color-mix(in oklab, var(--icon-info) 14%, transparent), var(--elevation-2);
   --shadow-info-3: 0 0 0 1px color-mix(in oklab, var(--border-info) 50%, transparent), 0 12px 40px -8px color-mix(in oklab, var(--icon-info) 20%, transparent), var(--elevation-3);
   --shadow-info-4: 0 0 0 1px color-mix(in oklab, var(--border-info) 55%, transparent), 0 16px 48px -12px color-mix(in oklab, var(--icon-info) 24%, transparent), var(--elevation-4);
@@ -364,10 +364,6 @@
   --ai-border: var(--border-default);
 
   /* ----- Responsive collection · Phone (base) ----- */
-  --grid-columns: 4;
-  --grid-gutter: 16px;
-  --grid-margin: 16px;
-  --container-max-width: 1200px;
   --jumper-64-48: 24px;
   --jumper-32-24: 28px;
   --jumper-64-20: 20px;
@@ -523,9 +519,6 @@
 /* ===== Responsive · Tablet / Desktop ====================================== */
 @media (width >= 48rem) {
   :root {
-    --grid-columns: 8;
-    --grid-gutter: 20px;
-    --grid-margin: 24px;
     --jumper-64-48: 48px;
     --jumper-32-24: 32px;
     --jumper-64-20: 40px;
@@ -535,9 +528,6 @@
 }
 @media (width >= 64rem) {
   :root {
-    --grid-columns: 12;
-    --grid-gutter: 24px;
-    --grid-margin: 32px;
     --jumper-64-48: 64px;
     --jumper-32-24: 32px;
     --jumper-64-20: 64px;
@@ -690,19 +680,6 @@
   --spacing-jumper-128-12: var(--jumper-128-12);
 }
 
-
-/* Grid & Container: Container caps at 1200 + breakpoint margin, centred. */
-@utility page-container {
-  width: 100%;
-  max-width: calc(var(--container-max-width) + 2 * var(--grid-margin));
-  margin-inline: auto;
-  padding-inline: var(--grid-margin);
-}
-@utility page-grid {
-  display: grid;
-  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-  column-gap: var(--grid-gutter);
-}
 
 @layer base {
   body {

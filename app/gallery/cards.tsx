@@ -227,7 +227,7 @@ export default function CardsGallery() {
       <Section bodyClassName="flex flex-wrap items-start gap-6" title="Metric card">
         <MetricCard label="Open pipeline" value="$1,284,000" tone="success" trend="12%" compareText="vs last month" className={W} />
         <MetricCard label="Win rate" value="23.4%" tone="error" trend="1.8 pts" compareText="vs last quarter" href="#" className={W} />
-        <MetricCard label="Active deals" value="142" tone="neutral" trend="0%" compareText="vs last month" isDisabled className={W} />
+        <MetricCard label="Active deals" value="142" tone="neutral" trend="0%" compareText="vs last month" href="#" isDisabled className={W} />
         <MetricCard label="Active contacts" value="12,548" icon={RiGroupLine} tone="success" trend="12%" compareText="vs last 7 days" sparkline className={W} />
         <MetricCard label="Open pipeline" value="" isLoading className={W} />
         <MetricCard label="Active contacts" value="" icon={RiGroupLine} sparkline isLoading className={W} />
@@ -251,7 +251,7 @@ export default function CardsGallery() {
         <StatusCard title="Payments failing" tone="error" description="3 card payments failed since 09:00" timestamp="Updated 2 min ago" href="#" className={W} />
         <StatusCard title="Email sync delayed" tone="warning" description="Messages arrive up to 10 min late" timestamp="Updated 5 min ago" href="#" className={W} />
         <StatusCard title="Maintenance scheduled" tone="info" description="Sunday 02:00–04:00 UTC" timestamp="Updated 1 h ago" className={W} />
-        <StatusCard title="Backups paused" tone="neutral" description="Resume from settings" timestamp="Updated yesterday" isDisabled className={W} />
+        <StatusCard title="Backups paused" tone="neutral" description="Resume from settings" timestamp="Updated yesterday" href="#" isDisabled className={W} />
         <StatusCard title="" isLoading className={W} />
       </Section>
 

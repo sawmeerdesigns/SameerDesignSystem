@@ -63,7 +63,6 @@ Neumorphic 4-layer (inner + outer highlight/shadow). Families: `white` (DEFAULT 
 
 ## Breakpoints, grid, container
 Phone < `md` (768) · Tablet `md` · Intermediate Desktop `lg` (1024) · Desktop `desktop` (1440, same grid as lg). Tailwind defaults `sm` `xl` `2xl` remain.
-Grid: 4 cols / 16 gutter / 16 margin → 8 / 20 / 24 (md) → 12 / 24 / 32 (lg). `page-container` (max 1200 content + breakpoint margin, centred) then `page-grid` (responsive columns + gutter). Vars: `--grid-columns`, `--grid-gutter`, `--grid-margin`, `--container-max-width`.
 
 ## Motion
 Durations (Figma Duration/*): Instant 0, Fast `duration-120`, Normal `duration-200`, Slow `duration-320`, Deliberate `duration-480`. Easing: `ease-standard`, `ease-enter`, `ease-exit`, `ease-emphasized`, `ease-linear`. Respect `motion-reduce:`; no indefinite loops without a visible stop.

@@ -22,10 +22,11 @@ export interface AutofillProps {
   onAutofill: () => void;
   fillingText?: string;
   children: ReactNode;
+  isDisabled?: boolean;
   className?: string;
 }
 
-export function Autofill({ title, status, onAutofill, fillingText = "Filling from the deal record…", children, className }: AutofillProps) {
+export function Autofill({ title, status, onAutofill, fillingText = "Filling from the deal record…", children, isDisabled, className }: AutofillProps) {
   return (
     <section aria-label={title} aria-busy={status === "filling"} className={cx("flex w-full flex-col gap-4", className)}>
       <header className="flex items-center justify-between gap-3">
@@ -35,6 +36,7 @@ export function Autofill({ title, status, onAutofill, fillingText = "Filling fro
           icon={status === "filled" ? RiCheckboxCircleLine : undefined}
           isLoading={status === "filling"}
           onPress={onAutofill}
+          isDisabled={isDisabled}
         >
           {status === "idle" ? "Autofill from CRM" : status === "filling" ? "Autofilling…" : "Autofilled"}
         </AiActionButton>

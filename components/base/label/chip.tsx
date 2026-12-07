@@ -22,7 +22,7 @@ const base = [
   "outline-none hover:bg-surface-primary-hover data-pressed:bg-surface-primary-pressed",
   "focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-primary",
   "data-selected:border-border-selected data-selected:bg-surface-primary-selected",
-  "disabled:cursor-not-allowed disabled:border-border-disabled disabled:bg-surface-disabled disabled:text-text-disabled",
+  "disabled:cursor-not-allowed disabled:border-border-disabled disabled:bg-surface-disabled disabled:text-text-disabled disabled:[&_svg]:text-icon-disabled",
 ].join(" ");
 
 interface CommonProps {
@@ -71,7 +71,7 @@ export function Chip(props: ChipProps) {
           aria-label={`Remove ${typeof children === "string" ? children : ""}`.trim()}
           onPress={props.onRemove}
           isDisabled={isDisabled}
-          className="flex size-5 cursor-pointer items-center justify-center rounded-full text-icon-secondary outline-none hover:bg-surface-primary-hover hover:text-icon-primary focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed"
+          className="flex size-5 cursor-pointer items-center justify-center rounded-full text-icon-secondary outline-none hover:bg-surface-primary-hover hover:text-icon-primary data-pressed:bg-surface-primary-pressed focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed disabled:bg-transparent disabled:text-icon-disabled"
         >
           <RiCloseLine aria-hidden className="size-4" />
         </Button>

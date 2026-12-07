@@ -18,6 +18,8 @@ export interface SourceItem {
   meta?: string;
   type?: SourceType;
   href: string;
+  /** Record unavailable: the row stays listed but is not a link. */
+  isDisabled?: boolean;
 }
 
 export function SourceList({ sources, className }: { sources: SourceItem[]; className?: string }) {
@@ -31,18 +33,19 @@ export function SourceList({ sources, className }: { sources: SourceItem[]; clas
             <li key={s.href + i}>
               <a
                 id={`source-${i + 1}`}
-                href={s.href}
+                href={s.isDisabled ? undefined : s.href}
+                aria-disabled={s.isDisabled || undefined}
                 target="_blank"
                 rel="noreferrer"
-                className="group/source flex h-8 items-center gap-2 rounded-small px-2 outline-none transition-colors duration-120 ease-standard hover:bg-surface-secondary-hover focus-visible:ring-2 focus-visible:ring-focus-ring motion-reduce:transition-none"
+                className="group/source flex h-8 items-center gap-2 rounded-small px-2 outline-none transition-colors duration-120 ease-standard hover:bg-surface-secondary-hover focus-visible:ring-2 focus-visible:ring-focus-ring motion-reduce:transition-none aria-disabled:cursor-not-allowed aria-disabled:bg-transparent"
               >
                 <span className="w-4 shrink-0 text-end text-label-2-medium text-text-tertiary tabular-nums">{i + 1}</span>
-                <Icon aria-hidden className="size-4 shrink-0 text-icon-secondary" />
+                <Icon aria-hidden className="size-4 shrink-0 text-icon-secondary group-aria-disabled/source:text-icon-disabled" />
                 <span className="flex min-w-0 flex-1 items-baseline gap-2">
-                  <span className="truncate text-body-2-regular text-text-primary">{s.title}</span>
+                  <span className="truncate text-body-2-regular text-text-primary group-aria-disabled/source:text-text-disabled">{s.title}</span>
                   {s.meta && <span className="shrink-0 text-caption-1-medium text-text-tertiary tabular-nums">{s.meta}</span>}
                 </span>
-                <RiExternalLinkLine aria-hidden className="size-4 shrink-0 text-icon-tertiary group-hover/source:text-icon-secondary" />
+                <RiExternalLinkLine aria-hidden className="size-4 shrink-0 text-icon-tertiary group-hover/source:text-icon-secondary group-aria-disabled/source:text-icon-disabled" />
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             </li>

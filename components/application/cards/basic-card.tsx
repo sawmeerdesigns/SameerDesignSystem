@@ -26,7 +26,7 @@ export function BasicCard({
         title={title}
         action={
           onMenuPress && (
-            <IconButton icon={RiMore2Line} label={`More actions for ${title}`} variant="ghost" size="sm" onPress={onMenuPress} />
+            <IconButton icon={RiMore2Line} label={`More actions for ${title}`} variant="ghost" size="sm" isDisabled={isDisabled} onPress={onMenuPress} />
           )
         }
       />

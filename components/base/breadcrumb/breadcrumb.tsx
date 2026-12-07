@@ -38,10 +38,11 @@ export interface BreadcrumbItemProps {
   /** Hidden by default; use sparingly (e.g. a home icon on the first crumb). */
   leadingIcon?: IconComponent;
   trailingIcon?: IconComponent;
+  isDisabled?: boolean;
   className?: string;
 }
 
-export function BreadcrumbItem({ children, href, onPress, leadingIcon: Leading, trailingIcon: Trailing, className }: BreadcrumbItemProps) {
+export function BreadcrumbItem({ children, href, onPress, leadingIcon: Leading, trailingIcon: Trailing, isDisabled, className }: BreadcrumbItemProps) {
   return (
     <AriaBreadcrumb className="flex items-center gap-2">
       {({ isCurrent }) => (
@@ -49,10 +50,15 @@ export function BreadcrumbItem({ children, href, onPress, leadingIcon: Leading, 
           <AriaLink
             href={href}
             onPress={onPress}
+            isDisabled={isDisabled}
             className={cx(
               "flex items-center gap-1.5 rounded-sm text-body-2-regular whitespace-nowrap outline-none",
               "focus-visible:ring-2 focus-visible:ring-focus-ring",
-              isCurrent ? "text-text-primary" : "cursor-pointer text-text-secondary transition-colors hover:text-text-primary hover:underline",
+              isCurrent
+                ? "text-text-primary"
+                : isDisabled
+                  ? "cursor-not-allowed text-text-disabled"
+                  : "cursor-pointer text-text-secondary transition-colors hover:text-text-primary hover:underline",
               className,
             )}
           >

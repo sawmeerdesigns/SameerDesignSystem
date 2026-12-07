@@ -73,7 +73,7 @@ export function Tag({ color = "neutral", appearance = "subtle", size = "md", ico
           className={cx(
             "flex shrink-0 cursor-pointer items-center justify-center rounded-sm p-0.5 outline-none",
             "hover:bg-surface-primary-hover data-pressed:bg-surface-primary-pressed focus-visible:ring-2 focus-visible:ring-focus-ring",
-            "disabled:cursor-not-allowed",
+            "disabled:cursor-not-allowed disabled:bg-transparent",
           )}
         >
           <RiCloseLine aria-hidden className={styles.icon[size]} />

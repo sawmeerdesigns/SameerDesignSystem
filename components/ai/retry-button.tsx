@@ -26,6 +26,7 @@ export function RetryButton({ label = "Retry", isRetrying = false, className, ..
         "transition-colors duration-120 ease-standard motion-reduce:transition-none",
         "hover:bg-surface-secondary-hover hover:underline data-pressed:bg-surface-secondary-pressed data-pressed:underline",
         "focus-visible:underline focus-visible:ring-2 focus-visible:ring-focus-ring",
+        "disabled:cursor-not-allowed disabled:bg-transparent disabled:text-text-disabled disabled:no-underline",
         "data-pending:cursor-default data-pending:bg-transparent data-pending:text-text-secondary data-pending:no-underline",
         className,
       )}

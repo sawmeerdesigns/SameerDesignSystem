@@ -1,586 +1,586 @@
 [
- {
-  "id": "foundations",
-  "title": "Foundations",
-  "items": [
-   {
-    "id": "foundations-logo",
-    "title": "Logo"
-   },
-   {
-    "id": "foundations-colour-semantic-tokens",
-    "title": "Colour · semantic tokens"
-   },
-   {
-    "id": "foundations-type-scale",
-    "title": "Type scale"
-   },
-   {
-    "id": "foundations-radius",
-    "title": "Radius"
-   },
-   {
-    "id": "foundations-shadows",
-    "title": "Shadows"
-   },
-   {
-    "id": "foundations-grid-container",
-    "title": "Grid & container"
-   }
-  ]
- },
- {
-  "id": "forms",
-  "title": "Forms & inputs",
-  "items": [
-   {
-    "id": "forms-button",
-    "title": "Button"
-   },
-   {
-    "id": "forms-icon-button",
-    "title": "Icon Button"
-   },
-   {
-    "id": "forms-button-group",
-    "title": "Button Group"
-   },
-   {
-    "id": "forms-link",
-    "title": "Link"
-   },
-   {
-    "id": "forms-text-input",
-    "title": "Text Input"
-   },
-   {
-    "id": "forms-helper-text",
-    "title": "Helper Text"
-   },
-   {
-    "id": "forms-textarea",
-    "title": "Textarea"
-   },
-   {
-    "id": "forms-search",
-    "title": "Search"
-   },
-   {
-    "id": "forms-combobox",
-    "title": "Combobox"
-   },
-   {
-    "id": "forms-country-code-phone",
-    "title": "Country Code / Phone"
-   },
-   {
-    "id": "forms-badge-status-badge",
-    "title": "Badge (Status Badge)"
-   },
-   {
-    "id": "forms-count-badge",
-    "title": "Count Badge"
-   },
-   {
-    "id": "forms-tag",
-    "title": "Tag"
-   },
-   {
-    "id": "forms-chip",
-    "title": "Chip"
-   },
-   {
-    "id": "forms-checkbox",
-    "title": "Checkbox"
-   },
-   {
-    "id": "forms-radio",
-    "title": "Radio"
-   },
-   {
-    "id": "forms-radio-card",
-    "title": "Radio Card"
-   },
-   {
-    "id": "forms-switch",
-    "title": "Switch"
-   },
-   {
-    "id": "forms-select",
-    "title": "Select"
-   },
-   {
-    "id": "forms-dropdown",
-    "title": "Dropdown"
-   },
-   {
-    "id": "forms-date-time-picker",
-    "title": "Date & Time Picker"
-   },
-   {
-    "id": "forms-slider",
-    "title": "Slider"
-   },
-   {
-    "id": "forms-file-upload-dropzone",
-    "title": "File Upload Dropzone"
-   },
-   {
-    "id": "forms-sentiment-scale",
-    "title": "Sentiment Scale"
-   }
-  ]
- },
- {
-  "id": "navigation",
-  "title": "Navigation",
-  "items": [
-   {
-    "id": "navigation-breadcrumbs",
-    "title": "Breadcrumbs"
-   },
-   {
-    "id": "navigation-tabs",
-    "title": "Tabs"
-   },
-   {
-    "id": "navigation-pagination",
-    "title": "Pagination"
-   },
-   {
-    "id": "navigation-sidebar",
-    "title": "Sidebar"
-   },
-   {
-    "id": "navigation-top-navigation-bar",
-    "title": "Top Navigation Bar"
-   },
-   {
-    "id": "navigation-page-header",
-    "title": "Page Header"
-   },
-   {
-    "id": "navigation-menu",
-    "title": "Menu"
-   },
-   {
-    "id": "navigation-command-menu",
-    "title": "Command Menu"
-   },
-   {
-    "id": "navigation-divider",
-    "title": "Divider"
-   },
-   {
-    "id": "navigation-accordion",
-    "title": "Accordion"
-   }
-  ]
- },
- {
-  "id": "overlays-feedback",
-  "title": "Overlays & feedback",
-  "items": [
-   {
-    "id": "overlays-feedback-modal",
-    "title": "Modal"
-   },
-   {
-    "id": "overlays-feedback-drawer",
-    "title": "Drawer"
-   },
-   {
-    "id": "overlays-feedback-bottom-sheet",
-    "title": "Bottom sheet"
-   },
-   {
-    "id": "overlays-feedback-popover",
-    "title": "Popover"
-   },
-   {
-    "id": "overlays-feedback-tooltip",
-    "title": "Tooltip"
-   },
-   {
-    "id": "overlays-feedback-toast",
-    "title": "Toast"
-   },
-   {
-    "id": "overlays-feedback-alert-banner",
-    "title": "Alert — banner"
-   },
-   {
-    "id": "overlays-feedback-alert-card",
-    "title": "Alert — card"
-   },
-   {
-    "id": "overlays-feedback-progress",
-    "title": "Progress"
-   },
-   {
-    "id": "overlays-feedback-spinner",
-    "title": "Spinner"
-   },
-   {
-    "id": "overlays-feedback-loading-dots",
-    "title": "Loading dots"
-   },
-   {
-    "id": "overlays-feedback-skeleton",
-    "title": "Skeleton"
-   },
-   {
-    "id": "overlays-feedback-empty-state",
-    "title": "Empty state"
-   }
-  ]
- },
- {
-  "id": "data-display",
-  "title": "Data display",
-  "items": [
-   {
-    "id": "data-display-avatar-content-size-light-dark",
-    "title": "Avatar · content × size (light / dark)"
-   },
-   {
-    "id": "data-display-avatar-images-avatar-image-01-25",
-    "title": "Avatar images (Avatar/Image/01–25)"
-   },
-   {
-    "id": "data-display-avatar-group",
-    "title": "Avatar group"
-   },
-   {
-    "id": "data-display-bar-chart-highlight-last",
-    "title": "Bar chart · highlight last"
-   },
-   {
-    "id": "data-display-sparkline-tone",
-    "title": "Sparkline · tone"
-   },
-   {
-    "id": "data-display-table-cells",
-    "title": "Table cells"
-   },
-   {
-    "id": "data-display-data-table-select-rows-for-the-bulk-toolbar-below-md-it-becomes-a-list",
-    "title": "Data table (select rows for the bulk toolbar; below md it becomes a list)"
-   },
-   {
-    "id": "data-display-pricing-card-highlighted-off-on-disabled",
-    "title": "Pricing card · highlighted off / on / disabled"
-   },
-   {
-    "id": "data-display-billing-toggle",
-    "title": "Billing toggle"
-   },
-   {
-    "id": "data-display-pricing-with-toggle",
-    "title": "Pricing with toggle"
-   },
-   {
-    "id": "data-display-feature-comparison",
-    "title": "Feature comparison"
-   }
-  ]
- },
- {
-  "id": "cards",
-  "title": "Cards",
-  "items": [
-   {
-    "id": "cards-card-base-tones",
-    "title": "Card (base) · tones"
-   },
-   {
-    "id": "cards-variants-by-tone-alert-card",
-    "title": "Variants by tone (alert card)"
-   },
-   {
-    "id": "cards-basic-card",
-    "title": "Basic card"
-   },
-   {
-    "id": "cards-action-card",
-    "title": "Action card"
-   },
-   {
-    "id": "cards-card-with-icon",
-    "title": "Card with icon"
-   },
-   {
-    "id": "cards-card-with-image",
-    "title": "Card with image"
-   },
-   {
-    "id": "cards-compact-card-default-disabled",
-    "title": "Compact card · default / disabled"
-   },
-   {
-    "id": "cards-expandable-card-expanded-collapsed-disabled",
-    "title": "Expandable card · expanded / collapsed / disabled"
-   },
-   {
-    "id": "cards-interactive-card-default-disabled",
-    "title": "Interactive card · default / disabled"
-   },
-   {
-    "id": "cards-list-card",
-    "title": "List card"
-   },
-   {
-    "id": "cards-metric-card",
-    "title": "Metric card"
-   },
-   {
-    "id": "cards-selection-card",
-    "title": "Selection card"
-   },
-   {
-    "id": "cards-status-card",
-    "title": "Status card"
-   },
-   {
-    "id": "cards-chart-card-v1-default-disabled",
-    "title": "Chart card v1 · default / disabled"
-   },
-   {
-    "id": "cards-chart-card-v2",
-    "title": "Chart card v2"
-   }
-  ]
- },
- {
-  "id": "ai",
-  "title": "AI",
-  "items": [
-   {
-    "id": "ai-ai-chat-interactive",
-    "title": "AI chat (interactive)"
-   },
-   {
-    "id": "ai-agent-thinking",
-    "title": "Agent thinking"
-   },
-   {
-    "id": "ai-agent-log",
-    "title": "Agent log"
-   },
-   {
-    "id": "ai-streamed-text",
-    "title": "Streamed text"
-   },
-   {
-    "id": "ai-ai-action-button",
-    "title": "AI Action Button"
-   },
-   {
-    "id": "ai-ai-actions-configurations",
-    "title": "AI Actions (configurations)"
-   },
-   {
-    "id": "ai-transform",
-    "title": "Transform"
-   },
-   {
-    "id": "ai-generate",
-    "title": "Generate"
-   },
-   {
-    "id": "ai-ai-assisted-input",
-    "title": "AI-assisted Input"
-   },
-   {
-    "id": "ai-autofill",
-    "title": "Autofill"
-   },
-   {
-    "id": "ai-reasoning-status-indicator",
-    "title": "Reasoning Status Indicator"
-   },
-   {
-    "id": "ai-thinking-processing",
-    "title": "Thinking / Processing"
-   },
-   {
-    "id": "ai-generation-progress",
-    "title": "Generation Progress"
-   },
-   {
-    "id": "ai-streaming-response-partial-response",
-    "title": "Streaming Response / Partial Response"
-   },
-   {
-    "id": "ai-stop-generation",
-    "title": "Stop Generation"
-   },
-   {
-    "id": "ai-response-error",
-    "title": "Response Error"
-   },
-   {
-    "id": "ai-retry-response",
-    "title": "Retry Response"
-   },
-   {
-    "id": "ai-regenerate-response",
-    "title": "Regenerate Response"
-   },
-   {
-    "id": "ai-response-interruption",
-    "title": "Response Interruption"
-   },
-   {
-    "id": "ai-response-completion",
-    "title": "Response Completion"
-   },
-   {
-    "id": "ai-message-actions",
-    "title": "Message Actions"
-   },
-   {
-    "id": "ai-context-chip-attachment",
-    "title": "Context Chip & Attachment"
-   },
-   {
-    "id": "ai-prompt-input",
-    "title": "Prompt Input"
-   },
-   {
-    "id": "ai-user-message",
-    "title": "User Message"
-   },
-   {
-    "id": "ai-assistant-message",
-    "title": "Assistant Message"
-   },
-   {
-    "id": "ai-action-card",
-    "title": "Action Card"
-   },
-   {
-    "id": "ai-thread",
-    "title": "Thread"
-   },
-   {
-    "id": "ai-follow-up-suggestions",
-    "title": "Follow-up Suggestions"
-   },
-   {
-    "id": "ai-suggested-prompts",
-    "title": "Suggested Prompts"
-   },
-   {
-    "id": "ai-conversation-history",
-    "title": "Conversation History"
-   },
-   {
-    "id": "ai-chat-container",
-    "title": "Chat Container"
-   }
-  ]
- },
- {
-  "id": "new",
-  "title": "New components (from gaps)",
-  "items": [
-   {
-    "id": "new-pipeline-board",
-    "title": "Pipeline board"
-   },
-   {
-    "id": "new-activity-timeline",
-    "title": "Activity timeline"
-   },
-   {
-    "id": "new-record-header",
-    "title": "Record header"
-   },
-   {
-    "id": "new-inline-edit-field",
-    "title": "Inline edit field"
-   },
-   {
-    "id": "new-filter-builder-and-saved-views",
-    "title": "Filter builder and saved views"
-   },
-   {
-    "id": "new-number-field",
-    "title": "Number field"
-   },
-   {
-    "id": "new-token-input",
-    "title": "Token input"
-   },
-   {
-    "id": "new-date-range-picker-field",
-    "title": "Date range picker field"
-   },
-   {
-    "id": "new-answer-feedback",
-    "title": "Answer feedback"
-   },
-   {
-    "id": "new-data-table-states",
-    "title": "Data table states"
-   },
-   {
-    "id": "new-select-and-combobox-states",
-    "title": "Select and combobox states"
-   },
-   {
-    "id": "new-chart-card-states",
-    "title": "Chart card states"
-   },
-   {
-    "id": "new-scheduler",
-    "title": "Scheduler"
-   },
-   {
-    "id": "new-stepper-and-wizard",
-    "title": "Stepper and wizard"
-   },
-   {
-    "id": "new-notification-center",
-    "title": "Notification center"
-   },
-   {
-    "id": "new-segmented-control",
-    "title": "Segmented control"
-   },
-   {
-    "id": "new-context-menu",
-    "title": "Context menu"
-   },
-   {
-    "id": "new-status-dot-and-presence",
-    "title": "Status dot and presence"
-   },
-   {
-    "id": "new-time-field-and-time-select",
-    "title": "Time field and time select"
-   },
-   {
-    "id": "new-tree-view",
-    "title": "Tree view"
-   },
-   {
-    "id": "new-announcement-bar",
-    "title": "Announcement bar"
-   },
-   {
-    "id": "new-toast-action-stacking-auto-dismiss",
-    "title": "Toast: action, stacking, auto-dismiss"
-   },
-   {
-    "id": "new-empty-state-error-and-no-access",
-    "title": "Empty state: error and no access"
-   },
-   {
-    "id": "new-file-upload-item-states",
-    "title": "File upload item states"
-   }
-  ]
- }
+  {
+    "id": "foundations",
+    "title": "Foundations",
+    "items": [
+      {
+        "id": "foundations-logo",
+        "title": "Logo"
+      },
+      {
+        "id": "foundations-colour-semantic-tokens",
+        "title": "Colour \u00b7 semantic tokens"
+      },
+      {
+        "id": "foundations-type-scale",
+        "title": "Type scale"
+      },
+      {
+        "id": "foundations-radius",
+        "title": "Radius"
+      },
+      {
+        "id": "foundations-icons",
+        "title": "Icons"
+      },
+      {
+        "id": "foundations-shadows",
+        "title": "Shadows"
+      }
+    ]
+  },
+  {
+    "id": "forms",
+    "title": "Forms & inputs",
+    "items": [
+      {
+        "id": "forms-button",
+        "title": "Button"
+      },
+      {
+        "id": "forms-icon-button",
+        "title": "Icon Button"
+      },
+      {
+        "id": "forms-button-group",
+        "title": "Button Group"
+      },
+      {
+        "id": "forms-link",
+        "title": "Link"
+      },
+      {
+        "id": "forms-text-input",
+        "title": "Text Input"
+      },
+      {
+        "id": "forms-helper-text",
+        "title": "Helper Text"
+      },
+      {
+        "id": "forms-textarea",
+        "title": "Textarea"
+      },
+      {
+        "id": "forms-search",
+        "title": "Search"
+      },
+      {
+        "id": "forms-combobox",
+        "title": "Combobox"
+      },
+      {
+        "id": "forms-country-code-phone",
+        "title": "Country Code / Phone"
+      },
+      {
+        "id": "forms-badge-status-badge",
+        "title": "Badge (Status Badge)"
+      },
+      {
+        "id": "forms-count-badge",
+        "title": "Count Badge"
+      },
+      {
+        "id": "forms-tag",
+        "title": "Tag"
+      },
+      {
+        "id": "forms-chip",
+        "title": "Chip"
+      },
+      {
+        "id": "forms-checkbox",
+        "title": "Checkbox"
+      },
+      {
+        "id": "forms-radio",
+        "title": "Radio"
+      },
+      {
+        "id": "forms-radio-card",
+        "title": "Radio Card"
+      },
+      {
+        "id": "forms-switch",
+        "title": "Switch"
+      },
+      {
+        "id": "forms-select",
+        "title": "Select"
+      },
+      {
+        "id": "forms-dropdown",
+        "title": "Dropdown"
+      },
+      {
+        "id": "forms-date-time-picker",
+        "title": "Date & Time Picker"
+      },
+      {
+        "id": "forms-slider",
+        "title": "Slider"
+      },
+      {
+        "id": "forms-file-upload-dropzone",
+        "title": "File Upload Dropzone"
+      },
+      {
+        "id": "forms-sentiment-scale",
+        "title": "Sentiment Scale"
+      }
+    ]
+  },
+  {
+    "id": "navigation",
+    "title": "Navigation",
+    "items": [
+      {
+        "id": "navigation-breadcrumbs",
+        "title": "Breadcrumbs"
+      },
+      {
+        "id": "navigation-tabs",
+        "title": "Tabs"
+      },
+      {
+        "id": "navigation-pagination",
+        "title": "Pagination"
+      },
+      {
+        "id": "navigation-sidebar",
+        "title": "Sidebar"
+      },
+      {
+        "id": "navigation-top-navigation-bar",
+        "title": "Top Navigation Bar"
+      },
+      {
+        "id": "navigation-page-header",
+        "title": "Page Header"
+      },
+      {
+        "id": "navigation-menu",
+        "title": "Menu"
+      },
+      {
+        "id": "navigation-command-menu",
+        "title": "Command Menu"
+      },
+      {
+        "id": "navigation-divider",
+        "title": "Divider"
+      },
+      {
+        "id": "navigation-accordion",
+        "title": "Accordion"
+      }
+    ]
+  },
+  {
+    "id": "overlays-feedback",
+    "title": "Overlays & feedback",
+    "items": [
+      {
+        "id": "overlays-feedback-modal",
+        "title": "Modal"
+      },
+      {
+        "id": "overlays-feedback-drawer",
+        "title": "Drawer"
+      },
+      {
+        "id": "overlays-feedback-bottom-sheet",
+        "title": "Bottom sheet"
+      },
+      {
+        "id": "overlays-feedback-popover",
+        "title": "Popover"
+      },
+      {
+        "id": "overlays-feedback-tooltip",
+        "title": "Tooltip"
+      },
+      {
+        "id": "overlays-feedback-toast",
+        "title": "Toast"
+      },
+      {
+        "id": "overlays-feedback-alert-banner",
+        "title": "Alert \u2014 banner"
+      },
+      {
+        "id": "overlays-feedback-alert-card",
+        "title": "Alert \u2014 card"
+      },
+      {
+        "id": "overlays-feedback-progress",
+        "title": "Progress"
+      },
+      {
+        "id": "overlays-feedback-spinner",
+        "title": "Spinner"
+      },
+      {
+        "id": "overlays-feedback-loading-dots",
+        "title": "Loading dots"
+      },
+      {
+        "id": "overlays-feedback-skeleton",
+        "title": "Skeleton"
+      },
+      {
+        "id": "overlays-feedback-empty-state",
+        "title": "Empty state"
+      }
+    ]
+  },
+  {
+    "id": "data-display",
+    "title": "Data display",
+    "items": [
+      {
+        "id": "data-display-avatar-content-size-light-dark",
+        "title": "Avatar \u00b7 content \u00d7 size (light / dark)"
+      },
+      {
+        "id": "data-display-avatar-images-avatar-image-01-25",
+        "title": "Avatar images (Avatar/Image/01\u201325)"
+      },
+      {
+        "id": "data-display-avatar-group",
+        "title": "Avatar group"
+      },
+      {
+        "id": "data-display-bar-chart-highlight-last",
+        "title": "Bar chart \u00b7 highlight last"
+      },
+      {
+        "id": "data-display-sparkline-tone",
+        "title": "Sparkline \u00b7 tone"
+      },
+      {
+        "id": "data-display-table-cells",
+        "title": "Table cells"
+      },
+      {
+        "id": "data-display-data-table-select-rows-for-the-bulk-toolbar-below-md-it-becomes-a-list",
+        "title": "Data table (select rows for the bulk toolbar; below md it becomes a list)"
+      },
+      {
+        "id": "data-display-pricing-card-highlighted-off-on-disabled",
+        "title": "Pricing card \u00b7 highlighted off / on / disabled"
+      },
+      {
+        "id": "data-display-billing-toggle",
+        "title": "Billing toggle"
+      },
+      {
+        "id": "data-display-pricing-with-toggle",
+        "title": "Pricing with toggle"
+      },
+      {
+        "id": "data-display-feature-comparison",
+        "title": "Feature comparison"
+      }
+    ]
+  },
+  {
+    "id": "cards",
+    "title": "Cards",
+    "items": [
+      {
+        "id": "cards-card-base-tones",
+        "title": "Card (base) \u00b7 tones"
+      },
+      {
+        "id": "cards-variants-by-tone-alert-card",
+        "title": "Variants by tone (alert card)"
+      },
+      {
+        "id": "cards-basic-card",
+        "title": "Basic card"
+      },
+      {
+        "id": "cards-action-card",
+        "title": "Action card"
+      },
+      {
+        "id": "cards-card-with-icon",
+        "title": "Card with icon"
+      },
+      {
+        "id": "cards-card-with-image",
+        "title": "Card with image"
+      },
+      {
+        "id": "cards-compact-card-default-disabled",
+        "title": "Compact card \u00b7 default / disabled"
+      },
+      {
+        "id": "cards-expandable-card-expanded-collapsed-disabled",
+        "title": "Expandable card \u00b7 expanded / collapsed / disabled"
+      },
+      {
+        "id": "cards-interactive-card-default-disabled",
+        "title": "Interactive card \u00b7 default / disabled"
+      },
+      {
+        "id": "cards-list-card",
+        "title": "List card"
+      },
+      {
+        "id": "cards-metric-card",
+        "title": "Metric card"
+      },
+      {
+        "id": "cards-selection-card",
+        "title": "Selection card"
+      },
+      {
+        "id": "cards-status-card",
+        "title": "Status card"
+      },
+      {
+        "id": "cards-chart-card-v1-default-disabled",
+        "title": "Chart card v1 \u00b7 default / disabled"
+      },
+      {
+        "id": "cards-chart-card-v2",
+        "title": "Chart card v2"
+      }
+    ]
+  },
+  {
+    "id": "ai",
+    "title": "AI",
+    "items": [
+      {
+        "id": "ai-ai-chat-interactive",
+        "title": "AI chat (interactive)"
+      },
+      {
+        "id": "ai-agent-thinking",
+        "title": "Agent thinking"
+      },
+      {
+        "id": "ai-agent-log",
+        "title": "Agent log"
+      },
+      {
+        "id": "ai-streamed-text",
+        "title": "Streamed text"
+      },
+      {
+        "id": "ai-ai-action-button",
+        "title": "AI Action Button"
+      },
+      {
+        "id": "ai-ai-actions-configurations",
+        "title": "AI Actions (configurations)"
+      },
+      {
+        "id": "ai-transform",
+        "title": "Transform"
+      },
+      {
+        "id": "ai-generate",
+        "title": "Generate"
+      },
+      {
+        "id": "ai-ai-assisted-input",
+        "title": "AI-assisted Input"
+      },
+      {
+        "id": "ai-autofill",
+        "title": "Autofill"
+      },
+      {
+        "id": "ai-reasoning-status-indicator",
+        "title": "Reasoning Status Indicator"
+      },
+      {
+        "id": "ai-thinking-processing",
+        "title": "Thinking / Processing"
+      },
+      {
+        "id": "ai-generation-progress",
+        "title": "Generation Progress"
+      },
+      {
+        "id": "ai-streaming-response-partial-response",
+        "title": "Streaming Response / Partial Response"
+      },
+      {
+        "id": "ai-stop-generation",
+        "title": "Stop Generation"
+      },
+      {
+        "id": "ai-response-error",
+        "title": "Response Error"
+      },
+      {
+        "id": "ai-retry-response",
+        "title": "Retry Response"
+      },
+      {
+        "id": "ai-regenerate-response",
+        "title": "Regenerate Response"
+      },
+      {
+        "id": "ai-response-interruption",
+        "title": "Response Interruption"
+      },
+      {
+        "id": "ai-response-completion",
+        "title": "Response Completion"
+      },
+      {
+        "id": "ai-message-actions",
+        "title": "Message Actions"
+      },
+      {
+        "id": "ai-context-chip-attachment",
+        "title": "Context Chip & Attachment"
+      },
+      {
+        "id": "ai-prompt-input",
+        "title": "Prompt Input"
+      },
+      {
+        "id": "ai-user-message",
+        "title": "User Message"
+      },
+      {
+        "id": "ai-assistant-message",
+        "title": "Assistant Message"
+      },
+      {
+        "id": "ai-action-card",
+        "title": "Action Card"
+      },
+      {
+        "id": "ai-thread",
+        "title": "Thread"
+      },
+      {
+        "id": "ai-follow-up-suggestions",
+        "title": "Follow-up Suggestions"
+      },
+      {
+        "id": "ai-suggested-prompts",
+        "title": "Suggested Prompts"
+      },
+      {
+        "id": "ai-conversation-history",
+        "title": "Conversation History"
+      },
+      {
+        "id": "ai-chat-container",
+        "title": "Chat Container"
+      }
+    ]
+  },
+  {
+    "id": "new",
+    "title": "New components (from gaps)",
+    "items": [
+      {
+        "id": "new-pipeline-board",
+        "title": "Pipeline board"
+      },
+      {
+        "id": "new-activity-timeline",
+        "title": "Activity timeline"
+      },
+      {
+        "id": "new-record-header",
+        "title": "Record header"
+      },
+      {
+        "id": "new-inline-edit-field",
+        "title": "Inline edit field"
+      },
+      {
+        "id": "new-filter-builder-and-saved-views",
+        "title": "Filter builder and saved views"
+      },
+      {
+        "id": "new-number-field",
+        "title": "Number field"
+      },
+      {
+        "id": "new-token-input",
+        "title": "Token input"
+      },
+      {
+        "id": "new-date-range-picker-field",
+        "title": "Date range picker field"
+      },
+      {
+        "id": "new-answer-feedback",
+        "title": "Answer feedback"
+      },
+      {
+        "id": "new-data-table-states",
+        "title": "Data table states"
+      },
+      {
+        "id": "new-select-and-combobox-states",
+        "title": "Select and combobox states"
+      },
+      {
+        "id": "new-chart-card-states",
+        "title": "Chart card states"
+      },
+      {
+        "id": "new-scheduler",
+        "title": "Scheduler"
+      },
+      {
+        "id": "new-stepper-and-wizard",
+        "title": "Stepper and wizard"
+      },
+      {
+        "id": "new-notification-center",
+        "title": "Notification center"
+      },
+      {
+        "id": "new-segmented-control",
+        "title": "Segmented control"
+      },
+      {
+        "id": "new-context-menu",
+        "title": "Context menu"
+      },
+      {
+        "id": "new-status-dot-and-presence",
+        "title": "Status dot and presence"
+      },
+      {
+        "id": "new-time-field-and-time-select",
+        "title": "Time field and time select"
+      },
+      {
+        "id": "new-tree-view",
+        "title": "Tree view"
+      },
+      {
+        "id": "new-announcement-bar",
+        "title": "Announcement bar"
+      },
+      {
+        "id": "new-toast-action-stacking-auto-dismiss",
+        "title": "Toast: action, stacking, auto-dismiss"
+      },
+      {
+        "id": "new-empty-state-error-and-no-access",
+        "title": "Empty state: error and no access"
+      },
+      {
+        "id": "new-file-upload-item-states",
+        "title": "File upload item states"
+      }
+    ]
+  }
 ]

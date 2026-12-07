@@ -117,7 +117,7 @@ export function PromptInput({
       {error.type === "send-failed" && error.onRetry && (
         <Button
           onPress={error.onRetry}
-          className="shrink-0 cursor-pointer rounded-small text-label-2-medium text-text-link underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+          className="shrink-0 cursor-pointer rounded-small text-label-2-medium text-text-link underline underline-offset-2 outline-none hover:text-text-brand focus-visible:ring-2 focus-visible:ring-focus-ring"
         >
           Try again
         </Button>

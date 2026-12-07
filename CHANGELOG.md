@@ -3,6 +3,28 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Gallery: `/`. Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Usage screens, orthogonal anatomy, four states everywhere, no inner shadows
+
+- **Component detail pages, in this order:**
+  - **Usage:** a real CRM screen using the component in context, a caption, and "Use it for" / "Avoid it for" lists. Each avoid item names the better component. 133 screens.
+  - **Install**
+  - **Anatomy:** numbered callouts now sit in side gutters and connect to each part with straight lines that only run horizontally and vertically, with 90° elbows and no curves or slants. The frame hugs the example. A callout that would share a row with another switches sides.
+  - **Examples**
+- **Interactive states:** every clickable component now has default, hover, keyboard focus and disabled states. Pressed is added where a token exists.
+  - Added `isDisabled` to pagination, breadcrumbs, inline edit, notification rows, scheduler events and slots, AI suggestions and chips, regenerate, autofill, the alert card link and others.
+  - Disabled now uses the disabled tokens instead of 40% opacity.
+  - Disabled examples were added inside the existing gallery sections.
+- **Inner shadows:** removed from the whole system. The last ones were in the old AI/legacy recipe. Code has no inset shadow left, apart from the 1px table hairline and focus rings.
+- **Coloured shadows:**
+  - The tier-1 tinted layer on alert cards and tone cards is stronger (`0 4px 12px -2px` at 28% of the component's hue), so the colour reads like the component.
+- **Time selector:** in the date picker it now matches the day cells: 40px tall, Label-1, 40px-wide segments and a 32px AM/PM toggle.
+- **Grid & container removed:** the tokens (`--grid-*`, `--container-max-width`), the `page-container` / `page-grid` utilities and the foundations section are gone.
+- **Icons:** a new foundations section lists the prebuilt icons. Figma uses Material Symbols Outlined and code uses the matching Remix Icon. It shows all 92 pairs from the TOKENS.md map.
+- **Small fixes:**
+  - A near-flat sparkline no longer draws as a full-height zigzag.
+  - The AI-assisted input uses the same text sizes as `Input`.
+  - Usage screens no longer steal focus on load.
+
 ## 2026-12-08 · Anatomy, npx install, README
 
 - **Anatomy:**

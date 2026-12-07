@@ -58,6 +58,7 @@ const SOURCES = [
   { title: "Re: Acme renewal terms", meta: "Email · 2 days ago", type: "email" as const, href: "#" },
   { title: "Acme Corp — Enterprise", meta: "Deal · Negotiation", type: "deal" as const, href: "#" },
   { title: "Discovery call notes", meta: "Call · 14 Nov", type: "call" as const, href: "#" },
+  { title: "Q3 pricing sheet", meta: "Document · access removed", type: "document" as const, href: "#", isDisabled: true },
 ];
 
 const NOTES =
@@ -153,6 +154,7 @@ export default function AiGallery() {
     { id: "a", question: "What's blocking legal review?" },
     { id: "b", question: "Draft the follow-up email to Dana" },
     { id: "c", question: "Compare with similar won deals" },
+    { id: "d", question: "Forecast next quarter (needs Q3 data)", isDisabled: true },
   ]);
   const [completion, setCompletion] = useState<"completing" | "complete">("completing");
 
@@ -230,6 +232,7 @@ export default function AiGallery() {
           <AiAssistedInput label="Deal summary" status="generating" />
           <AiAssistedInput label="Deal summary" status="suggested" defaultValue="Enterprise renewal, 3-year term, legal review open." />
           <AiAssistedInput label="Deal summary" error="Couldn't draft this. Try again." isInvalid />
+          <AiAssistedInput label="Deal summary" placeholder="Describe the deal" isDisabled />
         </div>
       </Section>
 
@@ -238,6 +241,9 @@ export default function AiGallery() {
           <Autofill title="New deal" status={autofill} onAutofill={runAutofill}>
             <AiAssistedInput label="Company" status={fieldStatus} defaultValue={autofill === "filled" ? "Acme Corp" : undefined} />
             <AiAssistedInput label="Deal value" status={fieldStatus} defaultValue={autofill === "filled" ? "$48,000" : undefined} />
+          </Autofill>
+          <Autofill title="Closed deal" status="idle" onAutofill={noop} isDisabled className="mt-8">
+            <AiAssistedInput label="Company" isDisabled />
           </Autofill>
         </div>
       </Section>
@@ -283,6 +289,7 @@ export default function AiGallery() {
         <Row>
           <StopGenerationButton iconOnly />
           <StopGenerationButton />
+          <StopGenerationButton isDisabled />
           <Caption>Press Esc to stop</Caption>
         </Row>
       </Section>
@@ -301,6 +308,7 @@ export default function AiGallery() {
           <RetryButton />
           <RetryButton label="Try again" />
           <RetryButton isRetrying />
+          <RetryButton isDisabled />
         </Row>
       </Section>
 
@@ -308,6 +316,7 @@ export default function AiGallery() {
         <Row>
           <RegenerateButton />
           <RegenerateButton isRegenerating />
+          <RegenerateButton isDisabled />
           <VersionSwitcher current={version} total={3} onChange={setVersion} />
         </Row>
       </Section>
@@ -317,6 +326,7 @@ export default function AiGallery() {
           <ResponseInterruption onContinue={noop} onRegenerate={noop}>
             <p className="text-body-1-regular text-text-primary">Acme is in Negotiation at $48,000. The last touchpoint was</p>
           </ResponseInterruption>
+          <ResponseInterruption onContinue={noop} onRegenerate={noop} isDisabled />
         </Col>
       </Section>
 
@@ -354,6 +364,7 @@ export default function AiGallery() {
           <ContextChip type="email" label="Re: renewal" />
           <ContextChip type="meeting" label="QBR" />
           <ContextChip type="overflow" label={3} />
+          <ContextChip type="deal" label="Globex — Renewal" onRemove={noop} isDisabled />
         </Row>
         <Row>
           <Attachment name="Proposal.pdf" meta="1.2 MB" onRemove={noop} />
@@ -361,6 +372,7 @@ export default function AiGallery() {
           <Attachment name="Contract.pdf" status="failed" onRemove={noop} />
           <Attachment name="Deck.pptx" status="too-large" meta="File is over 25 MB" onRemove={noop} />
           <Attachment kind="image" name="Whiteboard" onRemove={noop} />
+          <Attachment name="Notes.docx" meta="24 KB" onRemove={noop} isDisabled />
         </Row>
         <Row>
           <VoiceIndicator status="listening" elapsed="0:12" />
@@ -479,7 +491,7 @@ export default function AiGallery() {
 
       <Section title="Suggested Prompts">
         <SuggestedPrompts prompts={PROMPTS} onSelect={noop} />
-        <SuggestedPrompts prompts={PROMPTS} variant="chip" onSelect={noop} />
+        <SuggestedPrompts prompts={PROMPTS.map((p) => (p.id === "4" ? { ...p, isDisabled: true } : p))} variant="chip" onSelect={noop} />
       </Section>
 
       <Section title="Conversation History">
@@ -490,6 +502,7 @@ export default function AiGallery() {
               { id: "r1", title: "Acme renewal follow-up" },
               { id: "r2", title: "Prep for Globex QBR" },
               { id: "r3", title: "Contacts gone quiet this month" },
+              { id: "r4", title: "Archived: Initech pilot", isDisabled: true },
             ]}
             activeId="r1"
             onSelect={noop}

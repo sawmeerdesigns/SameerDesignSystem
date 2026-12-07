@@ -18,13 +18,14 @@ const iconTone = "text-icon-secondary hover:text-icon-primary disabled:text-icon
 export interface RegenerateButtonProps {
   onPress?: () => void;
   isRegenerating?: boolean;
+  isDisabled?: boolean;
   className?: string;
 }
 
-export function RegenerateButton({ onPress, isRegenerating = false, className }: RegenerateButtonProps) {
+export function RegenerateButton({ onPress, isRegenerating = false, isDisabled, className }: RegenerateButtonProps) {
   return (
     <span className={cx("inline-flex items-center gap-1", className)}>
-      <IconButton icon={RiRefreshLine} label="Regenerate" size="sm" className={iconTone} onPress={onPress} isDisabled={isRegenerating} />
+      <IconButton icon={RiRefreshLine} label="Regenerate" size="sm" className={iconTone} onPress={onPress} isDisabled={isDisabled || isRegenerating} />
       {isRegenerating && (
         <span role="status" className="inline-flex items-center gap-1 text-label-2-medium text-text-secondary">
           <LoadingDots label={null} />

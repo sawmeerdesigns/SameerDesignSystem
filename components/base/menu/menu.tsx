@@ -23,7 +23,7 @@ type IconComponent = ComponentType<{ className?: string; "aria-hidden"?: boolean
  *   Panel    280 wide · Surface/Raised · 1px Border/Subtle · Radius/Large · Shadow/White/2
  *   Header   optional · 40 tall · back arrow (Icon/Primary) + title (Label-2 Medium) · bottom rule
  *   Item     36 tall · px 12 · gap 8 (Figma 4) · Radius/Small · Body-2 Regular Text/Primary
- *            Hover = Surface/Primary/Hover · Selected = Surface/Primary/Selected · Disabled 40%
+ *            Hover = Surface/Primary/Hover · Selected = Surface/Primary/Selected · Disabled = Text/Icon Disabled
  *            optional drag handle, checkbox, leading/trailing icon (16, Icon/Secondary), trailing check
  *   Footer   optional · 40 tall · actions end-aligned · top rule
  *
@@ -52,7 +52,7 @@ export function Menu<T extends object>({ title, onBack, footer, className, ...pr
             <AriaButton
               aria-label="Back"
               onPress={onBack}
-              className="flex size-6 cursor-pointer items-center justify-center rounded-sm text-icon-primary outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+              className="flex size-6 cursor-pointer items-center justify-center rounded-sm text-icon-primary outline-none hover:bg-surface-raised-hover data-pressed:bg-surface-raised-pressed focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed disabled:bg-transparent disabled:text-icon-disabled"
             >
               <RiArrowLeftLine className="size-4 rtl:rotate-180" aria-hidden />
             </AriaButton>
@@ -96,12 +96,12 @@ export function MenuItem({ children, leadingIcon: Leading, trailingIcon: Trailin
           isSelected && !showCheckbox && "bg-surface-primary-selected",
           isFocused && "bg-surface-primary-hover",
           isFocusVisible && "ring-2 ring-focus-ring ring-inset",
-          isDisabled && "cursor-not-allowed opacity-40",
+          isDisabled && "cursor-not-allowed text-text-disabled",
           className,
         )
       }
     >
-      {({ isSelected, selectionMode }) => (
+      {({ isSelected, selectionMode, isDisabled }) => (
         <>
           {showDrag && <RiDraggable className="size-4 shrink-0 text-icon-secondary" aria-hidden />}
           {showCheckbox && (
@@ -118,12 +118,12 @@ export function MenuItem({ children, leadingIcon: Leading, trailingIcon: Trailin
               </span>
             </span>
           )}
-          {Leading && <Leading className={cx("size-4 shrink-0 text-icon-secondary", isDestructive && "text-icon-destructive")} aria-hidden />}
+          {Leading && <Leading className={cx("size-4 shrink-0 text-icon-secondary", isDestructive && "text-icon-destructive", isDisabled && "text-icon-disabled")} aria-hidden />}
           <span className="min-w-0 flex-1 truncate">{children}</span>
           {selectionMode !== "none" && !showCheckbox && isSelected && (
             <RiCheckLine className="size-4 shrink-0 text-icon-brand" aria-hidden />
           )}
-          {Trailing && <Trailing className="size-4 shrink-0 text-icon-secondary" aria-hidden />}
+          {Trailing && <Trailing className={cx("size-4 shrink-0 text-icon-secondary", isDisabled && "text-icon-disabled")} aria-hidden />}
           {shortcut && (
             <AriaKeyboard className="flex shrink-0 gap-1">
               {(shortcut.includes("+") ? shortcut.split("+") : (shortcut.replace(/\s+/g, "").match(/[⌘⇧⌥⌃]|[^⌘⇧⌥⌃]+/g) ?? [])).map((key, i) => (

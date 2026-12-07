@@ -160,7 +160,7 @@ export function ChartCard({
                   <Tooltip content={info}>
                     <AriaButton
                       aria-label={`About ${title}`}
-                      className="rounded-full text-icon-tertiary outline-none data-focus-visible:ring-2 data-focus-visible:ring-focus-ring"
+                      className="cursor-pointer rounded-full text-icon-tertiary outline-none data-hovered:text-icon-secondary data-focus-visible:ring-2 data-focus-visible:ring-focus-ring"
                     >
                       <RiInformationLine aria-hidden className="size-4" />
                     </AriaButton>

@@ -24,19 +24,21 @@ export interface AttachmentProps {
   src?: string;
   /** Shows the remove control (Editable mode). */
   onRemove?: () => void;
+  isDisabled?: boolean;
   className?: string;
 }
 
-function RemoveButton({ name, onRemove, badge }: { name: string; onRemove: () => void; badge?: boolean }) {
+function RemoveButton({ name, onRemove, badge, isDisabled }: { name: string; onRemove: () => void; badge?: boolean; isDisabled?: boolean }) {
   return (
     <Button
       aria-label={`Remove ${name}`}
       onPress={onRemove}
+      isDisabled={isDisabled}
       className={cx(
-        "flex shrink-0 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-focus-ring",
+        "flex shrink-0 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed",
         badge
-          ? "absolute -end-1.5 -top-1.5 size-5 bg-action-neutral text-icon-button-neutral hover:bg-action-neutral-hover"
-          : "size-6 text-icon-secondary hover:bg-surface-secondary-hover hover:text-icon-primary",
+          ? "absolute -end-1.5 -top-1.5 size-5 bg-action-neutral text-icon-button-neutral hover:bg-action-neutral-hover data-pressed:bg-action-neutral-pressed disabled:bg-action-neutral-disabled disabled:text-icon-disabled"
+          : "size-6 text-icon-secondary hover:bg-surface-secondary-hover hover:text-icon-primary data-pressed:bg-surface-secondary-pressed disabled:bg-transparent disabled:text-icon-disabled",
       )}
     >
       <RiCloseLine aria-hidden className="size-3.5" />
@@ -44,7 +46,7 @@ function RemoveButton({ name, onRemove, badge }: { name: string; onRemove: () =>
   );
 }
 
-export function Attachment({ kind = "file", name, meta, status = "ready", progress = 0, src, onRemove, className }: AttachmentProps) {
+export function Attachment({ kind = "file", name, meta, status = "ready", progress = 0, src, onRemove, isDisabled, className }: AttachmentProps) {
   const error = status === "failed" || status === "too-large";
 
   if (kind === "image") {
@@ -70,7 +72,7 @@ export function Attachment({ kind = "file", name, meta, status = "ready", progre
             <span className="block h-full bg-action-primary" style={{ width: `${progress}%` }} />
           </span>
         )}
-        {onRemove && <RemoveButton name={name} onRemove={onRemove} badge />}
+        {onRemove && <RemoveButton name={name} onRemove={onRemove} badge isDisabled={isDisabled} />}
       </span>
     );
   }
@@ -102,7 +104,7 @@ export function Attachment({ kind = "file", name, meta, status = "ready", progre
           </span>
         )}
       </span>
-      {onRemove && <RemoveButton name={name} onRemove={onRemove} />}
+      {onRemove && <RemoveButton name={name} onRemove={onRemove} isDisabled={isDisabled} />}
     </span>
   );
 }

@@ -6,11 +6,12 @@ import { GROUPS, ALL_ITEMS } from "@/app/gallery/groups";
 import { OnlySection } from "@/app/gallery/section";
 import { Anatomy } from "@/app/anatomy/anatomy";
 import { ANATOMY } from "@/app/anatomy";
+import { USAGE } from "@/app/usage";
 import install from "@/app/gallery/install.json";
 
 const REGISTRY = "https://ds-psi-six.vercel.app/r";
 
-/** One component on its own page: title, install command, anatomy, then the gallery examples for that section only. */
+/** One component on its own page: title, usage in a real screen, install command, anatomy, then the gallery examples for that section only. */
 export function ComponentPage({ id }: { id: string }) {
   const index = ALL_ITEMS.findIndex((i) => i.id === id);
   const item = ALL_ITEMS[index];
@@ -19,6 +20,7 @@ export function ComponentPage({ id }: { id: string }) {
   const next = ALL_ITEMS[index + 1];
   const names = (install as Record<string, string[]>)[id] ?? [];
   const anatomy = ANATOMY[id];
+  const usage = USAGE[id];
   const Gallery = group.Gallery;
 
   return (
@@ -30,6 +32,32 @@ export function ComponentPage({ id }: { id: string }) {
           </a>
           <h1 className="text-title-2-semibold text-text-primary">{item.title}</h1>
         </header>
+
+        {usage && (
+          <section aria-labelledby="usage" className="flex flex-col gap-4">
+            <h2 id="usage" className="text-heading-3-semibold text-text-primary">
+              Usage
+            </h2>
+            <figure className="flex flex-col gap-3">
+              <div data-usage-screen className="overflow-hidden rounded-large border border-border-subtle bg-surface-primary">
+                {usage.screen}
+              </div>
+              <figcaption className="text-body-3-regular text-text-tertiary">{usage.caption}</figcaption>
+            </figure>
+            <div className="grid gap-6 md:grid-cols-2">
+              {([["Use it for", usage.use, "border-border-success"], ["Avoid it for", usage.avoid, "border-border-destructive"]] as const).map(([title, items, border]) => (
+                <div key={title} className={`flex flex-col gap-2 border-t-2 pt-3 ${border}`}>
+                  <h3 className="text-label-1-medium text-text-primary">{title}</h3>
+                  <ul className="flex list-disc flex-col gap-1 ps-5 text-body-3-regular text-text-secondary">
+                    {items.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {names.length > 0 && (
           <section aria-labelledby="install" className="flex flex-col gap-3">

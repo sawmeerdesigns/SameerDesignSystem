@@ -47,10 +47,11 @@ export function TopNav({
   const userButton = (
     <AriaButton
       aria-label={`Account: ${user.name}`}
-      className={({ isHovered, isFocusVisible }) =>
+      className={({ isHovered, isPressed, isFocusVisible }) =>
         cx(
           "flex shrink-0 cursor-pointer items-center gap-1 rounded-small px-1 py-0.5 outline-none",
           isHovered && "bg-surface-raised-hover",
+          isPressed && "bg-surface-raised-pressed",
           isFocusVisible && "ring-2 ring-focus-ring",
         )
       }
