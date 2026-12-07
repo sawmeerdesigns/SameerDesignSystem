@@ -1,7 +1,17 @@
 # Changelog
 
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
-Gallery: `/`. Side-by-side screenshots: `/compare`.
+Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
+
+## 2026-12-08 · New docs site
+
+- **Landing page** (`/`): hero, a strip of live components with CRM data, an install section with 12 component tiles, an AI showcase with the working chat, charts and a data table, FAQ and footer. It replaces the long single-page gallery.
+- **Docs layout:** a floating sidebar (guides plus every component), ⌘K search over everything, breadcrumbs, GitHub and theme buttons, and an "On this page" list. The theme choice is remembered without a flash on load.
+- **Component pages:** a description, Preview / Code tabs (Code shows the real source from the registry), Usage, Anatomy, and Installation with CLI (npm, pnpm, yarn, bun) and Manual tabs, then previous and next cards.
+- **`/components`:** every component as a tile with a live preview and one-line description, grouped.
+- **Guides:** `/docs/introduction` and `/docs/installation`.
+- **Names:** working titles became docs names (for example "Data table" rather than "Data table (select rows for the bulk toolbar…)"). "New components (from gaps)" is now "CRM blocks". URLs are unchanged.
+- **Pipeline board:** now `relative`, so its screen-reader-only label can't escape a clipped parent and cause sideways scroll.
 
 ## 2026-12-08 · Anatomy: clean callouts, default state only
 

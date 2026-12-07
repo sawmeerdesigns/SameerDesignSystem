@@ -6,11 +6,20 @@ import "@/styles/globals.css";
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 const robotoMono = Roboto_Mono({ subsets: ["latin"], variable: "--font-roboto-mono", display: "swap" });
 
-export const metadata: Metadata = { title: "Sameer CRM design system", description: "Coded component library for Sameer CRM, built from the Figma design system." };
+export const metadata: Metadata = {
+  title: "Sameer Design System",
+  description: "A React design system for CRM interfaces: components, AI patterns and tokens, built from Figma with React Aria and Tailwind CSS.",
+};
+
+// Apply the saved theme before first paint, so dark mode doesn't flash light.
+const THEME_SCRIPT = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-US" dir="ltr" className={`${manrope.variable} ${robotoMono.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col bg-surface-primary font-sans text-text-primary">
         <DirectionProvider locale="en-US">{children}</DirectionProvider>
       </body>

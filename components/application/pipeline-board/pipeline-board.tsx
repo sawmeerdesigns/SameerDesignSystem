@@ -45,7 +45,7 @@ export function PipelineBoard({ stages, deals, onMove, isLoading, className }: P
   const [overStage, setOverStage] = useState<string | null>(null);
 
   return (
-    <div aria-busy={isLoading || undefined} className={cx("flex gap-3 overflow-x-auto pb-2", className)}>
+    <div aria-busy={isLoading || undefined} className={cx("relative flex gap-3 overflow-x-auto pb-2", className)}>
       {isLoading && (
         <span role="status" className="sr-only">
           Loading pipeline
