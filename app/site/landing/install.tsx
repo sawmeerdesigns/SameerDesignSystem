@@ -61,7 +61,7 @@ function TypedCommand() {
 
 /* ---------- Tiles ---------- */
 
-/** Twelve components with a short name and one line each. Previews come from the anatomy examples. */
+/** Sixteen components with a short name and one line each. Previews come from the anatomy examples. */
 const TILES = [
   { id: "cards-metric-card", title: "Metric card", text: "A number, its trend and what it is compared to" },
   { id: "new-pipeline-board", title: "Pipeline board", text: "Drag deals between stages, or move them by keyboard" },
@@ -75,6 +75,10 @@ const TILES = [
   { id: "ai-follow-up-suggestions", title: "Follow-up suggestions", text: "Next questions under the latest answer" },
   { id: "overlays-feedback-toast", title: "Toast", text: "A short confirmation, with undo, that leaves on its own" },
   { id: "forms-sentiment-scale", title: "Sentiment scale", text: "Five faces for how a call or demo went" },
+  { id: "navigation-sidebar", title: "Sidebar", text: "Workspace, sections, counts and a collapse toggle" },
+  { id: "new-scheduler", title: "Scheduler", text: "Day and week views with overlapping meetings" },
+  { id: "ai-agent-thinking", title: "Agent thinking", text: "A dot grid, a shimmering label and a timer while it works" },
+  { id: "forms-file-upload-dropzone", title: "File upload", text: "Drop a contract or CSV, with progress and errors" },
 ];
 
 const PAD = 20;
@@ -125,22 +129,30 @@ function Fit({ children }: { children: ReactNode }) {
   );
 }
 
-function Tile({ id, title, text }: (typeof TILES)[number]) {
+/** BoardUI-style tile: an outer card holding an inset preview panel, then the title and two lines below. */
+export function Tile({ href, title, text, children }: { href: string; title: string; text: string; children: ReactNode }) {
   return (
-    <li className="group relative flex flex-col overflow-hidden rounded-large border border-border-subtle bg-surface-raised shadow-white-1 transition-colors duration-120 ease-standard hover:border-border-default has-focus-visible:ring-2 has-focus-visible:ring-focus-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-surface-primary motion-reduce:transition-none">
-      <div inert aria-hidden className="pointer-events-none h-52 border-b border-border-subtle bg-surface-primary">
-        <Fit>{ANATOMY[id]?.example}</Fit>
-      </div>
-      <div className="flex flex-col gap-1 p-4">
-        <h3 className="text-heading-4-semibold text-text-primary">
+    <li className="group relative flex flex-col rounded-3xl border border-border-subtle bg-surface-raised p-2 transition-colors duration-120 ease-standard hover:border-border-default has-focus-visible:ring-2 has-focus-visible:ring-focus-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-surface-primary motion-reduce:transition-none">
+      {children}
+      <div className="flex flex-col gap-1 px-3 pt-4 pb-3">
+        <h3 className="text-heading-4-medium text-text-primary">
           {/* Stretched link: the whole tile is the target, without nesting the preview's own links */}
-          <a href={`/components/${id}`} className="outline-none after:absolute after:inset-0">
+          <a href={href} className="outline-none after:absolute after:inset-0 after:rounded-3xl">
             {title}
           </a>
         </h3>
-        <p className="text-body-3-regular text-text-secondary">{text}</p>
+        <p className="line-clamp-2 text-body-2-regular text-text-secondary">{text}</p>
       </div>
     </li>
+  );
+}
+
+/** Grey inset panel the preview sits in; decorative, so inert. */
+export function Inset({ className, children }: { className?: string; children: ReactNode }) {
+  return (
+    <div inert aria-hidden className={cx("pointer-events-none overflow-hidden rounded-2xl bg-surface-secondary", className)}>
+      {children}
+    </div>
   );
 }
 
@@ -168,7 +180,11 @@ export function InstallSection() {
         </SectionIntro>
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TILES.map((t) => (
-            <Tile key={t.id} {...t} />
+            <Tile key={t.id} href={`/components/${t.id}`} title={t.title} text={t.text}>
+              <Inset className="h-50">
+                <Fit>{ANATOMY[t.id]?.example}</Fit>
+              </Inset>
+            </Tile>
           ))}
         </ul>
       </div>

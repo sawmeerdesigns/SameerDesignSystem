@@ -1,6 +1,10 @@
 "use client";
 
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { NAV } from "@/app/gallery/groups";
+import { ICON_MAP } from "@/app/gallery/icon-map";
+import { Logo } from "@/components/foundations/brand/logo";
+import { cx } from "@/utils/cx";
 import { ANATOMY } from "@/app/anatomy";
 import install from "@/app/gallery/install.json";
 import descriptions from "@/scripts/registry-descriptions.json";
@@ -24,18 +28,83 @@ function describe(id: string) {
   return name ? (descriptions as Record<string, string>)[name] : undefined;
 }
 
-/** Live, static preview of a component: its default-state anatomy example, scaled to fit the tile. */
-function Preview({ id }: { id: string }) {
-  const example = ANATOMY[id]?.example;
-  return (
-    <div className="relative flex h-44 items-center justify-center overflow-hidden rounded-t-large border-b border-border-subtle bg-surface-primary">
-      {example ? (
-        <div inert aria-hidden className="pointer-events-none origin-center scale-[0.85]">
-          {example}
+/** Pictures for the foundation pages, which have no single component to show. */
+const FOUNDATION: Record<string, ReactNode> = {
+  "foundations-logo": <Logo type="wordmark" className="scale-150" />,
+  "foundations-colour-semantic-tokens": (
+    <div className="flex items-end gap-2">
+      {[
+        ["bg-action-primary-pressed", "bg-action-primary", "bg-action-primary-disabled"],
+        ["bg-status-success-icon", "bg-status-success-border", "bg-status-success-surface"],
+        ["bg-status-warning-icon", "bg-status-warning-border", "bg-status-warning-surface"],
+        ["bg-status-error-icon", "bg-status-error-border", "bg-status-error-surface"],
+        ["bg-status-info-icon", "bg-status-info-border", "bg-status-info-surface"],
+        ["bg-ai-accent", "bg-ai-border", "bg-ai-surface"],
+      ].map((col, i) => (
+        <div key={i} className="flex w-8 flex-col overflow-hidden rounded-full" style={{ marginBottom: (i % 3) * 10 }}>
+          {col.map((c) => (
+            <span key={c} className={cx("h-9", c)} />
+          ))}
         </div>
-      ) : (
-        <span className="text-title-3-semibold text-text-tertiary">Aa</span>
-      )}
+      ))}
+    </div>
+  ),
+  "foundations-type-scale": (
+    <div className="flex flex-col items-start gap-0.5">
+      <span className="text-title-1-semibold text-text-primary">Display</span>
+      <span className="text-heading-2-semibold text-text-primary">Title</span>
+      <span className="text-body-1-regular text-text-secondary">Body regular</span>
+      <span className="text-code-2-regular text-text-tertiary">Mono caption</span>
+    </div>
+  ),
+  "foundations-radius": (
+    <div className="flex items-end gap-3">
+      {["rounded-small", "rounded-default", "rounded-large", "rounded-full"].map((r) => (
+        <span key={r} className={cx("size-14 border-2 border-border-strong bg-surface-raised", r)} />
+      ))}
+    </div>
+  ),
+  "foundations-icons": (
+    <div className="grid grid-cols-4 gap-2">
+      {ICON_MAP.slice(0, 12).map(([name, , Icon]) => (
+        <span key={name} className="flex size-10 items-center justify-center rounded-default bg-surface-raised shadow-white-1">
+          <Icon aria-hidden className="size-5 text-icon-primary" />
+        </span>
+      ))}
+    </div>
+  ),
+  "foundations-shadows": (
+    <div className="flex items-center gap-4">
+      {["shadow-white-1", "shadow-white-3", "shadow-white-5"].map((sh) => (
+        <span key={sh} className={cx("size-16 rounded-large bg-surface-raised", sh)} />
+      ))}
+    </div>
+  ),
+};
+
+/** Inset preview panel: the component's default-state anatomy example, scaled down (never up) to fit. */
+function Preview({ id }: { id: string }) {
+  const content = FOUNDATION[id] ?? ANATOMY[id]?.example;
+  const panel = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useLayoutEffect(() => {
+    const fit = () => {
+      if (!panel.current || !inner.current) return;
+      const { offsetWidth: w, offsetHeight: h } = inner.current;
+      setScale(Math.min(1, (panel.current.clientWidth - 24) / w, (panel.current.clientHeight - 24) / h));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(panel.current!);
+    ro.observe(inner.current!);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={panel} className="relative flex h-48 items-center justify-center overflow-hidden rounded-2xl bg-surface-secondary">
+      <div ref={inner} inert aria-hidden className="pointer-events-none w-max shrink-0" style={{ transform: `scale(${scale})` }}>
+        {content}
+      </div>
     </div>
   );
 }
@@ -63,11 +132,11 @@ export function ComponentsIndex() {
             </div>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {g.items.map((i) => (
-                <li key={i.id} className="group relative flex h-full flex-col rounded-large border border-border-subtle bg-surface-raised shadow-white-1 transition-colors focus-within:ring-2 focus-within:ring-focus-ring hover:border-border-default hover:bg-surface-raised-hover">
+                <li key={i.id} className="group relative flex h-full flex-col gap-1 rounded-3xl border border-border-subtle bg-surface-raised p-2 transition-colors focus-within:ring-2 focus-within:ring-focus-ring hover:border-border-default">
                   <Preview id={i.id} />
-                  <span className="flex flex-col gap-1 p-4">
+                  <span className="flex flex-col gap-1 px-3 pt-2 pb-3">
                     {/* Stretched link: the preview holds real links/buttons, so it can't sit inside the <a>. */}
-                    <a href={`/components/${i.id}`} className="text-label-1-medium text-text-primary outline-none after:absolute after:inset-0 after:rounded-large">
+                    <a href={`/components/${i.id}`} className="text-label-1-medium text-text-primary outline-none after:absolute after:inset-0 after:rounded-3xl">
                       {i.title}
                     </a>
                     {describe(i.id) && <span className="line-clamp-2 text-body-3-regular text-text-secondary">{describe(i.id)}</span>}

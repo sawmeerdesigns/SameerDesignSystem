@@ -3,6 +3,18 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Site follows BoardUI's layout
+
+- **Landing page,** section by section like boardui.com, with every visual built from our components and CRM data:
+  - announcement bar and hero;
+  - a wall of live dashboard cards (table, sidebar, calendar, controls, agent log, pipeline);
+  - the install command and 16 component tiles;
+  - a three-pane AI window;
+  - a composer spotlight with Idle / Typed / Working / Listening;
+  - a screens viewer with Desktop / Tablet / Mobile and five composed CRM screens plus their code;
+  - six chart tiles, the FAQ as separate cards, and a fanned-cards call to action.
+- **`/components` tiles:** BoardUI's card style, an inset preview panel that scales each example to fit, and real pictures for the foundation pages.
+
 ## 2026-12-08 · New docs site
 
 - **Landing page** (`/`): hero, a strip of live components with CRM data, an install section with 12 component tiles, an AI showcase with the working chat, charts and a data table, FAQ and footer. It replaces the long single-page gallery.

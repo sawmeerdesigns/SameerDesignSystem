@@ -1,8 +1,9 @@
 "use client";
 
 import { Accordion, AccordionItem } from "@/components/base/accordion/accordion";
-import { SITE } from "@/app/site/nav";
-import { container, sectionSpace } from "./shared";
+import { REPO, SITE } from "@/app/site/nav";
+import { cx } from "@/utils/cx";
+import { container, linkButton, SectionIntro, sectionSpace } from "./shared";
 
 const FAQ = [
   {
@@ -30,25 +31,26 @@ const FAQ = [
 export function Faq() {
   return (
     <section aria-labelledby="faq-title" className={sectionSpace}>
-      <div className={`${container} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16`}>
-        <div className="flex flex-col gap-3">
-          <h2 id="faq-title" className="text-title-1-semibold text-text-primary">
-            Questions
-          </h2>
-          <p className="text-body-1-regular text-text-secondary">
-            More in the{" "}
-            <a href="/docs/introduction" className="rounded-small text-text-link underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
-              docs
-            </a>
-          </p>
-        </div>
-        <Accordion className="border-t border-border-subtle">
+      <div className={`${container} flex flex-col items-center`}>
+        <SectionIntro id="faq-title" title="Frequently asked questions">
+          Owning the code, what it is built on and how to install it. Anything else, ask on GitHub.
+        </SectionIntro>
+        <Accordion className="mt-10 max-w-180 gap-2">
           {FAQ.map(({ q, a }) => (
-            <AccordionItem key={q} title={<span className="py-3 text-body-1-medium">{q}</span>}>
-              <p className="max-w-160 pb-4 text-body-2-regular text-text-secondary">{a}</p>
+            <AccordionItem key={q} title={<span className="py-1.5 text-body-1-medium">{q}</span>} className="overflow-hidden rounded-2xl border bg-surface-raised shadow-white-1 [&_button]:ps-5 [&_button]:pe-4">
+              <p className="px-2 pb-4 text-body-2-regular text-text-secondary">{a}</p>
             </AccordionItem>
           ))}
         </Accordion>
+        <div className="mt-6 flex w-full max-w-180 flex-wrap items-center justify-between gap-4 rounded-2xl border border-border-subtle bg-surface-raised px-5 py-4">
+          <div>
+            <p className="text-body-1-medium text-text-primary">Still have a question?</p>
+            <p className="text-body-3-regular text-text-secondary">Issues are answered in the open.</p>
+          </div>
+          <a href={`${REPO}/issues`} className={cx(linkButton.secondary, "h-9")}>
+            Open an issue on GitHub
+          </a>
+        </div>
       </div>
     </section>
   );
