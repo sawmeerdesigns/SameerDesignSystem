@@ -28,34 +28,35 @@ const COLORS: { group: string; tokens: { name: string; className: string }[] }[]
   { group: "ai", tokens: [{ name: "ai-accent-start", className: "bg-ai-accent-start" }, { name: "ai-accent-mid", className: "bg-ai-accent-mid" }, { name: "ai-accent-end", className: "bg-ai-accent-end" }, { name: "ai-surface", className: "bg-ai-surface" }, { name: "ai-surface-start", className: "bg-ai-surface-start" }, { name: "ai-surface-mid", className: "bg-ai-surface-mid" }, { name: "ai-surface-end", className: "bg-ai-surface-end" }, { name: "ai-text", className: "bg-ai-text" }, { name: "ai-icon", className: "bg-ai-icon" }, { name: "ai-border", className: "bg-ai-border" }] },
 ];
 
-const TYPE: [string, string][] = [
-  ["title-1", "text-title-1-extrabold"],
-  ["title-2", "text-title-2-bold"],
-  ["title-3", "text-title-3-bold"],
-  ["heading-1", "text-heading-1-semibold"],
-  ["heading-2", "text-heading-2-semibold"],
-  ["heading-3", "text-heading-3-semibold"],
-  ["heading-4", "text-heading-4-semibold"],
-  ["body-1", "text-body-1-regular"],
-  ["body-2", "text-body-2-regular"],
-  ["body-3", "text-body-3-regular"],
-  ["label-1", "text-label-1-medium"],
-  ["label-2", "text-label-2-medium"],
-  ["label-3", "text-label-3-medium"],
-  ["caption-1", "text-caption-1-medium"],
-  ["caption-1", "text-caption-1-semibold"],
-  ["caption-2", "text-caption-2-medium"],
-  ["caption-2", "text-caption-2-semibold"],
-  ["code-1", "text-code-1-regular"],
-  ["code-2", "text-code-2-regular"],
+// Size / line-height in px (titles: desktop step of the responsive scale).
+const TYPE: [string, string, string][] = [
+  ["Title 1", "text-title-1-semibold", "40 / 50"],
+  ["Title 2", "text-title-2-semibold", "32 / 40"],
+  ["Title 3", "text-title-3-semibold", "28 / 36"],
+  ["Heading 1", "text-heading-1-semibold", "24 / 32"],
+  ["Heading 2", "text-heading-2-semibold", "20 / 28"],
+  ["Heading 3", "text-heading-3-semibold", "18 / 26"],
+  ["Heading 4", "text-heading-4-semibold", "16 / 24"],
+  ["Body 1", "text-body-1-regular", "16 / 24"],
+  ["Body 2", "text-body-2-regular", "14 / 21"],
+  ["Body 3", "text-body-3-regular", "13 / 20"],
+  ["Label 1", "text-label-1-medium", "14 / 20"],
+  ["Label 2", "text-label-2-medium", "12 / 16"],
+  ["Label 3", "text-label-3-medium", "11 / 14"],
+  ["Caption 1", "text-caption-1-medium", "10 / 16"],
+  ["Caption 1", "text-caption-1-semibold", "10 / 16"],
+  ["Caption 2", "text-caption-2-medium", "8 / 13"],
+  ["Caption 2", "text-caption-2-semibold", "8 / 13"],
+  ["Code 1", "text-code-1-regular", "14 / 21"],
+  ["Code 2", "text-code-2-regular", "12 / 18"],
 ];
 
-const RADII: [string, string][] = [
-  ["None · 0", "rounded-none"],
-  ["Small · 6", "rounded-small"],
-  ["Default · 8", "rounded-default"],
-  ["Large · 12", "rounded-large"],
-  ["Full · 9999", "rounded-full"],
+const RADII: [string, string, string][] = [
+  ["None", "rounded-none", "0"],
+  ["Small", "rounded-small", "6"],
+  ["Default", "rounded-default", "8"],
+  ["Large", "rounded-large", "12"],
+  ["Full", "rounded-full", "9999"],
 ];
 
 const SHADOWS: [string, string[]][] = [
@@ -78,12 +79,12 @@ function Swatches({ mode }: { mode: "light" | "dark" }) {
       <p className="text-label-1-medium text-text-secondary">{mode === "dark" ? "Dark" : "Light"}</p>
       {COLORS.map(({ group, tokens }) => (
         <div key={group} className="flex flex-col gap-2">
-          <p className="text-label-2-medium text-text-tertiary uppercase">{group}</p>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-3">
+          <p className="text-label-2-medium text-text-tertiary">{group}</p>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-x-3 gap-y-2">
             {tokens.map((t) => (
-              <div key={t.name} className="flex flex-col gap-1">
-                <div className={cx("h-10 rounded-default border border-border-subtle", t.className)} />
-                <code className="text-code-2-regular break-all text-text-secondary">{t.name}</code>
+              <div key={t.name} className="flex min-w-0 flex-col gap-1">
+                <div className={cx("h-8 rounded-small border border-border-subtle", t.className)} />
+                <code title={t.name} className="truncate text-code-2-regular text-text-secondary">{t.name}</code>
               </div>
             ))}
           </div>
@@ -111,18 +112,25 @@ export default function FoundationsGallery() {
           <Swatches mode="dark" />
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="h-12 rounded-default bg-ai-gradient" />
-          <div className="h-12 rounded-default bg-ai-surface-gradient" />
+          {["bg-ai-gradient", "bg-ai-surface-gradient"].map((className) => (
+            <div key={className} className="flex flex-col gap-1">
+              <div className={cx("h-12 rounded-default border border-border-subtle", className)} />
+              <code className="text-code-2-regular text-text-secondary">{className}</code>
+            </div>
+          ))}
         </div>
       </section>
 
       <section className="flex flex-col gap-4">
         <Heading>Type scale</Heading>
-        <div className="flex flex-col gap-3">
-          {TYPE.map(([label, className]) => (
-            <div key={className} className="flex items-baseline gap-6 border-b border-border-subtle pb-3">
-              <code className="text-code-2-regular w-56 shrink-0 text-text-tertiary">{className}</code>
-              <span className={cx(className, "text-text-primary")}>{label}: The quick brown fox jumps</span>
+        <div className="flex flex-col">
+          {TYPE.map(([label, className, metrics]) => (
+            <div key={className} className="flex items-baseline gap-6 border-b border-border-subtle py-3">
+              <div className="flex w-56 shrink-0 flex-col gap-1">
+                <span className="text-label-2-medium text-text-secondary">{label}</span>
+                <code className="text-code-2-regular text-text-tertiary tabular-nums">{metrics} · {className.replace("text-", "")}</code>
+              </div>
+              <span className={cx(className, "min-w-0 text-text-primary tabular-nums")}>Northwind Traders renewal, $48,000 closing Dec 18</span>
             </div>
           ))}
         </div>
@@ -131,10 +139,13 @@ export default function FoundationsGallery() {
       <section className="flex flex-col gap-4">
         <Heading>Radius</Heading>
         <div className="flex flex-wrap gap-6">
-          {RADII.map(([label, className]) => (
+          {RADII.map(([label, className, px]) => (
             <div key={label} className="flex flex-col items-center gap-2">
               <div className={cx("size-20 border border-border-default bg-surface-secondary", className)} />
-              <span className="text-label-2-medium text-text-secondary">{label}</span>
+              <span className="flex items-baseline gap-2">
+                <span className="text-label-2-medium text-text-secondary">{label}</span>
+                <code className="text-code-2-regular text-text-tertiary tabular-nums">{px}</code>
+              </span>
             </div>
           ))}
         </div>
@@ -147,11 +158,11 @@ export default function FoundationsGallery() {
             key={family}
             className={cx(family === "white" && "dark", "flex flex-col gap-3 rounded-large bg-surface-secondary p-8")}
           >
-            <p className="text-label-1-medium text-text-secondary">Shadow/{family}</p>
+            <code className="text-code-2-regular text-text-secondary">shadow-{family}-1…5</code>
             <div className="flex flex-wrap gap-10">
               {tiers.map((className, i) => (
                 <div key={className} className={cx("flex size-24 items-center justify-center rounded-large bg-surface-secondary", className)}>
-                  <span className="text-label-2-medium text-text-secondary">Tier {i + 1}</span>
+                  <span className="text-label-2-medium text-text-secondary tabular-nums">Tier {i + 1}</span>
                 </div>
               ))}
             </div>
@@ -164,12 +175,16 @@ export default function FoundationsGallery() {
         <div className="page-container">
           <div className="page-grid">
             {Array.from({ length: 12 }, (_, i) => (
-              <div key={i} className="h-16 rounded-small bg-surface-icon max-md:[&:nth-child(n+5)]:hidden max-lg:[&:nth-child(n+9)]:hidden" />
+              <div key={i} className="flex h-16 items-end justify-center rounded-small bg-surface-icon pb-2 text-code-2-regular text-text-tertiary tabular-nums max-md:[&:nth-child(n+5)]:hidden max-lg:[&:nth-child(n+9)]:hidden">
+                {i + 1}
+              </div>
             ))}
           </div>
         </div>
         <div className="flex flex-col gap-jumper-32-24 bg-surface-secondary p-jumper-64-48">
-          <p className="text-body-2-regular text-text-secondary">Responsive spacing: p-jumper-64-48 (24 / 48 / 64)</p>
+          <p className="text-body-2-regular text-text-secondary tabular-nums">
+          Responsive spacing <code className="text-code-2-regular text-text-tertiary">p-jumper-64-48</code> · 24 / 48 / 64 px
+        </p>
         </div>
       </section>
     </div>

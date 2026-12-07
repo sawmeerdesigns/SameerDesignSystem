@@ -2,7 +2,7 @@
 
 import type { ComponentType, ReactNode } from "react";
 import { Button as AriaButton, Link as AriaLink } from "react-aria-components";
-import { RiAlertFill, RiArrowRightLine, RiCheckLine, RiCloseLine, RiErrorWarningLine, RiInformationLine } from "@remixicon/react";
+import { RiAlertLine, RiArrowRightLine, RiCheckLine, RiCloseLine, RiErrorWarningLine, RiInformationLine } from "@remixicon/react";
 import { cx } from "@/utils/cx";
 
 /**
@@ -33,7 +33,7 @@ const tones: Record<AlertTone, { icon: IconComponent; surface: string; border: s
     shadow: "shadow-success-1",
   },
   warning: {
-    icon: RiAlertFill,
+    icon: RiAlertLine,
     surface: "bg-status-warning-surface",
     border: "border-status-warning-border",
     text: "text-status-warning-text",
@@ -90,12 +90,12 @@ export function Alert({ variant = "banner", tone = "info", title, children, onCl
           {title && <p className={cx("min-w-0 flex-1 text-label-1-medium", t.text)}>{title}</p>}
           {onClose && <CloseButton onPress={onClose} />}
         </div>
-        <div className="text-body-3-regular text-text-secondary">{children}</div>
+        <div className="text-body-3-regular text-text-secondary tabular-nums">{children}</div>
         {link && (
           <AriaLink
             href={link.href}
             onPress={link.onPress}
-            className={cx("flex w-fit cursor-pointer items-center gap-0.5 rounded-small text-label-2-medium hover:underline", t.text, focusRing)}
+            className={cx("flex w-fit cursor-pointer items-center gap-0.5 rounded-small text-label-2-medium underline-offset-2 hover:underline", t.text, focusRing)}
           >
             {link.label}
             <RiArrowRightLine aria-hidden className="size-4 rtl:-scale-x-100" />
@@ -111,7 +111,7 @@ export function Alert({ variant = "banner", tone = "info", title, children, onCl
       {Leading && <Leading aria-hidden className={cx("mt-0.5 size-4 shrink-0", t.iconColor)} />}
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         {title && <p className={cx("text-label-1-medium", t.text)}>{title}</p>}
-        <div className="text-body-3-regular text-text-secondary">{children}</div>
+        <div className="text-body-3-regular text-text-secondary tabular-nums">{children}</div>
       </div>
       {Trailing && <Trailing aria-hidden className={cx("mt-0.5 size-4 shrink-0", t.iconColor)} />}
       {onClose && <CloseButton onPress={onClose} />}
@@ -124,7 +124,7 @@ function CloseButton({ onPress }: { onPress: () => void }) {
     <AriaButton
       aria-label="Dismiss"
       onPress={onPress}
-      className={cx("-m-2.5 flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-icon-primary hover:bg-surface-raised-hover", focusRing)}
+      className={cx("-m-2.5 flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-icon-primary transition-colors duration-120 hover:bg-surface-raised-hover data-pressed:bg-surface-raised-pressed", focusRing)}
     >
       <RiCloseLine aria-hidden className="size-5" />
     </AriaButton>

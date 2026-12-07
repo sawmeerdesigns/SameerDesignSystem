@@ -31,7 +31,7 @@ export interface AssistantMessageProps {
 
 const answerStyles = [
   "flex flex-col gap-3 text-body-1-regular text-text-primary",
-  "[&_h3]:text-heading-3-semibold [&_h3]:text-text-primary",
+  "[&_h3]:text-heading-3-semibold [&_h3]:text-text-primary [&_strong]:font-semibold",
   "[&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-1 [&_ul]:ps-5 [&_ul_ul]:mt-1",
   "[&_ol]:list-decimal [&_ol]:ps-5",
 ].join(" ");

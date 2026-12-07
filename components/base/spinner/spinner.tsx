@@ -29,7 +29,7 @@ export interface SpinnerProps {
 
 export function Spinner({ size = "sm", variant = "arc", label = "Loading", className }: SpinnerProps) {
   const a11y = label === null ? { "aria-hidden": true } : { role: "status", "aria-label": label };
-  const classes = cx("shrink-0 animate-spin motion-reduce:animate-none text-icon-secondary", sizes[size], className);
+  const classes = cx("shrink-0 motion-safe:animate-spin text-icon-secondary", sizes[size], className);
   if (variant === "arc") return <RiLoader4Line {...a11y} className={classes} />;
   return (
     <svg

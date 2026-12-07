@@ -9,7 +9,7 @@ import { VersionSwitcher } from "./regenerate";
 /**
  * Thread (Figma 1387:2). Groups the alternate versions of a regenerated answer. Use only with > 1 version.
  * Header: branch icon + "N versions", Version Switcher, collapse toggle. Collapsed is a slim bar;
- * expanded reveals the active version behind an AI accent connector on AI/Surface.
+ * expanded reveals the active version behind a thin AI accent connector (no tinted surface).
  * The answer itself is the existing <AssistantMessage/> passed as children.
  */
 export interface ThreadProps {
@@ -47,9 +47,9 @@ export function Thread({ current, total, onVersionChange, isExpanded, defaultExp
           />
         </Button>
       </div>
-      <DisclosurePanel className="rounded-default border-s-4 border-ai-border bg-ai-surface-mid">
-        <div className="flex flex-col gap-2 p-3">
-          <p className="text-caption-1-medium text-ai-text">Version {current} · active</p>
+      <DisclosurePanel className="border-s-2 border-ai-border">
+        <div className="flex flex-col gap-2 ps-4 py-1">
+          <p className="text-caption-1-medium text-text-tertiary tabular-nums">Version {current} · active</p>
           {children}
         </div>
       </DisclosurePanel>

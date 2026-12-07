@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { ProgressBar as AriaProgressBar } from "react-aria-components";
 import { cx } from "@/utils/cx";
 
@@ -29,10 +30,10 @@ export function Progress({ value, minValue = 0, maxValue = 100, showLabel = true
       {({ percentage = 0, valueText }) => (
         <>
           <div className="relative h-2 min-w-0 flex-1 overflow-hidden rounded-full border border-border-default bg-surface-raised">
-            {/* Figma offsets the fill -1px so it covers the track border; width is a share of the outer track. */}
+            {/* Full-width fill slid back by the remaining share (animates translate, not width). */}
             <div
-              className="absolute -start-px -top-px h-2 rounded-full bg-action-primary transition-[width] duration-200 ease-standard"
-              style={{ width: `calc((100% + 2px) * ${percentage / 100})` }}
+              className="absolute -start-px -top-px h-2 w-[calc(100%+2px)] rounded-full bg-action-primary transition-[translate] duration-200 ease-standard -translate-x-(--rest) rtl:translate-x-(--rest)"
+              style={{ "--rest": `${100 - percentage}%` } as CSSProperties}
             />
           </div>
           {showLabel && <span className="shrink-0 text-label-2-medium text-text-primary tabular-nums">{valueText}</span>}

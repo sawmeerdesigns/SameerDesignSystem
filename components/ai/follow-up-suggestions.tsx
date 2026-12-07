@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "react-aria-components";
-import { RiArrowRightLine, RiCloseLine, RiSparklingLine } from "@remixicon/react";
+import { RiArrowRightLine, RiCloseLine } from "@remixicon/react";
 import { cx } from "@/utils/cx";
 
 /**
@@ -26,8 +26,7 @@ export function FollowUpSuggestions({ suggestions, onSelect, onDismiss, classNam
   if (!suggestions.length) return null;
   return (
     <section aria-label="Suggested next" className={cx("flex w-full flex-col gap-1.5", className)}>
-      <p className="flex items-center gap-1 text-caption-1-medium text-text-secondary">
-        <RiSparklingLine aria-hidden className="size-3 text-ai-icon" />
+      <p className="text-caption-1-medium text-text-secondary">
         Suggested next
       </p>
       <ul className="flex flex-col gap-1.5">
@@ -44,7 +43,7 @@ export function FollowUpSuggestions({ suggestions, onSelect, onDismiss, classNam
               onPress={() => onSelect(s)}
               className="flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 ps-3 text-start text-body-2-regular text-text-primary outline-none"
             >
-              <RiArrowRightLine aria-hidden className="size-4 shrink-0 text-icon-brand rtl:rotate-180" />
+              <RiArrowRightLine aria-hidden className="size-4 shrink-0 text-icon-secondary rtl:rotate-180" />
               <span className="truncate">{s.question}</span>
             </Button>
             {onDismiss && (

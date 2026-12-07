@@ -9,10 +9,11 @@ import { cx } from "@/utils/cx";
 /**
  * Generate (Figma 1380:2). The one control that carries the AI gradient: the hero CTA where AI generation
  * is the primary action. One per view; lesser actions use AI Action Button.
- * Desktop 52 / Mobile 48 tall · px 24 · gap 4 · Radius/Large · AI gradient · Shadow/AI/4 ·
- * Body-1 Regular label in Text/Button/Primary, sparkle Icon/Button/Primary (20px).
- * Hover lifts slightly · Focus = 3px AI/Border ring (inside) · Pressed = 92% opacity ·
+ * Desktop 52 / Mobile 48 tall · px 24 · gap 4 · Radius/Large · AI gradient (gold tone shift) · Shadow/AI/1 ·
+ * Body-1 Regular label and sparkle (20px) in Icon/On AI.
+ * Hover brightens slightly · Focus = 3px AI/Border ring (inside) · Pressed = 92% opacity ·
  * Disabled = Surface/Disabled, Text/Disabled, no gradient/shadow · Generating swaps the sparkle for Loading Dots + "Generating…".
+ * Unslop: no shadow (Figma Shadow/AI/4 read as a glow, especially in dark mode).
  */
 export interface GenerateButtonProps extends Omit<AriaButtonProps, "children" | "className"> {
   children?: ReactNode;
@@ -34,14 +35,14 @@ export function GenerateButton({
       {...props}
       isPending={isGenerating}
       className={cx(
-        "group inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-large bg-ai-gradient min-w-40 px-6 text-body-1-regular text-text-button-primary shadow-ai-4 select-none md:h-13",
+        "group inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-large bg-ai-gradient min-w-40 px-6 text-body-1-regular text-icon-on-ai select-none md:h-13",
         "transition-[filter,opacity] duration-120 ease-standard hover:brightness-105 data-pressed:opacity-92 motion-reduce:transition-none",
         "outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ai-border",
         "disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface-disabled disabled:text-text-disabled disabled:shadow-none",
         className,
       )}
     >
-      {isGenerating ? <LoadingDots label={null} className="text-icon-button-primary" /> : <RiSparklingLine aria-hidden className="size-5 text-icon-button-primary group-disabled:text-icon-disabled" />}
+      {isGenerating ? <LoadingDots label={null} className="text-icon-on-ai" /> : <RiSparklingLine aria-hidden className="size-5 text-icon-on-ai group-disabled:text-icon-disabled" />}
       {isGenerating ? generatingLabel : children}
     </AriaButton>
   );

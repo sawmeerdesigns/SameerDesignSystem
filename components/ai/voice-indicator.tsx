@@ -3,7 +3,7 @@ import { cx } from "@/utils/cx";
 
 /**
  * Voice Indicator (Prompt Input part, Figma 1275:146).
- *   Listening    — live waveform (AI gradient: the voice-processing moment) + elapsed time.
+ *   Listening    — live waveform (solid AI icon tone) + elapsed time.
  *   Transcribing — AI chip with dots + "Transcribing".
  * Bars hold still under reduced motion.
  */
@@ -34,7 +34,7 @@ export function VoiceIndicator({ status, elapsed, className }: VoiceIndicatorPro
         {BARS.map((h, i) => (
           <span
             key={i}
-            className="w-0.5 rounded-full bg-ai-gradient animate-pulse motion-reduce:animate-none"
+            className="w-0.5 rounded-full bg-ai-icon motion-safe:animate-pulse"
             style={{ height: `${h}%`, animationDelay: `${(i % 4) * 120}ms` }}
           />
         ))}

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { RiArrowRightLine, RiInboxLine, RiSearchLine } from "@remixicon/react";
+import { RiArrowRightLine, RiSearchLine, RiStackLine, RiTimeLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import { Alert, type AlertTone } from "@/components/base/alert/alert";
 import { BottomSheet, BottomSheetContent, BottomSheetTrigger } from "@/components/base/bottom-sheet/bottom-sheet";
@@ -17,8 +17,41 @@ import { Toast, Toaster, toast, type ToastType } from "@/components/base/toast/t
 import { Tooltip } from "@/components/base/tooltip/tooltip";
 
 const TONES: AlertTone[] = ["success", "warning", "error", "info"];
-const MODAL_TYPES: ModalType[] = ["confirmation", "information", "warning"];
-const BODY = "This can't be undone. Any instances will lose their connection.";
+const MODAL_COPY: Record<ModalType, { title: string; body: string; confirm: string; cancel: string }> = {
+  confirmation: {
+    title: "Delete Acme Corp renewal?",
+    body: "The deal and its 6 activities will be removed. This can't be undone.",
+    confirm: "Delete",
+    cancel: "Cancel",
+  },
+  information: {
+    title: "Pipeline stages changed",
+    body: "Jordan Lee moved 3 deals from Proposal to Negotiation.",
+    confirm: "Review deals",
+    cancel: "Close",
+  },
+  warning: {
+    title: "Mark deal as lost?",
+    body: "Northwind expansion ($48,000) will leave the Q3 forecast.",
+    confirm: "Mark as lost",
+    cancel: "Keep open",
+  },
+};
+const MODAL_TYPES = Object.keys(MODAL_COPY) as ModalType[];
+
+const TOAST_COPY: Record<ToastType, { title: string; message: string }> = {
+  success: { title: "Deal saved", message: "Acme Corp renewal moved to Negotiation" },
+  warning: { title: "Sync delayed", message: "Gmail sync is 15 minutes behind" },
+  error: { title: "Import failed", message: "Row 42 in contacts.csv has no email" },
+  info: { title: "Report ready", message: "Q3 pipeline report is ready to download" },
+};
+
+const ALERT_COPY: Record<AlertTone, { title: string; message: string; link: string }> = {
+  success: { title: "Quota reached", message: "Maya Chen closed $120,000 this quarter, 100% of quota", link: "View deals" },
+  warning: { title: "Deals going stale", message: "8 deals in Proposal have had no activity for 14 days", link: "Review deals" },
+  error: { title: "Payment failed", message: "The card on file for your workspace was declined", link: "Update billing" },
+  info: { title: "Import in progress", message: "1,248 of 2,400 contacts imported from contacts.csv", link: "View import" },
+};
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -40,14 +73,17 @@ export default function OverlaysFeedbackGallery() {
 
       <Section title="Modal">
         <Row>
-          {MODAL_TYPES.flatMap((type) => [
-            <ModalContent key={`${type}-dual`} type={type} icon title="Delete this component?" cancelLabel="Cancel" confirmLabel="Delete">
-              {BODY}
-            </ModalContent>,
-            <ModalContent key={`${type}-single`} type={type} title="Delete this component?" confirmLabel="Delete">
-              {BODY}
-            </ModalContent>,
-          ])}
+          {MODAL_TYPES.flatMap((type) => {
+            const copy = MODAL_COPY[type];
+            return [
+              <ModalContent key={`${type}-dual`} type={type} icon title={copy.title} cancelLabel={copy.cancel} confirmLabel={copy.confirm}>
+                {copy.body}
+              </ModalContent>,
+              <ModalContent key={`${type}-single`} type={type} title={copy.title} confirmLabel={copy.confirm}>
+                {copy.body}
+              </ModalContent>,
+            ];
+          })}
         </Row>
         <ModalTrigger>
           <Button variant="secondary">Open modal</Button>
@@ -60,13 +96,14 @@ export default function OverlaysFeedbackGallery() {
       <Section title="Drawer">
         <Row>
           <div className="h-80 overflow-hidden rounded-large border border-border-subtle">
-            <DrawerContent title="Panel title" aria-label="Static drawer">
-              Drawer content goes here.
+            <DrawerContent title="Acme Corp renewal" aria-label="Deal details">
+              <p className="tabular-nums">$48,000 · Negotiation · closes Oct 30</p>
+              <p className="text-text-secondary">Owner Jordan Lee. Last contacted 3 days ago.</p>
             </DrawerContent>
           </div>
           <div className="h-80 overflow-hidden rounded-large border border-border-subtle">
-            <DrawerContent title="Panel title" footer={<Button size="sm">Save</Button>}>
-              With footer.
+            <DrawerContent title="Edit contact" footer={<Button size="sm">Save</Button>}>
+              <p>Maya Chen, Head of Operations at Northwind</p>
             </DrawerContent>
           </div>
         </Row>
@@ -74,32 +111,32 @@ export default function OverlaysFeedbackGallery() {
           <DrawerTrigger>
             <Button variant="secondary">Open drawer (end)</Button>
             <Drawer title="Edit contact" footer={<Button>Save</Button>}>
-              Drawer content goes here.
+              <p>Maya Chen, Head of Operations at Northwind</p>
             </Drawer>
           </DrawerTrigger>
           <DrawerTrigger>
             <Button variant="secondary">Open drawer (start)</Button>
             <Drawer side="start" title="Filters">
-              Drawer content goes here.
+              <p className="text-text-secondary">Stage, owner and close date</p>
             </Drawer>
           </DrawerTrigger>
         </Row>
       </Section>
 
-      <Section title="Bottom Sheet">
+      <Section title="Bottom sheet">
         <Row>
           <div className="w-[375px]">
-            <BottomSheetContent title="Sheet title" description="Supporting text for the sheet." actions={<Button size="lg">Confirm</Button>} />
+            <BottomSheetContent title="Log a call" description="Add a note to Acme Corp renewal" actions={<Button size="lg">Log call</Button>} />
           </div>
           <div className="w-[375px]">
             <BottomSheetContent
-              title="Sheet title"
-              description="On phone, this presents the same content a Modal shows on larger screens."
+              title="Move deal"
+              description="Choose the next stage for Acme Corp renewal"
               actions={
                 <>
-                  <Button size="lg">Confirm</Button>
-                  <Button size="lg">Option two</Button>
-                  <Button size="lg">Option three</Button>
+                  <Button size="lg">Negotiation</Button>
+                  <Button size="lg">Closed won</Button>
+                  <Button size="lg">Closed lost</Button>
                 </>
               }
             />
@@ -108,11 +145,11 @@ export default function OverlaysFeedbackGallery() {
         <BottomSheetTrigger>
           <Button variant="secondary">Open bottom sheet</Button>
           <BottomSheet
-            title="Sheet title"
-            description="Supporting text for the sheet."
+            title="Log a call"
+            description="Add a note to Acme Corp renewal"
             actions={({ close }) => (
               <Button size="lg" onPress={close}>
-                Confirm
+                Log call
               </Button>
             )}
           />
@@ -121,59 +158,59 @@ export default function OverlaysFeedbackGallery() {
 
       <Section title="Popover">
         <PopoverTrigger>
-          <Button variant="secondary">Open popover</Button>
-          <Popover aria-label="Example popover">
-            Arbitrary content can go here, including multiple lines of text or nested interactive elements.
+          <Button variant="secondary">Deal notes</Button>
+          <Popover aria-label="Deal notes">
+            Last contacted 3 days ago by Jordan Lee. Next step: send the revised quote before Friday.
           </Popover>
         </PopoverTrigger>
       </Section>
 
       <Section title="Tooltip">
         <Row>
-          <Tooltip content="This tooltip demonstrates how longer explanatory content wraps within a bounded width.">
-            <Button variant="secondary">Hover or focus me</Button>
+          <Tooltip content="Weighted forecast: deals in Proposal and later, multiplied by stage probability">
+            <Button variant="secondary">Forecast</Button>
           </Tooltip>
-          <Tooltip content="Short hint" placement="bottom">
-            <Button variant="ghost">Bottom placement</Button>
+          <Tooltip content="Archive deal" placement="bottom">
+            <Button variant="ghost">Archive</Button>
           </Tooltip>
         </Row>
       </Section>
 
       <Section title="Toast">
         <div className="flex flex-col gap-4">
-          {(["success", "warning", "error", "info"] as ToastType[]).map((type) => (
-            <Toast key={type} type={type} title="Saved" message="Your changes have been saved successfully." onClose={() => {}} />
+          {TONES.map((type) => (
+            <Toast key={type} type={type} title={TOAST_COPY[type].title} message={TOAST_COPY[type].message} onClose={() => {}} />
           ))}
-          <Toast type="info" message="No title, no close." />
+          <Toast type="info" message="3 contacts merged" />
         </div>
         <Row>
-          {(["success", "warning", "error", "info"] as ToastType[]).map((type) => (
-            <Button key={type} variant="secondary" size="sm" onPress={() => toast({ type, title: "Saved", message: `A ${type} toast.` })}>
+          {TONES.map((type) => (
+            <Button key={type} variant="secondary" size="sm" onPress={() => toast({ type, ...TOAST_COPY[type] })}>
               Show {type}
             </Button>
           ))}
         </Row>
       </Section>
 
-      <Section title="Alert — Banner">
+      <Section title="Alert — banner">
         <div className="flex max-w-[380px] flex-col gap-4">
           {TONES.map((tone) => (
-            <Alert key={tone} tone={tone} title="Alert title" onClose={() => {}}>
-              Your changes have been saved successfully.
+            <Alert key={tone} tone={tone} title={ALERT_COPY[tone].title} onClose={() => {}}>
+              {ALERT_COPY[tone].message}
             </Alert>
           ))}
-          <Alert tone="success" title="Alert title" leadingIcon={RiSearchLine} trailingIcon={RiSearchLine} onClose={() => {}}>
-            Leading + trailing icon shown.
+          <Alert tone="info" title="Search index rebuilding" leadingIcon={RiSearchLine} trailingIcon={RiTimeLine} onClose={() => {}}>
+            Results may miss deals created in the last 10 minutes
           </Alert>
-          <Alert tone="info">Message only, no title or close.</Alert>
+          <Alert tone="info">Deals in Closed won are read-only</Alert>
         </div>
       </Section>
 
-      <Section title="Alert — Card">
+      <Section title="Alert — card">
         <Row>
           {TONES.map((tone) => (
-            <Alert key={tone} variant="card" tone={tone} title="Alert title" link={{ label: "Learn more", href: "#" }}>
-              Your changes have been saved successfully.
+            <Alert key={tone} variant="card" tone={tone} title={ALERT_COPY[tone].title} link={{ label: ALERT_COPY[tone].link, href: "#" }}>
+              {ALERT_COPY[tone].message}
             </Alert>
           ))}
         </Row>
@@ -181,10 +218,10 @@ export default function OverlaysFeedbackGallery() {
 
       <Section title="Progress">
         <div className="flex w-full max-w-[354px] flex-col gap-4">
-          <Progress value={0} aria-label="Not started" />
-          <Progress value={60} aria-label="Upload" />
-          <Progress value={100} aria-label="Done" />
-          <Progress value={60} showLabel={false} aria-label="Upload, no label" />
+          <Progress value={0} aria-label="Importing contacts.csv" />
+          <Progress value={60} aria-label="Importing contacts.csv" />
+          <Progress value={100} aria-label="Importing contacts.csv" />
+          <Progress value={60} showLabel={false} aria-label="Importing contacts.csv" />
         </div>
       </Section>
 
@@ -199,7 +236,7 @@ export default function OverlaysFeedbackGallery() {
         </Row>
       </Section>
 
-      <Section title="Loading Dots">
+      <Section title="Loading dots">
         <LoadingDots label="Assistant is typing" />
       </Section>
 
@@ -213,20 +250,20 @@ export default function OverlaysFeedbackGallery() {
         </div>
       </Section>
 
-      <Section title="Empty State">
+      <Section title="Empty state">
         <Row>
           <EmptyState
-            icon={RiSearchLine}
-            title="No content available"
-            description="Add supporting information here."
+            icon={RiStackLine}
+            title="No deals in this stage"
+            description="Move a deal here from Qualified, or create one"
             action={
               <Button trailingIcon={RiArrowRightLine}>
-                Action
+                Create deal
               </Button>
             }
           />
-          <EmptyState title="Title only" />
-          <EmptyState icon={RiInboxLine} title="No deals yet" description="Deals you create will show up here." />
+          <EmptyState title="No activity logged yet" />
+          <EmptyState icon={RiSearchLine} title="No contacts match “Acme”" description="Try a name, company or email" />
         </Row>
       </Section>
     </div>

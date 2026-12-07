@@ -90,7 +90,7 @@ export function ExpandableCardContact({
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center gap-2">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-default bg-surface-icon text-icon-brand">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-default bg-surface-icon text-icon-secondary">
           <Icon aria-hidden className="size-4.5" />
         </span>
         <p className="min-w-0 truncate text-label-2-medium text-text-primary">{name}</p>

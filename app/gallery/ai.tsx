@@ -50,7 +50,7 @@ const Caption = ({ children }: { children: ReactNode }) => <p className="text-ca
 const noop = () => {};
 
 const PROMPTS: SuggestedPrompt[] = [
-  { id: "1", icon: RiBarChartLine, prompt: "Summarise my pipeline", hint: "Stage totals and risks" },
+  { id: "1", icon: RiBarChartLine, prompt: "Summarize my pipeline", hint: "Stage totals and risks" },
   { id: "2", icon: RiMailLine, prompt: "Draft a follow-up email", hint: "For the Acme deal" },
   { id: "3", icon: RiCalendarLine, prompt: "Prep for today's meetings", hint: "Notes and open items" },
   { id: "4", icon: RiTeamLine, prompt: "Who needs attention?", hint: "Contacts gone quiet" },
@@ -62,16 +62,26 @@ const SOURCES = [
   { title: "Discovery call notes", meta: "Call · 14 Nov", type: "call" as const, href: "#" },
 ];
 
+const NOTES =
+  "Call with Dana Lee and Marco Ruiz, 14 Nov. They want a 3-year term at the current $48,000 a year, with a 5% cap on renewals. " +
+  "Legal needs our updated DPA before they sign; Marco owns that on their side. " +
+  "Procurement asked whether we can split invoicing across two cost centres. I said I would check with finance. " +
+  "Security review is done. They flagged SSO for the 40 field reps as a must-have for Q1. " +
+  "Dana mentioned Globex is also evaluating us, so a reference call could help. " +
+  "Next step: send the revised order form by Friday and book a 30-minute call with their legal team. " +
+  "Risks: budget sign-off moves to the CFO above $50,000, and their fiscal year closes 31 Jan. " +
+  "Open questions: onboarding timeline, sandbox access for their admins, and whether the 5% cap applies to add-on seats.";
+
 const ANSWER = (
   <>
     <p className="text-body-1-regular text-text-primary">
-      Acme is in <strong>Negotiation</strong> at $48,000. The last touchpoint was a pricing email two days ago
-      <Citation index={1} /> and the deal record shows a close date of 20 Dec <Citation index={2} />. Use the{" "}
-      <InlineCode>renewal_q1</InlineCode> template for the follow-up.
+      Acme Corp is in <strong>Negotiation</strong> at <span className="tabular-nums">$48,000</span>. The last touchpoint was a
+      pricing email from Dana Lee two days ago<Citation index={1} />, and the deal record shows a close date of 20 Dec
+      <Citation index={2} />. Use the <InlineCode>renewal_q1</InlineCode> template for the follow-up.
     </p>
     <ul className="list-disc ps-5 text-body-1-regular text-text-primary">
-      <li>Legal review is still open.</li>
-      <li>Champion: Dana Lee (VP Ops).</li>
+      <li>Legal review is still open</li>
+      <li>Champion: Dana Lee, VP Operations</li>
     </ul>
   </>
 );
@@ -86,7 +96,7 @@ export default function AiGallery() {
   const [autofill, setAutofill] = useState<AutofillStatus>("idle");
   const [version, setVersion] = useState(2);
   const [readAloud, setReadAloud] = useState<ReadAloudState>("idle");
-  const [prompt, setPrompt] = useState("Summarise the Acme deal and draft a follow-up");
+  const [prompt, setPrompt] = useState("Summarize the Acme deal and draft a follow-up");
   const [suggestions, setSuggestions] = useState([
     { id: "a", question: "What's blocking legal review?" },
     { id: "b", question: "Draft the follow-up email to Dana" },
@@ -186,10 +196,10 @@ export default function AiGallery() {
         <Col>
           <Thinking isProcessing status="Checking recent emails…" />
           <Thinking duration={6}>
-            <p className="text-body-2-regular text-text-secondary">Looked at the deal stage, the last three emails and the open tasks before answering.</p>
+            <p className="text-body-2-regular text-text-secondary">Checked the Acme Corp deal stage, the last three emails and two open tasks.</p>
           </Thinking>
           <Thinking duration={6} defaultExpanded>
-            <p className="text-body-2-regular text-text-secondary">Looked at the deal stage, the last three emails and the open tasks before answering.</p>
+            <p className="text-body-2-regular text-text-secondary">Checked the Acme Corp deal stage, the last three emails and two open tasks.</p>
           </Thinking>
         </Col>
       </Section>
@@ -197,7 +207,7 @@ export default function AiGallery() {
       <Section title="Generation Progress">
         <Col>
           {[0, 2, 4].map((i) => (
-            <GenerationProgress key={i} activeIndex={i} />
+            <GenerationProgress key={i} activeIndex={i} steps={["Reading the deal record", "Searching emails", "Drafting the summary", "Formatting"]} />
           ))}
         </Col>
       </Section>
@@ -257,7 +267,7 @@ export default function AiGallery() {
         <Col>
           <Row>
             <AiActionButton appearance="ghost" onPress={() => setCompletion((s) => (s === "complete" ? "completing" : "complete"))}>
-              Toggle state ({completion})
+              Show {completion === "complete" ? "completing" : "complete"} state
             </AiActionButton>
           </Row>
           <ResponseCompletion state={completion} actions={{ timestamp: "10:42", onCopy: noop, onRegenerate: noop }}>
@@ -317,7 +327,7 @@ export default function AiGallery() {
             }
             attachments={<Attachment name="Proposal.pdf" meta="1.2 MB" onRemove={noop} />}
           />
-          <PromptInput value="Summarise the Acme deal" onChange={noop} onSubmit={noop} isGenerating onStop={noop} />
+          <PromptInput value="Summarize the Acme deal" onChange={noop} onSubmit={noop} isGenerating onStop={noop} />
           <PromptInput value="" onChange={noop} onSubmit={noop} voice="listening" voiceElapsed="0:08" onStopRecording={noop} />
           <PromptInput value="" onChange={noop} onSubmit={noop} voice="transcribing" />
           <PromptInput value="Draft a follow-up" onChange={noop} onSubmit={noop} error={{ type: "send-failed", onRetry: noop }} />
@@ -337,14 +347,14 @@ export default function AiGallery() {
             context={<ContextChip type="deal" label="Acme Corp — Enterprise" />}
             attachments={<Attachment name="Proposal.pdf" meta="1.2 MB" />}
           >
-            Summarise this proposal against the deal.
+            Compare this proposal with the deal terms
           </UserMessage>
-          <UserMessage status="sending">Draft a follow-up email.</UserMessage>
+          <UserMessage status="sending">Draft a follow-up email to Dana Lee</UserMessage>
           <UserMessage status="failed" onRetry={noop}>
-            Draft a follow-up email.
+            Draft a follow-up email to Dana Lee
           </UserMessage>
           <UserMessage isCollapsible timestamp="10:40">
-            {"Here are my notes from the call. ".repeat(30)}
+            {NOTES}
           </UserMessage>
         </Col>
       </Section>
@@ -359,10 +369,12 @@ export default function AiGallery() {
             <CodeBlock language="sql" code={"SELECT name, value\nFROM deals\nWHERE stage = 'Negotiation';"} />
             <AnswerTable
               caption="Open deals"
-              columns={["Deal", "Stage", "Value"]}
+              columns={["Deal", "Stage", "Close date", "Value"]}
+              align={["start", "start", "start", "end"]}
               rows={[
-                ["Acme Corp", "Negotiation", "$48,000"],
-                ["Globex", "Proposal", "$22,500"],
+                ["Acme Corp", "Negotiation", "20 Dec", "$48,000"],
+                ["Globex", "Proposal", "9 Jan", "$22,500"],
+                ["Initech", "Discovery", "31 Jan", "$6,800"],
               ]}
             />
             <SourceList sources={SOURCES} />
@@ -371,7 +383,7 @@ export default function AiGallery() {
             Acme is in Negotiation at
           </AssistantMessage>
           <AssistantMessage status="stopped" onContinue={noop} onRegenerate={noop}>
-            <p className="text-body-1-regular text-text-primary">Acme is in Negotiation at $48,000.</p>
+            <p className="text-body-1-regular text-text-primary">Acme Corp is in Negotiation at $48,000. The last touchpoint was</p>
           </AssistantMessage>
           <AssistantMessage status="error" error={{ type: "generation-failed", onRetry: noop }} />
           <AssistantMessage status="regenerating" />
@@ -437,7 +449,7 @@ export default function AiGallery() {
         <div className="h-140">
           <ChatContainer onOpenHistory={noop} onNewChat={noop} composer={<Composer />}>
             <div className="flex flex-col gap-6 py-10">
-              <h3 className="text-heading-2-semibold text-text-primary">How can I help today?</h3>
+              <h3 className="text-heading-2-semibold text-text-primary">Ask about your deals, contacts or pipeline</h3>
               <SuggestedPrompts prompts={PROMPTS} onSelect={noop} />
             </div>
           </ChatContainer>

@@ -8,7 +8,7 @@ import { Link } from "react-aria-components";
 import { Card } from "@/components/base/card/card";
 import { cx } from "@/utils/cx";
 
-/** Icon Circle tone: the kind of event (Figma uses Success for positive, Info for neutral events). */
+/** Icon Circle tone. Default neutral; reserve the status tones for rows that report a status (Figma tints every row). */
 export type ListRowTone = "success" | "info" | "warning" | "error" | "neutral";
 
 const toneStyles: Record<ListRowTone, string> = {
@@ -16,7 +16,7 @@ const toneStyles: Record<ListRowTone, string> = {
   info: "bg-status-info-surface text-status-info-icon",
   warning: "bg-status-warning-surface text-status-warning-icon",
   error: "bg-status-error-surface text-status-error-icon",
-  neutral: "bg-surface-icon text-icon-tertiary",
+  neutral: "bg-surface-icon text-icon-secondary",
 };
 
 export type ListRowItem = {
@@ -36,7 +36,7 @@ export type ListRowItem = {
  * Interactive when `href`/`onPress` is set: hover/pressed Surface/Secondary, focus ring, disabled 50%.
  */
 export function ListRow({ item, inDisabledCard }: { item: ListRowItem; /** Card already fades to 50%; avoid double fading. */ inDisabledCard?: boolean }) {
-  const { icon: Icon, tone = "info", meta = [] } = item;
+  const { icon: Icon, tone = "neutral", meta = [] } = item;
   const interactive = item.href !== undefined || item.onPress !== undefined;
   const content = (
     <>

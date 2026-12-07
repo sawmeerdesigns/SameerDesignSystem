@@ -6,9 +6,9 @@ import { cx } from "@/utils/cx";
  * Centred stack, 12px gap: optional 24px Icon/Secondary glyph, Body-1 title (Text/Primary, the only
  * required part), optional Body-2 description (Text/Secondary), optional CTA (a md primary Button, Figma: Label-1 + 20px arrow).
  *
- *   <EmptyState icon={RiSearchLine} title="No content available"
- *     description="Add supporting information here."
- *     action={<Button trailingIcon={RiArrowRightLine}>Action</Button>} />
+ *   <EmptyState icon={RiStackLine} title="No deals in this stage"
+ *     description="Move a deal here from Qualified, or create one"
+ *     action={<Button trailingIcon={RiArrowRightLine}>Create deal</Button>} />
  */
 
 export interface EmptyStateProps {

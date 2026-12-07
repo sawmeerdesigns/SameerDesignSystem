@@ -2,7 +2,7 @@
 
 import type { RemixiconComponentType } from "@remixicon/react";
 import {
-  RiAlertFill,
+  RiAlertLine,
   RiArrowRightLine,
   RiCheckboxCircleFill,
   RiErrorWarningLine,
@@ -22,7 +22,7 @@ export type StatusTone = "success" | "error" | "warning" | "info" | "neutral";
 const toneStyles: Record<StatusTone, { icon: RemixiconComponentType; iconColor: string; title: string }> = {
   success: { icon: RiCheckboxCircleFill, iconColor: "text-status-success-icon", title: "text-status-success-text" },
   error: { icon: RiErrorWarningLine, iconColor: "text-status-error-icon", title: "text-status-error-text" },
-  warning: { icon: RiAlertFill, iconColor: "text-status-warning-icon", title: "text-status-warning-text" },
+  warning: { icon: RiAlertLine, iconColor: "text-status-warning-icon", title: "text-status-warning-text" },
   info: { icon: RiInformationLine, iconColor: "text-status-info-icon", title: "text-status-info-text" },
   neutral: { icon: RiInformationLine, iconColor: "text-icon-primary", title: "text-text-primary" },
 };
@@ -37,7 +37,7 @@ export function StatusCard({
   isDisabled,
   className,
 }: {
-  /** Status headline, e.g. "All Systems Operational". */
+  /** Status headline, e.g. "All systems operational". */
   title: string;
   description?: string;
   /** Footer metadata, e.g. "Updated 12 min ago". */
@@ -62,8 +62,8 @@ export function StatusCard({
       {description && <p className="w-full text-body-2-regular text-text-secondary">{description}</p>}
       {(timestamp || interactive) && (
         <div className="flex w-full items-center justify-between gap-2">
-          <span className="text-label-3-medium text-text-tertiary">{timestamp}</span>
-          {interactive && <RiArrowRightLine aria-hidden className={cx("size-4 shrink-0 rtl:-scale-x-100", iconColor)} />}
+          <span className="text-label-3-medium text-text-tertiary tabular-nums">{timestamp}</span>
+          {interactive && <RiArrowRightLine aria-hidden className="size-4 shrink-0 text-icon-tertiary rtl:-scale-x-100" />}
         </div>
       )}
     </Card>

@@ -8,14 +8,14 @@ import { cx, sortCx } from "@/utils/cx";
 /**
  * Figma: Avatar (266:306). Content = Picture / Initials / Icon, Size = SM 24 · MD 32 · LG 40 · XL 48
  * (xs 20 is a code-only extra for dense rows). Always circular.
- * Container Surface/Raised · initials Text/Primary Manrope Medium · icon glyph Text/Primary.
+ * Container Surface/Secondary (Figma: Surface/Raised, which vanished on raised panels) · initials Text/Primary Manrope Medium · icon glyph Text/Primary.
  * Content resolves: `src` (falls back if it fails to load) → initials from `name` → person icon.
  */
 
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 const styles = sortCx({
-  base: "relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full bg-surface-raised text-center text-text-primary",
+  base: "relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full bg-surface-secondary text-center text-text-primary",
   size: {
     xs: "size-5 text-caption-1-medium",
     sm: "size-6 text-label-3-medium",

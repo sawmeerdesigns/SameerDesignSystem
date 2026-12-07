@@ -15,7 +15,8 @@ export interface PricingPlan {
   id: string;
   name: string;
   description?: string;
-  icon: IconComponent;
+  /** Optional plan glyph; off by default. */
+  icon?: IconComponent;
   price: Record<BillingPeriod, string>;
   features: string[];
   highlighted?: boolean;

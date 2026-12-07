@@ -21,7 +21,7 @@ type IconComponent = ComponentType<{ className?: string; "aria-hidden"?: boolean
  * Figma: Menu (920:28) + Menu Item (920:27).
  *   Panel    280 wide · Surface/Raised · 1px Border/Subtle · Radius/Large · Shadow/White/2
  *   Header   optional · 40 tall · back arrow (Icon/Primary) + title (Label-2 Medium) · bottom rule
- *   Item     36 tall · px 12 · gap 4 · Radius/Small · Body-2 Regular Text/Primary
+ *   Item     36 tall · px 12 · gap 8 (Figma 4) · Radius/Small · Body-2 Regular Text/Primary
  *            Hover = Surface/Primary/Hover · Selected = Surface/Primary/Selected · Disabled 40%
  *            optional drag handle, checkbox, leading/trailing icon (16, Icon/Secondary), trailing check
  *   Footer   optional · 40 tall · actions end-aligned · top rule
@@ -86,8 +86,8 @@ export function MenuItem({ children, leadingIcon: Leading, trailingIcon: Trailin
       textValue={textValue}
       className={({ isFocused, isSelected, isDisabled, isFocusVisible }) =>
         cx(
-          "flex h-9 shrink-0 cursor-pointer items-center gap-1 rounded-small px-3 py-1 text-body-2-regular text-text-primary outline-none",
-          isSelected && "bg-surface-primary-selected",
+          "flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-small px-3 py-1 text-body-2-regular text-text-primary outline-none",
+          isSelected && !showCheckbox && "bg-surface-primary-selected",
           isFocused && "bg-surface-primary-hover",
           isFocusVisible && "ring-2 ring-focus-ring ring-inset",
           isDisabled && "cursor-not-allowed opacity-40",
@@ -132,7 +132,7 @@ export function MenuPopover({ className, placement = "bottom start", offset = 4,
       placement={placement}
       offset={offset}
       className={cx(
-        "outline-none transition duration-120 ease-standard data-[entering]:opacity-0 data-[exiting]:opacity-0 motion-reduce:transition-none",
+        "outline-none transition-opacity duration-120 ease-standard data-[entering]:opacity-0 data-[exiting]:opacity-0 motion-reduce:transition-none",
         className as string,
       )}
     />

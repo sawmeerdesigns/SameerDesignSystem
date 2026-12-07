@@ -26,7 +26,7 @@ export function StreamingResponse({ children, status = "Connecting…", showCurs
           {showCursor && (
             <span
               aria-hidden
-              className="ms-1 inline-block h-5 w-0.5 translate-y-1 rounded-full bg-ai-border animate-pulse motion-reduce:animate-none"
+              className="ms-1 inline-block h-5 w-0.5 translate-y-1 rounded-full bg-ai-border motion-safe:animate-pulse"
             />
           )}
         </p>

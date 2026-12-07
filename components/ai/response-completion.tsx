@@ -27,7 +27,7 @@ export function ResponseCompletion({ state, children, actions, disclaimer = AI_D
   const fade = reduce ? {} : { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.2 } };
   return (
     <div className={cx("flex flex-col gap-1.5", className)}>
-      {children && <div className="text-body-1-regular text-text-primary">{children}</div>}
+      {children && <div className="flex flex-col gap-3 text-body-1-regular text-text-primary [&_strong]:font-semibold">{children}</div>}
       <AnimatePresence mode="wait" initial={false}>
         {state === "completing" ? (
           <motion.p key="done" {...fade} role="status" className="flex items-center gap-1 text-label-2-medium text-status-success-text">

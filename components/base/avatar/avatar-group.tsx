@@ -27,7 +27,7 @@ export function AvatarGroup({
           <Avatar key={p.name} name={p.name} src={p.src} size={size} decorative />
         ))}
       </div>
-      {rest > 0 && <span aria-hidden className="text-body-3-regular text-text-secondary">+{rest}</span>}
+      {rest > 0 && <span aria-hidden className="text-body-3-regular text-text-secondary tabular-nums">+{rest}</span>}
     </div>
   );
 }

@@ -39,7 +39,8 @@ export function Tooltip({ content, children, delay = 400, isDisabled, isOpen, de
         offset={offset}
         className={cx(
           "pointer-events-none max-w-60 rounded-default border border-border-default bg-surface-raised px-1 py-0.5 text-body-3-regular text-text-primary shadow-white-2",
-          "transition-opacity duration-120 ease-standard data-[entering]:opacity-0 data-[exiting]:opacity-0",
+          "transition-[opacity,translate] duration-120 ease-standard data-[entering]:opacity-0 data-[exiting]:opacity-0",
+        "motion-safe:data-[entering]:data-[placement=bottom]:-translate-y-0.5 motion-safe:data-[entering]:data-[placement=top]:translate-y-0.5",
           className,
         )}
       >

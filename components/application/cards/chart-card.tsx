@@ -34,9 +34,11 @@ import { TrendBadge, type TrendTone } from "./trend-badge";
 
 /**
  * Chart Card (v2): full-size dashboard chart card — 6 desktop columns, full width on mobile.
- * Bar compares current vs previous period (ghost bars on Data/Neutral). Stacked Bar, Line and Donut plot
- * up to three series on Data/Categorical/1, Data/Categorical/2 and Data/Neutral. The card itself has no
- * interaction states; the nested period / chart-type button, menu and See Details link own theirs.
+ * One accent per chart: Bar compares current vs previous period in neutral steps (previous = ghost) and
+ * paints only the latest period gold. Stacked Bar, Line and Donut plot up to three series: the lead series
+ * in gold (Data/Categorical/1), the rest in neutral steps (Data/Neutral, Border/Default). Muted horizontal
+ * grid, tertiary tabular axis labels. The card itself has no interaction states; the nested period /
+ * chart-type button, menu and See details link own theirs.
  */
 export type ChartCardType = "bar" | "line" | "stacked-bar" | "donut";
 
@@ -49,12 +51,13 @@ export type ChartMetric = {
   tone?: TrendTone;
 };
 
-/** Series colours in Figma order. Raw vars so Recharts' SVG attributes resolve them (light + dark). */
+/** Lead series gold, the rest neutral steps. Raw vars so Recharts' SVG attributes resolve them (light + dark). */
 const SERIES_COLORS = [
   "var(--data-categorical-1)",
-  "var(--data-categorical-2)",
   "var(--data-neutral)",
+  "var(--border-default)",
 ];
+const GRID = <CartesianGrid vertical={false} stroke="var(--border-subtle)" />;
 const AXIS_TICK = { fill: "var(--text-tertiary)", fontSize: 11 };
 const TOOLTIP_PROPS = {
   cursor: { fill: "var(--surface-raised-hover)" },
@@ -84,7 +87,7 @@ type ChartCardProps = {
   metrics?: ChartMetric[];
   /** Bar: info tooltip next to the title. */
   info?: string;
-  /** Bar: period button label, e.g. "This Month". Others: chart-type button label, e.g. "Bar Chart". */
+  /** Bar: period button label, e.g. "This month". Others: chart-type button label, e.g. "Bar chart". */
   selectLabel?: string;
   onSelectPress?: () => void;
   /** Line / Stacked Bar / Donut: more_horiz menu. */
@@ -110,7 +113,7 @@ export function ChartCard({
   onSelectPress,
   onMenuPress,
   detailsHref,
-  detailsLabel = "See Details",
+  detailsLabel = "See details",
   showLegend = true,
   className,
 }: ChartCardProps) {
@@ -152,7 +155,7 @@ export function ChartCard({
               <div className="flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-4">
                 {metrics.map((metric) => (
                   <div key={metric.label} className="flex items-center gap-2">
-                    <span className="text-heading-2-semibold text-text-primary md:text-heading-1-semibold">
+                    <span className="text-heading-2-semibold text-text-primary tabular-nums md:text-heading-1-semibold">
                       {metric.value}
                     </span>
                     <span className="text-label-3-medium text-text-tertiary">
@@ -175,7 +178,7 @@ export function ChartCard({
                 </h3>
                 {value && (
                   <p className="flex items-end gap-1">
-                    <span className="text-heading-3-semibold text-text-primary">
+                    <span className="text-heading-3-semibold text-text-primary tabular-nums">
                       {value}
                     </span>
                     {unit && (
@@ -186,10 +189,10 @@ export function ChartCard({
                   </p>
                 )}
                 {dateRange && (
-                  <p className="flex items-center gap-1 text-label-2-medium text-text-secondary">
+                  <p className="flex items-center gap-1 text-label-2-medium text-text-secondary tabular-nums">
                     <RiCalendarLine
                       aria-hidden
-                      className="size-3.5 text-icon-secondary"
+                      className="size-4 text-icon-tertiary"
                     />
                     {dateRange}
                   </p>
@@ -214,7 +217,7 @@ export function ChartCard({
           </>
         )}
 
-        <figure className="m-0 w-full" aria-label={`${title} chart`}>
+        <figure className="m-0 w-full tabular-nums" aria-label={`${title} chart`}>
           {type === "bar" && <PeriodBarChart data={data} />}
           {type === "stacked-bar" && (
             <StackedBarChart data={data} series={series} />
@@ -274,11 +277,12 @@ function PeriodBarChart({ data }: { data: ChartRow[] }) {
           barSize={16}
           margin={{ top: 4, right: 0, bottom: 0, left: -24 }}
         >
+          {GRID}
           <XAxis
             dataKey="label"
             tickLine={false}
             axisLine={false}
-            tick={{ ...AXIS_TICK, fill: "var(--text-secondary)", fontSize: 12 }}
+            tick={AXIS_TICK}
           />
           <YAxis tickLine={false} axisLine={false} tick={AXIS_TICK} />
           <ChartTooltip {...TOOLTIP_PROPS} />
@@ -286,15 +290,22 @@ function PeriodBarChart({ data }: { data: ChartRow[] }) {
             dataKey="previous"
             name="Previous period"
             fill="var(--data-neutral)"
-            fillOpacity={0.32}
+            fillOpacity={0.24}
             radius={[4, 4, 0, 0]}
           />
           <Bar
             dataKey="current"
             name="Current period"
-            fill="var(--icon-primary)"
+            fill="var(--data-neutral)"
             radius={[4, 4, 0, 0]}
-          />
+          >
+            {data.map((row, i) => (
+              <Cell
+                key={row.label}
+                fill={i === data.length - 1 ? SERIES_COLORS[0] : "var(--data-neutral)"}
+              />
+            ))}
+          </Bar>
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -317,6 +328,7 @@ function StackedBarChart({
           maxBarSize={36}
           margin={{ top: 4, right: 0, bottom: 0, left: -24 }}
         >
+          {GRID}
           <XAxis
             dataKey="label"
             tickLine={false}
@@ -364,7 +376,7 @@ function LineAreaChart({
               <stop
                 offset="0%"
                 stopColor={SERIES_COLORS[0]}
-                stopOpacity={0.24}
+                stopOpacity={0.16}
               />
               <stop
                 offset="100%"
@@ -373,7 +385,7 @@ function LineAreaChart({
               />
             </linearGradient>
           </defs>
-          <CartesianGrid stroke="var(--border-subtle)" strokeDasharray="2 4" />
+          {GRID}
           <XAxis
             dataKey="label"
             tickLine={false}
@@ -402,7 +414,7 @@ function LineAreaChart({
               dataKey={s.key}
               name={s.label}
               stroke={SERIES_COLORS[i + 1]}
-              strokeWidth={2}
+              strokeWidth={1.5}
               strokeDasharray={i === 1 ? "4 4" : undefined}
               dot={false}
             />
@@ -447,7 +459,7 @@ function DonutChart({
         </ResponsiveContainer>
         {value && (
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-heading-2-semibold text-text-primary">
+            <span className="text-heading-2-semibold text-text-primary tabular-nums">
               {value}
             </span>
             {unit && (
@@ -469,7 +481,7 @@ function DonutChart({
             <span className="min-w-0 flex-1 text-label-1-medium text-text-secondary">
               {row.label}
             </span>
-            <span className="text-label-1-medium text-text-primary">
+            <span className="text-label-1-medium text-text-primary tabular-nums">
               {Number(row.value).toLocaleString()}
             </span>
           </li>

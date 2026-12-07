@@ -11,8 +11,9 @@ import {
   RiMailLine,
   RiMore2Line,
   RiPencilLine,
-  RiRocketLine,
-  RiSettings3Line,
+  RiBuilding2Line,
+  RiTeamLine,
+  RiUserLine,
   RiShakeHandsLine,
   RiStarLine,
 } from "@remixicon/react";
@@ -98,7 +99,14 @@ const TAG_COLORS: TagColor[] = [
   "green",
   "blue",
 ];
-const FRUITS = ["Apple", "Banana", "Cherry", "Mango", "Orange", "Peach"];
+const ACCOUNTS = [
+  "Acme Corp",
+  "Brightline Health",
+  "Northwind Traders",
+  "Halcyon Labs",
+  "Pioneer Freight",
+  "Summit Bank",
+];
 
 function DropdownSelectDemo() {
   const [value, setValue] = useState("Lead");
@@ -169,7 +177,7 @@ function FilesDemo() {
         onRemove={() => {}}
       />
       <FileUploadItem
-        name="huge-video.mov"
+        name="discovery-call.mov"
         size={240_000_000}
         error="File is larger than 10 MB"
         onRemove={() => {}}
@@ -185,7 +193,7 @@ function FilesDemo() {
 }
 
 export default function FormsGallery() {
-  const [tags, setTags] = useState(["Design", "Research", "Ops"]);
+  const [tags, setTags] = useState(["Enterprise", "Renewal", "Q4"]);
   return (
     <div className="flex flex-col gap-12 p-8">
       <Section title="Button">
@@ -254,9 +262,9 @@ export default function FormsGallery() {
             label="Email"
             placeholder="name@company.com"
             leadingIcon={RiMailLine}
-            hint="We'll never share it."
+            hint="Used for deal updates"
           />
-          <Input label="Full name" placeholder="Sameer Charya" isRequired />
+          <Input label="Full name" placeholder="Priya Shah" isRequired />
           <Input label="Disabled" placeholder="Not editable" isDisabled />
           <Input
             label="Email"
@@ -270,7 +278,7 @@ export default function FormsGallery() {
           />
           <Input
             label="Budget"
-            defaultValue="120000"
+            defaultValue="$120,000"
             warning="Above the usual range for this stage"
           />
           <Input
@@ -284,10 +292,10 @@ export default function FormsGallery() {
 
       <Section title="Helper Text">
         <div className="flex flex-col gap-2">
-          <HelperText>Default guidance</HelperText>
-          <HelperText tone="error">Something needs fixing</HelperText>
-          <HelperText tone="success">Looks good</HelperText>
-          <HelperText tone="warning">Heads up</HelperText>
+          <HelperText>Shown on the deal card</HelperText>
+          <HelperText tone="error">Enter a deal name</HelperText>
+          <HelperText tone="success">Contact saved</HelperText>
+          <HelperText tone="warning">Close date is in the past</HelperText>
         </div>
       </Section>
 
@@ -295,12 +303,12 @@ export default function FormsGallery() {
         <div className="grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
           <Textarea
             label="Notes"
-            placeholder="Add context for your team…"
+            placeholder="Add a note"
             hint="Markdown supported"
           />
           <Textarea
             label="Notes"
-            defaultValue="Too short"
+            defaultValue="Call back"
             error="Write at least 20 characters"
           />
           <Textarea label="Notes" isDisabled placeholder="Disabled" />
@@ -317,22 +325,22 @@ export default function FormsGallery() {
 
       <Section title="Combobox">
         <div className="grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
-          <Combobox label="Fruit" placeholder="Type to filter">
-            {FRUITS.map((f) => (
+          <Combobox label="Account" placeholder="Search accounts">
+            {ACCOUNTS.map((f) => (
               <ComboboxItem key={f} id={f}>
                 {f}
               </ComboboxItem>
             ))}
           </Combobox>
-          <Combobox label="Fruit" error="Pick a fruit from the list">
-            {FRUITS.map((f) => (
+          <Combobox label="Account" error="Choose an account from the list">
+            {ACCOUNTS.map((f) => (
               <ComboboxItem key={f} id={f}>
                 {f}
               </ComboboxItem>
             ))}
           </Combobox>
-          <Combobox label="Fruit" isDisabled>
-            <ComboboxItem id="a">Apple</ComboboxItem>
+          <Combobox label="Account" isDisabled>
+            <ComboboxItem id="acme">Acme Corp</ComboboxItem>
           </Combobox>
         </div>
       </Section>
@@ -429,15 +437,15 @@ export default function FormsGallery() {
 
       <Section title="Chip">
         <Row>
-          <Chip icon={RiSettings3Line}>Assist</Chip>
-          <Chip type="filter">Filter</Chip>
+          <Chip icon={RiMailLine}>Email contact</Chip>
+          <Chip type="filter">My deals</Chip>
           <Chip type="filter" defaultSelected>
-            Selected filter
+            Closing this month
           </Chip>
           <Chip type="input" onRemove={() => {}}>
-            Input
+            Acme Corp
           </Chip>
-          <Chip type="suggestion">Suggestion</Chip>
+          <Chip type="suggestion">Schedule follow-up</Chip>
           <Chip isDisabled>Disabled</Chip>
         </Row>
       </Section>
@@ -457,7 +465,7 @@ export default function FormsGallery() {
         <CheckboxGroup
           label="Notifications"
           defaultValue={["email"]}
-          hint="Pick any number."
+          hint="Choose any"
         >
           <Checkbox value="email">Email</Checkbox>
           <Checkbox value="sms">SMS</Checkbox>
@@ -466,11 +474,11 @@ export default function FormsGallery() {
       </Section>
 
       <Section title="Radio">
-        <RadioGroup label="Plan" defaultValue="pro">
-          <Radio value="free">Free</Radio>
-          <Radio value="pro">Pro</Radio>
-          <Radio value="team" isDisabled>
-            Team (disabled)
+        <RadioGroup label="Deal visibility" defaultValue="team">
+          <Radio value="private">Only me</Radio>
+          <Radio value="team">My team</Radio>
+          <Radio value="org" isDisabled>
+            Everyone (disabled)
           </Radio>
         </RadioGroup>
         <RadioGroup
@@ -484,27 +492,27 @@ export default function FormsGallery() {
       </Section>
 
       <Section title="Radio Card">
-        <RadioCardGroup label="Shipping" defaultValue="standard">
+        <RadioCardGroup label="Plan" defaultValue="starter">
           <RadioCard
-            value="standard"
-            eyebrow="3–5 days"
-            title="Standard"
-            description="Free on orders over $50"
-            icon={RiRocketLine}
-            help="Tracked delivery"
+            value="starter"
+            eyebrow="Up to 5 seats"
+            title="Starter"
+            description="$29 per seat, billed monthly"
+            icon={RiUserLine}
+            help="Includes pipelines and contacts"
           />
           <RadioCard
-            value="express"
+            value="growth"
             variant="radio-start"
-            eyebrow="Next day"
-            title="Express"
-            description="$14.00"
-            icon={RiRocketLine}
+            eyebrow="Up to 25 seats"
+            title="Growth"
+            description="$49 per seat, billed monthly"
+            icon={RiTeamLine}
           />
           <RadioCard
-            value="pickup"
-            title="Store pickup"
-            description="Unavailable in your area"
+            value="enterprise"
+            title="Enterprise"
+            description="Contact sales to enable"
             isDisabled
           />
         </RadioCardGroup>
@@ -518,7 +526,7 @@ export default function FormsGallery() {
             layout="vertical"
             title="Solo"
             description="Just you"
-            icon={RiStarLine}
+            icon={RiUserLine}
             help="One seat"
           />
           <RadioCard
@@ -527,7 +535,7 @@ export default function FormsGallery() {
             variant="radio-start"
             title="Team"
             description="Up to 20 seats"
-            icon={RiShakeHandsLine}
+            icon={RiTeamLine}
           />
           <RadioCard
             value="org"
@@ -535,7 +543,7 @@ export default function FormsGallery() {
             variant="selection"
             title="Organisation"
             description="Unlimited seats, SSO"
-            icon={RiSettings3Line}
+            icon={RiBuilding2Line}
           />
         </RadioCardGroup>
         <RadioCardGroup
@@ -602,8 +610,8 @@ export default function FormsGallery() {
 
       <Section title="Dropdown">
         <Row>
-          <Dropdown trigger={<DropdownTrigger aria-label="Option" />}>
-            {["Option 1", "Option 2", "Option 3", "Option 4", "Option 5"].map(
+          <Dropdown trigger={<DropdownTrigger aria-label="Pipeline" />}>
+            {["New business", "Renewals", "Expansion", "Partners", "Inbound"].map(
               (o) => (
                 <DropdownItem key={o} id={o}>
                   {o}
@@ -702,7 +710,18 @@ export default function FormsGallery() {
             defaultValue={60}
             formatOptions={{ style: "unit", unit: "percent" }}
           />
-          <Slider label="Deal size" defaultValue={[20, 80]} />
+          <Slider
+            label="Deal size"
+            minValue={0}
+            maxValue={200_000}
+            step={5_000}
+            defaultValue={[40_000, 120_000]}
+            formatOptions={{
+              style: "currency",
+              currency: "USD",
+              maximumFractionDigits: 0,
+            }}
+          />
           <Slider label="Disabled" defaultValue={40} isDisabled />
         </div>
       </Section>
@@ -712,7 +731,7 @@ export default function FormsGallery() {
       </Section>
 
       <Section title="Sentiment Scale">
-        <SentimentScale label="How was your onboarding?" defaultValue="4" />
+        <SentimentScale label="How did the demo go?" defaultValue="4" />
         <SentimentScale label="Disabled" isDisabled />
       </Section>
     </div>

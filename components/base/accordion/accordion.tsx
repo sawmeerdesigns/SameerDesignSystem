@@ -16,7 +16,7 @@ import { cx } from "@/utils/cx";
 /**
  * Figma: Accordion (379:469) + Accordion Item (379:445).
  *   Item     square, 1px Border/Subtle bottom rule, fills parent width
- *   Header   px 12 · py 8 · Label-2 Medium Text/Primary · expand_more 20px Icon/Primary
+ *   Header   px 12 · py 8 · Label-2 Medium Text/Primary · expand_more 20px Icon/Secondary (Figma Icon/Primary)
  *            (flipped when expanded, no rotation animation in V0.1)
  *   Content  px 12 · pb 8 · Body-3 Regular Text/Secondary · Expanded only
  * At most one item is expanded (React Aria DisclosureGroup default).
@@ -57,7 +57,7 @@ export function AccordionItem({ title, children, headingLevel = 3, className, ..
           )}
         >
           {title}
-          <RiArrowDownSLine aria-hidden className="size-5 shrink-0 text-icon-primary group-data-[expanded]/item:rotate-180" />
+          <RiArrowDownSLine aria-hidden className="size-5 shrink-0 text-icon-secondary group-data-[expanded]/item:rotate-180" />
         </AriaButton>
       </AriaHeading>
       <AriaDisclosurePanel className="px-3 pb-2 text-body-3-regular text-text-secondary">{children}</AriaDisclosurePanel>

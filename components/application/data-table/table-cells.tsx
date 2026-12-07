@@ -5,6 +5,7 @@ import { Avatar } from "@/components/base/avatar/avatar";
 import { AvatarGroup } from "@/components/base/avatar/avatar-group";
 import type { IconComponent } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
+import { cx } from "@/utils/cx";
 
 /**
  * Figma: Table Cell (Data Table) (929:379) content types. The cell shell (60px row, px 8, gap 4, state
@@ -12,9 +13,9 @@ import { IconButton } from "@/components/base/buttons/icon-button";
  * use the form components directly.
  */
 
-/** Type=Default: Body-2 Text/Primary. */
-export function CellText({ children }: { children: string }) {
-  return <span className="text-body-2-regular whitespace-nowrap text-text-primary">{children}</span>;
+/** Type=Default: Body-2 Text/Primary. Pass `numeric` for money/counts (tabular figures). */
+export function CellText({ children, numeric }: { children: string; numeric?: boolean }) {
+  return <span className={cx("text-body-2-regular whitespace-nowrap text-text-primary", numeric && "tabular-nums")}>{children}</span>;
 }
 
 /** Type=Primary (the Key column): 24px avatar + Label-2 title over Body-3 secondary sub-line. */
@@ -24,18 +25,18 @@ export function CellPrimary({ title, subtitle, avatarSrc }: { title: string; sub
       <Avatar name={title} src={avatarSrc} size="sm" decorative />
       <div className="flex min-w-0 flex-col whitespace-nowrap">
         <span className="truncate text-label-2-medium text-text-primary">{title}</span>
-        {subtitle && <span className="truncate text-body-3-regular text-text-secondary">{subtitle}</span>}
+        {subtitle && <span className="truncate text-body-3-regular text-text-secondary tabular-nums">{subtitle}</span>}
       </div>
     </div>
   );
 }
 
-/** Type=Link: Body-2, underlined, Status/Info/Text (Figma binds the link to the info text colour). */
+/** Type=Link: Body-2 Text/Primary with a Border/Default underline that darkens on hover (Figma: Status/Info/Text). */
 export function CellLink({ href, children }: { href: string; children: string }) {
   return (
     <Link
       href={href}
-      className="rounded-sm text-body-2-regular whitespace-nowrap text-status-info-text underline outline-none data-focus-visible:ring-2 data-focus-visible:ring-focus-ring"
+      className="rounded-sm text-body-2-regular whitespace-nowrap text-text-primary underline decoration-border-default underline-offset-2 outline-none transition-colors duration-120 ease-standard data-hovered:decoration-text-primary data-focus-visible:ring-2 data-focus-visible:ring-focus-ring motion-reduce:transition-none"
     >
       {children}
     </Link>

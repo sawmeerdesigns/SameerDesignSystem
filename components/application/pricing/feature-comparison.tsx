@@ -7,7 +7,7 @@ import { cx } from "@/utils/cx";
 
 /**
  * Figma: Feature Comparison (1551:8223). Surface/Raised table, 1px Border/Subtle, Radius/Large.
- * Header: plan name Label-1, price Heading-3 + Body-3 tertiary suffix, full-width CTA (primary on the
+ * Header: plan name Label-1 (+ quiet "Recommended" text on the highlighted plan), price Heading-3 + Body-3 tertiary suffix, full-width CTA (primary on the
  * highlighted plan, secondary otherwise). Highlighted column: Surface/Icon header and 2px Border/Focus sides.
  * Rows: Border/Subtle top divider, feature label Body-2 secondary (180 wide), cells centred:
  * text Label-2 primary · included = Status/Success check · not included = Icon/Tertiary dash.
@@ -31,7 +31,7 @@ export interface ComparisonFeature {
 }
 
 function Value({ value }: { value: string | boolean | undefined }) {
-  if (typeof value === "string") return <span className="text-label-2-medium text-text-primary">{value}</span>;
+  if (typeof value === "string") return <span className="text-label-2-medium text-text-primary tabular-nums">{value}</span>;
   return value ? (
     <>
       <RiCheckLine aria-hidden className="mx-auto size-4.5 text-icon-success" />
@@ -78,10 +78,10 @@ export function FeatureComparison({
                 <div className="flex flex-col gap-1">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-label-1-medium text-text-primary">{plan.name}</span>
-                    {plan.highlighted && <PopularTag>{plan.highlightLabel ?? "Most popular"}</PopularTag>}
+                    {plan.highlighted && <PopularTag>{plan.highlightLabel ?? "Recommended"}</PopularTag>}
                   </div>
                   <p className="flex items-baseline gap-0.5">
-                    <span className="text-heading-3-semibold text-text-primary">{plan.price}</span>
+                    <span className="text-heading-3-semibold text-text-primary tabular-nums">{plan.price}</span>
                     <span className="text-body-3-regular text-text-tertiary">{plan.period ?? "/month"}</span>
                   </p>
                   <Button

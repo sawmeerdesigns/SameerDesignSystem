@@ -66,7 +66,7 @@ export function DrawerContent({ title, children, footer, showClose = true, "aria
             {children}
           </div>
           {footer && (
-            <div className="flex items-center justify-end gap-3 border-t border-border-default px-6 pt-4 pb-5">{footer}</div>
+            <div className="flex items-center justify-end gap-3 border-t border-border-default px-4 pt-4 pb-5">{footer}</div>
           )}
         </>
       )}
@@ -100,7 +100,7 @@ export function Drawer({ side = "end", isOpen, defaultOpen, onOpenChange, isDism
         slide[side],
       )}
     >
-      <AriaModal className="h-full max-w-full outline-none transition-transform duration-320 ease-emphasized motion-safe:data-[entering]:translate-x-(--from) motion-safe:data-[exiting]:translate-x-(--from)">
+      <AriaModal className="h-full max-w-full outline-none transition-transform duration-320 ease-standard motion-safe:data-[entering]:translate-x-(--from) motion-safe:data-[exiting]:translate-x-(--from)">
         <DrawerContent {...content} />
       </AriaModal>
     </AriaModalOverlay>

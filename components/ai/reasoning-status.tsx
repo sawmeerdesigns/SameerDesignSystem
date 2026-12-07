@@ -3,10 +3,10 @@ import { cx } from "@/utils/cx";
 
 /**
  * Reasoning / Status Indicator (Figma 1398:5). Names what the assistant is doing right now
- * ("Searching deals…") with an AI accent dot, animated dots and a status line.
+ * ("Searching deals…") with calm animated dots and a status line.
  *   Inline — bare form nested in Thinking and Streaming Response.
  *   Chip   — pilled AI/Surface form for standalone use (e.g. above a form being autofilled).
- * Only the accent dot carries the gradient. Announced politely so status changes are read out.
+ * No accent dot here: the dots already mark it live. Announced politely so status changes are read out.
  */
 export interface ReasoningStatusProps {
   children: string;
@@ -25,16 +25,15 @@ export function ReasoningStatus({ children, variant = "inline", className }: Rea
         className,
       )}
     >
-      <AiAccentDot />
       <LoadingDots label={null} className="w-5 gap-1 text-ai-icon" />
       <span className="truncate">{children}</span>
     </span>
   );
 }
 
-/** The gradient dot that marks live generation. Pulses unless reduced motion is requested. */
+/** Solid AI accent dot that marks the active step (Generation Progress). Static: the dots beside it carry the motion. */
 export function AiAccentDot({ className }: { className?: string }) {
   return (
-    <span aria-hidden className={cx("size-2.5 shrink-0 rounded-full bg-ai-gradient animate-pulse motion-reduce:animate-none", className)} />
+    <span aria-hidden className={cx("size-2.5 shrink-0 rounded-full bg-ai-icon", className)} />
   );
 }

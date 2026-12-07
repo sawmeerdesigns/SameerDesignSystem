@@ -9,8 +9,9 @@ type IconComponent = ComponentType<{ className?: string; "aria-hidden"?: boolean
 
 /**
  * Figma: Breadcrumbs (387:19) + Breadcrumb Item (386:464).
- *   Link item     Text/Brand · Body-2 Regular · optional leading/trailing icon (gap 6)
- *   Separator     expand_more rotated (chevron) · Icon/Secondary · 24px · gap 8
+ *   Link item     Text/Secondary, hover Text/Primary + underline · Body-2 Regular · optional
+ *                 leading/trailing icon 16 (gap 6)   (Figma: Text/Brand links, 24px icons)
+ *   Separator     chevron · Icon/Tertiary · 16px · gap 8   (Figma: 24px Icon/Secondary)
  *   Current item  Text/Primary · plain, non-interactive (always the last crumb)
  *
  * Built on React Aria Breadcrumbs: the last item is automatically the current
@@ -51,15 +52,15 @@ export function BreadcrumbItem({ children, href, onPress, leadingIcon: Leading, 
             className={cx(
               "flex items-center gap-1.5 rounded-sm text-body-2-regular whitespace-nowrap outline-none",
               "focus-visible:ring-2 focus-visible:ring-focus-ring",
-              isCurrent ? "text-text-primary" : "cursor-pointer text-text-brand hover:underline",
+              isCurrent ? "text-text-primary" : "cursor-pointer text-text-secondary transition-colors hover:text-text-primary hover:underline",
               className,
             )}
           >
-            {Leading && <Leading className="size-6 shrink-0" aria-hidden />}
+            {Leading && <Leading className="size-4 shrink-0" aria-hidden />}
             {children}
-            {Trailing && <Trailing className="size-6 shrink-0" aria-hidden />}
+            {Trailing && <Trailing className="size-4 shrink-0" aria-hidden />}
           </AriaLink>
-          {!isCurrent && <RiArrowRightSLine className="size-6 shrink-0 text-icon-secondary rtl:rotate-180" aria-hidden />}
+          {!isCurrent && <RiArrowRightSLine className="size-4 shrink-0 text-icon-tertiary rtl:rotate-180" aria-hidden />}
         </>
       )}
     </AriaBreadcrumb>

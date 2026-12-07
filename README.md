@@ -1,5 +1,7 @@
 # Design System (coded from Figma)
 
+> **Unslop pass:** the components were polished with the unslop skill. See [UNSLOP.md](UNSLOP.md) for the direction, the changes and every deviation from Figma, and open `/compare` for side-by-side before/after screenshots.
+
 This is a React component library built from the Figma file `rzif2bnHjKWQzRlVlqcfVF` ("Sameer CRM" design system). It uses Next.js 16, React 19, Tailwind CSS v4, react-aria-components and @remixicon/react.
 
 ## Run

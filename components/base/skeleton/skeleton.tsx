@@ -13,7 +13,7 @@ import { cx } from "@/utils/cx";
  */
 
 export function SkeletonBlock({ className }: { className?: string }) {
-  return <div aria-hidden className={cx("h-4 w-full rounded-default bg-surface-raised animate-pulse motion-reduce:animate-none", className)} />;
+  return <div aria-hidden className={cx("h-4 w-full rounded-default bg-surface-raised motion-safe:animate-pulse", className)} />;
 }
 
 export interface SkeletonProps {

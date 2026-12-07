@@ -22,7 +22,7 @@ export function LoadingDots({ label = "Loading", className }: LoadingDotsProps) 
   return (
     <span {...a11y} className={cx("inline-flex h-2 w-6 items-center justify-center gap-1.5 text-icon-secondary", className)}>
       {DELAYS.map((delay) => (
-        <span key={delay} className={cx("size-1 rounded-full bg-current animate-pulse motion-reduce:animate-none", delay)} />
+        <span key={delay} className={cx("size-1 rounded-full bg-current motion-safe:animate-pulse", delay)} />
       ))}
     </span>
   );

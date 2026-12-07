@@ -78,10 +78,8 @@ export function ActionCard({
       )}
     >
       <div className={cx("flex flex-col gap-3 p-4", dismissed && "opacity-60")}>
-        <header className="flex items-center gap-3">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-default bg-surface-icon">
-            <Icon aria-hidden className="size-4 text-icon-brand" />
-          </span>
+        <header className="flex items-start gap-2">
+          <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-icon-secondary" />
           <span className="flex flex-col">
             <span className="text-label-1-medium text-text-primary">{title ?? defaultTitle}</span>
             <span className="text-caption-1-medium text-text-tertiary">Proposed by AI Assistant</span>
@@ -130,7 +128,7 @@ export function ActionCard({
           <>
             <span className="flex items-center gap-1 text-label-2-medium text-status-error-text">
               <RiErrorWarningLine aria-hidden className="size-4 text-status-error-icon" />
-              Couldn’t apply this change.
+              Couldn’t apply this change
             </span>
             {onRetry && <AriaButton onPress={onRetry} className={linkClass}>Retry</AriaButton>}
           </>

@@ -15,7 +15,7 @@ export interface GenerationProgressProps {
 }
 
 export function GenerationProgress({
-  steps = ["Analysing", "Searching", "Drafting", "Formatting"],
+  steps = ["Analyzing", "Searching", "Drafting", "Formatting"],
   activeIndex,
   className,
 }: GenerationProgressProps) {

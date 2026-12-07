@@ -5,12 +5,10 @@ import {
   RiBarChartLine,
   RiBuildingLine,
   RiChat3Line,
-  RiFileTextLine,
   RiGroupLine,
   RiMore2Fill,
   RiUserAddLine,
-  RiUserFill,
-  RiVipCrownLine,
+  RiUserLine,
 } from "@remixicon/react";
 
 import { Button } from "@/components/base/buttons/button";
@@ -64,9 +62,9 @@ const SERIES = [
 ];
 
 const DONUT = [
-  { label: "Calls", value: 7595 },
-  { label: "Emails", value: 3486 },
-  { label: "Meetings", value: 1369 },
+  { label: "Calls", value: 1022 },
+  { label: "Emails", value: 390 },
+  { label: "Meetings", value: 284 },
 ];
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -87,55 +85,55 @@ export default function CardsGallery() {
         {(["neutral", "info", "success", "warning", "error"] as CardTone[]).map((tone) => (
           <Card key={tone} tone={tone} className={W}>
             <CardHeader title={`Tone: ${tone}`} />
-            <CardBody>Card shell with header, body and footer slots.</CardBody>
+            <CardBody>Card shell with header, body and footer slots</CardBody>
             <CardFooter>
               <Button variant="secondary" size="sm">
-                Action
+                Open deal
               </Button>
             </CardFooter>
           </Card>
         ))}
         <Card href="#" className={W}>
           <CardHeader title="Pressable card" />
-          <CardBody>Hover, focus (Tab) and press states.</CardBody>
+          <CardBody>Hover, focus (Tab) and press states</CardBody>
         </Card>
         <Card isDisabled className={W}>
           <CardHeader title="Disabled card" />
-          <CardBody>50% opacity.</CardBody>
+          <CardBody>50% opacity</CardBody>
         </Card>
       </Section>
 
-      <Section title="Variants by Tone (Alert card)">
-        <AlertCard tone="info" title="Information" message="This is an informational message card." linkLabel="Learn more" href="#" className="w-70" />
-        <AlertCard tone="success" title="Success" message="Your changes have been saved successfully." linkLabel="View details" href="#" className="w-70" />
-        <AlertCard tone="warning" title="Warning" message="This action can't be undone and may affect other data." linkLabel="Review" href="#" className="w-70" />
-        <AlertCard tone="error" title="Error" message="Something went wrong. Please try again." linkLabel="Retry" onLinkPress={noop} className="w-70" />
+      <Section title="Variants by tone (alert card)">
+        <AlertCard tone="info" title="Forecast updated" message="Q4 forecast now includes 6 new deals" linkLabel="View forecast" href="#" className="w-70" />
+        <AlertCard tone="success" title="Deal won" message="Brightline Health signed for $240,000" linkLabel="View deal" href="#" className="w-70" />
+        <AlertCard tone="warning" title="Deal stalled" message="Halden Logistics has had no activity for 14 days" linkLabel="Review" href="#" className="w-70" />
+        <AlertCard tone="error" title="Sync failed" message="Gmail sync stopped at 09:42. Reconnect to resume." linkLabel="Retry" onLinkPress={noop} className="w-70" />
       </Section>
 
-      <Section title="Basic Card">
+      <Section title="Basic card">
         <BasicCard
-          title="Total Revenue"
-          description="Your platform revenue for the selected period is up by 12% compared to last month."
+          title="Closed revenue"
+          description="$482,300 closed this quarter, up 12% vs last quarter"
           onMenuPress={noop}
           className={W}
         />
         <BasicCard title="Title only, no menu" className={W} />
-        <BasicCard title="Total Revenue" description="Disabled state." onMenuPress={noop} isDisabled className={W} />
+        <BasicCard title="Closed revenue" description="Disabled state" onMenuPress={noop} isDisabled className={W} />
       </Section>
 
-      <Section title="Action Card">
+      <Section title="Action card">
         <ActionCard
           icon={RiUserAddLine}
-          title="Invite Team Members"
-          description="Collaborate with your team and manage access permissions."
+          title="Invite your sales team"
+          description="Share pipelines and assign deals to each rep"
           primaryAction={{ label: "Invite", onPress: noop }}
           secondaryAction={{ label: "Learn more", onPress: noop }}
           className={W}
         />
         <ActionCard
           icon={RiUserAddLine}
-          title="Invite Team Members"
-          description="Disabled state."
+          title="Invite your sales team"
+          description="Disabled state"
           primaryAction={{ label: "Invite" }}
           secondaryAction={{ label: "Learn more" }}
           isDisabled
@@ -143,19 +141,19 @@ export default function CardsGallery() {
         />
       </Section>
 
-      <Section title="Card with Icon">
+      <Section title="Card with icon">
         <IconCard
           icon={RiBarChartLine}
-          title="New Customers"
-          description="+248 new signups this week. That's 12% more than last week."
+          title="New accounts"
+          description="248 accounts added this week, 12% more than last week"
           linkLabel="View details"
           href="#"
           className={W}
         />
         <IconCard
           icon={RiBarChartLine}
-          title="New Customers"
-          description="With a menu: the link row becomes its own link."
+          title="New accounts"
+          description="With a menu, the link row becomes its own link"
           linkLabel="View details"
           href="#"
           menu={
@@ -165,27 +163,27 @@ export default function CardsGallery() {
           }
           className={W}
         />
-        <IconCard icon={RiBarChartLine} title="New Customers" description="Disabled state." linkLabel="View details" href="#" isDisabled className={W} />
+        <IconCard icon={RiBarChartLine} title="New accounts" description="Disabled state" linkLabel="View details" href="#" isDisabled className={W} />
       </Section>
 
-      <Section title="Card with Image">
+      <Section title="Card with image">
         <ImageCard
           title="Q3 Pipeline Review"
-          description="See how deals moved through each stage this quarter, and where the team won and lost."
-          views="1.2k views"
+          description="How deals moved through each stage this quarter, and where the team won and lost"
+          views="1,248 views"
           linkLabel="Open report"
           href="#"
           className={W}
         />
-        <ImageCard title="Q3 Pipeline Review" description="Disabled state." views="1.2k views" linkLabel="Open report" href="#" isDisabled className={W} />
+        <ImageCard title="Q3 Pipeline Review" description="Disabled state" views="1,248 views" linkLabel="Open report" href="#" isDisabled className={W} />
       </Section>
 
-      <Section title="Compact Card · Default / Disabled">
+      <Section title="Compact card · default / disabled">
         <CompactCard icon={RiBuildingLine} title="Acme Corp" meta={["Enterprise", "12 members"]} href="#" onMenuPress={noop} className="w-full max-w-80" />
         <CompactCard icon={RiBuildingLine} title="Acme Corp" meta={["Enterprise", "12 members"]} href="#" onMenuPress={noop} isDisabled className="w-full max-w-80" />
       </Section>
 
-      <Section title="Expandable Card · Expanded / Collapsed / Disabled">
+      <Section title="Expandable card · expanded / collapsed / disabled">
         <ExpandableCard title="Customer Details" className="w-full max-w-95">
           <ExpandableCardContact name="Acme Corp" email="contact@acme.com" phone="+1 (415) 555-0123" />
         </ExpandableCard>
@@ -197,81 +195,82 @@ export default function CardsGallery() {
         </ExpandableCard>
       </Section>
 
-      <Section title="Interactive Card · Default / Disabled">
+      <Section title="Interactive card · default / disabled">
         <InteractiveCard
-          title="Project Phoenix"
-          description="Product design and development for the next generation platform."
+          title="Northwind renewal"
+          description="3-year renewal with seat expansion, legal review in progress"
           memberCount={4}
-          status={{ label: "In progress", color: "blue" }}
+          status={{ label: "Negotiation", color: "blue" }}
           href="#"
           className="w-full max-w-90"
         />
         <InteractiveCard
-          title="Project Phoenix"
-          description="Product design and development for the next generation platform."
+          title="Northwind renewal"
+          description="3-year renewal with seat expansion, legal review in progress"
           memberCount={4}
-          status={{ label: "In progress", color: "blue" }}
+          status={{ label: "Negotiation", color: "blue" }}
           href="#"
           isDisabled
           className="w-full max-w-90"
         />
       </Section>
 
-      <Section title="List Card">
+      <Section title="List card">
         <ListCard
-          title="Recent Activity"
+          title="Recent activity"
           viewAllHref="#"
           className={W}
           items={[
-            { id: "1", title: "New lead assigned", meta: ["Sarah Wilson", "2m ago"], icon: RiUserAddLine, tone: "success", href: "#" },
-            { id: "2", title: "Deal moved to Closed Won", meta: ["Acme Corp", "12m ago"], icon: RiChat3Line, tone: "info", href: "#" },
-            { id: "3", title: "New user registered", meta: ["john.doe@company.com", "28m ago"], icon: RiUserFill, tone: "info", href: "#", isDisabled: true },
+            { id: "1", title: "New lead assigned", meta: ["Sarah Wilson", "2m ago"], icon: RiUserAddLine, href: "#" },
+            { id: "2", title: "Deal moved to Closed won", meta: ["Acme Corp", "12m ago"], icon: RiChat3Line, href: "#" },
+            { id: "3", title: "Contact added", meta: ["dana.reyes@halden.co", "28m ago"], icon: RiUserLine, href: "#", isDisabled: true },
           ]}
         />
       </Section>
 
-      <Section title="Metric Card">
-        <MetricCard label="Active Users" value="12,548" icon={RiGroupLine} tone="success" trend="12%" compareText="vs. last 7 days" sparkline className={W} />
-        <MetricCard label="Churn Rate" value="3.4%" icon={RiGroupLine} tone="error" trend="0.8%" compareText="vs. last 7 days" sparkline href="#" className={W} />
-        <MetricCard label="Active Users" value="12,548" icon={RiGroupLine} tone="neutral" trend="0%" compareText="vs. last 7 days" sparkline isDisabled className={W} />
+      <Section title="Metric card">
+        <MetricCard label="Open pipeline" value="$1,284,000" tone="success" trend="12%" compareText="vs last month" className={W} />
+        <MetricCard label="Win rate" value="23.4%" tone="error" trend="1.8 pts" compareText="vs last quarter" href="#" className={W} />
+        <MetricCard label="Active deals" value="142" tone="neutral" trend="0%" compareText="vs last month" isDisabled className={W} />
+        <MetricCard label="Active contacts" value="12,548" icon={RiGroupLine} tone="success" trend="12%" compareText="vs last 7 days" sparkline className={W} />
       </Section>
 
-      <Section title="Selection Card">
+      <Section title="Selection card">
         <SelectionCardGroup
           label="Plan"
           defaultValue="pro"
           className="w-full max-w-180"
           options={[
-            { value: "starter", title: "Starter", description: "For individuals getting started." },
-            { value: "pro", title: "Pro", description: "For growing teams.", icon: RiVipCrownLine },
-            { value: "enterprise", title: "Enterprise", description: "Contact sales.", isDisabled: true },
+            { value: "starter", title: "Starter", description: "Up to 3 seats, 1 pipeline" },
+            { value: "pro", title: "Pro", description: "Up to 10 seats, unlimited pipelines" },
+            { value: "enterprise", title: "Enterprise", description: "Contact sales", isDisabled: true },
           ]}
         />
       </Section>
 
-      <Section title="Status Card">
-        <StatusCard title="All Systems Operational" tone="success" description="Everything is running smoothly." timestamp="Updated 12 min ago" href="#" className={W} />
-        <StatusCard title="Payments Failing" tone="error" description="Card payments are failing." timestamp="Updated 2 min ago" href="#" className={W} />
-        <StatusCard title="Email Sync Degraded" tone="warning" description="Some messages are delayed." timestamp="Updated 5 min ago" href="#" className={W} />
-        <StatusCard title="Maintenance Scheduled" tone="info" description="Sunday 02:00–04:00 UTC." timestamp="Updated 1 h ago" className={W} />
-        <StatusCard title="Backups Paused" tone="neutral" description="Resume from settings." timestamp="Updated yesterday" isDisabled className={W} />
+      <Section title="Status card">
+        <StatusCard title="All syncs running" tone="success" description="Gmail, Outlook and calendar are up to date" timestamp="Updated 12 min ago" href="#" className={W} />
+        <StatusCard title="Payments failing" tone="error" description="3 card payments failed since 09:00" timestamp="Updated 2 min ago" href="#" className={W} />
+        <StatusCard title="Email sync delayed" tone="warning" description="Messages arrive up to 10 min late" timestamp="Updated 5 min ago" href="#" className={W} />
+        <StatusCard title="Maintenance scheduled" tone="info" description="Sunday 02:00–04:00 UTC" timestamp="Updated 1 h ago" className={W} />
+        <StatusCard title="Backups paused" tone="neutral" description="Resume from settings" timestamp="Updated yesterday" isDisabled className={W} />
       </Section>
 
-      <Section title="Chart Card v1 · Default / Disabled">
-        <MiniChartCard title="Monthly Performance" value="$24,780" trend="18%" compareText="vs. last month" href="#" onMenuPress={noop} className="w-full max-w-95" />
-        <MiniChartCard title="Monthly Performance" value="$24,780" trend="18%" compareText="vs. last month" href="#" onMenuPress={noop} isDisabled className="w-full max-w-95" />
+      <Section title="Chart card v1 · default / disabled">
+        <MiniChartCard title="Closed revenue" value="$248,600" trend="18%" compareText="vs last month" href="#" onMenuPress={noop} className="w-full max-w-95" />
+        <MiniChartCard title="Closed revenue" value="$248,600" trend="18%" compareText="vs last month" href="#" onMenuPress={noop} isDisabled className="w-full max-w-95" />
       </Section>
 
-      <Section title="Chart Card v2">
+      <Section title="Chart card v2">
         <ChartCard
           type="bar"
-          title="Sales Activity"
-          info="Current period vs previous period"
-          selectLabel="This Month"
+          title="Closed revenue"
+          info="Bars: this year · ghost bars: last year · gold: current month · trends vs last year"
+          selectLabel="This year"
           onSelectPress={noop}
           metrics={[
-            { value: "+$380,152", label: "Sales", trend: "12%", tone: "success" },
-            { value: "+0.90%", label: "Conv. Rate", trend: "2%", tone: "success" },
+            { value: "$380,150", label: "Revenue", trend: "12%", tone: "success" },
+            { value: "23.4%", label: "Win rate", trend: "2%", tone: "success" },
           ]}
           data={MONTHS}
           detailsHref="#"
@@ -281,11 +280,11 @@ export default function CardsGallery() {
           <ChartCard
             key={type}
             type={type}
-            title="Sales Activity"
-            value="12,450"
+            title="Sales activity"
+            value="1,696"
             unit="activities"
-            dateRange="Sep 21, 2026 → Sep 27, 2026"
-            selectLabel={type === "line" ? "Line Chart" : "Bar Chart"}
+            dateRange="Sep 21 – Sep 27, 2026"
+            selectLabel={type === "line" ? "Line chart" : "Bar chart"}
             onSelectPress={noop}
             onMenuPress={noop}
             series={SERIES}
@@ -295,11 +294,11 @@ export default function CardsGallery() {
         ))}
         <ChartCard
           type="donut"
-          title="Sales Activity"
-          value="12,450"
-          unit="Activities"
-          dateRange="Sep 21, 2026 → Sep 27, 2026"
-          selectLabel="Donut Chart"
+          title="Sales activity"
+          value="1,696"
+          unit="activities"
+          dateRange="Sep 21 – Sep 27, 2026"
+          selectLabel="Donut chart"
           onSelectPress={noop}
           onMenuPress={noop}
           data={DONUT}

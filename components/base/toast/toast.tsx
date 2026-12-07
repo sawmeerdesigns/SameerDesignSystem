@@ -3,7 +3,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import type { ComponentType, ReactNode } from "react";
 import { Button as AriaButton } from "react-aria-components";
-import { RiAlertFill, RiCheckLine, RiCloseLine, RiErrorWarningLine, RiInformationLine } from "@remixicon/react";
+import { RiAlertLine, RiCheckLine, RiCloseLine, RiErrorWarningLine, RiInformationLine } from "@remixicon/react";
 import { cx } from "@/utils/cx";
 
 /**
@@ -13,7 +13,7 @@ import { cx } from "@/utils/cx";
  * (Text/Primary), optional 20px close (Icon/Primary).
  *
  *   <Toaster />                                   // once, near the app root
- *   toast({ type: "success", title: "Saved", message: "Your changes have been saved." });
+ *   toast({ type: "success", title: "Deal saved", message: "Acme Corp renewal moved to Negotiation" });
  *
  * The Toaster is a polite live region (errors use role="alert"), so toasts are announced without
  * stealing focus. Each toast auto-dismisses after `duration` ms (default 6000); `Infinity` keeps it.
@@ -25,7 +25,7 @@ export type ToastType = "success" | "warning" | "error" | "info";
 
 const tones: Record<ToastType, { icon: IconComponent; iconColor: string; border: string; shadow: string }> = {
   success: { icon: RiCheckLine, iconColor: "text-status-success-icon", border: "border-status-success-border", shadow: "shadow-success-4" },
-  warning: { icon: RiAlertFill, iconColor: "text-status-warning-icon", border: "border-status-warning-border", shadow: "shadow-warning-4" },
+  warning: { icon: RiAlertLine, iconColor: "text-status-warning-icon", border: "border-status-warning-border", shadow: "shadow-warning-4" },
   error: { icon: RiErrorWarningLine, iconColor: "text-status-error-icon", border: "border-status-error-border", shadow: "shadow-error-4" },
   info: { icon: RiInformationLine, iconColor: "text-status-info-icon", border: "border-status-info-border", shadow: "shadow-info-4" },
 };
@@ -56,7 +56,7 @@ export function Toast({ type = "success", title, message, onClose, className }: 
       <Icon aria-hidden className={cx("size-5 shrink-0", tone.iconColor)} />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5 text-text-primary">
         {title && <p className="text-label-2-medium">{title}</p>}
-        <p className="text-body-2-regular">{message}</p>
+        <p className="text-body-2-regular tabular-nums">{message}</p>
       </div>
       {onClose && (
         <AriaButton

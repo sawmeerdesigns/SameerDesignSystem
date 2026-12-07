@@ -8,12 +8,13 @@ import { Logo } from "@/components/foundations/brand/logo";
 import { cx } from "@/utils/cx";
 import { SidebarCollapsedContext } from "./nav-item";
 
-export { NavItem, type NavItemProps } from "./nav-item";
+export { NavItem, NavSection, type NavItemProps } from "./nav-item";
 
 /**
  * Figma: Sidebar (1638:246) — Display Expanded/Collapsed × Breakpoint Desktop/Mobile.
  *   Panel     Surface/Raised · 1px Border/Subtle · py 12 · gap 20
  *   Expanded  260 (Desktop) / 300 (Mobile) · px 8 · brand row + nav + user footer
+ *   Nav       rows 36 · 2 between · icons in one 18px column · <NavSection> label 24 above / 8 below
  *   Collapsed 72 icon rail · logo (+ expand toggle on Desktop) · icon nav · avatar
  *   Brand     Logo + "Sameer CRM" (Label-1 Medium) · optional workspace (Caption-1, Text/Secondary)
  *             and plan (Caption-2, Text/Tertiary) · collapse toggle (Desktop) or close (Mobile)
@@ -72,7 +73,7 @@ export function Sidebar({
             {toggle}
           </div>
         ) : (
-          <div className="flex w-full items-center gap-1 ps-1 pb-3">
+          <div className="flex w-full items-center gap-2 ps-1 pb-3">
             <Logo />
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="truncate text-label-1-medium text-text-primary">Sameer CRM</span>
@@ -89,7 +90,7 @@ export function Sidebar({
           </div>
         )}
 
-        <nav aria-label={ariaLabel} className={cx("flex flex-col", collapsed ? "items-center gap-1" : "w-full gap-0.5")}>
+        <nav aria-label={ariaLabel} className={cx("flex flex-col", collapsed ? "items-center gap-0.5" : "w-full gap-0.5")}>
           {children}
         </nav>
 

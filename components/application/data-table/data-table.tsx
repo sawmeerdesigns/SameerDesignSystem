@@ -27,8 +27,11 @@ import { cx } from "@/utils/cx";
  *   Toolbar    56px Surface/Raised, bottom Border/Subtle. Default: Search + actions + Add.
  *              Selected: "N selected" + bulk actions + Clear.
  *   Header     48px Surface/Raised, bottom Border/Subtle, px 8, gap 6, Label-2 Text/Primary.
- *              Icons: Locked = lock (Icon/Primary, leading) · Filter Applied = filter (Icon/Info) · Sort = arrows.
- *   Cell       60px, px 8, gap 4. Hover Surface/Primary/Hover · Selected Surface/Primary/Selected.
+ *              Icons: Locked = lock (Icon/Primary, leading) · Filter Applied = filter (Icon/Primary; Figma: Icon/Info) · Sort = arrows.
+ *   Cell       60px, px 8, gap 4, Border/Subtle row divider. Hover Surface/Primary/Hover · Selected
+ *              Surface/Primary/Selected + 2px Border/Focus start bar · keyboard focus inside a row = Hover
+ *              surface (plus the control's own ring). `meta.align: "end"` right-aligns a numeric column
+ *              (header included) and sets tabular figures.
  *   Select     48px leading checkbox column; the header checkbox is select-all (indeterminate when partial).
  *   Mobile     below md the table becomes a list of stacked records via `renderMobileRow`.
  * TanStack owns sorting, global search filtering and row selection.
@@ -41,6 +44,8 @@ declare module "@tanstack/react-table" {
     locked?: boolean;
     /** Header Cell "Filter Applied": shows the info-tinted filter glyph. */
     filtered?: boolean;
+    /** Numeric columns: "end" right-aligns header and cells and sets tabular figures. */
+    align?: "start" | "end";
     /** Extra classes for this column's header and body cells (e.g. width). */
     className?: string;
   }
@@ -74,13 +79,14 @@ function HeaderCell<T>({ header }: { header: Header<T, unknown> }) {
   const meta = column.columnDef.meta;
   const sorted = column.getIsSorted();
   const title = header.isPlaceholder ? null : flexRender(column.columnDef.header, header.getContext());
+  const end = meta?.align === "end";
   const SortIcon = sorted === "asc" ? RiArrowUpLine : sorted === "desc" ? RiArrowDownLine : RiArrowUpDownLine;
 
   const content = (
     <>
       {meta?.locked && <RiLockLine aria-label="Locked column" className="size-4 shrink-0 text-icon-primary" />}
-      <span className="min-w-0 flex-1 truncate text-start">{title}</span>
-      {meta?.filtered && <RiFilterLine aria-label="Filter applied" className="size-4 shrink-0 text-icon-info" />}
+      <span className={cx("min-w-0 flex-1 truncate", end ? "text-end" : "text-start")}>{title}</span>
+      {meta?.filtered && <RiFilterLine aria-label="Filter applied" className="size-4 shrink-0 text-icon-primary" />}
       {column.getCanSort() && (
         <SortIcon
           aria-hidden
@@ -106,12 +112,15 @@ function HeaderCell<T>({ header }: { header: Header<T, unknown> }) {
       {column.getCanSort() ? (
         <AriaButton
           onPress={() => column.toggleSorting()}
-          className="group flex w-full cursor-pointer items-center gap-1.5 rounded-sm outline-none data-focus-visible:ring-2 data-focus-visible:ring-focus-ring"
+          className={cx(
+            "group flex w-full cursor-pointer items-center gap-1.5 rounded-sm outline-none data-focus-visible:ring-2 data-focus-visible:ring-focus-ring",
+            end && "flex-row-reverse",
+          )}
         >
           {content}
         </AriaButton>
       ) : (
-        <div className="flex items-center gap-1.5">{content}</div>
+        <div className={cx("flex items-center gap-1.5", end && "flex-row-reverse")}>{content}</div>
       )}
     </th>
   );
@@ -125,7 +134,7 @@ export function DataTable<T>({
   getRowLabel,
   selectable = true,
   isRowDisabled,
-  searchPlaceholder = "Search...",
+  searchPlaceholder = "Search",
   toolbarActions,
   addLabel = "Add",
   onAdd,
@@ -161,7 +170,7 @@ export function DataTable<T>({
       <div className="flex min-h-14 flex-wrap items-center justify-between gap-2 border-b border-border-subtle bg-surface-raised px-2 py-2">
         {selected.length > 0 ? (
           <>
-            <p aria-live="polite" className="text-label-2-medium text-text-primary">
+            <p aria-live="polite" className="text-label-2-medium text-text-primary tabular-nums">
               {selected.length} selected
             </p>
             <div className="flex items-center gap-2">
@@ -226,13 +235,20 @@ export function DataTable<T>({
                   aria-selected={selectable ? isSelected : undefined}
                   aria-disabled={disabled || undefined}
                   className={cx(
-                    "transition-colors duration-120 ease-standard motion-reduce:transition-none",
-                    isSelected ? "bg-surface-primary-selected" : "hover:bg-surface-primary-hover",
+                    "border-b border-border-subtle transition-colors duration-120 ease-standard last:border-b-0 motion-reduce:transition-none",
+                    isSelected
+                      ? "bg-surface-primary-selected"
+                      : "hover:bg-surface-primary-hover has-[[data-focus-visible]]:bg-surface-primary-hover",
                     disabled && "opacity-50",
                   )}
                 >
                   {selectable && (
-                    <td className="h-15 w-12">
+                    <td
+                      className={cx(
+                        "relative h-15 w-12",
+                        isSelected && "before:absolute before:inset-y-0 before:start-0 before:w-0.5 before:bg-border-focus",
+                      )}
+                    >
                       <div className="flex justify-center">
                         <Checkbox
                           aria-label={`Select ${getRowLabel?.(row.original) ?? `row ${row.index + 1}`}`}
@@ -245,7 +261,12 @@ export function DataTable<T>({
                   )}
                   {row.getVisibleCells().map((cell) => (
                     <td key={cell.id} className={cx("h-15 px-2", cell.column.columnDef.meta?.className)}>
-                      <div className="flex items-center gap-1">{flexRender(cell.column.columnDef.cell, cell.getContext())}</div>
+                      <div
+                        className={cx(
+                          "flex items-center gap-1",
+                          cell.column.columnDef.meta?.align === "end" && "justify-end text-end tabular-nums",
+                        )}
+                      >{flexRender(cell.column.columnDef.cell, cell.getContext())}</div>
                     </td>
                   ))}
                 </tr>

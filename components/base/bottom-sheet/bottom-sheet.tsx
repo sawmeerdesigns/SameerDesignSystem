@@ -83,7 +83,7 @@ export function BottomSheet({ isOpen, defaultOpen, onOpenChange, isDismissable =
       isDismissable={isDismissable}
       className="fixed inset-0 z-100 flex items-end justify-center bg-surface-scrim transition-opacity duration-320 ease-standard data-[entering]:opacity-0 data-[exiting]:opacity-0"
     >
-      <AriaModal className="max-h-[90%] w-full max-w-[480px] overflow-y-auto outline-none transition-transform duration-320 ease-emphasized motion-safe:data-[entering]:translate-y-full motion-safe:data-[exiting]:translate-y-full">
+      <AriaModal className="max-h-[90%] w-full max-w-[480px] overflow-y-auto outline-none transition-transform duration-320 ease-standard motion-safe:data-[entering]:translate-y-full motion-safe:data-[exiting]:translate-y-full">
         <BottomSheetContent {...content} />
       </AriaModal>
     </AriaModalOverlay>

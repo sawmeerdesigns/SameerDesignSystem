@@ -84,7 +84,7 @@ export function Attachment({ kind = "file", name, meta, status = "ready", progre
         className,
       )}
     >
-      <span className={cx("flex size-7 shrink-0 items-center justify-center rounded-small", error ? "" : "bg-surface-icon")}>
+      <span className={cx("flex size-7 shrink-0 items-center justify-center rounded-small", error ? "" : "bg-surface-tertiary")}>
         {error ? (
           <RiErrorWarningLine aria-hidden className="size-4 text-status-error-icon" />
         ) : (
@@ -98,7 +98,7 @@ export function Attachment({ kind = "file", name, meta, status = "ready", progre
         )}
         {status === "uploading" && (
           <span role="progressbar" aria-label={`Uploading ${name}`} aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} className="mt-0.5 h-0.5 w-full overflow-hidden rounded-full bg-surface-tertiary">
-            <span className="block h-full bg-action-primary transition-[width] duration-200 ease-standard" style={{ width: `${progress}%` }} />
+            <span className="block h-full origin-left bg-action-primary transition-transform duration-200 ease-standard motion-reduce:transition-none rtl:origin-right" style={{ transform: `scaleX(${progress / 100})` }} />
           </span>
         )}
       </span>

@@ -48,7 +48,7 @@ export function Dropdown<T extends object>({ trigger, placement = "bottom start"
       <Popover
         placement={placement}
         offset={4}
-        className="min-w-(--trigger-width) overflow-auto rounded-default border border-border-default bg-surface-raised shadow-white-2 outline-none transition-opacity duration-120 data-entering:opacity-0 data-exiting:opacity-0 motion-reduce:transition-none"
+        className="min-w-(--trigger-width) overflow-auto rounded-default border border-border-default bg-surface-raised shadow-white-2 outline-none transition-opacity duration-120 ease-standard data-entering:opacity-0 data-exiting:opacity-0 motion-reduce:transition-none"
       >
         <Menu {...menuProps} className={cx("max-h-[inherit] outline-none", className)}>
           {children}
@@ -73,7 +73,7 @@ export function DropdownTrigger({ children, placeholder = "Select an option", cl
       )}
     >
       <span className={cx("min-w-0 truncate", !children && "text-text-secondary")}>{children || placeholder}</span>
-      <RiArrowDownSLine aria-hidden className="size-4 shrink-0 text-icon-secondary transition-transform duration-120 group-data-pressed:rotate-180 motion-reduce:transition-none" />
+      <RiArrowDownSLine aria-hidden className="size-4 shrink-0 text-icon-secondary transition-transform duration-120 ease-standard group-data-pressed:rotate-180 motion-reduce:transition-none" />
     </Button>
   );
 }
@@ -120,7 +120,7 @@ export function DropdownItem({ icon: ItemIcon, trailingIcon: TrailingIcon, descr
             )}
           </span>
           {TrailingIcon && <TrailingIcon aria-hidden className="size-4 shrink-0 text-icon-secondary group-data-disabled:text-icon-disabled" />}
-          {shortcut && <Keyboard className="text-caption-1-medium text-text-tertiary">{shortcut}</Keyboard>}
+          {shortcut && <Keyboard className="rounded-sm border border-border-subtle px-1 text-caption-1-medium text-text-tertiary">{shortcut}</Keyboard>}
           {selectionMode !== "none" && isSelected && <RiCheckLine aria-hidden className="size-4 shrink-0 text-icon-brand" />}
         </>
       )}

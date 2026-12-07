@@ -7,7 +7,7 @@ import { cx } from "@/utils/cx";
 /**
  * Suggested Prompts (Figma 1340:2). Starter suggestions in the assistant empty state, before the first message.
  *   Chip — compact pill with a leading icon; wraps freely (use on mobile / tight space).
- *   Card — icon tile + prompt title + short hint; four across on desktop, three on mobile.
+ *   Card — muted icon + prompt title + short hint; four across on desktop, three on mobile.
  * Pressing fires the prompt immediately, so there is no selected state. Keep to four starters.
  */
 export interface SuggestedPrompt {
@@ -45,7 +45,7 @@ export function SuggestedPrompts({ prompts, variant = "card", onSelect, classNam
                   interactive,
                 )}
               >
-                <Icon aria-hidden className="size-4 shrink-0 text-icon-brand" />
+                <Icon aria-hidden className="size-4 shrink-0 text-icon-secondary" />
                 {p.prompt}
               </Button>
             ) : (
@@ -56,9 +56,7 @@ export function SuggestedPrompts({ prompts, variant = "card", onSelect, classNam
                   interactive,
                 )}
               >
-                <span className="flex size-6 items-center justify-center rounded-small bg-surface-icon">
-                  <Icon aria-hidden className="size-4 text-icon-brand" />
-                </span>
+                <Icon aria-hidden className="size-4 shrink-0 text-icon-secondary" />
                 <span className="flex flex-col gap-0.5">
                   <span className="text-body-2-medium text-text-primary">{p.prompt}</span>
                   {p.hint && <span className="text-caption-1-medium text-text-tertiary">{p.hint}</span>}

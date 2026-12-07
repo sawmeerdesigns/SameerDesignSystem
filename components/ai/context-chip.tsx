@@ -49,7 +49,7 @@ export function ContextChip({ type, label, onRemove, className }: ContextChipPro
         className,
       )}
     >
-      {Icon && <Icon aria-hidden className="size-3.5 shrink-0 text-icon-brand" />}
+      {Icon && <Icon aria-hidden className="size-3.5 shrink-0 text-icon-secondary" />}
       <span className="truncate">{text}</span>
       {onRemove && (
         <Button

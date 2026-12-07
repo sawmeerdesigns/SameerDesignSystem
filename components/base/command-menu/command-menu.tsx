@@ -25,7 +25,9 @@ type IconComponent = ComponentType<{ className?: string; "aria-hidden"?: boolean
  *   Panel   p 8 · gap 2 · Surface/Raised · Radius/Large · Shadow/White/4
  *   Search  Surface/Primary · 1px Border/Default · Radius/Default · px 12 py 8 · search 16 Icon/Secondary
  *           Mobile adds a "Cancel" text action (Text/Link, Label-2 Medium)
- *   Item    px 10 · py 8 · gap 8 · Radius/Small · Body-3 Regular Text/Primary · shortcut Text/Secondary 12
+ *   Item    px 10 · py 8 · gap 8 · Radius/Small · Body-3 Regular Text/Primary
+ *           shortcut as keycaps: one 20px cap per key, 1px Border/Subtle, Caption-1 Text/Secondary
+ *           (Figma: plain Text/Secondary 12 string)
  *           Hover/Active = Surface/Primary/Hover · Disabled = Text/Secondary
  *
  * React Aria Autocomplete + Menu: focus stays in the search input while arrows move a
@@ -96,7 +98,7 @@ export function CommandMenuPanel({
 export interface CommandItemProps extends Omit<AriaMenuItemProps, "children" | "className"> {
   children: string;
   icon?: IconComponent;
-  /** Keyboard shortcut hint, e.g. "⌘S". Display only; bind the key yourself. */
+  /** Keyboard shortcut hint, e.g. "⌘S" or "Ctrl+S"; each key renders as a keycap. Display only; bind the key yourself. */
   shortcut?: string;
   className?: string;
 }
@@ -117,7 +119,18 @@ export function CommandItem({ children, icon: Icon, shortcut, className, ...prop
     >
       {Icon && <Icon className="size-4 shrink-0 text-icon-secondary" aria-hidden />}
       <span className="min-w-0 flex-1 truncate text-body-3-regular">{children}</span>
-      {shortcut && <AriaKeyboard className="shrink-0 text-label-2-regular text-text-secondary">{shortcut}</AriaKeyboard>}
+      {shortcut && (
+        <AriaKeyboard className="flex shrink-0 gap-1">
+          {(shortcut.includes("+") ? shortcut.split("+") : [...shortcut.replace(/\s+/g, "")]).map((key, i) => (
+            <kbd
+              key={i}
+              className="flex h-5 min-w-5 items-center justify-center rounded-small border border-border-subtle bg-surface-primary px-1 font-sans text-caption-1-medium text-text-secondary"
+            >
+              {key}
+            </kbd>
+          ))}
+        </AriaKeyboard>
+      )}
     </AriaMenuItem>
   );
 }
@@ -145,7 +158,7 @@ export function CommandMenu({ isOpen, onOpenChange, ...panelProps }: CommandMenu
       isOpen={isOpen}
       onOpenChange={onOpenChange}
       isDismissable
-      className="fixed inset-0 z-50 flex items-start justify-center bg-surface-scrim px-4 pt-[12vh] transition duration-200 ease-standard data-[entering]:opacity-0 data-[exiting]:opacity-0 motion-reduce:transition-none"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-surface-scrim px-4 pt-[12vh] transition-opacity duration-200 ease-standard data-[entering]:opacity-0 data-[exiting]:opacity-0 motion-reduce:transition-none"
     >
       <AriaModal className="w-full md:w-auto">
         <AriaDialog aria-label={panelProps["aria-label"] ?? "Commands"} className="outline-none">

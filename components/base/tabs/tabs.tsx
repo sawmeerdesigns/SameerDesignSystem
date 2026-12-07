@@ -16,8 +16,9 @@ import { cx } from "@/utils/cx";
 /**
  * Figma: Tab Item (306:38) + Tab Group (306:56). Horizontal, text-only tabs.
  *   Tab       pt 8 · px 12 · pb 4 · Label-2 Medium · 30px tall incl. 2px indicator
- *   Default   Text/Primary, no indicator
- *   Hover     Text/Brand + Action/Primary indicator
+ *   Default   Text/Secondary, no indicator           (Figma: Text/Primary)
+ *   Hover     Text/Primary + Border/Default indicator (Figma: same as Selected; kept apart so
+ *             hover never reads as the current tab)
  *   Selected  Text/Brand + Action/Primary indicator
  *   Focus     focus ring (Border/Focus) on top of any state
  *   Disabled  40% opacity
@@ -50,18 +51,18 @@ export function Tab({ children, className, ...props }: TabProps) {
       }
     >
       {({ isSelected, isHovered, isDisabled }) => {
-        const active = isSelected || (isHovered && !isDisabled);
+        const hovered = isHovered && !isDisabled && !isSelected;
         return (
           <>
             <span
               className={cx(
-                "px-3 pt-2 pb-1 text-label-2-medium whitespace-nowrap",
-                active ? "text-text-brand" : "text-text-primary",
+                "px-3 pt-2 pb-1 text-label-2-medium whitespace-nowrap transition-colors",
+                isSelected ? "text-text-brand" : hovered ? "text-text-primary" : "text-text-secondary",
               )}
             >
               {children}
             </span>
-            <span aria-hidden className={cx("h-0.5 w-full", active && "bg-action-primary")} />
+            <span aria-hidden className={cx("h-0.5 w-full transition-colors", isSelected ? "bg-action-primary" : hovered && "bg-border-default")} />
           </>
         );
       }}

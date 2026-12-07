@@ -49,7 +49,7 @@ export function Slider<T extends number | number[]>({ label, hideValue, classNam
                   index={i}
                   className={cx(
                     "top-1/2 size-5 cursor-grab rounded-full border-2 border-border-strong bg-action-primary",
-                    "transition-colors duration-120 motion-reduce:transition-none",
+                    "transition-colors duration-120 ease-standard motion-reduce:transition-none",
                     "group-data-hovered/track:bg-action-primary-hover data-hovered:bg-action-primary-hover",
                     "data-dragging:cursor-grabbing data-dragging:bg-action-primary-pressed group-data-hovered/track:data-dragging:bg-action-primary-pressed",
                     "outline-2 outline-offset-2 outline-border-focus outline-none data-focus-visible:outline-solid",

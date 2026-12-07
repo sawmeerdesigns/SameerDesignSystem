@@ -118,7 +118,7 @@ export function ModalContent({
               )}
             </div>
           )}
-          {children && <div className="text-body-2-regular text-text-secondary">{children}</div>}
+          {children && <div className="text-body-2-regular text-text-secondary tabular-nums">{children}</div>}
           {!hideFooter && (
             <div className="flex items-center justify-end gap-2">
               {cancelLabel && (
@@ -178,7 +178,7 @@ export function Modal({
         overlayClassName,
       )}
     >
-      <AriaModal className="outline-none transition-transform duration-200 ease-enter motion-safe:data-[entering]:scale-95 motion-safe:data-[exiting]:scale-95">
+      <AriaModal className="outline-none transition-transform duration-200 ease-standard motion-safe:data-[entering]:scale-95 motion-safe:data-[exiting]:scale-95">
         <ModalContent {...content} />
       </AriaModal>
     </AriaModalOverlay>

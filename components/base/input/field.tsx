@@ -34,7 +34,7 @@ export const fieldStyles = {
     "min-w-0 flex-1 bg-transparent text-body-2-regular text-text-primary outline-none placeholder:text-text-secondary disabled:cursor-not-allowed disabled:text-text-disabled disabled:placeholder:text-text-disabled",
   icon: "size-5 shrink-0 text-icon-secondary group-data-disabled:text-icon-disabled",
   popover:
-    "min-w-(--trigger-width) overflow-auto rounded-large border border-border-subtle bg-surface-raised p-1 shadow-white-2 outline-none transition-opacity duration-120 data-entering:opacity-0 data-exiting:opacity-0 motion-reduce:transition-none",
+    "min-w-(--trigger-width) overflow-auto rounded-large border border-border-subtle bg-surface-raised p-1 shadow-white-2 outline-none transition-opacity duration-120 ease-standard data-entering:opacity-0 data-exiting:opacity-0 motion-reduce:transition-none",
   option: [
     "flex cursor-pointer items-center gap-2 rounded-small px-3 py-2 text-body-2-regular text-text-primary outline-none",
     "data-hovered:bg-surface-raised-hover data-focused:bg-surface-raised-hover data-pressed:bg-surface-raised-pressed",

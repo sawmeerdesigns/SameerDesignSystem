@@ -10,7 +10,8 @@ import { cx } from "@/utils/cx";
  *
  * `tone` is the "Variants by Tone" style (Alert Style=Card): the status surface, border and shadow family
  * replace the neutral ones. Pass `href` or `onPress` to make the whole card one link/press target
- * (Interactive Card); hover then lifts border + shadow, focus shows the gold ring.
+ * (Interactive Card); hover steps the border (and the neutral surface) without lifting the shadow,
+ * focus shows the gold ring.
  */
 export type CardTone = "neutral" | "info" | "success" | "warning" | "error";
 
@@ -57,10 +58,12 @@ export function Card(props: CardProps) {
         isDisabled={isDisabled}
         className={cx(
           classes,
-          "cursor-pointer no-underline outline-none transition-[border-color,box-shadow] duration-120 ease-standard motion-reduce:transition-none",
-          "data-hovered:border-border-strong data-hovered:shadow-white-2",
+          "cursor-pointer no-underline outline-none transition-colors duration-120 ease-standard motion-reduce:transition-none",
+          "data-hovered:border-border-strong",
+          tone === "neutral" && "data-hovered:bg-surface-raised-hover",
           "data-focus-visible:border-border-focus data-focus-visible:ring-2 data-focus-visible:ring-focus-ring data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-surface-primary",
           "data-disabled:cursor-not-allowed",
+          className,
         )}
       >
         {children}

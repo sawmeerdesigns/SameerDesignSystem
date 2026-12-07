@@ -9,14 +9,15 @@ import { cx } from "@/utils/cx";
 
 /**
  * Figma: Pagination 1/2/3 (822:26, 823:22, 823:1129) + Page Number (821:13).
- *   Page Number  36 round chip · Label-1 Medium
+ *   Page Number  36 round chip · Label-1 Medium · tabular figures
  *                Default  Surface/Primary + 1px Border/Subtle, Text/Primary
  *                Hover    Surface/Primary/Hover
  *                Selected Action/Primary, Text/Button/Primary
  *   variant "numbers"   Previous · page chips · Next              (Pagination 1)
  *   variant "select"    "Page N" menu · Previous + Next           (Pagination 2, compact)
  *   variant "load-more" ← chips … last · Load More · →            (Pagination 3)
- * Previous/Next disable at the first/last page.
+ * Previous/Next/Load more/page select are secondary buttons so the selected chip is the only
+ * accent (Figma: all primary). Previous/Next disable at the first/last page.
  */
 export interface PaginationProps {
   page: number;
@@ -57,7 +58,7 @@ export function PageNumber({ page, isSelected, onPress }: PageNumberProps) {
       aria-current={isSelected ? "page" : undefined}
       className={({ isHovered, isFocusVisible }) =>
         cx(
-          "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-label-1-medium outline-none",
+          "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-label-1-medium tabular-nums outline-none transition-colors",
           isSelected
             ? "bg-action-primary text-text-button-primary"
             : cx("border border-border-subtle text-text-primary", isHovered ? "bg-surface-primary-hover" : "bg-surface-primary"),
@@ -107,11 +108,11 @@ export function Pagination({
     <nav aria-label={ariaLabel} className={cx("flex w-full flex-wrap items-center justify-between gap-2 px-2", className)}>
       {variant === "numbers" && (
         <>
-          <Button variant="primary" leadingIcon={RiArrowLeftLine} isDisabled={isFirst} onPress={prev}>
+          <Button variant="secondary" leadingIcon={RiArrowLeftLine} isDisabled={isFirst} onPress={prev}>
             Previous
           </Button>
           <PageChips page={page} totalPages={totalPages} siblingCount={siblingCount} onChange={onChange} />
-          <Button variant="primary" trailingIcon={RiArrowRightLine} isDisabled={isLast} onPress={next}>
+          <Button variant="secondary" trailingIcon={RiArrowRightLine} isDisabled={isLast} onPress={next}>
             Next
           </Button>
         </>
@@ -120,7 +121,7 @@ export function Pagination({
       {variant === "select" && (
         <>
           <MenuTrigger>
-            <Button variant="primary" trailingIcon={RiArrowDownSLine}>{`Page ${page}`}</Button>
+            <Button variant="secondary" trailingIcon={RiArrowDownSLine} className="tabular-nums">{`Page ${page}`}</Button>
             <MenuPopover>
               <Menu
                 aria-label="Go to page"
@@ -136,10 +137,10 @@ export function Pagination({
             </MenuPopover>
           </MenuTrigger>
           <div className="flex items-center gap-2">
-            <Button variant="primary" leadingIcon={RiArrowLeftLine} isDisabled={isFirst} onPress={prev}>
+            <Button variant="secondary" leadingIcon={RiArrowLeftLine} isDisabled={isFirst} onPress={prev}>
               Previous
             </Button>
-            <Button variant="primary" trailingIcon={RiArrowRightLine} isDisabled={isLast} onPress={next}>
+            <Button variant="secondary" trailingIcon={RiArrowRightLine} isDisabled={isLast} onPress={next}>
               Next
             </Button>
           </div>
@@ -149,15 +150,15 @@ export function Pagination({
       {variant === "load-more" && (
         <>
           <div className="flex items-center gap-2">
-            <IconButton variant="primary" icon={RiArrowLeftLine} label="Previous page" isDisabled={isFirst} onPress={prev} />
+            <IconButton variant="secondary" icon={RiArrowLeftLine} label="Previous page" isDisabled={isFirst} onPress={prev} />
             <PageChips page={page} totalPages={totalPages} siblingCount={siblingCount} onChange={onChange} />
           </div>
           {onLoadMore && !isLast && (
-            <Button variant="primary" trailingIcon={RiArrowRightLine} onPress={onLoadMore}>
-              Load More
+            <Button variant="secondary" trailingIcon={RiArrowRightLine} onPress={onLoadMore}>
+              Load more
             </Button>
           )}
-          <IconButton variant="primary" icon={RiArrowRightLine} label="Next page" isDisabled={isLast} onPress={next} />
+          <IconButton variant="secondary" icon={RiArrowRightLine} label="Next page" isDisabled={isLast} onPress={next} />
         </>
       )}
     </nav>

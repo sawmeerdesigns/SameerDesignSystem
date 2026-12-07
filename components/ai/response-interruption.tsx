@@ -23,7 +23,7 @@ const linkClass =
 export function ResponseInterruption({ children, onContinue, onRegenerate, className }: ResponseInterruptionProps) {
   return (
     <div className={cx("flex flex-col gap-4", className)}>
-      {children && <div className="text-body-1-regular text-text-primary">{children}</div>}
+      {children && <div className="flex flex-col gap-3 text-body-1-regular text-text-primary [&_strong]:font-semibold">{children}</div>}
       <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-body-2-regular text-text-secondary">
         <span className="inline-flex items-center gap-1.5">
           <RiStopLine aria-hidden className="size-3.5 text-icon-secondary" />

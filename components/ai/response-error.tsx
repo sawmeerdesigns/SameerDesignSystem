@@ -11,11 +11,11 @@ import { RetryButton } from "./retry-button";
 export type ResponseErrorType = "generation-failed" | "offline" | "rate-limited" | "content-filtered" | "too-long";
 
 const copy: Record<ResponseErrorType, { message: string; detail?: string; retry: string }> = {
-  "generation-failed": { message: "Something went wrong generating this answer.", retry: "Retry" },
+  "generation-failed": { message: "Couldn’t generate this answer", retry: "Retry" },
   offline: { message: "You are offline. Check your connection and try again.", retry: "Retry" },
-  "rate-limited": { message: "You have hit the rate limit.", detail: "Try again in 30 seconds.", retry: "Retry" },
-  "content-filtered": { message: "This response was blocked by a content filter.", detail: "Rephrasing your request may help.", retry: "Try again" },
-  "too-long": { message: "The answer was too long to finish.", detail: "Ask for a shorter or more specific answer.", retry: "Retry" },
+  "rate-limited": { message: "You have hit the rate limit", detail: "Try again in 30 seconds", retry: "Retry" },
+  "content-filtered": { message: "This answer was blocked by a content filter", detail: "Rephrasing the question may help", retry: "Try again" },
+  "too-long": { message: "The answer was too long to finish", detail: "Ask about fewer deals or a shorter period", retry: "Retry" },
 };
 
 export interface ResponseErrorProps {

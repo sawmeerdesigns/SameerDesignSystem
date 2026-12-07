@@ -6,7 +6,7 @@ import "@/styles/globals.css";
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 const robotoMono = Roboto_Mono({ subsets: ["latin"], variable: "--font-roboto-mono", display: "swap" });
 
-export const metadata: Metadata = { title: "Design System", description: "Coded component library from the Figma Design System." };
+export const metadata: Metadata = { title: "Sameer CRM design system", description: "Coded component library for Sameer CRM, built from the Figma design system." };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

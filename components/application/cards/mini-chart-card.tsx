@@ -32,7 +32,7 @@ export function MiniChartCard({
   /** Trend value, e.g. "18%". */
   trend?: string;
   trendTone?: "success" | "error";
-  /** e.g. "vs. last month". */
+  /** e.g. "vs last month". */
   compareText?: string;
   /** Bar values, oldest first; the last bar is highlighted. Defaults to Figma's sample. */
   data?: number[];
@@ -49,16 +49,16 @@ export function MiniChartCard({
       <Card
         {...(pressable ? { href, onPress } : {})}
         isDisabled={isDisabled}
-        className="w-full gap-3 data-hovered:border-border-subtle data-hovered:shadow-white-1"
+        className="w-full gap-3 data-hovered:border-border-subtle data-hovered:bg-surface-raised"
       >
         <div className={cx("flex min-w-0 flex-col gap-0.5", onMenuPress && "pe-8")}>
           <h3 className="truncate text-label-1-medium text-text-primary">{title}</h3>
           <p className="flex items-center gap-1">
-            <span className="text-heading-3-semibold text-text-primary">{value}</span>
+            <span className="text-heading-3-semibold text-text-primary tabular-nums">{value}</span>
             {trend && (
               <span
                 className={cx(
-                  "inline-flex items-center gap-0.5 text-label-3-medium",
+                  "inline-flex items-center gap-0.5 text-label-3-medium tabular-nums",
                   trendTone === "success" ? "text-status-success-text" : "text-status-error-text",
                 )}
               >

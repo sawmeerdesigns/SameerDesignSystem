@@ -2,7 +2,7 @@
 
 import type { ReactNode, Ref } from "react";
 import { Button as AriaButton, type ButtonProps as AriaButtonProps } from "react-aria-components";
-import { RiFileList3Line, RiBrainLine, RiSparklingLine } from "@remixicon/react";
+import { RiFileList3Line, RiBrainLine, RiQuillPenLine, RiSparklingLine } from "@remixicon/react";
 import type { IconComponent } from "@/components/base/buttons/button";
 import { LoadingDots } from "@/components/base/loading-dots/loading-dots";
 import { cx, sortCx } from "@/utils/cx";
@@ -90,7 +90,7 @@ export function AiActionButton({
 export const aiActions = {
   summarize: { icon: RiFileList3Line, label: "Summarize", description: "Condense a long answer, document or thread into key points" },
   explain: { icon: RiBrainLine, label: "Explain", description: "Clarify a term, record or decision in plain language" },
-  improve: { icon: RiSparklingLine, label: "Improve", description: "Refine the tone, clarity or structure of a draft" },
+  improve: { icon: RiQuillPenLine, label: "Improve", description: "Refine the tone, clarity or structure of a draft" },
 } satisfies Record<string, { icon: IconComponent; label: string; description: string }>;
 
 export type AiActionKey = keyof typeof aiActions;

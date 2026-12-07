@@ -15,7 +15,7 @@ const styles: Record<TrendTone, { pill: string; icon: typeof RiArrowRightUpLine;
 export function TrendBadge({ tone = "success", children, className }: { tone?: TrendTone; children: string; className?: string }) {
   const { pill, icon: Icon, label } = styles[tone];
   return (
-    <span className={cx("inline-flex shrink-0 items-center gap-1.5 rounded-full px-1 py-1.5 text-label-2-medium", pill, className)}>
+    <span className={cx("inline-flex shrink-0 items-center gap-1.5 rounded-full px-1.5 py-1 text-label-2-medium tabular-nums", pill, className)}>
       <Icon aria-hidden className="size-3" />
       <span className="sr-only">{label} </span>
       {children}

@@ -57,7 +57,7 @@ import {
  *   Picker card   — Surface/Raised · Border/Subtle · Radius/Large · Shadow/White/3 · p 16 · gap 12
  *   Header        — month/year Heading-4 Semibold Text/Primary + expand_more (18) disclosure → Month & Year view;
  *                   chevron_left/right (24) page the month (the year in month view)
- *   Weekday row   — SUN…SAT · Caption-2 Semibold uppercase · Text/Secondary · 48 wide
+ *   Weekday row   — Sun…Sat · Caption-1 Medium (Figma: SUN…SAT Caption-2 Semibold uppercase; 8px is under the a11y floor) · Text/Secondary · 48 wide
  *   Day Cell      — 48×44, rows 2 apart; number Label-2 Medium in a 36 circle (Radius/Full).
  *                   Default Text/Primary · Today Surface/Primary/Selected circle · Selected Action/Primary + Text/Button/Primary
  *                   Muted (adjacent month) Text/Tertiary · Disabled Text/Disabled
@@ -117,7 +117,7 @@ function CalendarBody({ range }: { range?: boolean }) {
           <RiArrowDownSLine
             aria-hidden
             className={cx(
-              "size-4.5 text-icon-primary transition-transform duration-120 motion-reduce:transition-none",
+              "size-4.5 text-icon-primary transition-transform duration-120 ease-standard motion-reduce:transition-none",
               view === "month" && "rotate-180",
             )}
           />
@@ -174,7 +174,7 @@ function CalendarBody({ range }: { range?: boolean }) {
         >
           <CalendarGridHeader>
             {(day) => (
-              <CalendarHeaderCell className="w-10 pb-2.5 sm:w-12 text-center align-top text-caption-2-semibold uppercase text-text-secondary">
+              <CalendarHeaderCell className="w-10 pb-2.5 sm:w-12 text-center align-top text-caption-1-medium text-text-secondary">
                 {day}
               </CalendarHeaderCell>
             )}
@@ -205,7 +205,7 @@ function CalendarBody({ range }: { range?: boolean }) {
                     state.maxValue,
                   )}
                   className={cx(
-                    "flex h-11 cursor-pointer items-center justify-center rounded-default text-label-2-medium uppercase text-text-primary outline-none",
+                    "flex h-11 cursor-pointer items-center justify-center rounded-default text-label-2-medium text-text-primary outline-none",
                     "hover:bg-surface-raised-hover data-selected:bg-surface-primary-selected",
                     "data-focus-visible:ring-2 data-focus-visible:ring-focus-ring data-disabled:cursor-not-allowed data-disabled:text-text-disabled",
                   )}
@@ -237,7 +237,7 @@ function DayCell({ date, range }: { date: CalendarDate; range?: boolean }) {
     <CalendarCell
       date={date}
       className={cx(
-        "group relative flex h-11 w-10 cursor-pointer sm:w-12 items-center justify-center text-label-2-medium text-text-primary outline-none",
+        "group relative flex h-11 w-10 cursor-pointer sm:w-12 items-center justify-center text-label-2-medium text-text-primary tabular-nums outline-none",
         "data-outside-month:text-text-tertiary data-disabled:cursor-not-allowed data-disabled:text-text-disabled data-unavailable:text-text-disabled data-unavailable:line-through",
         // Range band: full cell for Range-In, half cell under the Range-Start / Range-End circle.
         range &&
@@ -398,9 +398,9 @@ export function TimeSelector({
           <Radio
             key={p}
             value={p}
-            className="flex cursor-pointer items-center justify-center rounded-small px-2 py-0.5 text-label-2-medium uppercase text-text-secondary outline-none data-selected:bg-surface-primary-selected data-selected:text-text-primary data-focus-visible:ring-2 data-focus-visible:ring-focus-ring data-disabled:cursor-not-allowed data-disabled:text-text-disabled"
+            className="flex cursor-pointer items-center justify-center rounded-small px-2 py-0.5 text-label-2-medium text-text-secondary outline-none data-selected:bg-surface-primary-selected data-selected:text-text-primary data-focus-visible:ring-2 data-focus-visible:ring-focus-ring data-disabled:cursor-not-allowed data-disabled:text-text-disabled"
           >
-            {p}
+            {p === "am" ? "AM" : "PM"}
           </Radio>
         ))}
       </RadioGroup>

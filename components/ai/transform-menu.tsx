@@ -7,7 +7,7 @@ import { AiActionButton, type AiActionButtonAppearance, type AiActionButtonSize 
 
 /**
  * Transform (Figma 1411:2). A menu opened from an AI Action Button (Outline by default) with
- * AI-accented leading icons: Change tone · Translate · Make shorter · Make longer · Simplify.
+ * plain leading icons (text role colour): Change tone · Translate · Make shorter · Make longer · Simplify.
  * Built on the shared Menu; restrained AI accent, no gradient.
  */
 export type TransformAction = "change-tone" | "translate" | "shorter" | "longer" | "simplify";
@@ -45,7 +45,7 @@ export function TransformMenu({ onAction, appearance = "outline", size = "md", i
       <MenuPopover>
         <Menu aria-label="Transform" onAction={(key) => onAction(key as TransformAction)} className="w-60">
           {options.map((o) => (
-            <MenuItem key={o.id} id={o.id} leadingIcon={o.icon} className="[&>svg:first-child]:text-ai-icon">
+            <MenuItem key={o.id} id={o.id} leadingIcon={o.icon}>
               {o.label}
             </MenuItem>
           ))}

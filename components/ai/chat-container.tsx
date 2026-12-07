@@ -60,9 +60,9 @@ export function ChatContainer({
         <Button
           aria-label={`Open ${title}`}
           onPress={onOpen}
-          className="flex size-8 cursor-pointer items-center justify-center rounded-default bg-surface-icon outline-none hover:bg-surface-icon-hover focus-visible:ring-2 focus-visible:ring-focus-ring"
+          className="flex size-8 cursor-pointer items-center justify-center rounded-default text-icon-secondary outline-none transition-colors duration-120 ease-standard hover:bg-surface-secondary-hover hover:text-icon-primary focus-visible:ring-2 focus-visible:ring-focus-ring motion-reduce:transition-none"
         >
-          <RiSparklingLine aria-hidden className="size-4 text-icon-brand" />
+          <RiSparklingLine aria-hidden className="size-4" />
         </Button>
       </aside>
     );
@@ -82,9 +82,6 @@ export function ChatContainer({
       )}
     >
       <header className={cx("flex h-14 shrink-0 items-center gap-3 border-b border-border-subtle", gutter)}>
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-default bg-surface-icon">
-          <RiSparklingLine aria-hidden className="size-4 text-icon-brand" />
-        </span>
         <span className="flex min-w-0 flex-1 flex-col">
           <h2 className="text-label-1-medium text-text-primary">{title}</h2>
           {subtitle && <span className="truncate text-caption-1-medium text-text-tertiary">{subtitle}</span>}

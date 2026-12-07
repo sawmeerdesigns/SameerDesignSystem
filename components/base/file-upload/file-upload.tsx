@@ -114,7 +114,7 @@ export function FileUploadItem({ name, size, progress, error, onRemove }: FileUp
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="truncate text-label-1-medium text-text-primary">{name}</span>
-        <span className="text-body-3-regular text-text-secondary">
+        <span className="text-body-3-regular text-text-secondary tabular-nums">
           {formatSize(size)}
           {progress !== undefined && ` · ${Math.round(progress)}%`}
         </span>
@@ -127,7 +127,10 @@ export function FileUploadItem({ name, size, progress, error, onRemove }: FileUp
             aria-valuemax={100}
             className="h-1.5 w-full overflow-hidden rounded-full bg-surface-tertiary"
           >
-            <div className="h-full rounded-full bg-action-primary transition-[width] duration-200 motion-reduce:transition-none" style={{ width: `${progress}%` }} />
+            <div
+              className="h-full w-full rounded-full bg-action-primary transition-transform duration-200 ease-standard motion-reduce:transition-none"
+              style={{ transform: `translateX(${progress - 100}%)` }}
+            />
           </div>
         )}
         {error && <span className="text-label-3-medium text-text-destructive">{error}</span>}

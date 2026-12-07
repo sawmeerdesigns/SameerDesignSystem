@@ -53,7 +53,7 @@ export function ImageCard({
         {(views || linkLabel) && (
           <div className="flex w-full items-center justify-between gap-2">
             {views ? (
-              <span className="inline-flex items-center gap-0.5 text-label-3-medium text-text-tertiary">
+              <span className="inline-flex items-center gap-0.5 text-label-3-medium text-text-tertiary tabular-nums">
                 <RiEyeLine aria-hidden className="size-4 text-icon-tertiary" />
                 {views}
               </span>

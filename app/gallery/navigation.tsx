@@ -2,16 +2,21 @@
 
 import { useState, type ReactNode } from "react";
 import {
+  RiAddLine,
   RiBarChartLine,
-  RiBuildingLine,
+  RiBriefcase4Line,
+  RiContactsBook2Line,
+  RiDashboardLine,
   RiDeleteBinLine,
+  RiDownload2Line,
   RiFileCopyLine,
   RiFileTextLine,
-  RiGroupLine,
+  RiFlowChart,
   RiHome5Line,
   RiPencilLine,
   RiSearchLine,
   RiSettings3Line,
+  RiUserAddLine,
 } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import { Accordion, AccordionItem } from "@/components/base/accordion/accordion";
@@ -22,7 +27,7 @@ import { Menu, MenuItem, MenuPopover, MenuTrigger } from "@/components/base/menu
 import { PageNumber, Pagination } from "@/components/base/pagination/pagination";
 import { Tab, TabList, TabPanel, Tabs } from "@/components/base/tabs/tabs";
 import { PageHeader } from "@/components/application/page-header/page-header";
-import { NavItem, Sidebar } from "@/components/application/sidebar/sidebar";
+import { NavItem, NavSection, Sidebar } from "@/components/application/sidebar/sidebar";
 import { TopNav } from "@/components/application/top-nav/top-nav";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -39,10 +44,13 @@ function Caption({ children }: { children: ReactNode }) {
 }
 
 const NAV = [
-  { label: "Dashboard", icon: RiFileTextLine },
-  { label: "Customers", icon: RiGroupLine },
-  { label: "Deals", icon: RiBuildingLine },
-  { label: "Analytics", icon: RiBarChartLine },
+  { label: "Dashboard", icon: RiDashboardLine },
+  { label: "Deals", icon: RiBriefcase4Line },
+  { label: "Contacts", icon: RiContactsBook2Line },
+  { label: "Pipelines", icon: RiFlowChart },
+];
+const NAV_WORKSPACE = [
+  { label: "Reports", icon: RiBarChartLine },
   { label: "Settings", icon: RiSettings3Line },
 ];
 
@@ -56,8 +64,8 @@ function DemoSidebar(props: { collapsed?: boolean; breakpoint?: "desktop" | "mob
       breakpoint={props.breakpoint}
       onClose={() => {}}
       workspace={props.workspace ? "Acme Corp" : undefined}
-      plan={props.workspace ? "Enterprise Plan" : undefined}
-      user={{ name: "Sameer M.", role: "Product Design" }}
+      plan={props.workspace ? "Enterprise plan" : undefined}
+      user={{ name: "Sameer M.", role: "Sales lead" }}
       className="h-[560px]"
     >
       {NAV.map((item) => (
@@ -69,6 +77,11 @@ function DemoSidebar(props: { collapsed?: boolean; breakpoint?: "desktop" | "mob
           badge={item.label === "Deals" ? 12 : undefined}
         />
       ))}
+      <NavSection label="Workspace">
+        {NAV_WORKSPACE.map((item) => (
+          <NavItem key={item.label} {...item} isSelected={current === item.label} onPress={() => setCurrent(item.label)} />
+        ))}
+      </NavSection>
     </Sidebar>
   );
 }
@@ -81,12 +94,12 @@ export default function NavigationGallery() {
 
   const commands = (
     <>
-      <CommandItem id="open" icon={RiSearchLine} shortcut="⌘O">Open File</CommandItem>
-      <CommandItem id="save" shortcut="⌘S">Save</CommandItem>
-      <CommandItem id="export" shortcut="⌘E">Export</CommandItem>
-      <CommandItem id="window" shortcut="⌘N">New Window</CommandItem>
-      <CommandItem id="palette" icon={RiSearchLine} shortcut="⌘K">Command Palette</CommandItem>
-      <CommandItem id="delete" isDisabled>Delete</CommandItem>
+      <CommandItem id="search" icon={RiSearchLine} shortcut="⌘K">Search deals</CommandItem>
+      <CommandItem id="deal" icon={RiAddLine} shortcut="⌘N">New deal</CommandItem>
+      <CommandItem id="contact" icon={RiUserAddLine} shortcut="⌘⇧N">New contact</CommandItem>
+      <CommandItem id="pipeline" icon={RiFlowChart} shortcut="G P">Go to pipeline</CommandItem>
+      <CommandItem id="export" icon={RiDownload2Line} shortcut="⌘E">Export report</CommandItem>
+      <CommandItem id="delete" icon={RiDeleteBinLine} isDisabled>Delete deal</CommandItem>
     </>
   );
 
@@ -101,29 +114,29 @@ export default function NavigationGallery() {
         <Caption>With leading icon on the first crumb</Caption>
         <Breadcrumbs>
           <BreadcrumbItem href="#" leadingIcon={RiHome5Line}>Home</BreadcrumbItem>
-          <BreadcrumbItem href="#">Projects</BreadcrumbItem>
-          <BreadcrumbItem>Q4 Pipeline</BreadcrumbItem>
+          <BreadcrumbItem href="#">Deals</BreadcrumbItem>
+          <BreadcrumbItem>Northwind renewal</BreadcrumbItem>
         </Breadcrumbs>
       </Section>
 
       <Section title="Tabs">
         <Tabs defaultSelectedKey="overview">
-          <TabList aria-label="Record views">
+          <TabList aria-label="Deal views">
             <Tab id="overview">Overview</Tab>
             <Tab id="details">Details</Tab>
             <Tab id="activity">Activity</Tab>
             <Tab id="settings">Settings</Tab>
             <Tab id="archived" isDisabled>Archived</Tab>
           </TabList>
-          <TabPanel id="overview" className="text-body-2-regular text-text-secondary">Overview content</TabPanel>
-          <TabPanel id="details" className="text-body-2-regular text-text-secondary">Details content</TabPanel>
-          <TabPanel id="activity" className="text-body-2-regular text-text-secondary">Activity content</TabPanel>
-          <TabPanel id="settings" className="text-body-2-regular text-text-secondary">Settings content</TabPanel>
+          <TabPanel id="overview" className="text-body-2-regular text-text-secondary tabular-nums">Northwind renewal · $48,000 · Proposal stage</TabPanel>
+          <TabPanel id="details" className="text-body-2-regular text-text-secondary tabular-nums">Owner Priya Shah · Close date Dec 18, 2026</TabPanel>
+          <TabPanel id="activity" className="text-body-2-regular text-text-secondary tabular-nums">3 calls and 5 emails in the last 14 days</TabPanel>
+          <TabPanel id="settings" className="text-body-2-regular text-text-secondary">Pipeline: Enterprise · Currency: USD</TabPanel>
         </Tabs>
       </Section>
 
       <Section title="Pagination">
-        <Caption>Page Number: Default · Selected (hover a default chip for Hover)</Caption>
+        <Caption>Page number: default · selected (hover a default chip for hover)</Caption>
         <div className="flex gap-4">
           <PageNumber page={1} />
           <PageNumber page={1} isSelected />
@@ -132,7 +145,7 @@ export default function NavigationGallery() {
         <Pagination page={page1} totalPages={9} onChange={setPage1} />
         <Caption>Pagination 2: page selector · prev/next</Caption>
         <Pagination variant="select" page={page2} totalPages={21} onChange={setPage2} />
-        <Caption>Pagination 3: chevrons · truncation · Load More</Caption>
+        <Caption>Pagination 3: chevrons · truncation · load more</Caption>
         <Pagination variant="load-more" page={page3} totalPages={21} onChange={setPage3} onLoadMore={() => setPage3((p) => p + 1)} />
       </Section>
 
@@ -159,13 +172,13 @@ export default function NavigationGallery() {
             <DemoSidebar breakpoint="mobile" collapsed />
           </div>
         </div>
-        <Caption>Nav Item states: Selected · Default · Disabled (hover / press / focus are live)</Caption>
-        <div className="flex w-56 flex-col gap-2">
+        <Caption>Nav item states: selected · default · disabled (hover, press and focus are live)</Caption>
+        <div className="flex w-56 flex-col gap-0.5">
           <NavItem label="Nav item" icon={RiFileTextLine} isSelected />
           <NavItem label="Nav item" icon={RiFileTextLine} />
           <NavItem label="Nav item" icon={RiFileTextLine} isSelected isDisabled />
           <NavItem label="Nav item" icon={RiFileTextLine} isDisabled />
-          <NavItem label="With badge" icon={RiFileTextLine} badge={12} />
+          <NavItem label="With count" icon={RiFileTextLine} badge={12} />
         </div>
       </Section>
 
@@ -178,7 +191,7 @@ export default function NavigationGallery() {
           userMenu={
             <Menu aria-label="Account">
               <MenuItem id="profile">Profile</MenuItem>
-              <MenuItem id="settings" leadingIcon={RiSettings3Line}>Settings</MenuItem>
+              <MenuItem id="settings">Settings</MenuItem>
               <MenuItem id="signout">Sign out</MenuItem>
             </Menu>
           }
@@ -192,8 +205,8 @@ export default function NavigationGallery() {
       <Section title="Page Header">
         <Caption>Desktop</Caption>
         <PageHeader
-          heading="Good morning, Sameer"
-          subheading="Here’s what’s happening with your business today."
+          heading="Pipeline"
+          subheading="42 open deals · $1,284,000 weighted value"
           actions={
             <>
               <Button variant="secondary">Export</Button>
@@ -204,8 +217,8 @@ export default function NavigationGallery() {
         <Caption>Mobile (390px container)</Caption>
         <div className="w-full max-w-[390px]">
           <PageHeader
-            heading="Good morning, Sameer"
-            subheading="Here’s what’s happening with your business today."
+            heading="Pipeline"
+            subheading="42 open deals · $1,284,000 weighted value"
             actions={
               <>
                 <Button variant="secondary">Export</Button>
@@ -219,7 +232,7 @@ export default function NavigationGallery() {
       <Section title="Menu">
         <div className="flex flex-wrap items-start gap-8">
           <div className="flex flex-col gap-2">
-            <Caption>Menu Item: Default · Selected · Disabled (hover is live)</Caption>
+            <Caption>Menu item: default · selected · disabled (hover is live)</Caption>
             <Menu aria-label="Item actions" selectionMode="single" defaultSelectedKeys={["duplicate"]} disabledKeys={["delete"]}>
               <MenuItem id="edit" leadingIcon={RiPencilLine}>Edit</MenuItem>
               <MenuItem id="duplicate" leadingIcon={RiFileCopyLine}>Duplicate</MenuItem>
@@ -230,7 +243,7 @@ export default function NavigationGallery() {
             <Caption>Menu: header · drag + checkbox items · footer</Caption>
             <Menu
               aria-label="Columns"
-              title="Menu Title"
+              title="Columns"
               onBack={() => {}}
               selectionMode="multiple"
               defaultSelectedKeys={["name", "status"]}
@@ -241,9 +254,9 @@ export default function NavigationGallery() {
                 </>
               }
             >
-              <MenuItem id="name" showDrag showCheckbox>Name</MenuItem>
-              <MenuItem id="status" showDrag showCheckbox>Status</MenuItem>
-              <MenuItem id="date" showDrag showCheckbox>Date</MenuItem>
+              <MenuItem id="name" showDrag showCheckbox>Deal name</MenuItem>
+              <MenuItem id="status" showDrag showCheckbox>Stage</MenuItem>
+              <MenuItem id="date" showDrag showCheckbox>Close date</MenuItem>
               <MenuItem id="owner" showDrag showCheckbox>Owner</MenuItem>
             </Menu>
           </div>
@@ -264,11 +277,11 @@ export default function NavigationGallery() {
       </Section>
 
       <Section title="Command Menu">
-        <Caption>Panel (Desktop). Below md the modal adds a Cancel action (Mobile).</Caption>
+        <Caption>Panel on desktop · below md the modal adds a Cancel action</Caption>
         <CommandMenuPanel>{commands}</CommandMenuPanel>
         <div>
           <Button variant="secondary" onPress={() => setCommandOpen(true)}>
-            Open command menu (⌘K)
+            Open command menu
           </Button>
         </div>
         <CommandMenu isOpen={commandOpen} onOpenChange={setCommandOpen}>
@@ -283,9 +296,9 @@ export default function NavigationGallery() {
         </div>
         <Caption>Vertical</Caption>
         <div className="flex h-20 items-center gap-4">
-          <span className="text-body-2-regular text-text-secondary">Left</span>
+          <span className="text-body-2-regular text-text-secondary tabular-nums">12 open deals</span>
           <Divider orientation="vertical" />
-          <span className="text-body-2-regular text-text-secondary">Right</span>
+          <span className="text-body-2-regular text-text-secondary tabular-nums">$284,000</span>
         </div>
       </Section>
 
@@ -294,7 +307,7 @@ export default function NavigationGallery() {
           <AccordionItem id="start" title="Getting started">Set up your workspace, invite your team and import contacts.</AccordionItem>
           <AccordionItem id="billing" title="Billing and plans">Change plan, update payment details and download invoices.</AccordionItem>
           <AccordionItem id="security" title="Security settings">
-            Accordion content goes here. Text only in V0.1; rich content is deferred pending real product evidence.
+            Require two-factor sign-in, set session length and review active devices.
           </AccordionItem>
           <AccordionItem id="notifications" title="Notifications">Choose which events notify you by email or in-app.</AccordionItem>
         </Accordion>

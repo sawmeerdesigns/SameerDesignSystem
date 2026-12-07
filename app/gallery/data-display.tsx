@@ -4,17 +4,14 @@ import type { ReactNode } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import {
   RiArrowRightSLine,
-  RiBuildingLine,
   RiDeleteBinLine,
   RiDownloadLine,
   RiFilterLine,
-  RiLeafLine,
   RiMore2Line,
   RiPencilLine,
   RiRefreshLine,
   RiSettings3Line,
   RiShareLine,
-  RiVipCrownLine,
 } from "@remixicon/react";
 import { BarChart } from "@/components/application/charts/bar-chart";
 import { Sparkline } from "@/components/application/charts/sparkline";
@@ -53,19 +50,21 @@ function Labelled({ label, children }: { label: string; children: ReactNode }) {
 type Health = "At risk" | "Stalled" | "On track" | "New";
 const HEALTH_COLOR: Record<Health, BadgeColor> = { "At risk": "error", Stalled: "warning", "On track": "success", New: "info" };
 
-type Deal = { id: string; name: string; segment: string; stage: string; account: string; health: Health; owners: number[] };
+type Deal = { id: string; name: string; segment: string; value: number; stage: string; account: string; health: Health; owners: number[] };
+
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 const OWNERS = ["Ava Chen", "Liam Patel", "Noah Okafor", "Mia Rossi", "Zara Khan", "Leo Martin"];
 
 const DEALS: Deal[] = [
-  { id: "1", name: "Northwind renewal", segment: "Enterprise · $186K", stage: "Negotiation", account: "northwind.io", health: "At risk", owners: [0, 1, 2, 3, 4, 5] },
-  { id: "2", name: "Halden Logistics", segment: "Mid-market · $74K", stage: "Proposal", account: "halden.co", health: "Stalled", owners: [1, 2, 3, 4, 5, 0] },
-  { id: "3", name: "Parcel Co. expansion", segment: "Mid-market · $52K", stage: "Discovery", account: "parcel.co", health: "Stalled", owners: [2, 3] },
-  { id: "4", name: "Brightline Health", segment: "Enterprise · $240K", stage: "Contract sent", account: "brightline.health", health: "On track", owners: [3, 4, 5, 0] },
-  { id: "5", name: "Kestrel Studio", segment: "SMB · $18K", stage: "Qualified", account: "kestrel.studio", health: "On track", owners: [4] },
-  { id: "6", name: "Orbit Freight", segment: "Mid-market · $61K", stage: "Proposal", account: "orbitfreight.com", health: "On track", owners: [5, 0, 1, 2, 3] },
-  { id: "7", name: "Lumen Retail", segment: "Enterprise · $132K", stage: "Negotiation", account: "lumen.shop", health: "At risk", owners: [0, 2, 4] },
-  { id: "8", name: "Fieldnote Apps", segment: "SMB · $12K", stage: "Discovery", account: "fieldnote.app", health: "New", owners: [1, 3, 5, 0, 2, 4] },
+  { id: "1", name: "Northwind renewal", segment: "Enterprise", value: 186000, stage: "Negotiation", account: "northwind.io", health: "At risk", owners: [0, 1, 2, 3, 4, 5] },
+  { id: "2", name: "Halden Logistics", segment: "Mid-market", value: 74000, stage: "Proposal", account: "halden.co", health: "Stalled", owners: [1, 2, 3, 4, 5, 0] },
+  { id: "3", name: "Parcel Co. expansion", segment: "Mid-market", value: 52000, stage: "Discovery", account: "parcel.co", health: "Stalled", owners: [2, 3] },
+  { id: "4", name: "Brightline Health", segment: "Enterprise", value: 240000, stage: "Contract sent", account: "brightline.health", health: "On track", owners: [3, 4, 5, 0] },
+  { id: "5", name: "Kestrel Studio", segment: "SMB", value: 18000, stage: "Qualified", account: "kestrel.studio", health: "On track", owners: [4] },
+  { id: "6", name: "Orbit Freight", segment: "Mid-market", value: 61000, stage: "Proposal", account: "orbitfreight.com", health: "On track", owners: [5, 0, 1, 2, 3] },
+  { id: "7", name: "Lumen Retail", segment: "Enterprise", value: 132000, stage: "Negotiation", account: "lumen.shop", health: "At risk", owners: [0, 2, 4] },
+  { id: "8", name: "Fieldnote Apps", segment: "SMB", value: 12000, stage: "Discovery", account: "fieldnote.app", health: "New", owners: [1, 3, 5, 0, 2, 4] },
 ];
 
 const people = (ids: number[]) => ids.map((i) => ({ name: OWNERS[i], src: AVATAR_IMAGES[i] }));
@@ -75,7 +74,13 @@ const DEAL_COLUMNS: ColumnDef<Deal>[] = [
     accessorKey: "name",
     header: "Deal",
     meta: { className: "min-w-60" },
-    cell: ({ row }) => <CellPrimary title={row.original.name} subtitle={row.original.segment} avatarSrc={AVATAR_IMAGES[Number(row.original.id) + 9]} />,
+    cell: ({ row }) => <CellPrimary title={row.original.name} subtitle={row.original.segment} />,
+  },
+  {
+    accessorKey: "value",
+    header: "Value",
+    meta: { align: "end", className: "min-w-28" },
+    cell: ({ getValue }) => <CellText numeric>{usd(getValue<number>())}</CellText>,
   },
   { accessorKey: "stage", header: "Stage", meta: { className: "min-w-40" }, cell: ({ getValue }) => <CellText>{getValue<string>()}</CellText> },
   {
@@ -129,7 +134,9 @@ function DealMobileRow({ deal }: { deal: Deal }) {
       <div className="flex min-w-0 flex-col gap-1">
         <div>
           <p className="text-label-1-medium text-text-primary">{deal.name}</p>
-          <p className="text-body-3-regular text-text-secondary">{deal.segment}</p>
+          <p className="text-body-3-regular text-text-secondary tabular-nums">
+            {deal.segment} · {usd(deal.value)}
+          </p>
         </div>
         <p className="text-body-2-regular text-text-primary">{deal.stage}</p>
         <div className="flex items-center gap-2">
@@ -154,27 +161,24 @@ const PLANS: PricingPlan[] = [
   {
     id: "starter",
     name: "Starter",
-    description: "For individuals and small teams getting started.",
-    icon: RiLeafLine,
+    description: "For a small team working one pipeline",
     price: { monthly: "$9", yearly: "$86" },
-    features: ["Up to 3 team members", "Basic analytics", "Email support", "Core features"],
+    features: ["Up to 3 seats", "1 pipeline", "Email sync", "Standard reports"],
   },
   {
     id: "pro",
     name: "Pro",
-    description: "For growing teams and modern businesses.",
-    icon: RiVipCrownLine,
+    description: "For sales teams running several pipelines",
     price: { monthly: "$29", yearly: "$278" },
-    features: ["Up to 10 team members", "Advanced analytics", "API access", "Priority support"],
+    features: ["Up to 10 seats", "Unlimited pipelines", "Revenue forecasts", "Deal assistant with sources"],
     highlighted: true,
   },
   {
     id: "enterprise",
     name: "Enterprise",
-    description: "For large organizations with advanced needs.",
-    icon: RiBuildingLine,
+    description: "For revenue teams with custom stages and SSO",
     price: { monthly: "$79", yearly: "$758" },
-    features: ["Unlimited members", "Custom integrations", "Dedicated support", "Advanced security"],
+    features: ["Unlimited seats", "Custom deal stages", "SSO and audit log", "Dedicated support"],
   },
 ];
 
@@ -210,7 +214,7 @@ function AvatarMatrix() {
 export default function DataDisplayGallery() {
   return (
     <div className="flex flex-col gap-12">
-      <Section title="Avatar — Content × Size (light / dark)">
+      <Section title="Avatar · content × size (light / dark)">
         <div className="flex flex-wrap gap-6">
           {["", "dark"].map((mode) => (
             <div key={mode || "light"} className={cx(mode, "max-w-full overflow-x-auto rounded-large border border-border-subtle bg-surface-primary p-6")}>
@@ -223,7 +227,7 @@ export default function DataDisplayGallery() {
         </Labelled>
       </Section>
 
-      <Section title="Avatar Images (Avatar/Image/01–25)">
+      <Section title="Avatar images (Avatar/Image/01–25)">
         <div className="flex max-w-xl flex-wrap gap-4">
           {AVATAR_IMAGES.map((src, i) => (
             <Avatar key={src} name={`Avatar image ${i + 1}`} src={src} size="xl" />
@@ -233,28 +237,28 @@ export default function DataDisplayGallery() {
         </div>
       </Section>
 
-      <Section title="Avatar Group">
+      <Section title="Avatar group">
         <div className="flex gap-8">
           <AvatarGroup people={people([0, 1, 2, 3, 4, 5])} />
           <AvatarGroup people={people([0, 1])} size="md" />
         </div>
       </Section>
 
-      <Section title="Bar Chart — Highlight Last">
+      <Section title="Bar chart · highlight last">
         <div className="flex flex-wrap gap-10">
-          <Labelled label="Highlight Last: False">
-            <BarChart label="Monthly activity" />
+          <Labelled label="Highlight last: off">
+            <BarChart label="Deals closed per month" />
           </Labelled>
-          <Labelled label="Highlight Last: True">
-            <BarChart label="Monthly activity" highlightLast />
+          <Labelled label="Highlight last: on">
+            <BarChart label="Deals closed per month" highlightLast />
           </Labelled>
           <Labelled label="Data-bound">
-            <BarChart label="Sign-ups" data={[120, 90, 160, 140, 210, 260]} highlightLast />
+            <BarChart label="Deals closed, Jul to Dec" data={[12, 9, 16, 14, 21, 26]} highlightLast />
           </Labelled>
         </div>
       </Section>
 
-      <Section title="Sparkline — Tone">
+      <Section title="Sparkline · tone">
         <div className="flex flex-wrap gap-10">
           <Labelled label="Positive">
             <Sparkline tone="positive" label="Revenue trending up" />
@@ -268,17 +272,18 @@ export default function DataDisplayGallery() {
         </div>
       </Section>
 
-      <Section title="Table Cells">
+      <Section title="Table cells">
         <div className="flex flex-wrap items-center gap-8">
-          <CellText>Cell Content</CellText>
-          <CellPrimary title="Cell Content" subtitle="Sub Content" avatarSrc="/avatars/default.png" />
+          <CellText>Negotiation</CellText>
+          <CellText numeric>$186,000</CellText>
+          <CellPrimary title="Ava Chen" subtitle="Account executive" avatarSrc={AVATAR_IMAGES[0]} />
           <Badge color="success" emphasis="subtle">
-            Verified
+            On track
           </Badge>
-          <CellLink href="#">Link</CellLink>
+          <CellLink href="#">northwind.io</CellLink>
           <CellAvatars people={people([0, 1, 2, 3, 4, 5])} />
           <CellActions
-            rowLabel="example"
+            rowLabel="Northwind renewal"
             actions={[
               { icon: RiPencilLine, label: "Edit" },
               { icon: RiDeleteBinLine, label: "Delete" },
@@ -288,7 +293,7 @@ export default function DataDisplayGallery() {
         </div>
       </Section>
 
-      <Section title="Data Table (select rows to see the Selected toolbar; resize below md for the mobile list)">
+      <Section title="Data table (select rows for the bulk toolbar; below md it becomes a list)">
         <DataTable
           label="Deals"
           data={DEALS}
@@ -316,7 +321,7 @@ export default function DataDisplayGallery() {
         />
       </Section>
 
-      <Section title="Pricing Card — Highlighted Off / On / Disabled">
+      <Section title="Pricing card · highlighted off / on / disabled">
         <div className="flex flex-wrap items-start gap-6">
           <PricingCard {...PLANS[1]} highlighted={false} price="$29" />
           <PricingCard {...PLANS[1]} price="$29" />
@@ -324,7 +329,7 @@ export default function DataDisplayGallery() {
         </div>
       </Section>
 
-      <Section title="Billing Toggle">
+      <Section title="Billing toggle">
         <div className="flex flex-wrap items-center gap-6">
           <BillingToggle value="monthly" onChange={() => {}} />
           <BillingToggle value="yearly" onChange={() => {}} />
@@ -333,23 +338,24 @@ export default function DataDisplayGallery() {
         </div>
       </Section>
 
-      <Section title="Pricing with Toggle">
+      <Section title="Pricing with toggle">
         <PricingWithToggle plans={PLANS} />
       </Section>
 
-      <Section title="Feature Comparison">
+      <Section title="Feature comparison">
         <FeatureComparison
           className="max-w-2xl"
           plans={[
-            { id: "basic", name: "Basic", price: "$9" },
+            { id: "basic", name: "Starter", price: "$9" },
             { id: "pro", name: "Pro", price: "$29", highlighted: true },
             { id: "enterprise", name: "Enterprise", price: "$79" },
           ]}
           features={[
-            { label: "Team members", values: { basic: "Up to 3", pro: "Up to 10", enterprise: "Unlimited" } },
-            { label: "Advanced analytics", values: { basic: false, pro: true, enterprise: true } },
-            { label: "API access", values: { basic: false, pro: true, enterprise: true } },
-            { label: "Priority support", values: { basic: false, pro: true, enterprise: true } },
+            { label: "Seats", values: { basic: "Up to 3", pro: "Up to 10", enterprise: "Unlimited" } },
+            { label: "Pipelines", values: { basic: "1", pro: "Unlimited", enterprise: "Unlimited" } },
+            { label: "Revenue forecasts", values: { basic: false, pro: true, enterprise: true } },
+            { label: "Deal assistant", values: { basic: false, pro: true, enterprise: true } },
+            { label: "SSO and audit log", values: { basic: false, pro: false, enterprise: true } },
           ]}
         />
       </Section>

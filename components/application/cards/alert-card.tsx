@@ -4,7 +4,7 @@ import {
   RiArrowRightLine,
   RiCheckboxCircleFill,
   RiErrorWarningFill,
-  RiAlertFill,
+  RiAlertLine,
   RiInformationLine,
 } from "@remixicon/react";
 import { Link } from "react-aria-components";
@@ -21,7 +21,7 @@ export type AlertCardTone = "info" | "success" | "warning" | "error";
 const toneStyles: Record<AlertCardTone, { icon: typeof RiInformationLine; text: string; role: "status" | "alert" }> = {
   info: { icon: RiInformationLine, text: "text-status-info-text", role: "status" },
   success: { icon: RiCheckboxCircleFill, text: "text-status-success-text", role: "status" },
-  warning: { icon: RiAlertFill, text: "text-status-warning-text", role: "status" },
+  warning: { icon: RiAlertLine, text: "text-status-warning-text", role: "status" },
   error: { icon: RiErrorWarningFill, text: "text-status-error-text", role: "alert" },
 };
 

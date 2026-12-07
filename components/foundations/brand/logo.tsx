@@ -11,7 +11,7 @@ export function Logo({ type = "initials", className }: LogoProps) {
   const mark = (
     <span
       aria-hidden={type === "wordmark" || undefined}
-      className="flex size-7 shrink-0 items-center justify-center rounded-small bg-action-primary text-label-2-bold text-text-button-primary"
+      className="flex size-7 shrink-0 items-center justify-center rounded-small bg-action-primary text-label-2-semibold text-text-button-primary"
     >
       SC
     </span>

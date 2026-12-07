@@ -14,7 +14,7 @@ import { FieldMessage, type FieldMessageProps } from "@/components/base/input/fi
  *   Card     Surface/Primary · Radius/Large · border by state: Default → Border/Default, Hover/Pressed →
  *            Border/Strong, Selected → Border/Selected (2px), Error → Border/Destructive, Disabled → layer opacity.
  *   Focus    2px Border/Focus ring OUTSIDE the card with a gap; the inner radio keeps its Enabled look.
- *   Content  Eyebrow Text/Secondary uppercase · leading icon Icon/Primary · title Text/Primary ·
+ *   Content  Eyebrow Text/Secondary (sentence case in code; Figma sets it uppercase) · leading icon Icon/Primary · title Text/Primary ·
  *            description Text/Secondary · help icon Icon/Secondary.
  */
 
@@ -70,7 +70,7 @@ export function RadioCard({ title, description, eyebrow, icon: Icon, help, varia
       <div className="flex min-w-0 flex-1 gap-3">
         {!vertical && Icon && <Icon aria-hidden className="size-6 shrink-0 text-icon-primary" />}
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          {eyebrow && <span className="text-label-3-medium tracking-wide text-text-secondary uppercase">{eyebrow}</span>}
+          {eyebrow && <span className="text-label-3-medium text-text-secondary">{eyebrow}</span>}
           <span className="text-heading-4-semibold text-text-primary">{title}</span>
           {description && (
             <Text slot="description" className="text-body-3-regular text-text-secondary">

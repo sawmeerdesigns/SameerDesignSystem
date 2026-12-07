@@ -80,7 +80,7 @@ export function UserMessage({
       {status === "failed" && (
         <p role="alert" className="flex items-center gap-1.5 text-caption-1-medium text-status-error-text">
           <RiErrorWarningLine aria-hidden className="size-3.5 text-status-error-icon" />
-          Not sent.
+          Not sent
           {onRetry && (
             <Button
               onPress={onRetry}

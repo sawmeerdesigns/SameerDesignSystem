@@ -33,7 +33,7 @@ export function RadioIndicator({ className }: { className?: string }) {
         className,
       )}
     >
-      <span className="size-3 scale-0 rounded-full bg-action-primary transition-transform duration-120 group-data-selected:scale-100 group-data-hovered:bg-action-primary-hover group-data-disabled:bg-action-primary-disabled motion-reduce:transition-none" />
+      <span className="size-3 scale-0 rounded-full bg-action-primary transition-transform duration-120 ease-standard group-data-selected:scale-100 group-data-hovered:bg-action-primary-hover group-data-disabled:bg-action-primary-disabled motion-reduce:transition-none" />
     </span>
   );
 }

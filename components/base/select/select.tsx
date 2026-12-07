@@ -64,7 +64,7 @@ export function Select<T extends object>({
       >
         {Leading && <Leading aria-hidden className={fieldStyles.icon} />}
         <SelectValue className="min-w-0 flex-1 truncate text-body-2-regular text-text-primary data-placeholder:text-text-secondary " />
-        <RiArrowDownSLine aria-hidden className={cx(fieldStyles.icon, "size-4 group-data-disabled:text-icon-secondary transition-transform duration-120 group-data-open:rotate-180 motion-reduce:transition-none")} />
+        <RiArrowDownSLine aria-hidden className={cx(fieldStyles.icon, "size-4 group-data-disabled:text-icon-secondary transition-transform duration-120 ease-standard group-data-open:rotate-180 motion-reduce:transition-none")} />
       </Button>
       <FieldMessage hint={hint} error={error} success={success} warning={warning} />
       <Popover className={cx(fieldStyles.popover, "max-h-72")} offset={8}>

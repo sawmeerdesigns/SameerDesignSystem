@@ -14,10 +14,10 @@ import AiGallery from "./gallery/ai";
 
 const GROUPS: { id: string; title: string; Gallery: ComponentType }[] = [
   { id: "foundations", title: "Foundations", Gallery: FoundationsGallery },
-  { id: "forms", title: "Forms & Inputs", Gallery: FormsGallery },
+  { id: "forms", title: "Forms & inputs", Gallery: FormsGallery },
   { id: "navigation", title: "Navigation", Gallery: NavigationGallery },
-  { id: "overlays-feedback", title: "Overlays & Feedback", Gallery: OverlaysFeedbackGallery },
-  { id: "data-display", title: "Data Display", Gallery: DataDisplayGallery },
+  { id: "overlays-feedback", title: "Overlays & feedback", Gallery: OverlaysFeedbackGallery },
+  { id: "data-display", title: "Data display", Gallery: DataDisplayGallery },
   { id: "cards", title: "Cards", Gallery: CardsGallery },
   { id: "ai", title: "AI", Gallery: AiGallery },
 ];
@@ -30,6 +30,15 @@ export default function GalleryPage() {
   const mainRef = useRef<HTMLElement>(null);
   const [nav, setNav] = useState<NavEntry[]>(GROUPS.map(({ id, title }) => ({ id, title, items: [] })));
   const [dark, setDark] = useState(false);
+  const [hash, setHash] = useState("");
+
+  // Mark the nav entry last jumped to (click or back/forward).
+  useEffect(() => {
+    const sync = () => setHash(location.hash.slice(1));
+    sync();
+    addEventListener("hashchange", sync);
+    return () => removeEventListener("hashchange", sync);
+  }, []);
 
   // Each gallery renders one <section><h2> per component (other h2s belong to demo components); give them anchor ids and list them in the side nav.
   useEffect(() => {
@@ -61,17 +70,28 @@ export default function GalleryPage() {
           <Logo type="wordmark" />
           <IconButton icon={dark ? RiSunLine : RiMoonLine} label={dark ? "Switch to light mode" : "Switch to dark mode"} onPress={toggleTheme} />
         </div>
-        <nav aria-label="Components" className="flex-1 overflow-y-auto p-4">
-          <ul className="flex flex-col gap-4">
+        <a href="/compare" className="mx-3 mt-3 rounded-default border border-border-subtle px-3 py-2 text-label-2-medium text-text-secondary outline-none transition-colors hover:bg-surface-raised-hover hover:text-text-primary focus-visible:ring-2 focus-visible:ring-focus-ring">
+          Before and after
+        </a>
+        <nav aria-label="Components" className="flex-1 overflow-y-auto p-3">
+          <ul className="flex flex-col gap-6">
             {nav.map((group) => (
               <li key={group.id}>
-                <a href={`#${group.id}`} className="block rounded-small text-label-1-semibold text-text-primary outline-none hover:text-text-brand focus-visible:ring-2 focus-visible:ring-focus-ring">
+                <a
+                  href={`#${group.id}`}
+                  aria-current={hash === group.id ? "location" : undefined}
+                  className="flex h-6 items-center rounded-small px-2 text-label-2-medium text-text-tertiary outline-none transition-colors hover:text-text-primary focus-visible:ring-2 focus-visible:ring-focus-ring aria-[current=location]:text-text-primary"
+                >
                   {group.title}
                 </a>
-                <ul className="mt-1 flex flex-col border-s border-border-subtle">
+                <ul className="mt-1 flex flex-col gap-0.5">
                   {group.items.map((item) => (
                     <li key={item.id}>
-                      <a href={`#${item.id}`} className="block rounded-small py-1 ps-3 text-body-3-regular text-text-secondary outline-none hover:text-text-primary focus-visible:ring-2 focus-visible:ring-focus-ring">
+                      <a
+                        href={`#${item.id}`}
+                        aria-current={hash === item.id ? "location" : undefined}
+                        className="block truncate rounded-small px-2 py-1.5 text-body-3-regular text-text-secondary outline-none transition-colors hover:bg-surface-raised-hover hover:text-text-primary focus-visible:ring-2 focus-visible:ring-focus-ring aria-[current=location]:bg-surface-raised-selected aria-[current=location]:text-text-primary"
+                      >
                         {item.title}
                       </a>
                     </li>
@@ -91,7 +111,7 @@ export default function GalleryPage() {
         <div className="mx-auto flex max-w-300 flex-col gap-20 p-6 md:p-10">
           {GROUPS.map(({ id, title, Gallery }) => (
             <section key={id} id={id} aria-labelledby={`${id}-title`} className="flex scroll-mt-6 flex-col gap-8">
-              <h1 id={`${id}-title`} className="border-b border-border-default pb-3 text-title-2-bold text-text-primary">
+              <h1 id={`${id}-title`} className="border-b border-border-default pb-3 text-title-2-semibold text-text-primary">
                 {title}
               </h1>
               <Gallery />

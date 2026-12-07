@@ -2,7 +2,7 @@ import type { RemixiconComponentType } from "@remixicon/react";
 
 import { cx } from "@/utils/cx";
 
-/** Icon Tile used across the card family: Surface/Icon square, Icon/Brand glyph. */
+/** Icon Tile used across the card family: Surface/Icon square, Icon/Secondary glyph (Figma: Icon/Brand). */
 export function IconTile({
   icon: Icon,
   size = "md",
@@ -16,7 +16,7 @@ export function IconTile({
   return (
     <span
       className={cx(
-        "flex shrink-0 items-center justify-center bg-surface-icon text-icon-brand",
+        "flex shrink-0 items-center justify-center bg-surface-icon text-icon-secondary",
         size === "md" ? "size-10 rounded-default" : "size-8 rounded-small",
         className,
       )}

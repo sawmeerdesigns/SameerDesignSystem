@@ -2,9 +2,8 @@
 
 import type { ReactNode } from "react";
 import { Button as AriaButton } from "react-aria-components";
-import { RiArrowDownSLine, RiFileTextLine, RiMailLine, RiMenuLine, RiSearchLine } from "@remixicon/react";
+import { RiApps2Line, RiArrowDownSLine, RiMenuLine, RiNotification3Line, RiSearchLine } from "@remixicon/react";
 import { Avatar } from "@/components/base/avatar/avatar";
-import { Badge } from "@/components/base/badge/badge";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Input } from "@/components/base/input/input";
 import { MenuPopover, MenuTrigger } from "@/components/base/menu/menu";
@@ -17,6 +16,8 @@ import { cx } from "@/utils/cx";
  *   Desktop  gap 20 · Logo + "Sameer CRM" (Label-1 Medium) · search field · notifications
  *            (with Status/Info count badge) · apps · user menu (avatar, name, role, chevron)
  *   Mobile   gap 8 · menu button · Logo + name (Label-2 Medium) · notifications · apps · avatar
+ *   Deviations from Figma: bell / grid icons (Figma: mail / file), count is a 16px accent pill
+ *   on the icon's corner (Figma: Status/Info badge covering the icon), search placeholder "Search".
  * Responds to its own width (container query at 768px), not the viewport.
  */
 export interface TopNavProps {
@@ -77,7 +78,7 @@ export function TopNav({
         </div>
 
         <div className="hidden min-w-0 flex-1 @3xl:block">
-          <Input aria-label="Search" placeholder="Search..." leadingIcon={RiSearchLine} onChange={onSearchChange} className="w-60" />
+          <Input aria-label="Search" placeholder="Search" leadingIcon={RiSearchLine} onChange={onSearchChange} className="w-60" />
         </div>
         <div className="flex-1 @3xl:hidden" />
 
@@ -85,19 +86,20 @@ export function TopNav({
           <span className="relative">
             <IconButton
               variant="ghost"
-              icon={RiMailLine}
+              icon={RiNotification3Line}
               label={notificationCount ? `Notifications, ${notificationCount} unread` : "Notifications"}
               onPress={onNotificationsPress}
             />
             {!!notificationCount && (
-              <span aria-hidden className="pointer-events-none absolute -top-1 end-0">
-                <Badge color="info" size="sm">
-                  {notificationCount}
-                </Badge>
+              <span
+                aria-hidden
+                className="pointer-events-none absolute top-0.5 end-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-action-primary px-1 text-caption-2-medium text-text-button-primary tabular-nums"
+              >
+                {notificationCount > 99 ? "99+" : notificationCount}
               </span>
             )}
           </span>
-          <IconButton variant="ghost" icon={RiFileTextLine} label="Apps" onPress={onAppsPress} />
+          <IconButton variant="ghost" icon={RiApps2Line} label="Apps" onPress={onAppsPress} />
           {userMenu ? (
             <MenuTrigger>
               {userButton}

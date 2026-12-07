@@ -26,7 +26,8 @@ import { VoiceIndicator } from "./voice-indicator";
  *   Voice      Listening (waveform + stop recording) · Transcribing (chip beside send)
  *   Responding Generating: Send becomes Stop (Esc also stops)
  *   Errors     send-failed (Try again) · too-large · offline · rate-limited (send disabled)
- * Desktop shows attach / mention / camera; below md they collapse into one + button.
+ * Wide composers (container ≥ 448) show attach / mention / camera; narrower ones (side panel, mobile) collapse them
+ * into one + button. Container query, not viewport, so a side panel on desktop collapses too.
  * Enter sends, Shift + Enter adds a line.
  */
 export type PromptInputError =
@@ -64,7 +65,7 @@ const toolClass =
   "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-default text-icon-secondary outline-none transition-colors duration-120 ease-standard hover:bg-surface-secondary-hover hover:text-icon-primary data-pressed:bg-surface-secondary-pressed focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed disabled:text-icon-disabled disabled:hover:bg-transparent motion-reduce:transition-none";
 
 const errorCopy = {
-  "send-failed": "Message not sent.",
+  "send-failed": "Message not sent",
   offline: "You are offline. Sending is paused until you reconnect.",
   "rate-limited": "You have reached the message limit. Try again in 2 minutes.",
 } as const;
@@ -135,7 +136,7 @@ export function PromptInput({
         }}
         className={({ isDropTarget }) =>
           cx(
-            "group/composer relative flex flex-col gap-2 rounded-large border bg-surface-raised p-3 transition-colors duration-120 ease-standard motion-reduce:transition-none",
+            "group/composer @container relative flex flex-col gap-2 rounded-large border bg-surface-raised p-3 transition-colors duration-120 ease-standard motion-reduce:transition-none",
             "border-border-default hover:border-border-strong focus-within:border-border-focus focus-within:hover:border-border-focus",
             isDisabled && "border-border-disabled bg-surface-disabled hover:border-border-disabled",
             isDropTarget && "border-dashed border-border-focus",
@@ -158,7 +159,7 @@ export function PromptInput({
                 </div>
               )}
               <div className="flex items-end gap-2">
-                <div className="hidden items-center gap-0.5 md:flex">
+                <div className="hidden items-center gap-0.5 @md:flex">
                   <Button aria-label="Attach files" onPress={onAttach} isDisabled={isDisabled} className={toolClass}>
                     <RiAttachment2 aria-hidden className="size-5" />
                   </Button>
@@ -169,7 +170,7 @@ export function PromptInput({
                     <RiCameraLine aria-hidden className="size-5" />
                   </Button>
                 </div>
-                <Button aria-label="Add attachment" onPress={onAttach} isDisabled={isDisabled} className={cx(toolClass, "md:hidden")}>
+                <Button aria-label="Add attachment" onPress={onAttach} isDisabled={isDisabled} className={cx(toolClass, "@md:hidden")}>
                   <RiAddLine aria-hidden className="size-5" />
                 </Button>
 
