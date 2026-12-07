@@ -46,8 +46,40 @@ Scope: the normal (non-AI) components. AI components are untouched and keep the 
 - v1 is rebuilt on the Chart Card v2 patterns: v2 padding (16, 24 from md), Heading-2 value, the v2 **Trend Badge** pill (was plain coloured text), and v2's **"See details →" footer link** when `href` is set (the whole card was the link before).
 - `onPress` still makes the whole card pressable. Props are unchanged.
 
-### Figma
-- Pending in this pass: update the Before (Figma) components to match the coded After for breadcrumbs, pagination, sidebar, top navigation bar, modal, alert banner, table cells and feature comparison, plus the new shadow styles. Logged here when done.
+### Figma (file `rzif2bnHjKWQzRlVlqcfVF`, also logged on the Figma "Change Log" page)
+- **Shadow styles:** all 30 non-AI `Shadow/*` effect styles (White, Brand, Success, Warning, Error, Info × 1–5) now use the two-layer outer elevation scale above, with no inner shadow. They were edited in place, so every component using them updated. No unstyled inner shadows were left: Modal and Date & Time Picker were scanned and came back clean.
+- **AI kept as is:** new `Shadow/Legacy/1–5` styles hold the old recipe, and the 111 AI-page nodes that used `Shadow/White/*` were moved onto them. `Shadow/AI/*` is unchanged.
+- **Before → After component updates.** All were edited in place, so variant names, properties and instances are kept.
+  - **Breadcrumbs:**
+    - Crumbs are Text/Secondary and the current one is Text/Primary.
+    - The separator is a 16px chevron_right in Icon/Tertiary.
+    - The home icon is a line icon.
+  - **Pagination:** buttons are Neutral Outline (secondary), so only the selected page is gold. "Load more" is now sentence case, and page numbers use Label-1.
+  - **Sidebar:**
+    - Rows are 36 tall with a centred 2×20 indicator.
+    - The selected icon is Icon/Primary, and counts are tertiary text instead of a blue pill.
+    - Nav items: Dashboard, Deals, Contacts and Pipelines, then a "Workspace" section with Reports and Settings.
+    - The collapsed rail matches.
+  - **Top navigation bar:** bell and grid icons, a gold count badge, and the "Search" placeholder.
+  - **Modal:** CRM copy and actions per type (Delete Acme Corp renewal? · Pipeline stages changed · Mark deal as lost?).
+  - **Alert, banner and card:**
+    - The warning icon is a line icon.
+    - CRM copy per tone.
+    - On the card, header and body are grouped 4px apart, with the link 12px below.
+  - **Card: Variants by tone:** the same alert-card grouping, with copy Forecast updated · Deal won · Deal stalled · Sync failed.
+  - **Table cells:** the link cell is Text/Primary with a Border/Default underline instead of blue, and the copy is CRM.
+  - **Feature comparison:**
+    - Plan name and price are grouped 4px apart, with the CTA 16px below.
+    - Rows are grouped under Workspace, Insights and Security headings, with 12px row padding.
+    - "Recommended" is quiet text, and the highlighted column's borders are continuous.
+- **New icon components** on the Icons page: home, notifications, grid_view, dashboard, work, account_box, account_tree, warning_amber.
+- **Figma limits:**
+  - **Tabular figures:** the plugin API can't set them.
+  - **Raw spacing values:** two values have no spacing variable, the sidebar section break (22px) and the rail break (10px).
+  - **Mobile feature comparison:** "Pro" and "Recommended" wrap at 130px columns; code scrolls instead.
+  - **Sidebar icons:** Reports and Settings are filled while the rest are line icons. They should be swapped to outline.
+  - **Variants by tone:** its instances still point at a legacy Alert set (468:795).
+  - **Docs pages:** the Top nav and Alert docs pages may still describe the old blue badge or icons.
 
 ## 2026-12-07 · High-priority gaps built
 - New gallery group **New components (from gaps)**; the Gaps list links each built item to its preview.
