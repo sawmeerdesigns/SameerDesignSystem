@@ -12,10 +12,14 @@ import {
 import { cx } from "@/utils/cx";
 
 /**
- * Figma: Sentiment Scale (798:2). Five-point feedback scale (Material sentiment_* → Remix emotion icons).
- * Each face is a 40px round target: Icon/Secondary at rest, Surface/Primary/Hover on hover, selected
- * Surface/Primary/Selected + Border/Selected with Icon/Brand. Every option has a text name (never icon-only);
- * end labels Label-3 Text/Secondary. A single-choice radio group: arrow keys move between faces.
+ * Figma: Sentiment Scale (798:2). Five Sentiment Items, gap 8 (Material sentiment_* → Remix emotion icons).
+ * Sentiment Item: 48×48 round target, 28px face.
+ *   Default — Icon/Secondary
+ *   Hover   — Surface/Primary/Hover circle + Icon/Primary
+ *   Focus   — 2px Border/Focus ring (= focus-ring, inset) + Icon/Primary
+ *   Active (selected) — 2px Action/Primary ring + Icon/Primary
+ * Every option has a text name (never icon-only). Optional end captions (not in Figma) Label-3 Text/Secondary.
+ * A single-choice radio group: arrow keys move between faces.
  */
 
 const OPTIONS = [
@@ -36,7 +40,7 @@ export interface SentimentScaleProps extends Omit<RadioGroupProps, "className" |
   className?: string;
 }
 
-export function SentimentScale({ label, minLabel = "Not satisfied", maxLabel = "Very satisfied", className, ...props }: SentimentScaleProps) {
+export function SentimentScale({ label, minLabel, maxLabel, className, ...props }: SentimentScaleProps) {
   return (
     <RadioGroup {...props} orientation="horizontal" className={cx("flex w-fit flex-col gap-2", className)}>
       {label && <Label className="text-label-2-medium text-text-primary">{label}</Label>}
@@ -47,22 +51,24 @@ export function SentimentScale({ label, minLabel = "Not satisfied", maxLabel = "
             value={value}
             aria-label={name}
             className={cx(
-              "flex size-10 cursor-pointer items-center justify-center rounded-full border border-transparent text-icon-secondary outline-none",
+              "flex size-12 cursor-pointer items-center justify-center rounded-full border-2 border-transparent text-icon-secondary outline-none",
               "transition-colors duration-120 ease-standard motion-reduce:transition-none",
-              "data-hovered:bg-surface-primary-hover data-pressed:bg-surface-primary-pressed",
-              "data-selected:border-border-selected data-selected:bg-surface-primary-selected data-selected:text-icon-brand",
-              "data-focus-visible:ring-2 data-focus-visible:ring-focus-ring data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-surface-primary",
-              "data-disabled:cursor-not-allowed data-disabled:text-icon-disabled",
+              "data-hovered:bg-surface-primary-hover data-hovered:text-icon-primary data-pressed:bg-surface-primary-pressed",
+              "data-focus-visible:ring-2 data-focus-visible:ring-inset data-focus-visible:ring-focus-ring data-focus-visible:text-icon-primary",
+              "data-selected:border-action-primary data-selected:text-icon-primary",
+              "data-disabled:cursor-not-allowed data-disabled:bg-transparent data-disabled:text-icon-disabled",
             )}
           >
-            <Icon aria-hidden className="size-6" />
+            <Icon aria-hidden className="size-7" />
           </Radio>
         ))}
       </div>
-      <div aria-hidden className="flex justify-between text-label-3-medium text-text-secondary">
-        <span>{minLabel}</span>
-        <span>{maxLabel}</span>
-      </div>
+      {(minLabel || maxLabel) && (
+        <div aria-hidden className="flex justify-between text-label-3-medium text-text-secondary">
+          <span>{minLabel}</span>
+          <span>{maxLabel}</span>
+        </div>
+      )}
     </RadioGroup>
   );
 }

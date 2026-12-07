@@ -5,9 +5,11 @@ import { Label, Slider as AriaSlider, SliderOutput, SliderThumb, SliderTrack, ty
 import { cx } from "@/utils/cx";
 
 /**
- * Figma: Slider (795:2). Single value or range (pass an array value for two thumbs).
- * Track Surface/Tertiary, fill Action/Primary, 20px thumb Surface/Raised with a Border/Selected ring,
- * Border/Focus ring on keyboard focus, value Label-2 Text/Secondary. Disabled → Action/Primary/Disabled fill.
+ * Figma: Slider (795:2), set 795:28 — State = Enabled / Hover / Focus / Pressed / Disabled. 28px tall.
+ * Track 4px Border/Subtle · fill Action/Primary from start to handle · 20px handle Action/Primary + 2px Border/Strong.
+ * Hover → Action/Primary/Hover, Pressed (dragging) → Action/Primary/Pressed on fill + handle.
+ * Focus → 28px Border/Focus ring (2px, 2px gap). Disabled → 40% opacity. Radius/Full throughout.
+ * Single value or range (pass an array value for two thumbs). Label + value row is a code extra (Label-2).
  */
 export interface SliderProps<T extends number | number[]> extends Omit<AriaSliderProps<T>, "className" | "children"> {
   label?: ReactNode;
@@ -18,23 +20,27 @@ export interface SliderProps<T extends number | number[]> extends Omit<AriaSlide
 
 export function Slider<T extends number | number[]>({ label, hideValue, className, ...props }: SliderProps<T>) {
   return (
-    <AriaSlider {...props} className={cx("group flex w-full flex-col gap-2", className)}>
+    <AriaSlider {...props} className={cx("group flex w-full flex-col gap-2 data-disabled:opacity-40", className)}>
       {(label || !hideValue) && (
         <div className="flex items-center justify-between gap-2">
           {label && <Label className="text-label-2-medium text-text-primary group-data-disabled:text-text-disabled">{label}</Label>}
           {!hideValue && <SliderOutput className="text-label-2-medium text-text-secondary tabular-nums" />}
         </div>
       )}
-      <SliderTrack className="relative flex h-5 w-full items-center">
+      <SliderTrack className="group/track relative flex h-7 w-full items-center">
         {({ state }) => {
           const range = state.values.length > 1;
           const start = range ? state.getThumbPercent(0) : 0;
           const end = state.getThumbPercent(range ? 1 : 0);
           return (
             <>
-              <span className="absolute h-1.5 w-full rounded-full bg-surface-tertiary" />
+              <span className="absolute h-1 w-full rounded-full bg-border-subtle" />
               <span
-                className="absolute h-1.5 rounded-full bg-action-primary group-data-disabled:bg-action-primary-disabled"
+                className={cx(
+                  "absolute h-1 rounded-full bg-action-primary",
+                  "group-data-hovered/track:bg-action-primary-hover",
+                  state.isThumbDragging(0) || (range && state.isThumbDragging(1)) ? "bg-action-primary-pressed group-data-hovered/track:bg-action-primary-pressed" : "",
+                )}
                 style={{ insetInlineStart: `${start * 100}%`, width: `${(end - start) * 100}%` }}
               />
               {state.values.map((_, i) => (
@@ -42,11 +48,12 @@ export function Slider<T extends number | number[]>({ label, hideValue, classNam
                   key={i}
                   index={i}
                   className={cx(
-                    "top-1/2 size-5 cursor-grab rounded-full border-2 border-border-selected bg-surface-raised shadow-white-1",
-                    "transition-[box-shadow] duration-120 motion-reduce:transition-none",
-                    "data-dragging:cursor-grabbing data-hovered:bg-surface-raised-hover",
-                    "data-focus-visible:ring-2 data-focus-visible:ring-focus-ring data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-surface-primary",
-                    "data-disabled:cursor-not-allowed data-disabled:border-border-disabled",
+                    "top-1/2 size-5 cursor-grab rounded-full border-2 border-border-strong bg-action-primary",
+                    "transition-colors duration-120 motion-reduce:transition-none",
+                    "group-data-hovered/track:bg-action-primary-hover data-hovered:bg-action-primary-hover",
+                    "data-dragging:cursor-grabbing data-dragging:bg-action-primary-pressed group-data-hovered/track:data-dragging:bg-action-primary-pressed",
+                    "outline-2 outline-offset-2 outline-border-focus outline-none data-focus-visible:outline-solid",
+                    "data-disabled:cursor-not-allowed",
                   )}
                 />
               ))}

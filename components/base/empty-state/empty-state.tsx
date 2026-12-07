@@ -4,11 +4,11 @@ import { cx } from "@/utils/cx";
 /**
  * Empty State (Figma 396:41). Why nothing is here + the next action. Not for errors or loading.
  * Centred stack, 12px gap: optional 24px Icon/Secondary glyph, Body-1 title (Text/Primary, the only
- * required part), optional Body-2 description (Text/Secondary), optional CTA (a Button).
+ * required part), optional Body-2 description (Text/Secondary), optional CTA (a md primary Button, Figma: Label-1 + 20px arrow).
  *
  *   <EmptyState icon={RiSearchLine} title="No content available"
  *     description="Add supporting information here."
- *     action={<Button size="sm" trailingIcon={RiArrowRightLine}>Action</Button>} />
+ *     action={<Button trailingIcon={RiArrowRightLine}>Action</Button>} />
  */
 
 export interface EmptyStateProps {

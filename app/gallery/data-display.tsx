@@ -23,6 +23,7 @@ import { CellActions, CellAvatars, CellLink, CellPrimary, CellText } from "@/com
 import { FeatureComparison } from "@/components/application/pricing/feature-comparison";
 import { PricingCard } from "@/components/application/pricing/pricing-card";
 import { PricingWithToggle, type PricingPlan } from "@/components/application/pricing/pricing-with-toggle";
+import { BillingToggle } from "@/components/application/pricing/billing-toggle";
 import { AVATAR_IMAGES, Avatar, type AvatarSize } from "@/components/base/avatar/avatar";
 import { AvatarGroup } from "@/components/base/avatar/avatar-group";
 import { Badge, type BadgeColor } from "@/components/base/badge/badge";
@@ -212,7 +213,7 @@ export default function DataDisplayGallery() {
       <Section title="Avatar — Content × Size (light / dark)">
         <div className="flex flex-wrap gap-6">
           {["", "dark"].map((mode) => (
-            <div key={mode || "light"} className={cx(mode, "rounded-large border border-border-subtle bg-surface-primary p-6")}>
+            <div key={mode || "light"} className={cx(mode, "max-w-full overflow-x-auto rounded-large border border-border-subtle bg-surface-primary p-6")}>
               <AvatarMatrix />
             </div>
           ))}
@@ -240,7 +241,7 @@ export default function DataDisplayGallery() {
       </Section>
 
       <Section title="Bar Chart — Highlight Last">
-        <div className="flex gap-10">
+        <div className="flex flex-wrap gap-10">
           <Labelled label="Highlight Last: False">
             <BarChart label="Monthly activity" />
           </Labelled>
@@ -254,7 +255,7 @@ export default function DataDisplayGallery() {
       </Section>
 
       <Section title="Sparkline — Tone">
-        <div className="flex gap-10">
+        <div className="flex flex-wrap gap-10">
           <Labelled label="Positive">
             <Sparkline tone="positive" label="Revenue trending up" />
           </Labelled>
@@ -320,6 +321,15 @@ export default function DataDisplayGallery() {
           <PricingCard {...PLANS[1]} highlighted={false} price="$29" />
           <PricingCard {...PLANS[1]} price="$29" />
           <PricingCard {...PLANS[1]} price="$29" isDisabled />
+        </div>
+      </Section>
+
+      <Section title="Billing Toggle">
+        <div className="flex flex-wrap items-center gap-6">
+          <BillingToggle value="monthly" onChange={() => {}} />
+          <BillingToggle value="yearly" onChange={() => {}} />
+          <BillingToggle value="monthly" onChange={() => {}} isDisabled />
+          <BillingToggle value="yearly" onChange={() => {}} isDisabled />
         </div>
       </Section>
 

@@ -68,7 +68,7 @@ export function Card(props: CardProps) {
     );
   }
 
-  const { tone: _t, isDisabled: _d, className: _c, children: _ch, ...divProps } = props as StaticCardProps;
+  const { tone: _t, isDisabled: _d, className: _c, children: _ch, href: _h, onPress: _p, ...divProps } = props as StaticCardProps;
   return (
     <div {...divProps} aria-disabled={isDisabled || undefined} className={classes}>
       {children}

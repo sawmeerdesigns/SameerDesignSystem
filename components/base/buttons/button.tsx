@@ -2,7 +2,7 @@
 
 import type { ComponentType, ReactNode, Ref } from "react";
 import { Button as AriaButton, type ButtonProps as AriaButtonProps } from "react-aria-components";
-import { RiLoader4Line } from "@remixicon/react";
+import { Spinner } from "@/components/base/spinner/spinner";
 import { cx, sortCx } from "@/utils/cx";
 import { directionalIconClass } from "@/utils/directional-icon";
 
@@ -89,7 +89,7 @@ export function Button({
       className={cx(buttonStyles.base, buttonStyles.size[size], buttonStyles.variant[variant], className)}
     >
       {isLoading ? (
-        <RiLoader4Line aria-hidden className={cx(iconClass, "animate-spin motion-reduce:animate-none")} />
+        <Spinner label={null} className={cx(iconClass, "text-current")} />
       ) : (
         Leading && <Leading aria-hidden className={cx(iconClass, directionalIconClass(Leading))} />
       )}

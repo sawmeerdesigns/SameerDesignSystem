@@ -42,10 +42,19 @@ export type ChartCardType = "bar" | "line" | "stacked-bar" | "donut";
 
 export type ChartSeries = { key: string; label: string };
 export type ChartRow = { label: string } & Record<string, string | number>;
-export type ChartMetric = { value: string; label: string; trend?: string; tone?: TrendTone };
+export type ChartMetric = {
+  value: string;
+  label: string;
+  trend?: string;
+  tone?: TrendTone;
+};
 
 /** Series colours in Figma order. Raw vars so Recharts' SVG attributes resolve them (light + dark). */
-const SERIES_COLORS = ["var(--data-categorical-1)", "var(--data-categorical-2)", "var(--data-neutral)"];
+const SERIES_COLORS = [
+  "var(--data-categorical-1)",
+  "var(--data-categorical-2)",
+  "var(--data-neutral)",
+];
 const AXIS_TICK = { fill: "var(--text-tertiary)", fontSize: 11 };
 const TOOLTIP_PROPS = {
   cursor: { fill: "var(--surface-raised-hover)" },
@@ -106,7 +115,12 @@ export function ChartCard({
   className,
 }: ChartCardProps) {
   const selectButton = selectLabel && (
-    <Button variant="secondary" size="sm" trailingIcon={RiArrowDownSLine} onPress={onSelectPress}>
+    <Button
+      variant="secondary"
+      size="sm"
+      trailingIcon={RiArrowDownSLine}
+      onPress={onSelectPress}
+    >
       {selectLabel}
     </Button>
   );
@@ -117,23 +131,36 @@ export function ChartCard({
         {type === "bar" ? (
           <>
             <div className="flex items-center gap-2">
-              <h3 className="text-label-1-medium text-text-primary">{title}</h3>
-              {info && (
-                <Tooltip content={info}>
-                  <AriaButton aria-label={`About ${title}`} className="rounded-full text-icon-tertiary outline-none data-focus-visible:ring-2 data-focus-visible:ring-focus-ring">
-                    <RiInformationLine aria-hidden className="size-4" />
-                  </AriaButton>
-                </Tooltip>
-              )}
+              <div className="flex items-center gap-1">
+                <h3 className="text-label-1-medium text-text-primary">
+                  {title}
+                </h3>
+                {info && (
+                  <Tooltip content={info}>
+                    <AriaButton
+                      aria-label={`About ${title}`}
+                      className="rounded-full text-icon-tertiary outline-none data-focus-visible:ring-2 data-focus-visible:ring-focus-ring"
+                    >
+                      <RiInformationLine aria-hidden className="size-4" />
+                    </AriaButton>
+                  </Tooltip>
+                )}
+              </div>
               {selectButton}
             </div>
             {metrics.length > 0 && (
               <div className="flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-4">
                 {metrics.map((metric) => (
                   <div key={metric.label} className="flex items-center gap-2">
-                    <span className="text-heading-2-semibold text-text-primary md:text-heading-1-semibold">{metric.value}</span>
-                    <span className="text-label-3-medium text-text-tertiary">{metric.label}</span>
-                    {metric.trend && <TrendBadge tone={metric.tone}>{metric.trend}</TrendBadge>}
+                    <span className="text-heading-2-semibold text-text-primary md:text-heading-1-semibold">
+                      {metric.value}
+                    </span>
+                    <span className="text-label-3-medium text-text-tertiary">
+                      {metric.label}
+                    </span>
+                    {metric.trend && (
+                      <TrendBadge tone={metric.tone}>{metric.trend}</TrendBadge>
+                    )}
                   </div>
                 ))}
               </div>
@@ -143,34 +170,59 @@ export function ChartCard({
           <>
             <div className="flex items-start justify-between gap-2">
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <h3 className="text-label-2-medium text-text-secondary">{title}</h3>
+                <h3 className="text-label-2-medium text-text-secondary">
+                  {title}
+                </h3>
                 {value && (
                   <p className="flex items-end gap-1">
-                    <span className="text-heading-3-semibold text-text-primary">{value}</span>
-                    {unit && <span className="text-label-2-medium text-text-tertiary">{unit}</span>}
+                    <span className="text-heading-3-semibold text-text-primary">
+                      {value}
+                    </span>
+                    {unit && (
+                      <span className="text-label-2-medium text-text-tertiary">
+                        {unit}
+                      </span>
+                    )}
                   </p>
                 )}
                 {dateRange && (
                   <p className="flex items-center gap-1 text-label-2-medium text-text-secondary">
-                    <RiCalendarLine aria-hidden className="size-3.5 text-icon-secondary" />
+                    <RiCalendarLine
+                      aria-hidden
+                      className="size-3.5 text-icon-secondary"
+                    />
                     {dateRange}
                   </p>
                 )}
               </div>
               <div className="flex items-center gap-1">
                 {selectButton}
-                {onMenuPress && <IconButton icon={RiMoreLine} label={`More options for ${title}`} variant="secondary" size="sm" onPress={onMenuPress} />}
+                {onMenuPress && (
+                  <IconButton
+                    icon={RiMoreLine}
+                    label={`More options for ${title}`}
+                    variant="secondary"
+                    size="sm"
+                    onPress={onMenuPress}
+                  />
+                )}
               </div>
             </div>
-            {showLegend && type !== "donut" && series.length > 0 && <Legend series={series} />}
+            {showLegend && type !== "donut" && series.length > 0 && (
+              <Legend series={series} />
+            )}
           </>
         )}
 
         <figure className="m-0 w-full" aria-label={`${title} chart`}>
           {type === "bar" && <PeriodBarChart data={data} />}
-          {type === "stacked-bar" && <StackedBarChart data={data} series={series} />}
+          {type === "stacked-bar" && (
+            <StackedBarChart data={data} series={series} />
+          )}
           {type === "line" && <LineAreaChart data={data} series={series} />}
-          {type === "donut" && <DonutChart data={data} value={value} unit={unit} />}
+          {type === "donut" && (
+            <DonutChart data={data} value={value} unit={unit} />
+          )}
         </figure>
       </div>
 
@@ -193,8 +245,15 @@ function Legend({ series }: { series: ChartSeries[] }) {
   return (
     <ul className="flex flex-wrap gap-x-4 gap-y-2" aria-label="Legend">
       {series.slice(0, 3).map((s, i) => (
-        <li key={s.key} className="flex items-center gap-1 text-label-2-medium text-text-secondary">
-          <span aria-hidden className="size-2 rounded-xs" style={{ background: SERIES_COLORS[i] }} />
+        <li
+          key={s.key}
+          className="flex items-center gap-1 text-label-2-medium text-text-secondary"
+        >
+          <span
+            aria-hidden
+            className="size-2 rounded-xs"
+            style={{ background: SERIES_COLORS[i] }}
+          />
           {s.label}
         </li>
       ))}
@@ -202,31 +261,68 @@ function Legend({ series }: { series: ChartSeries[] }) {
   );
 }
 
+/** Figma plot heights: Bar 224 (200 bars + labels), Line 230; Stacked Bar not re-measured. */
 const PLOT_HEIGHT = "h-48 md:h-60";
 
 function PeriodBarChart({ data }: { data: ChartRow[] }) {
   return (
-    <div className={PLOT_HEIGHT}>
+    <div className="h-48 md:h-56">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} barGap={-12} barSize={12} margin={{ top: 4, right: 0, bottom: 0, left: -24 }}>
-          <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ ...AXIS_TICK, fill: "var(--text-secondary)" }} />
+        <BarChart
+          data={data}
+          barGap={-16}
+          barSize={16}
+          margin={{ top: 4, right: 0, bottom: 0, left: -24 }}
+        >
+          <XAxis
+            dataKey="label"
+            tickLine={false}
+            axisLine={false}
+            tick={{ ...AXIS_TICK, fill: "var(--text-secondary)", fontSize: 12 }}
+          />
           <YAxis tickLine={false} axisLine={false} tick={AXIS_TICK} />
           <ChartTooltip {...TOOLTIP_PROPS} />
-          <Bar dataKey="previous" name="Previous period" fill="var(--data-neutral)" fillOpacity={0.32} radius={[4, 4, 0, 0]} />
-          <Bar dataKey="current" name="Current period" fill="var(--icon-primary)" radius={[4, 4, 0, 0]} />
+          <Bar
+            dataKey="previous"
+            name="Previous period"
+            fill="var(--data-neutral)"
+            fillOpacity={0.32}
+            radius={[4, 4, 0, 0]}
+          />
+          <Bar
+            dataKey="current"
+            name="Current period"
+            fill="var(--icon-primary)"
+            radius={[4, 4, 0, 0]}
+          />
         </BarChart>
       </ResponsiveContainer>
     </div>
   );
 }
 
-function StackedBarChart({ data, series }: { data: ChartRow[]; series: ChartSeries[] }) {
+function StackedBarChart({
+  data,
+  series,
+}: {
+  data: ChartRow[];
+  series: ChartSeries[];
+}) {
   const visible = series.slice(0, 3);
   return (
     <div className={PLOT_HEIGHT}>
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} maxBarSize={36} margin={{ top: 4, right: 0, bottom: 0, left: -24 }}>
-          <XAxis dataKey="label" tickLine={false} axisLine={false} tick={AXIS_TICK} />
+        <BarChart
+          data={data}
+          maxBarSize={36}
+          margin={{ top: 4, right: 0, bottom: 0, left: -24 }}
+        >
+          <XAxis
+            dataKey="label"
+            tickLine={false}
+            axisLine={false}
+            tick={AXIS_TICK}
+          />
           <YAxis tickLine={false} axisLine={false} tick={AXIS_TICK} />
           <ChartTooltip {...TOOLTIP_PROPS} />
           {visible.map((s, i) => (
@@ -247,25 +343,57 @@ function StackedBarChart({ data, series }: { data: ChartRow[]; series: ChartSeri
   );
 }
 
-function LineAreaChart({ data, series }: { data: ChartRow[]; series: ChartSeries[] }) {
+function LineAreaChart({
+  data,
+  series,
+}: {
+  data: ChartRow[];
+  series: ChartSeries[];
+}) {
   const gradientId = useId();
   const [first, ...rest] = series.slice(0, 3);
   return (
-    <div className={PLOT_HEIGHT}>
+    <div className="h-48 md:h-57.5">
       <ResponsiveContainer width="100%" height="100%">
-        <ComposedChart data={data} margin={{ top: 4, right: 0, bottom: 0, left: -24 }}>
+        <ComposedChart
+          data={data}
+          margin={{ top: 4, right: 0, bottom: 0, left: -24 }}
+        >
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={SERIES_COLORS[0]} stopOpacity={0.24} />
-              <stop offset="100%" stopColor={SERIES_COLORS[0]} stopOpacity={0} />
+              <stop
+                offset="0%"
+                stopColor={SERIES_COLORS[0]}
+                stopOpacity={0.24}
+              />
+              <stop
+                offset="100%"
+                stopColor={SERIES_COLORS[0]}
+                stopOpacity={0}
+              />
             </linearGradient>
           </defs>
           <CartesianGrid stroke="var(--border-subtle)" strokeDasharray="2 4" />
-          <XAxis dataKey="label" tickLine={false} axisLine={false} tick={AXIS_TICK} />
+          <XAxis
+            dataKey="label"
+            tickLine={false}
+            axisLine={false}
+            tick={AXIS_TICK}
+          />
           <YAxis tickLine={false} axisLine={false} tick={AXIS_TICK} />
-          <ChartTooltip {...TOOLTIP_PROPS} cursor={{ stroke: "var(--border-strong)" }} />
+          <ChartTooltip
+            {...TOOLTIP_PROPS}
+            cursor={{ stroke: "var(--border-strong)" }}
+          />
           {first && (
-            <Area type="monotone" dataKey={first.key} name={first.label} stroke={SERIES_COLORS[0]} strokeWidth={2} fill={`url(#${gradientId})`} />
+            <Area
+              type="monotone"
+              dataKey={first.key}
+              name={first.label}
+              stroke={SERIES_COLORS[0]}
+              strokeWidth={2}
+              fill={`url(#${gradientId})`}
+            />
           )}
           {rest.map((s, i) => (
             <Line
@@ -285,14 +413,32 @@ function LineAreaChart({ data, series }: { data: ChartRow[]; series: ChartSeries
   );
 }
 
-function DonutChart({ data, value, unit }: { data: ChartRow[]; value?: string; unit?: string }) {
+function DonutChart({
+  data,
+  value,
+  unit,
+}: {
+  data: ChartRow[];
+  value?: string;
+  unit?: string;
+}) {
   const rows = data.slice(0, 3);
   return (
     <div className="flex flex-col items-center gap-5 md:flex-row md:gap-6">
       <div className="relative size-40 shrink-0 md:size-44">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
-            <Pie data={rows} dataKey="value" nameKey="label" innerRadius="78%" outerRadius="100%" paddingAngle={2} stroke="none" startAngle={90} endAngle={-270}>
+            <Pie
+              data={rows}
+              dataKey="value"
+              nameKey="label"
+              innerRadius="78%"
+              outerRadius="100%"
+              paddingAngle={2}
+              stroke="none"
+              startAngle={90}
+              endAngle={-270}
+            >
               {rows.map((row, i) => (
                 <Cell key={row.label} fill={SERIES_COLORS[i]} />
               ))}
@@ -301,17 +447,31 @@ function DonutChart({ data, value, unit }: { data: ChartRow[]; value?: string; u
         </ResponsiveContainer>
         {value && (
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-heading-2-semibold text-text-primary">{value}</span>
-            {unit && <span className="text-label-2-medium text-text-tertiary">{unit}</span>}
+            <span className="text-heading-2-semibold text-text-primary">
+              {value}
+            </span>
+            {unit && (
+              <span className="text-label-2-medium text-text-tertiary">
+                {unit}
+              </span>
+            )}
           </div>
         )}
       </div>
       <ul className="flex w-full min-w-0 flex-1 flex-col gap-3">
         {rows.map((row, i) => (
           <li key={row.label} className="flex items-center gap-2">
-            <span aria-hidden className="size-2.5 shrink-0 rounded-xs" style={{ background: SERIES_COLORS[i] }} />
-            <span className="min-w-0 flex-1 text-label-1-medium text-text-secondary">{row.label}</span>
-            <span className="text-label-1-medium text-text-primary">{Number(row.value).toLocaleString()}</span>
+            <span
+              aria-hidden
+              className="size-2.5 shrink-0 rounded-xs"
+              style={{ background: SERIES_COLORS[i] }}
+            />
+            <span className="min-w-0 flex-1 text-label-1-medium text-text-secondary">
+              {row.label}
+            </span>
+            <span className="text-label-1-medium text-text-primary">
+              {Number(row.value).toLocaleString()}
+            </span>
           </li>
         ))}
       </ul>

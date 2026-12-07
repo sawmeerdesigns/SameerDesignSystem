@@ -1,7 +1,17 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { RiBuildingLine, RiFileTextLine, RiLeafLine, RiUserAddLine, RiVipCrownLine } from "@remixicon/react";
+import {
+  RiBarChartLine,
+  RiBuildingLine,
+  RiChat3Line,
+  RiFileTextLine,
+  RiGroupLine,
+  RiMore2Fill,
+  RiUserAddLine,
+  RiUserFill,
+  RiVipCrownLine,
+} from "@remixicon/react";
 
 import { Button } from "@/components/base/buttons/button";
 import { Card, CardBody, CardFooter, CardHeader, type CardTone } from "@/components/base/card/card";
@@ -10,11 +20,12 @@ import { AlertCard } from "@/components/application/cards/alert-card";
 import { BasicCard } from "@/components/application/cards/basic-card";
 import { ChartCard } from "@/components/application/cards/chart-card";
 import { CompactCard } from "@/components/application/cards/compact-card";
-import { ExpandableCard } from "@/components/application/cards/expandable-card";
+import { ExpandableCard, ExpandableCardContact } from "@/components/application/cards/expandable-card";
 import { IconCard } from "@/components/application/cards/icon-card";
 import { ImageCard } from "@/components/application/cards/image-card";
 import { InteractiveCard } from "@/components/application/cards/interactive-card";
 import { ListCard } from "@/components/application/cards/list-card";
+import { MiniChartCard } from "@/components/application/cards/mini-chart-card";
 import { MetricCard } from "@/components/application/cards/metric-card";
 import { SelectionCardGroup } from "@/components/application/cards/selection-card";
 import { StatusCard } from "@/components/application/cards/status-card";
@@ -133,79 +144,96 @@ export default function CardsGallery() {
       </Section>
 
       <Section title="Card with Icon">
-        <IconCard icon={RiLeafLine} title="Sustainability" description="Track the footprint of every account." className={W} />
-        <IconCard icon={RiVipCrownLine} title="Premium support" className={W} />
+        <IconCard
+          icon={RiBarChartLine}
+          title="New Customers"
+          description="+248 new signups this week. That's 12% more than last week."
+          linkLabel="View details"
+          href="#"
+          className={W}
+        />
+        <IconCard
+          icon={RiBarChartLine}
+          title="New Customers"
+          description="With a menu: the link row becomes its own link."
+          linkLabel="View details"
+          href="#"
+          menu={
+            <button type="button" aria-label="More options" className="flex size-6 items-center justify-center rounded-small text-icon-secondary outline-none focus-visible:ring-2 focus-visible:ring-focus-ring">
+              <RiMore2Fill aria-hidden className="size-5" />
+            </button>
+          }
+          className={W}
+        />
+        <IconCard icon={RiBarChartLine} title="New Customers" description="Disabled state." linkLabel="View details" href="#" isDisabled className={W} />
       </Section>
 
       <Section title="Card with Image">
         <ImageCard
-          src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'><rect width='16' height='9' fill='%23756e66'/></svg>"
-          alt="Placeholder image"
-          title="Q3 product launch"
-          description="Highlights from the launch event and the next milestones."
-          footer={
-            <Button variant="secondary" size="sm">
-              Read more
-            </Button>
-          }
-          className={W}
-        />
-      </Section>
-
-      <Section title="Compact Card">
-        <CompactCard icon={RiBuildingLine} title="Acme Corporation" meta={["Enterprise", "24 contacts"]} onMenuPress={noop} className={W} />
-        <CompactCard icon={RiFileTextLine} title="Contract.pdf" meta={["2.4 MB"]} isDisabled className={W} />
-      </Section>
-
-      <Section title="Expandable Card">
-        <ExpandableCard title="Contact information" className={W}>
-          jane.doe@acme.com · +1 555 0100 · San Francisco, CA
-        </ExpandableCard>
-        <ExpandableCard title="Collapsed by default" defaultExpanded={false} className={W}>
-          Hidden detail.
-        </ExpandableCard>
-        <ExpandableCard title="Disabled" isDisabled className={W}>
-          Disabled content.
-        </ExpandableCard>
-      </Section>
-
-      <Section title="Interactive Card">
-        <InteractiveCard
-          title="Website Redesign"
-          description="Refresh the marketing site with the new brand system."
-          memberCount={8}
-          status={{ label: "In progress", color: "info" }}
+          title="Q3 Pipeline Review"
+          description="See how deals moved through each stage this quarter, and where the team won and lost."
+          views="1.2k views"
+          linkLabel="Open report"
           href="#"
           className={W}
         />
+        <ImageCard title="Q3 Pipeline Review" description="Disabled state." views="1.2k views" linkLabel="Open report" href="#" isDisabled className={W} />
+      </Section>
+
+      <Section title="Compact Card · Default / Disabled">
+        <CompactCard icon={RiBuildingLine} title="Acme Corp" meta={["Enterprise", "12 members"]} href="#" onMenuPress={noop} className="w-full max-w-80" />
+        <CompactCard icon={RiBuildingLine} title="Acme Corp" meta={["Enterprise", "12 members"]} href="#" onMenuPress={noop} isDisabled className="w-full max-w-80" />
+      </Section>
+
+      <Section title="Expandable Card · Expanded / Collapsed / Disabled">
+        <ExpandableCard title="Customer Details" className="w-full max-w-95">
+          <ExpandableCardContact name="Acme Corp" email="contact@acme.com" phone="+1 (415) 555-0123" />
+        </ExpandableCard>
+        <ExpandableCard title="Customer Details" defaultExpanded={false} className="w-full max-w-95">
+          <ExpandableCardContact name="Acme Corp" email="contact@acme.com" phone="+1 (415) 555-0123" />
+        </ExpandableCard>
+        <ExpandableCard title="Customer Details" isDisabled className="w-full max-w-95">
+          <ExpandableCardContact name="Acme Corp" email="contact@acme.com" phone="+1 (415) 555-0123" />
+        </ExpandableCard>
+      </Section>
+
+      <Section title="Interactive Card · Default / Disabled">
         <InteractiveCard
-          title="Enterprise Deal"
-          description="Disabled state."
-          memberCount={1}
-          status={{ label: "Won", color: "success" }}
+          title="Project Phoenix"
+          description="Product design and development for the next generation platform."
+          memberCount={4}
+          status={{ label: "In progress", color: "blue" }}
+          href="#"
+          className="w-full max-w-90"
+        />
+        <InteractiveCard
+          title="Project Phoenix"
+          description="Product design and development for the next generation platform."
+          memberCount={4}
+          status={{ label: "In progress", color: "blue" }}
           href="#"
           isDisabled
-          className={W}
+          className="w-full max-w-90"
         />
       </Section>
 
       <Section title="List Card">
         <ListCard
-          title="Recent activity"
+          title="Recent Activity"
           viewAllHref="#"
           className={W}
           items={[
-            { id: "1", title: "Jane Cooper", description: "Closed the Acme deal", meta: "2m ago", avatar: { name: "Jane Cooper" } },
-            { id: "2", title: "Proposal.pdf", description: "Uploaded to Website Redesign", meta: "1h ago", icon: RiFileTextLine },
-            { id: "3", title: "Wade Warren", description: "Scheduled a meeting", meta: "Yesterday", avatar: { name: "Wade Warren" } },
+            { id: "1", title: "New lead assigned", meta: ["Sarah Wilson", "2m ago"], icon: RiUserAddLine, tone: "success", href: "#" },
+            { id: "2", title: "Deal moved to Closed Won", meta: ["Acme Corp", "12m ago"], icon: RiChat3Line, tone: "info", href: "#" },
+            { id: "3", title: "New user registered", meta: ["john.doe@company.com", "28m ago"], icon: RiUserFill, tone: "info", href: "#", isDisabled: true },
           ]}
         />
       </Section>
 
       <Section title="Metric Card">
-        <MetricCard label="Total revenue" value="$48,250" trend="12%" tone="success" caption="vs last month" className="w-60" />
-        <MetricCard label="Churn rate" value="3.4%" trend="0.8%" tone="error" caption="vs last month" className="w-60" />
-        <MetricCard label="Active users" value="1,204" trend="0%" tone="neutral" caption="vs last month" className="w-60" />
+        <MetricCard label="Active Users" value="12,548" icon={RiGroupLine} tone="success" trend="12%" compareText="vs. last 7 days" sparkline className={W} />
+        <MetricCard label="Churn Rate" value="3.4%" icon={RiGroupLine} tone="error" trend="0.8%" compareText="vs. last 7 days" sparkline href="#" className={W} />
+        <MetricCard label="Active Users" value="12,548" icon={RiGroupLine} tone="neutral" trend="0%" compareText="vs. last 7 days" sparkline isDisabled className={W} />
       </Section>
 
       <Section title="Selection Card">
@@ -222,14 +250,19 @@ export default function CardsGallery() {
       </Section>
 
       <Section title="Status Card">
-        <StatusCard title="API" status="Operational" tone="success" description="All systems running normally." updatedAt="Updated 5 min ago" className="w-70" />
-        <StatusCard title="Email sync" status="Degraded" tone="warning" description="Some messages are delayed." className="w-70" />
-        <StatusCard title="Payments" status="Outage" tone="error" description="Card payments are failing." className="w-70" />
-        <StatusCard title="Import" status="Scheduled" tone="info" className="w-70" />
-        <StatusCard title="Backups" status="Paused" tone="neutral" className="w-70" />
+        <StatusCard title="All Systems Operational" tone="success" description="Everything is running smoothly." timestamp="Updated 12 min ago" href="#" className={W} />
+        <StatusCard title="Payments Failing" tone="error" description="Card payments are failing." timestamp="Updated 2 min ago" href="#" className={W} />
+        <StatusCard title="Email Sync Degraded" tone="warning" description="Some messages are delayed." timestamp="Updated 5 min ago" href="#" className={W} />
+        <StatusCard title="Maintenance Scheduled" tone="info" description="Sunday 02:00–04:00 UTC." timestamp="Updated 1 h ago" className={W} />
+        <StatusCard title="Backups Paused" tone="neutral" description="Resume from settings." timestamp="Updated yesterday" isDisabled className={W} />
       </Section>
 
-      <Section title="Chart Card">
+      <Section title="Chart Card v1 · Default / Disabled">
+        <MiniChartCard title="Monthly Performance" value="$24,780" trend="18%" compareText="vs. last month" href="#" onMenuPress={noop} className="w-full max-w-95" />
+        <MiniChartCard title="Monthly Performance" value="$24,780" trend="18%" compareText="vs. last month" href="#" onMenuPress={noop} isDisabled className="w-full max-w-95" />
+      </Section>
+
+      <Section title="Chart Card v2">
         <ChartCard
           type="bar"
           title="Sales Activity"

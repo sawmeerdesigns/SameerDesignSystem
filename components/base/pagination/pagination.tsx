@@ -104,7 +104,7 @@ export function Pagination({
   const next = () => onChange(page + 1);
 
   return (
-    <nav aria-label={ariaLabel} className={cx("flex w-full items-center justify-between gap-2 px-2", className)}>
+    <nav aria-label={ariaLabel} className={cx("flex w-full flex-wrap items-center justify-between gap-2 px-2", className)}>
       {variant === "numbers" && (
         <>
           <Button variant="primary" leadingIcon={RiArrowLeftLine} isDisabled={isFirst} onPress={prev}>

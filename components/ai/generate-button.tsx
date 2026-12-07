@@ -9,8 +9,10 @@ import { cx } from "@/utils/cx";
 /**
  * Generate (Figma 1380:2). The one control that carries the AI gradient: the hero CTA where AI generation
  * is the primary action. One per view; lesser actions use AI Action Button.
- * 48 tall · Radius/Large · AI gradient · Shadow/AI/4 · label + sparkle fixed white in both modes.
- * Generating swaps the sparkle for Loading Dots and reads "Generating…". Disabled drops the gradient.
+ * Desktop 52 / Mobile 48 tall · px 24 · gap 4 · Radius/Large · AI gradient · Shadow/AI/4 ·
+ * Body-1 Regular label in Text/Button/Primary, sparkle Icon/Button/Primary (20px).
+ * Hover lifts slightly · Focus = 3px AI/Border ring (inside) · Pressed = 92% opacity ·
+ * Disabled = Surface/Disabled, Text/Disabled, no gradient/shadow · Generating swaps the sparkle for Loading Dots + "Generating…".
  */
 export interface GenerateButtonProps extends Omit<AriaButtonProps, "children" | "className"> {
   children?: ReactNode;
@@ -32,15 +34,14 @@ export function GenerateButton({
       {...props}
       isPending={isGenerating}
       className={cx(
-        // Figma pins the label to white on the gradient in both modes (contrast verified on the deepened ramp).
-        "inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-large bg-ai-gradient px-6 text-body-1-medium text-white shadow-ai-4 select-none",
-        "transition-[filter,box-shadow] duration-120 ease-standard hover:brightness-110 data-pressed:brightness-90 motion-reduce:transition-none",
-        "outline-none focus-visible:ring-2 focus-visible:ring-ai-border focus-visible:ring-offset-2 focus-visible:ring-offset-surface-primary",
+        "group inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-large bg-ai-gradient min-w-40 px-6 text-body-1-regular text-text-button-primary shadow-ai-4 select-none md:h-13",
+        "transition-[filter,opacity] duration-120 ease-standard hover:brightness-105 data-pressed:opacity-92 motion-reduce:transition-none",
+        "outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ai-border",
         "disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface-disabled disabled:text-text-disabled disabled:shadow-none",
         className,
       )}
     >
-      {isGenerating ? <LoadingDots label={null} className="text-current" /> : <RiSparklingLine aria-hidden className="size-5" />}
+      {isGenerating ? <LoadingDots label={null} className="text-icon-button-primary" /> : <RiSparklingLine aria-hidden className="size-5 text-icon-button-primary group-disabled:text-icon-disabled" />}
       {isGenerating ? generatingLabel : children}
     </AriaButton>
   );

@@ -2,7 +2,8 @@ import { cx } from "@/utils/cx";
 
 /**
  * Skeleton (Figma 515:2). Placeholder while content whose shape is known is loading.
- * Blocks: 16px tall, Surface/Raised, Radius/Small, 8px apart.
+ * Blocks: 16px tall, Surface/Raised, Radius/Default, 8px apart. Figma's shimmer highlight is
+ * Surface/Primary/Hover sweeping left→right; no sweep keyframe exists yet, so blocks pulse instead.
  * The geometry is hidden from assistive tech; the wrapper announces one "Loading" status instead.
  * Pulses while loading; still under reduced motion.
  *
@@ -12,7 +13,7 @@ import { cx } from "@/utils/cx";
  */
 
 export function SkeletonBlock({ className }: { className?: string }) {
-  return <div aria-hidden className={cx("h-4 w-full rounded-small bg-surface-raised animate-pulse motion-reduce:animate-none", className)} />;
+  return <div aria-hidden className={cx("h-4 w-full rounded-default bg-surface-raised animate-pulse motion-reduce:animate-none", className)} />;
 }
 
 export interface SkeletonProps {

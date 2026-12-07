@@ -52,8 +52,8 @@ Rules: use only semantic token utilities (the default Tailwind palette is remove
 | RadioCard (incl. Selection variant) | components/base/radio-card/radio-card.tsx | Radio Card (1236:2) |
 | Switch | components/base/switch/switch.tsx | Switch (262:6) |
 | Select | components/base/select/select.tsx | Select (263:200) |
-| Dropdown | components/base/dropdown/dropdown.tsx | Dropdown (418:33) |
-| DatePicker, TimeField, Calendar | components/base/date-picker/date-picker.tsx | Date & Time Picker (966:2) |
+| Dropdown, DropdownTrigger | components/base/dropdown/dropdown.tsx | Dropdown (418:33) |
+| DatePicker, TimeField, Calendar, RangeCalendar, TimeSelector | components/base/date-picker/date-picker.tsx | Date & Time Picker (966:2) |
 | Slider | components/base/slider/slider.tsx | Slider (795:2) |
 | FileUpload | components/base/file-upload/file-upload.tsx | File Upload Dropzone (797:2) |
 | SentimentScale | components/base/sentiment-scale/sentiment-scale.tsx | Sentiment Scale (798:2) |
@@ -89,6 +89,7 @@ Rules: use only semantic token utilities (the default Tailwind palette is remove
 | BasicCard | components/application/cards/basic-card.tsx | Card: Basic (1593:3) |
 | ActionCard | components/application/cards/action-card.tsx | Card: Action (1593:2) |
 | ChartCard (v2) | components/application/cards/chart-card.tsx | Card: Chart (1593:4) |
+| MiniChartCard (v1) | components/application/cards/mini-chart-card.tsx | Card: Chart v1 (1518:3701) |
 | CompactCard | components/application/cards/compact-card.tsx | Card: Compact (1593:5) |
 | ExpandableCard | components/application/cards/expandable-card.tsx | Card: Expandable (1593:6) |
 | InteractiveCard | components/application/cards/interactive-card.tsx | Card: Interactive (1593:7) |
@@ -125,17 +126,20 @@ Rules: use only semantic token utilities (the default Tailwind palette is remove
 
 ### Not checked against Figma
 
-The Figma MCP rate limit stopped some reads, so these were built from doc text, sibling specs and screenshots. Re-check them against Figma:
+Every page was read in the second pass. These parts were still not read in full (Figma MCP rate limit, or flattened layers):
 
-- **Forms:** Switch, Dropdown, Date & Time Picker, Slider, File Upload, Sentiment Scale. Select and Text Input were checked during integration.
-- **Cards:** Compact, Expandable, Interactive, List, Metric, Status, With Icon and With Image.
-- **Feedback:** Progress, Spinner, Skeleton and Empty State were built from screenshots and doc text only.
+- **Switch:** the Success/Error/Inverse Hover/Pressed and Off+Focus symbols were not read one by one. Code follows the page text (Error deepens through Action/Destructive hover/pressed; Info/Success/Inverse hold their colour; Inverse OFF focus = Focus/Inverse).
+- **Slider:** the symbols are flattened vectors, so the handle border (2px) and focus-ring gap (2px) come from the screenshot and the doc text.
+- **Sentiment Scale:** Hover/Focus/Active are flattened SVGs; the ring and hover colours were inferred from the set's variables.
+- **Card: Chart v2:** Stacked Bar (1732:705) and all Mobile variants were not read. **Expandable Card:** Hover/Focus/Pressed/Disabled were assumed to follow the card family.
+- **FileUploadItem** (file row with progress/remove) has no Figma counterpart on the File Upload page.
 
 ### Not implemented
 
-- **Card: Chart v1 (1518:3701)**, the compact KPI card with a mini chart. The Figma limit was hit before it was read.
+- **DateRangePicker field.** Figma has Range day-cell states but no range-picker organism; only `RangeCalendar` is coded.
 - **Data Table extras:** the header-cell column menu (`more_vert`), which has no defined menu, and the dedicated Text Field / Dropdown cell wrappers. Use the form components directly inside a column's `cell`.
 - **Tag category colours** Purple, Cyan, Indigo and Magenta. Figma binds these variants to Surface/Icon + Text/Brand, the same as Brand, and the file has no category variables. See the Figma file issues below.
+- **Skeleton shimmer.** Figma describes a Surface/Primary/Hover sweep but defines no keyframe (and also says "static in V0.1"); code uses `animate-pulse`.
 
 ## Figma file issues
 
@@ -161,6 +165,14 @@ The Figma MCP rate limit stopped some reads, so these were built from doc text, 
 - Inputs and Select: the anatomy says the field radius is Radius/Small and the height 37. Every field symbol binds Radius/Default, and the error/success borders are Status/*/Border. Code follows the symbols (rounded-default, h-9).
 - Count Badge (30) and Status Badge (28/29/32) sizes are off the 4px grid. Tag M (33) is taller than Tag L (32).
 - Label and Helper text are 11px.
+- Switch: Disabled is dimmed twice (root 40% and Control 45%, about 18%); code applies 40% once. The Neutral ON focus ring uses Border/Inverse though the anatomy says Border/Focus. The anatomy calls the label 11px (Label-3).
+- Select and Dropdown: the anatomy says Radius/Small and "row height 35", but every symbol binds Radius/Default. Option text renders Text/Secondary while the colour tables say Text/Primary (code uses Text/Primary). Dropdown text is a raw font (Manrope Regular 14), not Body-2. The Select open demo uses obsolete variables (Surface/Default, Border/Default #3f3c43, font-family/text).
+- Dropdown (418:33) is a single-choice select (Closed/Open) that overlaps Select (263:200). Code keeps Dropdown as a menu and adds `DropdownTrigger` for the Figma closed/open look.
+- Slider: symbols are flattened to vectors. The page's section is named "Sidebar".
+- File Upload: heading/subheading are raw Inter 16/14 (code uses Manrope Body-1/Body-2). The stroke is 1.5px dashed while the doc says 1px (code: 1px). The Error state has only a red border and no message slot (code keeps a message so the error is not colour-only).
+- Date & Time Picker: the docs say "Today = soft ring" and "Muted = Text/Secondary", but the bound values are a Surface/Primary/Selected circle and Text/Tertiary (code follows the bound values). The prev/next chevrons are 24px with a 16px gap, under the 40px tap-target rule (code uses 32px hit areas). Day cells are 48px wide; code narrows them to 40px below `sm` so the calendar fits a 375px screen.
+- Sentiment Item: Hover/Focus/Active are flattened SVGs, not token-bound layers.
+- Billing Toggle: Focus switches to a 2px border and grows the control to 185x32 (code: 1px border + 1px ring). Hover changes both segments at once (code applies it to the hovered segment).
 
 ### Navigation
 
@@ -176,12 +188,15 @@ The Figma MCP rate limit stopped some reads, so these were built from doc text, 
 
 ### Overlays and feedback
 
+- Generate: the anatomy says "spinner" for Generating but the variant draws Loading Dots (code uses dots). Hover looks the same as Default (code: slight brightness lift). The gradient is raw hex, not variables.
+- Progress: the track is fixed at 320px in Figma; code keeps it fluid.
+- Regenerate / Version Switcher bind Icon/Secondary on ghost icon buttons, while the Button ghost variant uses Text/Secondary (#756e66 vs #514b44 in light). TOKENS.md maps `refresh` to RiArrowGoForwardLine, but the Figma glyph is a circular arrow (code uses RiRefreshLine).
 - Toast: the anatomy says Radius/Large, but the component binds Radius/Default.
 - Alert: the radii are raw values. A message override uses error text colour.
 - Modal: the usage text and the anatomy disagree on icon colour. Every variant uses a gold confirm button, even the "destructive" ones. All variants share the same copy.
 - Modal: the close button's Surface/Raised circle sits under the card's inner shadow overlay in Figma, so it is invisible there. Code renders it transparent at rest.
 - Tooltip: Figma uses Surface/Raised, while TOKENS.md lists surface-inverse.
-- Skeleton: "static in V0.1" contradicts the shimmer described in the anatomy. Blocks render as pills but the docs say Radius/Small.
+- Skeleton: "static in V0.1" contradicts the shimmer described in the anatomy. The docs say Radius/Small, but the blocks bind Radius/Default (code uses Radius/Default).
 - Drawer has no shadow, though TOKENS.md expects one.
 - The dark Shadow/{Type}/4 has a strong white glow.
 - The Tooltip and Popover colour tables show "—" instead of values.
@@ -197,7 +212,6 @@ The Figma MCP rate limit stopped some reads, so these were built from doc text, 
 - Bar Chart uses primitive radii.
 - The table's Status Badge sizes do not match the Label System Badge.
 - Pricing Card: Pressed and Focus look the same as Default.
-- Billing Toggle: the Yearly-selected state is not specified.
 
 ### Cards
 
@@ -205,6 +219,11 @@ The Figma MCP rate limit stopped some reads, so these were built from doc text, 
 - The Focus inside border grows the card by 2px.
 - Action Card Disabled is dimmed twice.
 - Chart Card: the legend uses an ambiguous composite spacing token. The bars use Icon/Primary instead of a Data token.
+- Hover per card: Compact = Border/Strong + Shadow/White/1; Interactive, With Icon, With Image = Border/Strong + Shadow/White/2; Chart v1, Metric and Status = no change. The base Card always lifts on hover, which on tinted Status cards swaps the status border for a neutral one.
+- Chart Card v1: Desktop Default lacks justify-between in the header, unlike every other state (code always pins the menu to the end). Mini bars use Border/Strong and Action/Primary instead of Data tokens.
+- Compact Card and Chart v1 put a more_vert menu inside a pressable card (nested interactive elements); code renders the menu as a sibling overlay. The Compact Card more_vert is a bare 24px icon with no tap target.
+- Interactive Card status Tag is Body-2 Regular at about 33px (Tag M); the coded Tag md is Label-2 at h-8.
+- Metric/Status colour tables disagree with the bound fills (trend value listed as Status/*/Icon, bound to Status/*/Text; code uses Text). Mobile card variants differ only in width and List Row padding.
 - The Usage guide says Selection Card and Variants by Tone are not separate components, yet both have their own pages. Code makes SelectionCardGroup a wrapper over RadioCard.
 
 ### AI
@@ -215,6 +234,7 @@ The Figma MCP rate limit stopped some reads, so these were built from doc text, 
 ## Token gaps (not added)
 
 - No Mapped category-colour variables exist in Figma (see above), so none were added.
-- **Switch track:** uses Border/Strong and Border/Disabled, because Figma has no toggle-track token.
+- **Switch track:** Figma binds the Info/Success/Inverse ON tracks to Icon/Info, Icon/Success and Icon/Inverse (there is no Action/Info, Action/Success or toggle-track token). Code uses the same icon tokens. The OFF track is Surface/Disabled.
+- **Disabled opacity:** Switch, Slider, File Upload and cards use raw layer opacity (40% / 50%) in Figma; there is no opacity token.
 - **Skeleton and Loading Dots:** use `animate-pulse`, because Figma defines no keyframes.
 - **Overlays:** use `z-100` and `z-130`, because there is no z-index scale.

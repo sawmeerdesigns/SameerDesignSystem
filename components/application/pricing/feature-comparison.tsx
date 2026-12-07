@@ -59,7 +59,7 @@ export function FeatureComparison({
   const highlightSides = (plan: ComparisonPlan) => plan.highlighted && "border-x-2 border-x-border-focus";
 
   return (
-    <div className={cx("overflow-x-auto rounded-large border border-border-subtle bg-surface-raised", className)}>
+    <div className={cx("relative overflow-x-auto rounded-large border border-border-subtle bg-surface-raised", className)}>
       <table className="w-full min-w-max border-collapse">
         <caption className="sr-only">Plan feature comparison</caption>
         <thead>

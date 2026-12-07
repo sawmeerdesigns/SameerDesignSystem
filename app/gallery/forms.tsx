@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { parseDate, Time } from "@internationalized/date";
+import { parseDate, parseDateTime, Time } from "@internationalized/date";
 import {
   RiAddLine,
   RiArrowRightLine,
@@ -32,13 +32,32 @@ import { Tag, type TagColor } from "@/components/base/label/tag";
 import { Chip } from "@/components/base/label/chip";
 import { Checkbox, CheckboxGroup } from "@/components/base/checkbox/checkbox";
 import { Radio, RadioGroup } from "@/components/base/radio/radio";
-import { RadioCard, RadioCardGroup } from "@/components/base/radio-card/radio-card";
+import {
+  RadioCard,
+  RadioCardGroup,
+} from "@/components/base/radio-card/radio-card";
 import { Switch } from "@/components/base/switch/switch";
 import { Select, SelectItem } from "@/components/base/select/select";
-import { Dropdown, DropdownItem, DropdownSection, DropdownSeparator } from "@/components/base/dropdown/dropdown";
-import { DatePicker, TimeField, Calendar } from "@/components/base/date-picker/date-picker";
+import {
+  Dropdown,
+  DropdownItem,
+  DropdownSection,
+  DropdownSeparator,
+  DropdownTrigger,
+} from "@/components/base/dropdown/dropdown";
+import {
+  DatePicker,
+  TimeField,
+  Calendar,
+  RangeCalendar,
+  TimeSelector,
+  pickerCard,
+} from "@/components/base/date-picker/date-picker";
 import { Slider } from "@/components/base/slider/slider";
-import { FileUpload, FileUploadItem } from "@/components/base/file-upload/file-upload";
+import {
+  FileUpload,
+  FileUploadItem,
+} from "@/components/base/file-upload/file-upload";
 import { SentimentScale } from "@/components/base/sentiment-scale/sentiment-scale";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -50,19 +69,65 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-const Row = ({ children }: { children: ReactNode }) => <div className="flex flex-wrap items-center gap-3">{children}</div>;
+const Row = ({ children }: { children: ReactNode }) => (
+  <div className="flex flex-wrap items-center gap-3">{children}</div>
+);
 
-const VARIANTS: ButtonVariant[] = ["primary", "secondary", "tertiary", "neutral", "ghost", "destructive", "link"];
-const BADGE_COLORS: BadgeColor[] = ["neutral", "brand", "info", "success", "warning", "error"];
-const TAG_COLORS: TagColor[] = ["neutral", "brand", "red", "amber", "green", "blue"];
+const VARIANTS: ButtonVariant[] = [
+  "primary",
+  "secondary",
+  "tertiary",
+  "neutral",
+  "ghost",
+  "destructive",
+  "link",
+];
+const BADGE_COLORS: BadgeColor[] = [
+  "neutral",
+  "brand",
+  "info",
+  "success",
+  "warning",
+  "error",
+];
+const TAG_COLORS: TagColor[] = [
+  "neutral",
+  "brand",
+  "red",
+  "amber",
+  "green",
+  "blue",
+];
 const FRUITS = ["Apple", "Banana", "Cherry", "Mango", "Orange", "Peach"];
+
+function DropdownSelectDemo() {
+  const [value, setValue] = useState("Lead");
+  return (
+    <Dropdown
+      trigger={<DropdownTrigger aria-label="Stage">{value}</DropdownTrigger>}
+      selectionMode="single"
+      selectedKeys={[value]}
+      onSelectionChange={(keys) =>
+        keys !== "all" && setValue(String([...keys][0] ?? value))
+      }
+    >
+      {["Lead", "Qualified", "Won", "Lost"].map((o) => (
+        <DropdownItem key={o} id={o}>
+          {o}
+        </DropdownItem>
+      ))}
+    </Dropdown>
+  );
+}
 
 function ButtonsDemo() {
   return (
     <>
       {VARIANTS.map((v) => (
         <Row key={v}>
-          <span className="w-24 text-label-2-medium text-text-secondary">{v}</span>
+          <span className="w-24 text-label-2-medium text-text-secondary">
+            {v}
+          </span>
           {(["sm", "md", "lg"] as const).map((s) => (
             <Button key={s} variant={v} size={s} leadingIcon={RiArrowRightLine}>
               Button
@@ -72,7 +137,9 @@ function ButtonsDemo() {
             Disabled
           </Button>
           {v === "primary" && <Button isLoading>Saving</Button>}
-          {v === "primary" && <Button trailingIcon={RiExternalLinkLine}>Open</Button>}
+          {v === "primary" && (
+            <Button trailingIcon={RiExternalLinkLine}>Open</Button>
+          )}
         </Row>
       ))}
     </>
@@ -83,14 +150,36 @@ function FilesDemo() {
   const [files, setFiles] = useState<File[]>([]);
   return (
     <div className="flex max-w-md flex-col gap-3">
-      <FileUpload hint="PNG, JPG or PDF · up to 10 MB" onFiles={(f) => setFiles((prev) => [...prev, ...f])} />
+      <FileUpload
+        hint="or click to browse · PNG, JPG or PDF up to 10 MB"
+        onFiles={(f) => setFiles((prev) => [...prev, ...f])}
+      />
       {files.map((f, i) => (
-        <FileUploadItem key={`${f.name}-${i}`} name={f.name} size={f.size} onRemove={() => setFiles((prev) => prev.filter((_, j) => j !== i))} />
+        <FileUploadItem
+          key={`${f.name}-${i}`}
+          name={f.name}
+          size={f.size}
+          onRemove={() => setFiles((prev) => prev.filter((_, j) => j !== i))}
+        />
       ))}
-      <FileUploadItem name="contract-final.pdf" size={2_400_000} progress={64} onRemove={() => {}} />
-      <FileUploadItem name="huge-video.mov" size={240_000_000} error="File is larger than 10 MB" onRemove={() => {}} />
-      <FileUpload hint="Disabled" isDisabled onFiles={() => {}} />
-      <FileUpload hint="PDF only" error="That file type isn't supported. Upload a PDF." onFiles={() => {}} />
+      <FileUploadItem
+        name="contract-final.pdf"
+        size={2_400_000}
+        progress={64}
+        onRemove={() => {}}
+      />
+      <FileUploadItem
+        name="huge-video.mov"
+        size={240_000_000}
+        error="File is larger than 10 MB"
+        onRemove={() => {}}
+      />
+      <FileUpload isDisabled onFiles={() => {}} />
+      <FileUpload
+        hint="PDF only"
+        error="That file type isn't supported. Upload a PDF."
+        onFiles={() => {}}
+      />
     </div>
   );
 }
@@ -104,12 +193,32 @@ export default function FormsGallery() {
       </Section>
 
       <Section title="Icon Button">
-        {(["primary", "secondary", "tertiary", "neutral", "ghost", "destructive"] as const).map((v) => (
+        {(
+          [
+            "primary",
+            "secondary",
+            "tertiary",
+            "neutral",
+            "ghost",
+            "destructive",
+          ] as const
+        ).map((v) => (
           <Row key={v}>
             {(["sm", "md", "lg"] as const).map((s) => (
-              <IconButton key={s} variant={v} size={s} icon={v === "destructive" ? RiDeleteBinLine : RiAddLine} label="Add item" />
+              <IconButton
+                key={s}
+                variant={v}
+                size={s}
+                icon={v === "destructive" ? RiDeleteBinLine : RiAddLine}
+                label="Add item"
+              />
             ))}
-            <IconButton variant={v} icon={RiAddLine} label="Add item" isDisabled />
+            <IconButton
+              variant={v}
+              icon={RiAddLine}
+              label="Add item"
+              isDisabled
+            />
           </Row>
         ))}
       </Section>
@@ -128,7 +237,11 @@ export default function FormsGallery() {
           <Link href="#" icon={RiArrowRightLine}>
             View details
           </Link>
-          <Link href="https://example.com" target="_blank" icon={RiExternalLinkLine}>
+          <Link
+            href="https://example.com"
+            target="_blank"
+            icon={RiExternalLinkLine}
+          >
             Docs
           </Link>
           <Link isDisabled>Disabled</Link>
@@ -137,13 +250,34 @@ export default function FormsGallery() {
 
       <Section title="Text Input">
         <div className="grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
-          <Input label="Email" placeholder="name@company.com" leadingIcon={RiMailLine} hint="We'll never share it." />
+          <Input
+            label="Email"
+            placeholder="name@company.com"
+            leadingIcon={RiMailLine}
+            hint="We'll never share it."
+          />
           <Input label="Full name" placeholder="Sameer Charya" isRequired />
           <Input label="Disabled" placeholder="Not editable" isDisabled />
-          <Input label="Email" defaultValue="name@" error="Enter a valid email, like name@company.com" />
-          <Input label="Username" defaultValue="sameer" success="Username is available" />
-          <Input label="Budget" defaultValue="120000" warning="Above the usual range for this stage" />
-          <Input label="Password" type="password" placeholder="At least 8 characters" />
+          <Input
+            label="Email"
+            defaultValue="name@"
+            error="Enter a valid email, like name@company.com"
+          />
+          <Input
+            label="Username"
+            defaultValue="sameer"
+            success="Username is available"
+          />
+          <Input
+            label="Budget"
+            defaultValue="120000"
+            warning="Above the usual range for this stage"
+          />
+          <Input
+            label="Password"
+            type="password"
+            placeholder="At least 8 characters"
+          />
           <Input label="Small" size="sm" placeholder="Compact field" />
         </div>
       </Section>
@@ -159,8 +293,16 @@ export default function FormsGallery() {
 
       <Section title="Textarea">
         <div className="grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
-          <Textarea label="Notes" placeholder="Add context for your team…" hint="Markdown supported" />
-          <Textarea label="Notes" defaultValue="Too short" error="Write at least 20 characters" />
+          <Textarea
+            label="Notes"
+            placeholder="Add context for your team…"
+            hint="Markdown supported"
+          />
+          <Textarea
+            label="Notes"
+            defaultValue="Too short"
+            error="Write at least 20 characters"
+          />
           <Textarea label="Notes" isDisabled placeholder="Disabled" />
         </div>
       </Section>
@@ -198,7 +340,12 @@ export default function FormsGallery() {
       <Section title="Country Code / Phone">
         <div className="grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
           <PhoneInput label="Phone" placeholder="555 000 1234" />
-          <PhoneInput label="Phone" defaultCountry="NP" defaultValue="98" error="Enter a 10-digit number" />
+          <PhoneInput
+            label="Phone"
+            defaultCountry="NP"
+            defaultValue="98"
+            error="Enter a 10-digit number"
+          />
           <PhoneInput label="Phone" isDisabled />
         </div>
       </Section>
@@ -225,11 +372,25 @@ export default function FormsGallery() {
       <Section title="Count Badge">
         {(["sm", "md", "lg"] as const).map((s) => (
           <Row key={s}>
-            {(["neutral", "primary", "positive", "warning", "negative"] as const).map((a) => (
-              <CountBadge key={a} appearance={a} size={s} value={a === "negative" ? 120 : 8} />
+            {(
+              ["neutral", "primary", "positive", "warning", "negative"] as const
+            ).map((a) => (
+              <CountBadge
+                key={a}
+                appearance={a}
+                size={s}
+                value={a === "negative" ? 120 : 8}
+              />
             ))}
-            {(["neutral", "primary", "positive", "warning", "negative"] as const).map((a) => (
-              <CountBadge key={`dot-${a}`} appearance={a} size={s} label={`${a} status`} />
+            {(
+              ["neutral", "primary", "positive", "warning", "negative"] as const
+            ).map((a) => (
+              <CountBadge
+                key={`dot-${a}`}
+                appearance={a}
+                size={s}
+                label={`${a} status`}
+              />
             ))}
           </Row>
         ))}
@@ -252,7 +413,11 @@ export default function FormsGallery() {
             </Tag>
           ))}
           {tags.map((t) => (
-            <Tag key={t} color="brand" onRemove={() => setTags((prev) => prev.filter((x) => x !== t))}>
+            <Tag
+              key={t}
+              color="brand"
+              onRemove={() => setTags((prev) => prev.filter((x) => x !== t))}
+            >
               {t}
             </Tag>
           ))}
@@ -289,7 +454,11 @@ export default function FormsGallery() {
           <Checkbox isInvalid>Error</Checkbox>
           <Checkbox aria-label="Select row" />
         </Row>
-        <CheckboxGroup label="Notifications" defaultValue={["email"]} hint="Pick any number.">
+        <CheckboxGroup
+          label="Notifications"
+          defaultValue={["email"]}
+          hint="Pick any number."
+        >
           <Checkbox value="email">Email</Checkbox>
           <Checkbox value="sms">SMS</Checkbox>
           <Checkbox value="push">Push</Checkbox>
@@ -304,7 +473,11 @@ export default function FormsGallery() {
             Team (disabled)
           </Radio>
         </RadioGroup>
-        <RadioGroup label="Contact method" orientation="horizontal" error="Choose how we should reach you">
+        <RadioGroup
+          label="Contact method"
+          orientation="horizontal"
+          error="Choose how we should reach you"
+        >
           <Radio value="email">Email</Radio>
           <Radio value="phone">Phone</Radio>
         </RadioGroup>
@@ -312,32 +485,98 @@ export default function FormsGallery() {
 
       <Section title="Radio Card">
         <RadioCardGroup label="Shipping" defaultValue="standard">
-          <RadioCard value="standard" eyebrow="3–5 days" title="Standard" description="Free on orders over $50" icon={RiRocketLine} help="Tracked delivery" />
-          <RadioCard value="express" variant="radio-start" eyebrow="Next day" title="Express" description="$14.00" icon={RiRocketLine} />
-          <RadioCard value="pickup" title="Store pickup" description="Unavailable in your area" isDisabled />
+          <RadioCard
+            value="standard"
+            eyebrow="3–5 days"
+            title="Standard"
+            description="Free on orders over $50"
+            icon={RiRocketLine}
+            help="Tracked delivery"
+          />
+          <RadioCard
+            value="express"
+            variant="radio-start"
+            eyebrow="Next day"
+            title="Express"
+            description="$14.00"
+            icon={RiRocketLine}
+          />
+          <RadioCard
+            value="pickup"
+            title="Store pickup"
+            description="Unavailable in your area"
+            isDisabled
+          />
         </RadioCardGroup>
-        <RadioCardGroup label="Workspace" orientation="horizontal" defaultValue="team">
-          <RadioCard value="solo" layout="vertical" title="Solo" description="Just you" icon={RiStarLine} help="One seat" />
-          <RadioCard value="team" layout="vertical" variant="radio-start" title="Team" description="Up to 20 seats" icon={RiShakeHandsLine} />
-          <RadioCard value="org" layout="vertical" variant="selection" title="Organisation" description="Unlimited seats, SSO" icon={RiSettings3Line} />
+        <RadioCardGroup
+          label="Workspace"
+          orientation="horizontal"
+          defaultValue="team"
+        >
+          <RadioCard
+            value="solo"
+            layout="vertical"
+            title="Solo"
+            description="Just you"
+            icon={RiStarLine}
+            help="One seat"
+          />
+          <RadioCard
+            value="team"
+            layout="vertical"
+            variant="radio-start"
+            title="Team"
+            description="Up to 20 seats"
+            icon={RiShakeHandsLine}
+          />
+          <RadioCard
+            value="org"
+            layout="vertical"
+            variant="selection"
+            title="Organisation"
+            description="Unlimited seats, SSO"
+            icon={RiSettings3Line}
+          />
         </RadioCardGroup>
-        <RadioCardGroup label="Billing" error="Select a billing option to continue">
-          <RadioCard value="card" title="Card" description="Visa, Mastercard, Amex" />
+        <RadioCardGroup
+          label="Billing"
+          error="Select a billing option to continue"
+        >
+          <RadioCard
+            value="card"
+            title="Card"
+            description="Visa, Mastercard, Amex"
+          />
         </RadioCardGroup>
       </Section>
 
       <Section title="Switch">
-        <Row>
-          <Switch>Off</Switch>
-          <Switch defaultSelected>On</Switch>
-          <Switch size="sm" defaultSelected>
-            Small
-          </Switch>
-          <Switch isDisabled>Disabled</Switch>
-          <Switch isDisabled defaultSelected>
-            Disabled on
-          </Switch>
-        </Row>
+        {(["primary", "info", "neutral", "success", "error"] as const).map(
+          (intent) => (
+            <Row key={intent}>
+              <span className="w-24 text-label-2-medium text-text-secondary">
+                {intent}
+              </span>
+              {(["sm", "md", "lg"] as const).map((s) => (
+                <Switch
+                  key={s}
+                  intent={intent}
+                  size={s}
+                  defaultSelected
+                  aria-label={`${intent} ${s}`}
+                />
+              ))}
+              <Switch intent={intent}>Off</Switch>
+              <Switch intent={intent} isDisabled defaultSelected>
+                Disabled
+              </Switch>
+            </Row>
+          ),
+        )}
+        <div className="flex w-fit items-center gap-3 rounded-large bg-surface-inverse p-3">
+          <Switch intent="inverse" defaultSelected aria-label="Inverse on" />
+          <Switch intent="inverse" aria-label="Inverse off" />
+        </div>
       </Section>
 
       <Section title="Select">
@@ -347,7 +586,11 @@ export default function FormsGallery() {
             <SelectItem id="qualified">Qualified</SelectItem>
             <SelectItem id="won">Won</SelectItem>
           </Select>
-          <Select label="Stage" error="Choose a stage" defaultSelectedKey="lead">
+          <Select
+            label="Stage"
+            error="Choose a stage"
+            defaultSelectedKey="lead"
+          >
             <SelectItem id="lead">Lead</SelectItem>
             <SelectItem id="won">Won</SelectItem>
           </Select>
@@ -359,12 +602,31 @@ export default function FormsGallery() {
 
       <Section title="Dropdown">
         <Row>
-          <Dropdown trigger={<Button variant="secondary" trailingIcon={RiMore2Line}>Actions</Button>}>
+          <Dropdown trigger={<DropdownTrigger aria-label="Option" />}>
+            {["Option 1", "Option 2", "Option 3", "Option 4", "Option 5"].map(
+              (o) => (
+                <DropdownItem key={o} id={o}>
+                  {o}
+                </DropdownItem>
+              ),
+            )}
+          </Dropdown>
+          <DropdownSelectDemo />
+          <Dropdown
+            trigger={
+              <Button variant="secondary" trailingIcon={RiMore2Line}>
+                Actions
+              </Button>
+            }
+          >
             <DropdownSection title="Deal">
               <DropdownItem icon={RiPencilLine} shortcut="⌘E">
                 Edit
               </DropdownItem>
-              <DropdownItem icon={RiFileCopyLine} description="Creates a copy in Draft">
+              <DropdownItem
+                icon={RiFileCopyLine}
+                description="Creates a copy in Draft"
+              >
                 Duplicate
               </DropdownItem>
             </DropdownSection>
@@ -373,7 +635,17 @@ export default function FormsGallery() {
               Delete
             </DropdownItem>
           </Dropdown>
-          <Dropdown trigger={<IconButton icon={RiMore2Line} label="More options" variant="secondary" />} selectionMode="single" defaultSelectedKeys={["list"]}>
+          <Dropdown
+            trigger={
+              <IconButton
+                icon={RiMore2Line}
+                label="More options"
+                variant="secondary"
+              />
+            }
+            selectionMode="single"
+            defaultSelectedKeys={["list"]}
+          >
             <DropdownItem id="list">List view</DropdownItem>
             <DropdownItem id="board">Board view</DropdownItem>
           </Dropdown>
@@ -383,18 +655,53 @@ export default function FormsGallery() {
       <Section title="Date & Time Picker">
         <div className="grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
           <DatePicker label="Close date" hint="MM/DD/YYYY" />
-          <DatePicker label="Close date" defaultValue={parseDate("2026-12-07")} error="Date must be in the future" />
+          <DatePicker
+            label="Close date"
+            defaultValue={parseDate("2026-12-07")}
+            error="Date must be in the future"
+          />
           <TimeField label="Meeting time" defaultValue={new Time(9, 30)} />
           <DatePicker label="Disabled" isDisabled />
         </div>
-        <div className="w-fit rounded-large border border-border-subtle bg-surface-raised p-3">
-          <Calendar aria-label="Calendar" defaultValue={parseDate("2026-12-07")} />
+        <div className="grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
+          <DatePicker
+            label="Meeting (date + time)"
+            className="md:col-span-2 md:max-w-xs"
+            showTime
+            defaultValue={parseDateTime("2026-04-20T09:41")}
+          />
+        </div>
+        <div className="flex flex-wrap items-start gap-6">
+          <div className={pickerCard}>
+            <Calendar
+              aria-label="Calendar"
+              defaultValue={parseDate("2026-12-07")}
+            />
+          </div>
+          <div className={pickerCard}>
+            <RangeCalendar
+              aria-label="Date range"
+              defaultValue={{
+                start: parseDate("2026-12-14"),
+                end: parseDate("2026-12-18"),
+              }}
+            />
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-6">
+          <TimeSelector defaultValue={new Time(9, 41)} />
+          <TimeSelector defaultValue={new Time(9, 32)} defaultExpanded />
+          <TimeSelector defaultValue={new Time(21, 32)} defaultExpanded />
         </div>
       </Section>
 
       <Section title="Slider">
         <div className="flex max-w-md flex-col gap-6">
-          <Slider label="Probability" defaultValue={60} formatOptions={{ style: "unit", unit: "percent" }} />
+          <Slider
+            label="Probability"
+            defaultValue={60}
+            formatOptions={{ style: "unit", unit: "percent" }}
+          />
           <Slider label="Deal size" defaultValue={[20, 80]} />
           <Slider label="Disabled" defaultValue={40} isDisabled />
         </div>
@@ -408,7 +715,6 @@ export default function FormsGallery() {
         <SentimentScale label="How was your onboarding?" defaultValue="4" />
         <SentimentScale label="Disabled" isDisabled />
       </Section>
-
     </div>
   );
 }

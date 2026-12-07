@@ -180,7 +180,7 @@ export default function OverlaysFeedbackGallery() {
       </Section>
 
       <Section title="Progress">
-        <div className="flex w-[354px] flex-col gap-4">
+        <div className="flex w-full max-w-[354px] flex-col gap-4">
           <Progress value={0} aria-label="Not started" />
           <Progress value={60} aria-label="Upload" />
           <Progress value={100} aria-label="Done" />
@@ -220,7 +220,7 @@ export default function OverlaysFeedbackGallery() {
             title="No content available"
             description="Add supporting information here."
             action={
-              <Button size="sm" trailingIcon={RiArrowRightLine}>
+              <Button trailingIcon={RiArrowRightLine}>
                 Action
               </Button>
             }

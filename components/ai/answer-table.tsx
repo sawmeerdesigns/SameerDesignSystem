@@ -15,7 +15,7 @@ export interface AnswerTableProps {
 
 export function AnswerTable({ caption, columns, rows, className }: AnswerTableProps) {
   return (
-    <div className={cx("overflow-x-auto rounded-large border border-border-subtle", className)}>
+    <div className={cx("relative overflow-x-auto rounded-large border border-border-subtle", className)}>
       <table className="w-full min-w-120 border-collapse text-start">
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead className="bg-surface-secondary">

@@ -40,7 +40,7 @@ export function PricingWithToggle({
   return (
     <section aria-label="Pricing plans" className={cx("flex flex-col items-center gap-6", className)}>
       <BillingToggle value={period} onChange={setPeriod} saveText={saveText} />
-      <div className="flex w-full flex-col items-stretch gap-3 md:w-auto md:flex-row md:items-start">
+      <div className="flex w-full flex-col gap-3 items-center lg:w-auto lg:flex-row lg:items-start">
         {plans.map((plan) => (
           <PricingCard
             key={plan.id}

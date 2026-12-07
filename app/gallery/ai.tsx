@@ -464,7 +464,7 @@ export default function AiGallery() {
           </ChatContainer>
         </div>
         <Caption>Mobile</Caption>
-        <div className="h-140 w-90 overflow-hidden rounded-large border border-border-subtle">
+        <div className="h-140 w-full max-w-90 overflow-hidden rounded-large border border-border-subtle">
           <ChatContainer context="mobile" onOpenHistory={noop} composer={<Composer />}>
             <UserMessage timestamp="10:41">Prep me for the Globex QBR</UserMessage>
             <AssistantMessage actions={{ timestamp: "10:42", onCopy: noop, onRegenerate: noop }}>{ANSWER}</AssistantMessage>

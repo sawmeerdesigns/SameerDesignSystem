@@ -193,7 +193,7 @@ export function DataTable<T>({
       </div>
 
       {/* Desktop / tablet table */}
-      <div className={cx("overflow-x-auto", renderMobileRow && "hidden md:block")}>
+      <div className={cx("relative overflow-x-auto", renderMobileRow && "hidden md:block")}>
         <table aria-label={label} className="w-full border-collapse">
           <thead>
             {table.getHeaderGroups().map((group) => (

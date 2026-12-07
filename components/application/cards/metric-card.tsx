@@ -1,36 +1,106 @@
+"use client";
+
+import type { RemixiconComponentType } from "@remixicon/react";
+import { RiArrowRightDownLine, RiArrowRightLine, RiArrowRightUpLine } from "@remixicon/react";
+
+import { Sparkline, type SparklineTone } from "@/components/application/charts/sparkline";
 import { Card } from "@/components/base/card/card";
 import { cx } from "@/utils/cx";
-import { TrendBadge, type TrendTone } from "./trend-badge";
+import type { TrendTone } from "./trend-badge";
 
 /**
- * Metric Card: one key number with a trend. `tone` (Metric Content Tone) matches the story:
- * success = good movement, error = bad movement, neutral = flat.
+ * Metric Content tone (Figma 1576:5593). Pick it from what the change means, not its direction:
+ * success = good movement, error = bad movement, neutral = flat. Tone drives tile, trend colour and sparkline.
+ */
+const toneStyles: Record<
+  TrendTone,
+  { tile: string; trend: string; trendIcon: RemixiconComponentType; spark: SparklineTone; label: string }
+> = {
+  success: {
+    tile: "bg-status-success-surface text-status-success-icon",
+    trend: "text-status-success-text",
+    trendIcon: RiArrowRightUpLine,
+    spark: "positive",
+    label: "Up",
+  },
+  error: {
+    tile: "bg-status-error-surface text-status-error-icon",
+    trend: "text-status-error-text",
+    trendIcon: RiArrowRightDownLine,
+    spark: "negative",
+    label: "Down",
+  },
+  neutral: {
+    tile: "bg-surface-icon text-icon-tertiary",
+    trend: "text-text-tertiary",
+    trendIcon: RiArrowRightLine,
+    spark: "neutral",
+    label: "Flat",
+  },
+};
+
+/**
+ * Metric Card (Figma 1576:5779): label + 36px icon tile, heading-2 value, trend row (icon, value, comparison)
+ * with a 72 × 24 Sparkline. Pass `href`/`onPress` to make the whole card a link to the detailed report.
  */
 export function MetricCard({
   label,
   value,
-  trend,
+  icon,
   tone = "success",
-  caption,
+  trend,
+  compareText,
+  sparkline,
+  href,
+  onPress,
+  isDisabled,
   className,
 }: {
   label: string;
   value: string;
-  /** Trend text, e.g. "12%". */
-  trend?: string;
+  /** Icon Tile glyph; omit to hide the tile. */
+  icon?: RemixiconComponentType;
   tone?: TrendTone;
-  /** Comparison context, e.g. "vs last month". */
-  caption?: string;
+  /** Trend value, e.g. "12%". */
+  trend?: string;
+  /** Comparison context, e.g. "vs. last 7 days". */
+  compareText?: string;
+  /** Sparkline points; `true` draws the tone's illustrative shape; omit to hide. */
+  sparkline?: number[] | true;
+  href?: string;
+  onPress?: () => void;
+  isDisabled?: boolean;
   className?: string;
 }) {
+  const s = toneStyles[tone];
+  const TrendIcon = s.trendIcon;
+  const Icon = icon;
   return (
-    <Card className={cx("gap-2", className)}>
-      <p className="text-label-2-medium text-text-secondary">{label}</p>
-      <div className="flex flex-wrap items-center gap-2">
-        <p className="text-heading-1-semibold text-text-primary">{value}</p>
-        {trend && <TrendBadge tone={tone}>{trend}</TrendBadge>}
+    <Card href={href} onPress={onPress} isDisabled={isDisabled} className={cx("gap-3", className)}>
+      <div className="flex w-full items-center justify-between gap-2">
+        <p className="truncate text-label-2-medium text-text-secondary">{label}</p>
+        {Icon && (
+          <span className={cx("flex size-9 shrink-0 items-center justify-center rounded-full", s.tile)}>
+            <Icon aria-hidden className="size-4.5" />
+          </span>
+        )}
       </div>
-      {caption && <p className="text-caption-1-medium text-text-tertiary">{caption}</p>}
+      <p className="text-heading-2-semibold text-text-primary">{value}</p>
+      {(trend || compareText || sparkline) && (
+        <div className="flex w-full items-center justify-between gap-1">
+          <div className="flex min-w-0 items-center gap-0.5">
+            {trend && (
+              <>
+                <TrendIcon aria-hidden className={cx("size-4 shrink-0", s.trend)} />
+                <span className="sr-only">{s.label} </span>
+                <span className={cx("text-label-2-medium", s.trend)}>{trend}</span>
+              </>
+            )}
+            {compareText && <span className="truncate text-label-3-medium text-text-tertiary">{compareText}</span>}
+          </div>
+          {sparkline && <Sparkline tone={s.spark} data={sparkline === true ? undefined : sparkline} width={72} height={24} />}
+        </div>
+      )}
     </Card>
   );
 }

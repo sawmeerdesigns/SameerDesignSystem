@@ -1,9 +1,11 @@
+import { RiLoader4Line } from "@remixicon/react";
 import { cx } from "@/utils/cx";
 
 /**
- * Spinner (Figma 550:2). Indeterminate loading of unknown duration. Icon/Secondary glyph that
- * rotates continuously (~1s per turn); Figma's Frame 1–6 keyframes become a CSS spin.
- * Style Arc (open ring) or Spoke (8 fading spokes). 16px default.
+ * Spinner (Figma 550:2). Indeterminate loading of unknown duration, Icon/Secondary glyph, 16px default.
+ * Arc = progress_activity glyph (RiLoader4Line), Figma frames 1–6 rotate it 60° clockwise → smooth CSS spin (~1s/turn).
+ * Spoke = six 1.6×4.4 spokes (radius 0.8) with opacities 1/.78/.58/.42/.28/.16; the head steps
+ * one spoke counter-clockwise per frame → reversed spin in 6 steps.
  *
  *   <Spinner />                      // 16px arc, announces "Loading"
  *   <Spinner size="md" variant="spoke" label="Saving" />
@@ -14,7 +16,7 @@ export type SpinnerSize = "sm" | "md" | "lg";
 
 const sizes: Record<SpinnerSize, string> = { sm: "size-4", md: "size-6", lg: "size-12" };
 
-const SPOKES = Array.from({ length: 8 }, (_, i) => i);
+const SPOKE_OPACITY = [1, 0.78, 0.58, 0.42, 0.28, 0.16];
 
 export interface SpinnerProps {
   /** sm 16 (Figma default) · md 24 · lg 48. */
@@ -27,31 +29,19 @@ export interface SpinnerProps {
 
 export function Spinner({ size = "sm", variant = "arc", label = "Loading", className }: SpinnerProps) {
   const a11y = label === null ? { "aria-hidden": true } : { role: "status", "aria-label": label };
+  const classes = cx("shrink-0 animate-spin motion-reduce:animate-none text-icon-secondary", sizes[size], className);
+  if (variant === "arc") return <RiLoader4Line {...a11y} className={classes} />;
   return (
     <svg
       {...a11y}
       viewBox="0 0 16 16"
-      fill="none"
-      className={cx("shrink-0 animate-spin text-icon-secondary", sizes[size], className)}
+      fill="currentColor"
+      className={classes}
+      style={{ animationTimingFunction: "steps(6)", animationDirection: "reverse" }}
     >
-      {variant === "arc" ? (
-        <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeDasharray="28 10" />
-      ) : (
-        SPOKES.map((i) => (
-          <line
-            key={i}
-            x1="8"
-            y1="1.5"
-            x2="8"
-            y2="4.5"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            opacity={0.25 + (0.75 * (i + 1)) / SPOKES.length}
-            transform={`rotate(${i * 45} 8 8)`}
-          />
-        ))
-      )}
+      {SPOKE_OPACITY.map((opacity, i) => (
+        <rect key={i} x="7.2" y="1.2" width="1.6" height="4.4" rx="0.8" opacity={opacity} transform={`rotate(${i * 60} 8 8)`} />
+      ))}
     </svg>
   );
 }

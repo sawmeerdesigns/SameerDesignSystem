@@ -2,6 +2,7 @@
 
 import type { ComponentType, ReactNode } from "react";
 import {
+  Button,
   Header,
   Keyboard,
   Menu,
@@ -15,15 +16,19 @@ import {
   type MenuProps,
   type MenuTriggerProps,
 } from "react-aria-components";
-import { RiCheckLine } from "@remixicon/react";
+import { RiArrowDownSLine, RiCheckLine } from "@remixicon/react";
 import { cx } from "@/utils/cx";
 
 /**
- * Figma: Dropdown (418:33). An action menu anchored to a trigger (usually a Button or IconButton).
- * Menu: Surface/Raised · Border/Subtle · Radius/Large · shadow white-2 · 4px inset.
- * Item: Body-2 Text/Primary, optional 20px leading icon Icon/Secondary, description Body-3 Text/Secondary,
- * keyboard shortcut Caption, destructive items Text/Destructive. Section headers Label-3 Text/Tertiary.
- * Escape closes and focus returns to the trigger (React Aria).
+ * Figma: Dropdown (418:33) — set 418:100 (State = Closed / Open) + Dropdown Option (418:67).
+ * Trigger (DropdownTrigger): Surface/Primary · Border/Default · Radius/Default · px 12 · py 8 · Body-2,
+ *   value Text/Primary (placeholder Text/Secondary), chevron expand_more 16 Icon/Secondary.
+ *   Open: Surface/Raised + Shadow/White/2, chevron rotated 180°.
+ * Menu (Option List): 4px below the trigger, trigger width · Surface/Raised · Border/Default · Radius/Default ·
+ *   Shadow/White/2, rows flush (no inset).
+ * Option: px 12 · py 8 · gap 8 · Body-2 Text/Primary, optional 16px leading/trailing icon Icon/Secondary,
+ *   16px check when selected. Description, shortcut, sections and destructive rows are code extras.
+ * Any trigger works (Button, IconButton); Escape closes and focus returns to the trigger (React Aria).
  */
 
 type Icon = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
@@ -42,8 +47,8 @@ export function Dropdown<T extends object>({ trigger, placement = "bottom start"
       {trigger}
       <Popover
         placement={placement}
-        offset={8}
-        className="min-w-48 overflow-auto rounded-large border border-border-subtle bg-surface-raised p-1 shadow-white-2 outline-none transition-opacity duration-120 data-entering:opacity-0 data-exiting:opacity-0 motion-reduce:transition-none"
+        offset={4}
+        className="min-w-(--trigger-width) overflow-auto rounded-default border border-border-default bg-surface-raised shadow-white-2 outline-none transition-opacity duration-120 data-entering:opacity-0 data-exiting:opacity-0 motion-reduce:transition-none"
       >
         <Menu {...menuProps} className={cx("max-h-[inherit] outline-none", className)}>
           {children}
@@ -53,8 +58,29 @@ export function Dropdown<T extends object>({ trigger, placement = "bottom start"
   );
 }
 
+/** The Figma closed/open control. Pass the current value as children; empty shows the placeholder. */
+export function DropdownTrigger({ children, placeholder = "Select an option", className, ...props }: { children?: ReactNode; placeholder?: string; className?: string; isDisabled?: boolean; "aria-label"?: string }) {
+  return (
+    <Button
+      {...props}
+      className={cx(
+        "group flex w-60 cursor-pointer items-center justify-between gap-2 rounded-default border border-border-default bg-surface-primary px-3 py-2 text-start text-body-2-regular text-text-primary outline-none",
+        "transition-[background-color,box-shadow] duration-120 ease-standard motion-reduce:transition-none",
+        "data-pressed:bg-surface-raised data-pressed:shadow-white-2",
+        "data-focus-visible:ring-2 data-focus-visible:ring-focus-ring data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-surface-primary",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-40",
+        className,
+      )}
+    >
+      <span className={cx("min-w-0 truncate", !children && "text-text-secondary")}>{children || placeholder}</span>
+      <RiArrowDownSLine aria-hidden className="size-4 shrink-0 text-icon-secondary transition-transform duration-120 group-data-pressed:rotate-180 motion-reduce:transition-none" />
+    </Button>
+  );
+}
+
 export interface DropdownItemProps extends Omit<MenuItemProps, "className" | "children"> {
   icon?: Icon;
+  trailingIcon?: Icon;
   description?: ReactNode;
   shortcut?: string;
   isDestructive?: boolean;
@@ -62,13 +88,13 @@ export interface DropdownItemProps extends Omit<MenuItemProps, "className" | "ch
   children: ReactNode;
 }
 
-export function DropdownItem({ icon: ItemIcon, description, shortcut, isDestructive, className, children, ...props }: DropdownItemProps) {
+export function DropdownItem({ icon: ItemIcon, trailingIcon: TrailingIcon, description, shortcut, isDestructive, className, children, ...props }: DropdownItemProps) {
   return (
     <MenuItem
       textValue={typeof children === "string" ? children : undefined}
       {...props}
       className={cx(
-        "group flex cursor-pointer items-center gap-2 rounded-small px-3 py-2 text-body-2-regular text-text-primary outline-none",
+        "group flex cursor-pointer items-center gap-2 px-3 py-2 text-body-2-regular text-text-primary outline-none",
         "data-focused:bg-surface-raised-hover data-pressed:bg-surface-raised-pressed",
         "data-disabled:cursor-not-allowed data-disabled:text-text-disabled",
         isDestructive && "text-text-destructive",
@@ -80,7 +106,7 @@ export function DropdownItem({ icon: ItemIcon, description, shortcut, isDestruct
           {ItemIcon && (
             <ItemIcon
               aria-hidden
-              className={cx("size-5 shrink-0 text-icon-secondary group-data-disabled:text-icon-disabled", isDestructive && "text-icon-destructive")}
+              className={cx("size-4 shrink-0 text-icon-secondary group-data-disabled:text-icon-disabled", isDestructive && "text-icon-destructive")}
             />
           )}
           <span className="flex min-w-0 flex-1 flex-col">
@@ -93,6 +119,7 @@ export function DropdownItem({ icon: ItemIcon, description, shortcut, isDestruct
               </Text>
             )}
           </span>
+          {TrailingIcon && <TrailingIcon aria-hidden className="size-4 shrink-0 text-icon-secondary group-data-disabled:text-icon-disabled" />}
           {shortcut && <Keyboard className="text-caption-1-medium text-text-tertiary">{shortcut}</Keyboard>}
           {selectionMode !== "none" && isSelected && <RiCheckLine aria-hidden className="size-4 shrink-0 text-icon-brand" />}
         </>
@@ -111,5 +138,5 @@ export function DropdownSection({ title, children }: { title?: string; children:
 }
 
 export function DropdownSeparator() {
-  return <Separator className="mx-1 my-1 h-px bg-border-subtle" />;
+  return <Separator className="my-1 h-px bg-border-subtle" />;
 }

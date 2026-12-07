@@ -184,7 +184,7 @@ export default function NavigationGallery() {
           }
         />
         <Caption>Mobile (390px container)</Caption>
-        <div className="w-[390px]">
+        <div className="w-full max-w-[390px]">
           <TopNav user={{ name: "Sameer Acharya", role: "Product Design" }} notificationCount={12} onMenuPress={() => {}} />
         </div>
       </Section>
@@ -202,7 +202,7 @@ export default function NavigationGallery() {
           }
         />
         <Caption>Mobile (390px container)</Caption>
-        <div className="w-[390px]">
+        <div className="w-full max-w-[390px]">
           <PageHeader
             heading="Good morning, Sameer"
             subheading="Here’s what’s happening with your business today."
@@ -278,7 +278,7 @@ export default function NavigationGallery() {
 
       <Section title="Divider">
         <Caption>Horizontal</Caption>
-        <div className="w-90">
+        <div className="w-full max-w-90">
           <Divider />
         </div>
         <Caption>Vertical</Caption>
