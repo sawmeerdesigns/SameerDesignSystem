@@ -12,11 +12,30 @@ import {
   type RowData,
   type RowSelectionState,
   type SortingState,
+  type VisibilityState,
 } from "@tanstack/react-table";
 import { Button as AriaButton } from "react-aria-components";
-import { RiAddLine, RiArrowDownLine, RiArrowUpDownLine, RiArrowUpLine, RiCloseLine, RiFilterLine, RiLockLine } from "@remixicon/react";
+import {
+  RiAddLine,
+  RiArrowDownLine,
+  RiArrowUpDownLine,
+  RiArrowUpLine,
+  RiCloseLine,
+  RiErrorWarningLine,
+  RiEyeLine,
+  RiEyeOffLine,
+  RiFilterLine,
+  RiLockLine,
+  RiMoreLine,
+  RiRefreshLine,
+  RiSortAsc,
+  RiSortDesc,
+} from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
+import { IconButton } from "@/components/base/buttons/icon-button";
 import { Checkbox } from "@/components/base/checkbox/checkbox";
+import { Dropdown, DropdownItem } from "@/components/base/dropdown/dropdown";
+import { SkeletonBlock } from "@/components/base/skeleton/skeleton";
 import { SearchInput } from "@/components/base/input/search-input";
 import { cx } from "@/utils/cx";
 
@@ -34,7 +53,11 @@ import { cx } from "@/utils/cx";
  *              (header included) and sets tabular figures.
  *   Select     48px leading checkbox column; the header checkbox is select-all (indeterminate when partial).
  *   Mobile     below md the table becomes a list of stacked records via `renderMobileRow`.
- * TanStack owns sorting, global search filtering and row selection.
+ *   States     `isLoading` = 5 skeleton rows + aria-busy · `error` = one row with message + Retry ·
+ *              `emptyState` = shown when `data` is empty (search misses still say "No results").
+ *   Header     `columnMenu` adds a more button per column: Sort ascending / descending, Hide column.
+ *              `maxHeight` caps the body height and sticks the header.
+ * TanStack owns sorting, column visibility, global search filtering and row selection.
  */
 
 declare module "@tanstack/react-table" {
@@ -71,10 +94,23 @@ export interface DataTableProps<T> {
   bulkActions?: (selected: T[]) => ReactNode;
   /** Record layout used below the md breakpoint. Without it the table scrolls horizontally on phones. */
   renderMobileRow?: (row: T) => ReactNode;
+  /** Shows skeleton rows and marks the table busy. */
+  isLoading?: boolean;
+  /** Load failure message, e.g. "Couldn't load deals". Shown as one row with Retry when `onRetry` is set. */
+  error?: ReactNode;
+  onRetry?: () => void;
+  /** Shown when `data` is empty (not when a search filters everything out). Use <EmptyState>. */
+  emptyState?: ReactNode;
+  /** Adds a per-column menu: Sort ascending, Sort descending, Hide column. */
+  columnMenu?: boolean;
+  /** Caps the scroll area height (px) and makes the header sticky. */
+  maxHeight?: number;
   className?: string;
 }
 
-function HeaderCell<T>({ header }: { header: Header<T, unknown> }) {
+const SKELETON_ROWS = 5;
+
+function HeaderCell<T>({ header, menu, sticky }: { header: Header<T, unknown>; menu?: boolean; sticky?: boolean }) {
   const { column } = header;
   const meta = column.columnDef.meta;
   const sorted = column.getIsSorted();
@@ -99,29 +135,52 @@ function HeaderCell<T>({ header }: { header: Header<T, unknown> }) {
     </>
   );
 
+  const name = typeof column.columnDef.header === "string" ? column.columnDef.header : column.id;
+  const canSort = column.getCanSort();
+
   return (
     <th
       scope="col"
-      aria-sort={sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : undefined}
+      aria-sort={sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : canSort ? "none" : undefined}
       className={cx(
         "h-12 border-b border-border-subtle bg-surface-raised px-2 text-label-2-medium font-medium text-text-primary",
-        column.getCanSort() && "hover:bg-surface-raised-hover",
+        canSort && "hover:bg-surface-raised-hover",
+        // border-collapse borders scroll away with sticky cells, so the rule is drawn as an inset shadow.
+        sticky && "sticky top-0 z-10 shadow-[inset_0_-1px_0_var(--border-subtle)]",
         meta?.className,
       )}
     >
-      {column.getCanSort() ? (
-        <AriaButton
-          onPress={() => column.toggleSorting()}
-          className={cx(
-            "group flex w-full cursor-pointer items-center gap-1.5 rounded-sm outline-none data-focus-visible:ring-2 data-focus-visible:ring-focus-ring",
-            end && "flex-row-reverse",
-          )}
-        >
-          {content}
-        </AriaButton>
-      ) : (
-        <div className={cx("flex items-center gap-1.5", end && "flex-row-reverse")}>{content}</div>
-      )}
+      <div className={cx("flex items-center gap-1", end && "flex-row-reverse")}>
+        {canSort ? (
+          <AriaButton
+            onPress={() => column.toggleSorting()}
+            className={cx(
+              "group flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 rounded-sm outline-none data-focus-visible:ring-2 data-focus-visible:ring-focus-ring",
+              end && "flex-row-reverse",
+            )}
+          >
+            {content}
+          </AriaButton>
+        ) : (
+          <div className={cx("flex min-w-0 flex-1 items-center gap-1.5", end && "flex-row-reverse")}>{content}</div>
+        )}
+        {menu && (
+          <Dropdown
+            aria-label={`${name} column options`}
+            placement={end ? "bottom start" : "bottom end"}
+            onAction={(key) => {
+              if (key === "asc" || key === "desc") column.toggleSorting(key === "desc");
+              if (key === "hide") column.toggleVisibility(false);
+            }}
+            disabledKeys={canSort ? [] : ["asc", "desc"]}
+            trigger={<IconButton icon={RiMoreLine} label={`${name} column options`} size="sm" variant="ghost" />}
+          >
+            <DropdownItem id="asc" icon={RiSortAsc}>Sort ascending</DropdownItem>
+            <DropdownItem id="desc" icon={RiSortDesc}>Sort descending</DropdownItem>
+            <DropdownItem id="hide" icon={RiEyeOffLine}>Hide column</DropdownItem>
+          </Dropdown>
+        )}
+      </div>
     </th>
   );
 }
@@ -140,9 +199,16 @@ export function DataTable<T>({
   onAdd,
   bulkActions,
   renderMobileRow,
+  isLoading,
+  error,
+  onRetry,
+  emptyState,
+  columnMenu,
+  maxHeight,
   className,
 }: DataTableProps<T>) {
   const [sorting, setSorting] = useState<SortingState>([]);
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [globalFilter, setGlobalFilter] = useState("");
 
@@ -150,8 +216,9 @@ export function DataTable<T>({
     data,
     columns,
     getRowId,
-    state: { sorting, rowSelection, globalFilter },
+    state: { sorting, rowSelection, globalFilter, columnVisibility },
     onSortingChange: setSorting,
+    onColumnVisibilityChange: setColumnVisibility,
     onRowSelectionChange: setRowSelection,
     onGlobalFilterChange: setGlobalFilter,
     enableRowSelection: (row) => !isRowDisabled?.(row.original),
@@ -163,6 +230,24 @@ export function DataTable<T>({
   const rows = table.getRowModel().rows;
   const selected = table.getSelectedRowModel().rows.map((r) => r.original);
   const colCount = table.getVisibleLeafColumns().length + (selectable ? 1 : 0);
+  const hiddenCount = table.getAllLeafColumns().length - table.getVisibleLeafColumns().length;
+
+  // Loading > error > empty > rows. One status node feeds both the table row and the mobile list.
+  const status: ReactNode = isLoading ? null : error ? (
+    <div role="alert" className="flex flex-wrap items-center justify-center gap-3 py-6 text-body-2-regular text-text-primary">
+      <RiErrorWarningLine aria-hidden className="size-5 shrink-0 text-icon-destructive" />
+      {error}
+      {onRetry && (
+        <Button variant="secondary" size="sm" leadingIcon={RiRefreshLine} onPress={onRetry}>
+          Retry
+        </Button>
+      )}
+    </div>
+  ) : rows.length > 0 ? null : data.length === 0 && emptyState ? (
+    <div className="py-8">{emptyState}</div>
+  ) : (
+    <p className="text-center text-body-2-regular text-text-secondary">No results</p>
+  );
 
   return (
     <div className={cx("overflow-hidden rounded-large border border-border-subtle bg-surface-primary", className)}>
@@ -190,6 +275,11 @@ export function DataTable<T>({
               className="w-full md:w-75"
             />
             <div className="flex items-center gap-2">
+              {hiddenCount > 0 && (
+                <Button variant="ghost" size="sm" leadingIcon={RiEyeLine} onPress={() => table.resetColumnVisibility()}>
+                  <span className="tabular-nums">Show {hiddenCount} hidden</span>
+                </Button>
+              )}
               {toolbarActions}
               {onAdd && (
                 <Button leadingIcon={RiAddLine} onPress={onAdd}>
@@ -201,17 +291,33 @@ export function DataTable<T>({
         )}
       </div>
 
+      {isLoading && (
+        <span role="status" className="sr-only">
+          Loading {label.toLowerCase()}
+        </span>
+      )}
+
       {/* Desktop / tablet table */}
-      <div className={cx("relative overflow-x-auto", renderMobileRow && "hidden md:block")}>
-        <table aria-label={label} className="w-full border-collapse">
+      <div
+        className={cx("relative overflow-x-auto", maxHeight && "overflow-y-auto", renderMobileRow && "hidden md:block")}
+        style={maxHeight ? { maxHeight } : undefined}
+      >
+        <table aria-label={label} aria-busy={isLoading || undefined} className="w-full border-collapse">
           <thead>
             {table.getHeaderGroups().map((group) => (
               <tr key={group.id}>
                 {selectable && (
-                  <th scope="col" className="h-12 w-12 border-b border-border-subtle bg-surface-raised">
+                  <th
+                    scope="col"
+                    className={cx(
+                      "h-12 w-12 border-b border-border-subtle bg-surface-raised",
+                      maxHeight && "sticky top-0 z-10 shadow-[inset_0_-1px_0_var(--border-subtle)]",
+                    )}
+                  >
                     <div className="flex justify-center">
                       <Checkbox
                         aria-label="Select all rows"
+                        isDisabled={isLoading || !!error || rows.length === 0}
                         isSelected={table.getIsAllRowsSelected()}
                         isIndeterminate={table.getIsSomeRowsSelected()}
                         onChange={(v) => table.toggleAllRowsSelected(v)}
@@ -220,13 +326,28 @@ export function DataTable<T>({
                   </th>
                 )}
                 {group.headers.map((header) => (
-                  <HeaderCell key={header.id} header={header} />
+                  <HeaderCell key={header.id} header={header} menu={columnMenu} sticky={!!maxHeight} />
                 ))}
               </tr>
             ))}
           </thead>
           <tbody>
-            {rows.map((row) => {
+            {isLoading &&
+              Array.from({ length: SKELETON_ROWS }, (_, i) => (
+                <tr key={i} aria-hidden className="border-b border-border-subtle last:border-b-0">
+                  {selectable && (
+                    <td className="h-15 w-12">
+                      <SkeletonBlock className="mx-auto size-5" />
+                    </td>
+                  )}
+                  {table.getVisibleLeafColumns().map((col) => (
+                    <td key={col.id} className={cx("h-15 px-2", col.columnDef.meta?.className)}>
+                      <SkeletonBlock className={cx(i % 2 ? "w-3/5" : "w-4/5", col.columnDef.meta?.align === "end" && "ms-auto")} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            {!isLoading && !error && rows.map((row) => {
               const disabled = !row.getCanSelect();
               const isSelected = row.getIsSelected();
               return (
@@ -272,10 +393,10 @@ export function DataTable<T>({
                 </tr>
               );
             })}
-            {rows.length === 0 && (
+            {status && (
               <tr>
-                <td colSpan={colCount} className="h-15 px-4 text-center text-body-2-regular text-text-secondary">
-                  No results
+                <td colSpan={colCount} className="h-15 px-4">
+                  {status}
                 </td>
               </tr>
             )}
@@ -285,13 +406,20 @@ export function DataTable<T>({
 
       {/* Mobile record list */}
       {renderMobileRow && (
-        <ul aria-label={label} className="md:hidden">
-          {rows.map((row) => (
+        <ul aria-label={label} aria-busy={isLoading || undefined} className="md:hidden">
+          {isLoading &&
+            Array.from({ length: SKELETON_ROWS }, (_, i) => (
+              <li key={i} aria-hidden className="flex flex-col gap-2 border-b border-border-subtle px-4 py-3 last:border-b-0">
+                <SkeletonBlock className="w-3/5" />
+                <SkeletonBlock className="w-2/5" />
+              </li>
+            ))}
+          {!isLoading && !error && rows.map((row) => (
             <li key={row.id} className="border-b border-border-subtle px-4 py-3 last:border-b-0">
               {renderMobileRow(row.original)}
             </li>
           ))}
-          {rows.length === 0 && <li className="px-4 py-3 text-body-2-regular text-text-secondary">No results</li>}
+          {status && <li className="px-4 py-3">{status}</li>}
         </ul>
       )}
     </div>

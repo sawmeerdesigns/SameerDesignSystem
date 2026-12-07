@@ -3,7 +3,7 @@ import { Badge } from "@/components/base/badge/badge";
 /**
  * Gaps: components and states the design system (Figma + code) does not have yet.
  * Sources: a component-by-component comparison with BoardUI, the CRM's own needs, and the gaps logged while
- * building from Figma (README "Not checked" / "Not implemented"). Not built on purpose: this is the backlog.
+ * building from Figma (README "Not checked" / "Not implemented"). Built items link to their preview under "New components"; the rest is the backlog.
  */
 type Priority = "High" | "Medium" | "Low";
 type Source = "CRM need" | "BoardUI has it" | "Figma gap";
@@ -13,16 +13,20 @@ interface Gap {
   why: string;
   priority: Priority;
   source: Source;
+  /** Section title of its preview under "New components"; set once built. */
+  built?: string;
 }
+
+const anchor = (title: string) => `new-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 
 const PRIORITY_COLOR = { High: "error", Medium: "warning", Low: "neutral" } as const;
 
 const CRM: Gap[] = [
-  { name: "Pipeline board (kanban)", why: "Deal cards in stage columns, drag between stages, stage totals and counts. The main deal view; nothing in the file covers it", priority: "High", source: "CRM need" },
-  { name: "Activity timeline", why: "Calls, emails, notes, meetings and stage changes on a deal or contact, newest first, grouped by day", priority: "High", source: "CRM need" },
-  { name: "Record header", why: "Deal or contact header: logo or avatar, name, owner, stage, value, key fields and actions. Page header is too generic", priority: "High", source: "CRM need" },
-  { name: "Inline edit field", why: "Click to edit a field value in place, with read, editing, saving and error states", priority: "High", source: "CRM need" },
-  { name: "Filter builder and saved views", why: "Field, operator and value rows, AND/OR, save as a view. Tables only have search today", priority: "High", source: "CRM need" },
+  { name: "Pipeline board (kanban)", built: "Pipeline board", why: "Deal cards in stage columns, drag between stages, stage totals and counts. The main deal view; nothing in the file covers it", priority: "High", source: "CRM need" },
+  { name: "Activity timeline", built: "Activity timeline", why: "Calls, emails, notes, meetings and stage changes on a deal or contact, newest first, grouped by day", priority: "High", source: "CRM need" },
+  { name: "Record header", built: "Record header", why: "Deal or contact header: logo or avatar, name, owner, stage, value, key fields and actions. Page header is too generic", priority: "High", source: "CRM need" },
+  { name: "Inline edit field", built: "Inline edit field", why: "Click to edit a field value in place, with read, editing, saving and error states", priority: "High", source: "CRM need" },
+  { name: "Filter builder and saved views", built: "Filter builder and saved views", why: "Field, operator and value rows, AND/OR, save as a view. Tables only have search today", priority: "High", source: "CRM need" },
   { name: "Email composer", why: "Recipients, subject, rich text, templates and attachments for follow-ups sent from the CRM", priority: "Medium", source: "CRM need" },
   { name: "Calendar / scheduler", why: "Meetings by day and week, book a slot. The date picker only picks a date", priority: "Medium", source: "CRM need" },
   { name: "Stepper / wizard", why: "Multi-step flows like CSV import, deal creation and onboarding", priority: "Medium", source: "CRM need" },
@@ -30,9 +34,9 @@ const CRM: Gap[] = [
 ];
 
 const BASE: Gap[] = [
-  { name: "Number field", why: "Currency and quantity input with steppers, min and max, and locale formatting ($48,000)", priority: "High", source: "BoardUI has it" },
-  { name: "Token input", why: "Several values in one field: email recipients, tags, owners", priority: "High", source: "BoardUI has it" },
-  { name: "Date range picker field", why: "The range calendar exists, but not the input that opens it (Figma has range cells only)", priority: "High", source: "Figma gap" },
+  { name: "Number field", built: "Number field", why: "Currency and quantity input with steppers, min and max, and locale formatting ($48,000)", priority: "High", source: "BoardUI has it" },
+  { name: "Token input", built: "Token input", why: "Several values in one field: email recipients, tags, owners", priority: "High", source: "BoardUI has it" },
+  { name: "Date range picker field", built: "Date range picker field", why: "The range calendar exists, but not the input that opens it (Figma has range cells only)", priority: "High", source: "Figma gap" },
   { name: "Segmented control", why: "Compact view switch (List / Board / Calendar), lighter than tabs", priority: "Medium", source: "BoardUI has it" },
   { name: "Context menu", why: "Right-click actions on table rows and deal cards", priority: "Medium", source: "BoardUI has it" },
   { name: "Meter", why: "Quota attainment and capacity, a value against a target (not task progress)", priority: "Medium", source: "BoardUI has it" },
@@ -48,7 +52,7 @@ const BASE: Gap[] = [
 ];
 
 const AI: Gap[] = [
-  { name: "Answer feedback", why: "Thumbs up or down plus an optional reason, and a thank-you state", priority: "High", source: "CRM need" },
+  { name: "Answer feedback", built: "Answer feedback", why: "Thumbs up or down plus an optional reason, and a thank-you state", priority: "High", source: "CRM need" },
   { name: "Edit and resend", why: "Edit a sent prompt, which regenerates the answer and keeps the old version in the switcher", priority: "Medium", source: "CRM need" },
   { name: "Source preview", why: "Hover or focus a citation to preview the email, deal or call without leaving the answer", priority: "Medium", source: "CRM need" },
   { name: "Mode or model picker", why: "Choose quick or thorough answers, or pick a model, in the composer", priority: "Low", source: "BoardUI has it" },
@@ -56,9 +60,9 @@ const AI: Gap[] = [
 ];
 
 const STATES: Gap[] = [
-  { name: "Data table: loading, error, sort and column menu", why: "Skeleton rows while loading, an error row with retry, sorted-column header state, the header column menu (more_vert, undefined in Figma), sticky header", priority: "High", source: "Figma gap" },
-  { name: "Select and combobox: multi-select, loading, no results, groups", why: "Only single choice exists; no async loading, empty-result or option-group states", priority: "High", source: "Figma gap" },
-  { name: "Chart cards: loading, empty and error", why: "No state for 'no data in this period' or a failed load. Chart v2 mobile and stacked-bar mobile were never read from Figma", priority: "High", source: "Figma gap" },
+  { name: "Data table: loading, error, sort and column menu", built: "Data table states", why: "Skeleton rows while loading, an error row with retry, sorted-column header state, the header column menu (more_vert, undefined in Figma), sticky header", priority: "High", source: "Figma gap" },
+  { name: "Select and combobox: multi-select, loading, no results, groups", built: "Select and combobox states", why: "Only single choice exists; no async loading, empty-result or option-group states", priority: "High", source: "Figma gap" },
+  { name: "Chart cards: loading, empty and error", built: "Chart card states", why: "No state for 'no data in this period' or a failed load. Chart v2 mobile and stacked-bar mobile were never read from Figma", priority: "High", source: "Figma gap" },
   { name: "Input: read-only, character count, async validation", why: "Read-only display (needed for record pages), counter for limited fields, checking state", priority: "Medium", source: "Figma gap" },
   { name: "Toast: action, stacking, auto-dismiss", why: "Undo action, several toasts stacked, a visible dismiss timer", priority: "Medium", source: "Figma gap" },
   { name: "Avatar: presence and square logo", why: "Presence dot and a square shape for company logos", priority: "Medium", source: "Figma gap" },
@@ -74,12 +78,13 @@ const STATES: Gap[] = [
 ];
 
 function GapList({ title, intro, gaps }: { title: string; intro: string; gaps: Gap[] }) {
-  const count = (p: Priority) => gaps.filter((g) => g.priority === p).length;
+  const count = (p: Priority) => gaps.filter((g) => g.priority === p && !g.built).length;
+  const built = gaps.filter((g) => g.built).length;
   return (
     <section className="flex flex-col gap-4">
       <h2 className="text-heading-3-semibold text-text-primary">{title}</h2>
       <p className="max-w-180 text-body-2-regular text-text-secondary">
-        {intro} <span className="tabular-nums text-text-tertiary">{count("High")} high · {count("Medium")} medium · {count("Low")} low</span>
+        {intro} <span className="tabular-nums text-text-tertiary">{built ? `${built} built · ` : ""}{count("High")} high · {count("Medium")} medium · {count("Low")} low still open</span>
       </p>
       <ul className="flex flex-col rounded-large border border-border-subtle bg-surface-raised">
         {gaps.map((g) => (
@@ -88,9 +93,15 @@ function GapList({ title, intro, gaps }: { title: string; intro: string; gaps: G
             <p className="min-w-0 flex-1 text-body-2-regular text-text-secondary">{g.why}</p>
             <span className="flex shrink-0 items-center gap-2">
               <span className="text-caption-1-medium text-text-tertiary">{g.source}</span>
-              <Badge color={PRIORITY_COLOR[g.priority]} size="sm">
-                {g.priority}
-              </Badge>
+              {g.built ? (
+                <a href={`#${anchor(g.built)}`} className="rounded-small text-label-2-medium text-text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-focus-ring">
+                  Built · see preview
+                </a>
+              ) : (
+                <Badge color={PRIORITY_COLOR[g.priority]} size="sm">
+                  {g.priority}
+                </Badge>
+              )}
             </span>
           </li>
         ))}

@@ -12,6 +12,7 @@ import DataDisplayGallery from "./gallery/data-display";
 import CardsGallery from "./gallery/cards";
 import AiGallery from "./gallery/ai";
 import GapsGallery from "./gallery/gaps";
+import NewGallery from "./gallery/new";
 
 const GROUPS: { id: string; title: string; Gallery: ComponentType }[] = [
   { id: "foundations", title: "Foundations", Gallery: FoundationsGallery },
@@ -21,6 +22,7 @@ const GROUPS: { id: string; title: string; Gallery: ComponentType }[] = [
   { id: "data-display", title: "Data display", Gallery: DataDisplayGallery },
   { id: "cards", title: "Cards", Gallery: CardsGallery },
   { id: "ai", title: "AI", Gallery: AiGallery },
+  { id: "new", title: "New components (from gaps)", Gallery: NewGallery },
   { id: "gaps", title: "Gaps: missing components and states", Gallery: GapsGallery },
 ];
 

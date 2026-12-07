@@ -3,9 +3,12 @@
 import {
   RiArrowDownSLine,
   RiArrowRightLine,
+  RiBarChartLine,
   RiCalendarLine,
+  RiErrorWarningLine,
   RiInformationLine,
   RiMoreLine,
+  RiRefreshLine,
 } from "@remixicon/react";
 import { useId } from "react";
 import { Button as AriaButton, Link } from "react-aria-components";
@@ -28,6 +31,8 @@ import {
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Card } from "@/components/base/card/card";
+import { EmptyState } from "@/components/base/empty-state/empty-state";
+import { SkeletonBlock } from "@/components/base/skeleton/skeleton";
 import { Tooltip } from "@/components/base/tooltip/tooltip";
 import { cx } from "@/utils/cx";
 import { TrendBadge, type TrendTone } from "./trend-badge";
@@ -39,6 +44,7 @@ import { TrendBadge, type TrendTone } from "./trend-badge";
  * in gold (Data/Categorical/1), the rest in neutral steps (Data/Neutral, Border/Default). Muted horizontal
  * grid, tertiary tabular axis labels. The card itself has no interaction states; the nested period /
  * chart-type button, menu and See details link own theirs.
+ * `state` swaps only the plot for a skeleton, empty or error message of the same height; the header stays.
  */
 export type ChartCardType = "bar" | "line" | "stacked-bar" | "donut";
 
@@ -96,6 +102,14 @@ type ChartCardProps = {
   detailsHref?: string;
   detailsLabel?: string;
   showLegend?: boolean;
+  /** Replaces the plot, same height. Omit when the data is ready. */
+  state?: "loading" | "empty" | "error";
+  /** Empty state copy, e.g. "No deals closed in this period". */
+  emptyMessage?: string;
+  /** Error copy. Defaults to "Couldn't load {title}". */
+  errorMessage?: string;
+  /** Error state: shows a Retry button. */
+  onRetry?: () => void;
   className?: string;
 };
 
@@ -115,6 +129,10 @@ export function ChartCard({
   detailsHref,
   detailsLabel = "See details",
   showLegend = true,
+  state,
+  emptyMessage = "No data for this period",
+  errorMessage,
+  onRetry,
   className,
 }: ChartCardProps) {
   const selectButton = selectLabel && (
@@ -217,16 +235,47 @@ export function ChartCard({
           </>
         )}
 
-        <figure className="m-0 w-full tabular-nums" aria-label={`${title} chart`}>
-          {type === "bar" && <PeriodBarChart data={data} />}
-          {type === "stacked-bar" && (
-            <StackedBarChart data={data} series={series} />
-          )}
-          {type === "line" && <LineAreaChart data={data} series={series} />}
-          {type === "donut" && (
-            <DonutChart data={data} value={value} unit={unit} />
-          )}
-        </figure>
+        {state ? (
+          <div aria-live="polite" className={cx("flex w-full items-center justify-center", STATE_HEIGHT[type])}>
+            {state === "loading" && (
+              <div role="status" className="flex size-full items-end gap-3 pb-6">
+                <span className="sr-only">Loading {title.toLowerCase()}</span>
+                {SKELETON_BARS.map((h, i) => (
+                  <div key={i} className="flex-1" style={{ height: `${h}%` }}>
+                    <SkeletonBlock className="h-full rounded-b-none" />
+                  </div>
+                ))}
+              </div>
+            )}
+            {state === "empty" && <EmptyState icon={RiBarChartLine} title={emptyMessage} />}
+            {state === "error" && (
+              <div role="alert">
+                <EmptyState
+                  icon={RiErrorWarningLine}
+                  title={errorMessage ?? `Couldn't load ${title.toLowerCase()}`}
+                  action={
+                    onRetry && (
+                      <Button variant="secondary" size="sm" leadingIcon={RiRefreshLine} onPress={onRetry}>
+                        Retry
+                      </Button>
+                    )
+                  }
+                />
+              </div>
+            )}
+          </div>
+        ) : (
+          <figure className="m-0 w-full tabular-nums" aria-label={`${title} chart`}>
+            {type === "bar" && <PeriodBarChart data={data} />}
+            {type === "stacked-bar" && (
+              <StackedBarChart data={data} series={series} />
+            )}
+            {type === "line" && <LineAreaChart data={data} series={series} />}
+            {type === "donut" && (
+              <DonutChart data={data} value={value} unit={unit} />
+            )}
+          </figure>
+        )}
       </div>
 
       {type === "bar" && detailsHref && (
@@ -263,6 +312,15 @@ function Legend({ series }: { series: ChartSeries[] }) {
     </ul>
   );
 }
+
+/** Plot heights per type, so a `state` swap doesn't move the layout. Donut = ring stacked over its 3-row list below md. */
+const STATE_HEIGHT: Record<ChartCardType, string> = {
+  bar: "h-48 md:h-56",
+  "stacked-bar": "h-48 md:h-60",
+  line: "h-48 md:h-57.5",
+  donut: "h-66 md:h-44",
+};
+const SKELETON_BARS = [40, 65, 50, 80, 60, 90, 70];
 
 /** Figma plot heights: Bar 224 (200 bars + labels), Line 230; Stacked Bar not re-measured. */
 const PLOT_HEIGHT = "h-48 md:h-60";
