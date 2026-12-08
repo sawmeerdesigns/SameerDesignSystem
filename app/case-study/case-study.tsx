@@ -287,7 +287,7 @@ export function CaseStudy() {
             </dl>
           </div>
           <figure className="mt-8">
-            <div className="px-4 pt-2 pb-8 [&_.gap-10]:gap-4 [&_.size-24]:size-18 [&>div>div]:p-0 lg:[&_section]:grid lg:[&_section]:grid-cols-2">
+            <div className="px-4 pt-2 pb-8 [&_.gap-10]:gap-4 [&_.size-24]:size-18 [&>div>div]:p-0 md:[&_section>div]:grid md:[&_section>div]:grid-cols-2 [&_section>div]:gap-4 max-md:[&_section>div]:flex max-md:[&_section>div]:flex-col">
               <OnlySection.Provider value="shadows">
                 <FoundationsGallery />
               </OnlySection.Provider>

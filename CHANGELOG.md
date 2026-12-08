@@ -3,6 +3,10 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Case study: shadow preview back in a grid
+
+- The six shadow families (white, success, warning, error, info, AI) show in a 3 × 2 grid from 768px up, one column on phones. The grid had collapsed into a list when gallery sections gained their horizontal scroll wrapper; it now targets that wrapper.
+
 ## 2026-12-08 · Phone layout pass; menu; device frames that scale
 
 - **No sideways scrolling on phones.** All 134 component pages were checked at 390px wide.
