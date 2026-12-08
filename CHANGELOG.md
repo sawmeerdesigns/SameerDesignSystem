@@ -3,6 +3,11 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · "The design system for your interface"
+
+- **Positioning:** the home page headline, site description, footer, introduction page, README and case study now present this as a design system for any product interface, not only CRM interfaces. The demos still use CRM data. The home page screenshots in the case study were retaken.
+- **Case study separators removed** from the numbers row, both tick lists and the "What comes next" grid.
+
 ## 2026-12-08 · Case study page matches the Figma frame
 
 - **Spacing and placement** of `/case-study` now follow the Figma frame "Website CaseStudy Detail Page" (Portfolio file, 39:274). That means a 1112 content width with 64 gutters, 89.6 section padding, 5fr / 7fr columns with a 51.2 gap, and the frame's type sizes (56/59 title, 36/40 headings, 18/28.8 lede, 16/25.6 body, 15/24 lists). Measured at 1440, blocks land within 1–2px of the frame.

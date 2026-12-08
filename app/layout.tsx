@@ -8,7 +8,7 @@ const robotoMono = Roboto_Mono({ subsets: ["latin"], variable: "--font-roboto-mo
 
 export const metadata: Metadata = {
   title: "Sameer Design System",
-  description: "A React design system for CRM interfaces: components, AI patterns and tokens, built from Figma with React Aria and Tailwind CSS.",
+  description: "A React design system for your interface: components, AI patterns and tokens, built from Figma with React Aria and Tailwind CSS.",
 };
 
 // Apply the saved theme before first paint, so dark mode doesn't flash light.

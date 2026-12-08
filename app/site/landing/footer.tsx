@@ -118,7 +118,7 @@ export function SiteFooter() {
       <div className={`${container} grid grid-cols-3 gap-x-6 gap-y-10 py-12 md:grid-cols-[2fr_repeat(3,1fr)]`}>
         <div className="col-span-3 flex flex-col items-start gap-3 md:col-span-1">
           <BrandLink />
-          <p className="max-w-72 text-body-3-regular text-text-secondary">A React design system for CRM interfaces, built from Figma.</p>
+          <p className="max-w-72 text-body-3-regular text-text-secondary">A React design system for your interface, built from Figma.</p>
         </div>
         {COLUMNS.map((col) => (
           <nav key={col.title} aria-labelledby={`footer-${col.title}`} className="flex flex-col gap-3">

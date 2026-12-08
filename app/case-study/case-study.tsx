@@ -90,11 +90,11 @@ const Strong = ({ children }: { children: ReactNode }) => <strong className="fon
 
 function Ticks({ items, className }: { items: readonly string[]; className?: string }) {
   return (
-    <ul className={cx("mt-4 border-t border-border-subtle", className)}>
+    <ul className={cx("mt-4", className)}>
       {items.map((t) => (
         <li
           key={t}
-          className="relative border-b border-border-subtle py-2.5 ps-6.5 text-[15px] leading-6 text-text-secondary before:absolute before:start-0.5 before:top-4.25 before:h-1.75 before:w-3 before:-rotate-45 before:border-b-2 before:border-s-2 before:border-text-brand"
+          className="relative py-2.5 ps-6.5 text-[15px] leading-6 text-text-secondary before:absolute before:start-0.5 before:top-4.25 before:h-1.75 before:w-3 before:-rotate-45 before:border-b-2 before:border-s-2 before:border-text-brand"
         >
           {t}
         </li>
@@ -193,12 +193,12 @@ export function CaseStudy() {
         <div className={wrap}>
           <div className="pt-[clamp(40px,6vw,76.8px)] pb-9">
             <h1 className="max-w-[15em] text-balance text-[clamp(34px,5vw,56px)] leading-[1.05] font-semibold tracking-[-0.03em] text-text-primary">
-              From a Figma CRM library to a coded system anyone can install
+              From a Figma CRM library to a design system for your interface
             </h1>
             <div className="mt-7 grid items-start gap-10 min-[901px]:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
               <p className="max-w-[34em] text-[18px] leading-[28.8px] text-text-secondary">
                 The Sameer CRM Figma library became 128 React components, each with a usage screen, an anatomy diagram, four interaction states and a
-                one-line install command, plus a docs site built entirely from them.
+                one-line install command, plus a docs site built entirely from them. It began with a CRM; the components fit any product interface.
               </p>
               <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 text-[14px] leading-[22.4px]">
                 {[
@@ -234,11 +234,11 @@ export function CaseStudy() {
             </figcaption>
           </figure>
 
-          <dl className="mt-10 grid grid-cols-1 border-t border-b border-t-text-primary border-b-border-subtle min-[601px]:grid-cols-[repeat(auto-fit,minmax(10em,1fr))]">
+          <dl className="mt-10 grid grid-cols-1 min-[601px]:grid-cols-[repeat(auto-fit,minmax(10em,1fr))]">
             {FIGURES.map(([n, l]) => (
               <div
                 key={l}
-                className="flex flex-col-reverse border-b border-border-subtle pt-4.5 pe-4 pb-4 last:border-0 min-[601px]:border-e min-[601px]:border-b-0"
+                className="flex flex-col-reverse pt-4.5 pe-4 pb-4"
               >
                 <dt className="text-[14px] leading-[25.6px] text-text-secondary">{l}</dt>
                 <dd className="text-[clamp(28px,3vw,38.4px)] leading-[1.1] font-semibold tracking-[-0.02em] text-text-primary">{n}</dd>
@@ -442,7 +442,7 @@ export function CaseStudy() {
                 ]}
               />
             </div>
-            <Shot src="/case/hero.jpg" path="ds-psi-six.vercel.app" alt="Home page hero: The design system for CRM interfaces, with Get started and Browse components buttons" />
+            <Shot src="/case/hero.jpg" path="ds-psi-six.vercel.app" alt="Home page hero: The design system for your interface, with Get started and Browse components buttons" />
           </div>
           <div className="mt-6 grid gap-5">
             <div className={pair}>
@@ -499,9 +499,9 @@ export function CaseStudy() {
 
         <Section id="next">
           <H2 id="next">What comes next</H2>
-          <div className="grid border-t border-text-primary min-[601px]:grid-cols-[repeat(auto-fit,minmax(15em,1fr))]">
+          <div className="grid min-[601px]:grid-cols-[repeat(auto-fit,minmax(15em,1fr))]">
             {NEXT.map(([t, d]) => (
-              <div key={t} className="border-b border-border-subtle py-4.5 pe-5">
+              <div key={t} className="py-4.5 pe-5">
                 <h3 className="mb-1.5 text-[18px] font-semibold text-text-primary">{t}</h3>
                 <p className="text-[15px] leading-6 text-text-secondary">{d}</p>
               </div>

@@ -9,7 +9,7 @@ const FACTS = [
   ["Own the code", "Components install as source into your project. Change anything; there is no package to wait on."],
   ["Accessible by default", "React Aria handles focus, keyboard and screen readers. Every clickable thing has default, hover, focus and disabled states."],
   ["Light, dark and RTL", "Semantic tokens switch with the .dark class, and layouts use logical properties so right-to-left works."],
-  ["Made for CRM data", "Tabular numbers everywhere, data tables, pipeline boards, record headers, charts and an AI assistant layer."],
+  ["Made for real data", "Tabular numbers everywhere, data tables, boards, record headers, charts and an AI assistant layer. The demos use CRM data; the components fit any product."],
   ["Documented in context", "Each component shows a real CRM screen, its anatomy and when not to use it."],
 ] as const;
 
@@ -28,7 +28,7 @@ export default function IntroductionPage() {
       <div className="flex flex-col gap-6">
         <h1 className="text-title-2-semibold text-text-primary">Introduction</h1>
         <P>
-          Sameer Design System is the component library behind Sameer CRM: {COMPONENT_COUNT} React components, 31 of them for AI, on one set of warm,
+          Sameer Design System is a component library for your interface, first built for Sameer CRM: {COMPONENT_COUNT} React components, 31 of them for AI, on one set of warm,
           neutral tokens with a gold accent.
         </P>
         <H2 id="what">What it is</H2>

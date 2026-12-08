@@ -28,10 +28,10 @@ export function Hero() {
           id="hero-title"
           className="mt-6 max-w-200 text-balance font-sans text-[2.75rem] leading-[1.05] font-semibold tracking-[-0.035em] text-text-primary md:text-[3.5rem] lg:text-[4rem]"
         >
-          The design system for CRM interfaces
+          The design system for your interface
         </h1>
         <p className="mt-5 max-w-140 text-pretty text-body-1-regular text-text-secondary md:text-heading-3-regular">
-          Deals, pipelines, revenue charts and an AI assistant that cites its sources. React components built from Figma, in light, dark and RTL.
+          Forms, data tables, charts, navigation and an AI assistant that cites its sources. React components built from Figma, in light, dark and RTL.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a href="/docs/installation" className={linkButton.primary}>

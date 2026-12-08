@@ -1,6 +1,6 @@
 # Sameer Design System
 
-A warm-neutral, gold-accent design system for a CRM, built from Figma and shipped as source: Next.js, React Aria and Tailwind CSS v4, light and dark, tabular numbers, Radix-style shadows.
+A warm-neutral, gold-accent design system for your interface, first built for a CRM, built from Figma and shipped as source: Next.js, React Aria and Tailwind CSS v4, light and dark, tabular numbers, Radix-style shadows.
 
 Live gallery: **https://ds-psi-six.vercel.app**
 
