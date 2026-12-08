@@ -76,7 +76,7 @@ export function AiShowcase() {
 
             {/* The deal is scenery: static and hidden from assistive tech (RecordHeader renders its own h1) */}
             <div inert aria-hidden className="hidden flex-col gap-2 rounded-2xl bg-surface-secondary dark:bg-surface-primary p-2 lg:flex">
-              <RecordHeader
+              <RecordHeader headingLevel={2}
                 name="Platform renewal"
                 subtitle="Northwind Traders"
                 owner="Ava Chen"

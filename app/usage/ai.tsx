@@ -76,7 +76,7 @@ const ACTIVITY: Activity[] = [
 function DealRecord({ actions }: { actions?: ReactNode }) {
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-4 overflow-hidden p-6">
-      <RecordHeader
+      <RecordHeader headingLevel={2}
         name="Acme Corp — Enterprise"
         subtitle="Acme Corp"
         owner="Grace Lin"

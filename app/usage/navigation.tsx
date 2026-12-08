@@ -112,7 +112,7 @@ export const USAGE: UsageRegistry = {
           <BreadcrumbItem href="#">Enterprise pipeline</BreadcrumbItem>
           <BreadcrumbItem>Northwind renewal</BreadcrumbItem>
         </Breadcrumbs>
-        <RecordHeader
+        <RecordHeader headingLevel={2}
           name="Northwind renewal"
           subtitle="Northwind Traders"
           owner="Grace Lin"
@@ -238,7 +238,7 @@ export const USAGE: UsageRegistry = {
           </NavSection>
         </Sidebar>
         <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
-          <PageHeader
+          <PageHeader headingLevel={2}
             heading="Deals"
             subheading="42 open deals · $1,284,000 in pipeline"
             actions={<Button leadingIcon={RiAddLine}>New deal</Button>}
@@ -265,7 +265,7 @@ export const USAGE: UsageRegistry = {
     screen: (
       <Screen>
         <TopNav user={USER} notificationCount={3} />
-        <PageHeader
+        <PageHeader headingLevel={2}
           heading="Dashboard"
           subheading="Q4 pipeline · $1,284,000 open · 42 deals"
           actions={
@@ -299,7 +299,7 @@ export const USAGE: UsageRegistry = {
   "navigation-page-header": {
     screen: (
       <Screen>
-        <PageHeader
+        <PageHeader headingLevel={2}
           heading="Pipeline"
           subheading="42 open deals · $1,284,000 weighted value"
           actions={
@@ -394,7 +394,7 @@ export const USAGE: UsageRegistry = {
     screen: (
       <Screen className="h-110">
         <TopNav user={USER} notificationCount={3} />
-        <PageHeader heading="Deals" subheading="42 open deals · $1,284,000 in pipeline" className="px-2" />
+        <PageHeader headingLevel={2} heading="Deals" subheading="42 open deals · $1,284,000 in pipeline" className="px-2" />
         <div className="px-6">
           <DealTable deals={DEALS.slice(0, 3)} />
         </div>

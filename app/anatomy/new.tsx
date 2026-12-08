@@ -118,7 +118,7 @@ export const ANATOMY: AnatomyRegistry = {
 
   "new-record-header": {
     example: (
-      <RecordHeader
+      <RecordHeader headingLevel={2}
         className="w-[580px]"
         name="Branch expansion"
         subtitle="Summit Bank"
@@ -145,8 +145,8 @@ export const ANATOMY: AnatomyRegistry = {
     parts: [
       { name: "Container", description: "Responds to its own width: actions move beside the title on wide containers", token: "bg-surface-primary · border-border-subtle · rounded-large · p-5", target: "header" },
       { name: "Avatar", description: "Company logo or contact photo, initials as fallback", token: "Avatar xl", target: "header > div > div:first-child > span:first-child" },
-      { name: "Name", description: "Deal or contact name", token: "text-heading-2-semibold text-text-primary", target: "h1" },
-      { name: "Stage badge", description: "Optional current stage, dot badge", token: "Badge sm dot", target: "h1 + span" },
+      { name: "Name", description: "Deal or contact name", token: "text-heading-2-semibold text-text-primary", target: "h2" },
+      { name: "Stage badge", description: "Optional current stage, dot badge", token: "Badge sm dot", target: "h2 + span" },
       { name: "Owner and value", description: "Owner with avatar, then the deal value in tabular figures", token: "text-body-3-regular text-text-secondary · value text-label-1-medium", target: "header > div > div:first-child > div > div:last-child" },
       { name: "Actions", description: "Secondary first, primary last", token: "Button secondary · Button primary", target: "header > div > div:last-child" },
       { name: "Key fields", description: "Label 2px above value; 2 columns, 4 on wide containers. Values can be InlineEdit", token: "dt text-label-3-medium text-text-tertiary · dd text-label-2-medium", target: "dl" },

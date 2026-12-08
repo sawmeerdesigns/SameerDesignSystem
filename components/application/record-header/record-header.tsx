@@ -14,6 +14,8 @@ import { cx } from "@/utils/cx";
  */
 
 export interface RecordHeaderProps {
+  /** Level of the title element. Keep 1 when this is the page's title; use 2 or 3 when the header sits inside another page. */
+  headingLevel?: 1 | 2 | 3;
   name: string;
   /** Line under the name, e.g. the company of a contact or the account of a deal. */
   subtitle?: ReactNode;
@@ -30,7 +32,8 @@ export interface RecordHeaderProps {
   className?: string;
 }
 
-export function RecordHeader({ name, subtitle, avatarSrc, owner, ownerAvatar, stage, value, fields, actions, isLoading, className }: RecordHeaderProps) {
+export function RecordHeader({ name, subtitle, avatarSrc, owner, ownerAvatar, stage, value, fields, actions, isLoading, headingLevel = 1, className }: RecordHeaderProps) {
+  const H = `h${headingLevel}` as const;
   if (isLoading) {
     return (
       <header aria-busy="true" className={cx("flex flex-col gap-5 rounded-large border border-border-subtle bg-surface-primary p-5", className)}>
@@ -62,7 +65,7 @@ export function RecordHeader({ name, subtitle, avatarSrc, owner, ownerAvatar, st
           <Avatar name={name} src={avatarSrc} size="xl" decorative />
           <div className="flex min-w-0 flex-col gap-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-heading-2-semibold text-text-primary">{name}</h1>
+              <H className="text-heading-2-semibold text-text-primary">{name}</H>
               {stage && (
                 <Badge size="sm" color={stage.color} dot>
                   {stage.label}

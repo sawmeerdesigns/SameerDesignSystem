@@ -101,7 +101,7 @@ function DealTable({ deals = DEALS, className }: { deals?: Deal[]; className?: s
 function DealsPage({ children, actions }: { children?: ReactNode; actions?: ReactNode }) {
   return (
     <>
-      <PageHeader heading="Deals" subheading="42 open deals · $1,284,000 in pipeline" actions={actions} className="px-2" />
+      <PageHeader headingLevel={2} heading="Deals" subheading="42 open deals · $1,284,000 in pipeline" actions={actions} className="px-2" />
       <div className="flex flex-col gap-4 px-6 pb-6">
         {children}
         <DealTable deals={DEALS.slice(0, 4)} />
@@ -517,7 +517,7 @@ export const USAGE: UsageRegistry = {
           ))}
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-4">
-          <RecordHeader name="" owner="" isLoading />
+          <RecordHeader headingLevel={2} name="" owner="" isLoading />
           <SkeletonText lines={3} label="Loading activity" />
         </div>
       </Screen>
@@ -538,7 +538,7 @@ export const USAGE: UsageRegistry = {
   "overlays-feedback-empty-state": {
     screen: (
       <Screen className="h-100">
-        <PageHeader
+        <PageHeader headingLevel={2}
           heading="Deals"
           subheading="Enterprise pipeline"
           actions={

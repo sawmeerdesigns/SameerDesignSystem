@@ -135,7 +135,7 @@ export const ANATOMY: AnatomyRegistry = {
   "navigation-page-header": {
     example: (
       <div className="w-[800px]">
-        <PageHeader
+        <PageHeader headingLevel={2}
           heading="Pipeline"
           subheading="42 open deals · $1,284,000 weighted value"
           actions={
@@ -149,7 +149,7 @@ export const ANATOMY: AnatomyRegistry = {
     ),
     parts: [
       { name: "Header", description: "16px padding. Stacks below 768px of its own width", token: "p-4 · @3xl:flex-row", target: "header" },
-      { name: "Heading", description: "Page title, one h1 per page", token: "text-heading-1-semibold text-text-primary", target: "h1" },
+      { name: "Heading", description: "Page title, one h1 per page", token: "text-heading-1-semibold text-text-primary", target: "h2" },
       { name: "Subheading", description: "Optional summary line, 2px under the heading", token: "text-body-2-regular text-text-secondary tabular-nums", target: "header p" },
       { name: "Actions", description: "Buttons at the end, 8px apart. Full width and equal on mobile", token: "gap-2", target: "header > div:last-child" },
       { name: "Primary action", description: "At most one primary, placed last", token: "Button variant=primary", target: "header > div:last-child > button:last-child" },

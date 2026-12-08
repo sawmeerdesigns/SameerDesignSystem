@@ -2,7 +2,7 @@ import { pageMetadata } from "@/app/site/seo";
 
 // The page is a client component, so its metadata lives here.
 export const metadata = pageMetadata({
-  title: "Shadows",
+  title: "Shadow scale comparison",
   description: "The elevation scale side by side: the original Figma shadows, the earlier generated version and the shipped Radix Themes values, on real components.",
   path: "/shadows",
 });

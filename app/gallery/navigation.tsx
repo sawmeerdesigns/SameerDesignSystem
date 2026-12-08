@@ -204,7 +204,7 @@ export default function NavigationGallery() {
 
       <Section title="Page Header">
         <Caption>Desktop</Caption>
-        <PageHeader
+        <PageHeader headingLevel={2}
           heading="Pipeline"
           subheading="42 open deals · $1,284,000 weighted value"
           actions={
@@ -216,7 +216,7 @@ export default function NavigationGallery() {
         />
         <Caption>Mobile (390px container)</Caption>
         <div className="w-full max-w-[390px]">
-          <PageHeader
+          <PageHeader headingLevel={2}
             heading="Pipeline"
             subheading="42 open deals · $1,284,000 weighted value"
             actions={

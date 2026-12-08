@@ -168,7 +168,7 @@ function DealScreen() {
     <div className="flex flex-col gap-4">
       {/* RecordHeader renders an h1; keep it out of the page outline */}
       <div inert aria-hidden>
-        <RecordHeader
+        <RecordHeader headingLevel={2}
           name="Platform renewal"
           subtitle="Northwind Traders"
           owner="Ava Chen"

@@ -68,7 +68,7 @@ export default function ShadowsPage() {
       <header className="sticky top-0 z-10 border-b border-border-subtle bg-surface-raised">
         <div className="mx-auto flex min-h-16 max-w-360 flex-wrap items-center gap-4 px-6 py-2">
           <BrandLink />
-          <span className="text-body-2-regular text-text-secondary">Shadow system · before and after</span>
+          <h1 className="text-body-2-regular text-text-secondary">Shadow system · before and after</h1>
           <div className="ms-auto flex items-center gap-3">
             <div role="radiogroup" aria-label="Theme" className="flex gap-0.5 rounded-default border border-border-default bg-surface-primary p-0.5">
               {(["light", "dark"] as const).map((t) => (
@@ -97,7 +97,7 @@ export default function ShadowsPage() {
         <section className="grid gap-4 lg:grid-cols-3">
           {SETS.map((s) => (
             <div key={s.id} className="flex flex-col gap-1">
-              <h1 className="text-heading-3-semibold text-text-primary">{s.title}</h1>
+              <h2 className="text-heading-3-semibold text-text-primary">{s.title}</h2>
               <p className="text-body-2-regular text-text-secondary">{s.note}</p>
             </div>
           ))}

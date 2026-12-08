@@ -13,15 +13,18 @@ export interface PageHeaderProps {
   heading: ReactNode;
   subheading?: ReactNode;
   actions?: ReactNode;
+  /** Level of the title element. Keep 1 when this is the page's title; use 2 or 3 when the header sits inside another page. */
+  headingLevel?: 1 | 2 | 3;
   className?: string;
 }
 
-export function PageHeader({ heading, subheading, actions, className }: PageHeaderProps) {
+export function PageHeader({ heading, subheading, actions, headingLevel = 1, className }: PageHeaderProps) {
+  const H = `h${headingLevel}` as const;
   return (
     <div className={cx("@container w-full", className)}>
       <header className="flex flex-col gap-3 p-4 @3xl:flex-row @3xl:items-center @3xl:justify-between">
         <div className="flex min-w-0 flex-col gap-0.5">
-          <h1 className="text-heading-1-semibold text-text-primary">{heading}</h1>
+          <H className="text-heading-1-semibold text-text-primary">{heading}</H>
           {subheading && <p className="text-body-2-regular text-text-secondary tabular-nums">{subheading}</p>}
         </div>
         {actions && (

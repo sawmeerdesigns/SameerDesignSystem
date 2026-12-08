@@ -44,7 +44,7 @@ const noop = () => {};
 function Screen({ heading, subheading, actions, className, children }: { heading?: string; subheading?: string; actions?: ReactNode; className?: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-4 p-6">
-      {heading && <PageHeader heading={heading} subheading={subheading} actions={actions} className="-m-4 w-auto" />}
+      {heading && <PageHeader headingLevel={2} heading={heading} subheading={subheading} actions={actions} className="-m-4 w-auto" />}
       <div className={cx("flex flex-col gap-4", className)}>{children}</div>
     </div>
   );
@@ -66,7 +66,7 @@ const MONTHS = [
 ];
 
 const DEAL_RECORD = (
-  <RecordHeader
+  <RecordHeader headingLevel={2}
     name="Acme Corp expansion"
     subtitle="Acme Corp · Enterprise"
     owner="Grace Lin"

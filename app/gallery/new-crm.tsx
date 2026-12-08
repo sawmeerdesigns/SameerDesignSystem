@@ -197,7 +197,7 @@ export default function NewCrmGallery() {
       </Section>
 
       <Section title="Record header">
-        <RecordHeader
+        <RecordHeader headingLevel={2}
           name="Branch expansion"
           subtitle="Summit Bank"
           owner="Omar Haddad"
@@ -219,7 +219,7 @@ export default function NewCrmGallery() {
             </>
           }
         />
-        <RecordHeader
+        <RecordHeader headingLevel={2}
           name="Grace Lin"
           subtitle="VP Operations, Summit Bank"
           avatarSrc={AVATAR_IMAGES[4]}
@@ -235,7 +235,7 @@ export default function NewCrmGallery() {
           className="max-w-xl"
         />
         <p className="text-body-2-regular text-text-secondary">Loading</p>
-        <RecordHeader name="" owner="" isLoading className="max-w-xl" />
+        <RecordHeader headingLevel={2} name="" owner="" isLoading className="max-w-xl" />
       </Section>
 
       <Section title="Inline edit field">

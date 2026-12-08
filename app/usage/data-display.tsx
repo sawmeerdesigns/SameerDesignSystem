@@ -115,7 +115,7 @@ function BillingSettings() {
   const yearly = period === "yearly";
   return (
     <Screen>
-      <PageHeader heading="Billing" subheading="Sameer CRM · Pro plan · 8 seats" className="-m-4 w-auto" />
+      <PageHeader headingLevel={2} heading="Billing" subheading="Sameer CRM · Pro plan · 8 seats" className="-m-4 w-auto" />
       <Panel title="Billing period">
         <div className="flex items-center justify-between gap-6">
           <p className="max-w-md text-body-2-regular text-text-secondary">Pay yearly and the change applies at your next renewal on Jan 14, 2027. Seats stay the same</p>
@@ -233,7 +233,7 @@ export const USAGE: UsageRegistry = {
   "data-display-bar-chart-highlight-last": {
     screen: (
       <Screen>
-        <PageHeader heading="Team performance" subheading="Jul to Dec 2026 · Grace Lin's team" className="-m-4 w-auto" />
+        <PageHeader headingLevel={2} heading="Team performance" subheading="Jul to Dec 2026 · Grace Lin's team" className="-m-4 w-auto" />
         <div className="grid grid-cols-3 gap-4">
           {[
             { title: "Deals closed", value: "26", note: "in December", data: [12, 9, 16, 14, 21, 26] },
@@ -369,7 +369,7 @@ export const USAGE: UsageRegistry = {
   "data-display-data-table-select-rows-for-the-bulk-toolbar-below-md-it-becomes-a-list": {
     screen: (
       <Screen className="gap-2">
-        <PageHeader heading="Deals" subheading="Q4 pipeline · 5 open deals · $566,000" className="-m-4 mb-0 w-auto" />
+        <PageHeader headingLevel={2} heading="Deals" subheading="Q4 pipeline · 5 open deals · $566,000" className="-m-4 mb-0 w-auto" />
         <DataTable
           label="Deals"
           data={DEALS}

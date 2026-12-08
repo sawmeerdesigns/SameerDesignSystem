@@ -56,7 +56,7 @@ export default function ComparePage() {
       <header className="sticky top-0 z-10 border-b border-border-subtle bg-surface-raised">
         <div className="mx-auto flex min-h-16 max-w-360 flex-wrap items-center gap-4 px-6 py-2">
           <BrandLink />
-          <span className="text-body-2-regular text-text-secondary">First version (Figma) vs current</span>
+          <h1 className="text-body-2-regular text-text-secondary">First version (Figma) vs current</h1>
           <div className="ms-auto flex flex-wrap items-center gap-3">
             <label className="flex items-center gap-2 text-label-2-medium text-text-secondary">
               Group

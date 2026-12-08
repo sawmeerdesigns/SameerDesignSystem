@@ -179,7 +179,7 @@ function ActivityScreen() {
 function RecordHeaderScreen() {
   return (
     <Screen className="gap-4">
-      <RecordHeader
+      <RecordHeader headingLevel={2}
         name="Branch expansion"
         subtitle="Summit Bank"
         owner="Omar Haddad"
