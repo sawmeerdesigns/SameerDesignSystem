@@ -262,30 +262,15 @@ export function CaseStudy() {
         </Section>
 
         <Section id="shadows">
-          <div className={two}>
-            <div>
-              <H2 id="shadows">Shadows that read as edges, not halos</H2>
-              <P>
-                The Figma recipe was neumorphic: four layers, two of them inset, so every card had an inner shadow and a grey halo. Research across
-                Tailwind, Radix, Polaris, Atlassian and Primer showed mature systems share three traits: a 1px ring for the edge, a faint wide layer, and a
-                tight negative-spread layer.
-              </P>
-              <P>
-                <Strong>Radix Themes&apos; values were adopted unchanged</Strong>, in five tiers. Status and AI surfaces get a coloured version: a ring in the
-                component&apos;s own border colour plus a tinted layer, so a warning card glows warm and an error card glows red.
-              </P>
-            </div>
-            <dl className="grid overflow-hidden rounded-xl border border-border-default bg-surface-raised min-[601px]:grid-cols-2">
-              <div className="px-4.5 py-4">
-                <dt className="mb-1.5 text-[13px] leading-[20.8px] font-semibold text-text-destructive">Before</dt>
-                <dd className="text-[14px] leading-[22.4px] text-text-secondary">4 layers, 2 inset; grey halo; inner shadow on every surface</dd>
-              </div>
-              <div className="border-t border-border-subtle px-4.5 py-4 min-[601px]:border-t-0 min-[601px]:border-s">
-                <dt className="mb-1.5 text-[13px] leading-[20.8px] font-semibold text-text-success">After</dt>
-                <dd className="text-[14px] leading-[22.4px] text-text-secondary">1px ring, ambient and contact layers; no inset anywhere</dd>
-              </div>
-            </dl>
-          </div>
+          <H2 id="shadows">Shadows that read as edges, not halos</H2>
+          <Ticks
+            items={[
+              "Replaced the neumorphic Figma recipe: four layers, two of them inset, an inner shadow and a grey halo on every card",
+              "Matched what Tailwind, Radix, Polaris, Atlassian and Primer share: a 1px ring for the edge, a faint wide layer and a tight contact layer",
+              "Adopted Radix Themes' values unchanged, in five tiers, with no inset anywhere",
+              "Gave status and AI surfaces a coloured version: a ring in the component's border colour plus a tinted layer",
+            ]}
+          />
           <figure className="mt-8">
             <div className="px-4 pt-2 pb-8 [&_.gap-10]:gap-4 [&_.size-24]:size-18 [&>div>div]:p-0 md:[&_section>div]:grid md:[&_section>div]:grid-cols-2 [&_section>div]:gap-4 max-md:[&_section>div]:flex max-md:[&_section>div]:flex-col">
               <OnlySection.Provider value="shadows">

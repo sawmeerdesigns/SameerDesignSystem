@@ -3,6 +3,11 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Case study: shadows section as a checklist
+
+- Removed the Before / After card beside the shadows text. The section is now one column, so "Shadows that read as edges, not halos" sits on one line on desktop.
+- The two paragraphs are now four checkmark points, in the same style as the brand-rules list.
+
 ## 2026-12-08 · Case study: shadow preview back in a grid
 
 - The six shadow families (white, success, warning, error, info, AI) show in a 3 × 2 grid from 768px up, one column on phones. The grid had collapsed into a list when gallery sections gained their horizontal scroll wrapper; it now targets that wrapper.
