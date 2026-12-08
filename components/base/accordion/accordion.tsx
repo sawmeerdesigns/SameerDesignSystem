@@ -20,6 +20,7 @@ import { cx } from "@/utils/cx";
  *            Text sizes raised from Figma's 12px to 16px so questions and answers read comfortably.
  *            (flipped when expanded, no rotation animation in V0.1)
  *   Content  px 16 · pb 16 · Body-1 Regular (16px) Text/Secondary · Expanded only
+ *   Hover    Surface/Primary Hover on the whole item (header and open content), Pressed while the header is pressed
  * At most one item is expanded (React Aria DisclosureGroup default).
  */
 export interface AccordionProps extends Omit<DisclosureGroupProps, "className" | "children"> {
@@ -46,15 +47,19 @@ export function AccordionItem({ title, children, headingLevel = 3, className, ..
   return (
     <AriaDisclosure
       {...props}
-      className={cx("group/item w-full border-b border-border-subtle", className)}
+      className={cx(
+        // Hover and press shade the whole item, header and open content together.
+        "group/item w-full border-b border-border-subtle transition-colors duration-120 ease-standard motion-reduce:transition-none",
+        "hover:bg-surface-primary-hover has-[[slot=trigger][data-pressed]]:bg-surface-primary-pressed data-disabled:bg-transparent",
+        className,
+      )}
     >
       <AriaHeading level={headingLevel} className="flex">
         <AriaButton
           slot="trigger"
           className={cx(
             "flex w-full cursor-pointer items-center justify-between gap-3 ps-4 pe-3 py-4 text-start outline-none",
-            "text-body-1-medium text-text-primary transition-colors duration-120 ease-standard motion-reduce:transition-none",
-            "hover:bg-surface-primary-hover data-pressed:bg-surface-primary-pressed",
+            "text-body-1-medium text-text-primary",
             "disabled:cursor-not-allowed disabled:bg-transparent disabled:text-text-disabled",
             "focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-inset",
           )}
@@ -63,7 +68,10 @@ export function AccordionItem({ title, children, headingLevel = 3, className, ..
           <RiArrowDownSLine aria-hidden className="size-5 shrink-0 text-icon-secondary group-data-[disabled]/item:text-icon-disabled group-data-[expanded]/item:rotate-180" />
         </AriaButton>
       </AriaHeading>
-      <AriaDisclosurePanel className="px-4 pb-4 text-body-1-regular text-text-secondary">{children}</AriaDisclosurePanel>
+      {/* Padding sits on an inner box: a collapsed panel stays in the DOM (hidden="until-found"), so padding on the panel itself would leave a gap. */}
+      <AriaDisclosurePanel>
+        <div className="px-4 pb-4 text-body-1-regular text-text-secondary">{children}</div>
+      </AriaDisclosurePanel>
     </AriaDisclosure>
   );
 }

@@ -3,6 +3,12 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Accordion hover covers the whole item
+
+- **Hover and press** now shade the whole Accordion item, header and open content together, instead of only the header button.
+- **No gap under a collapsed item.** React Aria keeps a collapsed panel in the DOM (`hidden="until-found"`), so its 16px bottom padding left an empty strip under the header. The padding now sits on a box inside the panel.
+- Applies everywhere the Accordion is used (component page, FAQ, usage screens) and to the registry copy.
+
 ## 2026-12-08 · Sidebar stays put; Changelog page; larger Accordion
 
 - **Docs sidebar no longer reloads.** Component and docs pages now share one layout (`app/(docs)/layout.tsx`) that renders the sidebar once. Sidebar links navigate client-side, so choosing a component swaps only the centre content; the sidebar keeps its scroll position. URLs are unchanged.
