@@ -3,6 +3,11 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Dark mode is the default
+
+- The docs site opens in **dark mode**. The `dark` class ships in the page markup, so there is no light flash. Choosing light with the toggle is remembered and applied before first paint.
+- The before-and-after page starts on its Dark screenshots.
+
 ## 2026-12-08 · New logo in the demo video and screenshots
 
 - **Demo video re-recorded** from the current site and re-rendered: the SA mark and "The design system for your interface" in every scene. The opening and closing titles use the SA mark instead of the gold "SC" tile. The cover image is new too.

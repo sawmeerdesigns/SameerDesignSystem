@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   description: "A React design system for your interface: components, AI patterns and tokens, built from Figma with React Aria and Tailwind CSS.",
 };
 
-// Apply the saved theme before first paint, so dark mode doesn't flash light.
-const THEME_SCRIPT = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
+// Dark is the default and ships in the markup; a saved "light" choice is applied before first paint, so nothing flashes.
+const THEME_SCRIPT = `try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-US" dir="ltr" className={`${manrope.variable} ${robotoMono.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en-US" dir="ltr" className={`dark ${manrope.variable} ${robotoMono.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

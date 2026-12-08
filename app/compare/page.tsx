@@ -46,7 +46,7 @@ function Toggle<T extends string>({ value, options, onChange, label }: { value: 
 }
 
 export default function ComparePage() {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
   const [group, setGroup] = useState<string>("all");
   const list = group === "all" ? shots : shots.filter((s) => s.group === group);
   const groupIds = [...new Set(shots.map((s) => s.group))];

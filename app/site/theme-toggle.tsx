@@ -6,7 +6,7 @@ import { IconButton } from "@/components/base/buttons/icon-button";
 
 /** Light / dark switch for the docs. Remembers the choice; the inline script in the root layout applies it before paint. */
 export function ThemeToggle() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
   useEffect(() => setDark(document.documentElement.classList.contains("dark")), []);
   const toggle = () => {
     const next = !dark;
