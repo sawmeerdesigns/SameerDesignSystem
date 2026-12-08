@@ -3,6 +3,10 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · llms.txt
+
+- `/llms.txt` lists the docs and every component page with its one-line description, for AI assistants and answer engines. It is built from the same data as the sitemap, so it stays current.
+
 ## 2026-12-08 · Structured data and matching descriptions
 
 - Component pages now show the same one-line description as their search snippet. Before, pages that install several items showed the last one's description (for example "Cell renderers for Data Table" on the Data Table page).
