@@ -8,11 +8,11 @@
     "@remixicon/react@^4.9.0"
   ],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/card.json",
-    "https://ds-psi-six.vercel.app/r/skeleton.json",
-    "https://ds-psi-six.vercel.app/r/sparkline.json",
-    "https://ds-psi-six.vercel.app/r/theme.json",
-    "https://ds-psi-six.vercel.app/r/trend-badge.json"
+    "https://designsystem.sameeracharya.com.np/r/card.json",
+    "https://designsystem.sameeracharya.com.np/r/skeleton.json",
+    "https://designsystem.sameeracharya.com.np/r/sparkline.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json",
+    "https://designsystem.sameeracharya.com.np/r/trend-badge.json"
   ],
   "files": [
     {

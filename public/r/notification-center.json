@@ -9,15 +9,15 @@
     "react-aria-components@^1.17.0"
   ],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/avatar.json",
-    "https://ds-psi-six.vercel.app/r/button.json",
-    "https://ds-psi-six.vercel.app/r/count-badge.json",
-    "https://ds-psi-six.vercel.app/r/empty-state.json",
-    "https://ds-psi-six.vercel.app/r/icon-button.json",
-    "https://ds-psi-six.vercel.app/r/popover.json",
-    "https://ds-psi-six.vercel.app/r/skeleton.json",
-    "https://ds-psi-six.vercel.app/r/tabs.json",
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/avatar.json",
+    "https://designsystem.sameeracharya.com.np/r/button.json",
+    "https://designsystem.sameeracharya.com.np/r/count-badge.json",
+    "https://designsystem.sameeracharya.com.np/r/empty-state.json",
+    "https://designsystem.sameeracharya.com.np/r/icon-button.json",
+    "https://designsystem.sameeracharya.com.np/r/popover.json",
+    "https://designsystem.sameeracharya.com.np/r/skeleton.json",
+    "https://designsystem.sameeracharya.com.np/r/tabs.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

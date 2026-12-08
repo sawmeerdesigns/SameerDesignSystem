@@ -1,12 +1,12 @@
 // Builds a shadcn-compatible registry into public/r/ from components/**, utils/* and hooks/*.
-// Consumers: npx shadcn@latest add https://ds-psi-six.vercel.app/r/<name>.json
+// Consumers: npx shadcn@latest add https://designsystem.sameeracharya.com.np/r/<name>.json
 // REGISTRY_URL overrides the base URL baked into registryDependencies (e.g. http://localhost:3100 for local tests).
 import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const OUT = path.join(ROOT, "public/r");
-const BASE = (process.env.REGISTRY_URL ?? "https://ds-psi-six.vercel.app").replace(/\/$/, "") + "/r";
+const BASE = (process.env.REGISTRY_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://designsystem.sameeracharya.com.np").replace(/\/$/, "") + "/r";
 const SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
 const versions = { ...pkg.dependencies, ...pkg.devDependencies };

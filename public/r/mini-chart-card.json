@@ -9,12 +9,12 @@
     "react-aria-components@^1.17.0"
   ],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/bar-chart.json",
-    "https://ds-psi-six.vercel.app/r/card.json",
-    "https://ds-psi-six.vercel.app/r/icon-button.json",
-    "https://ds-psi-six.vercel.app/r/skeleton.json",
-    "https://ds-psi-six.vercel.app/r/theme.json",
-    "https://ds-psi-six.vercel.app/r/trend-badge.json"
+    "https://designsystem.sameeracharya.com.np/r/bar-chart.json",
+    "https://designsystem.sameeracharya.com.np/r/card.json",
+    "https://designsystem.sameeracharya.com.np/r/icon-button.json",
+    "https://designsystem.sameeracharya.com.np/r/skeleton.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json",
+    "https://designsystem.sameeracharya.com.np/r/trend-badge.json"
   ],
   "files": [
     {

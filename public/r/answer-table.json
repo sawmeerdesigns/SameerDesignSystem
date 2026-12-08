@@ -6,7 +6,7 @@
   "description": "Compact data table rendered inside an assistant answer, with caption and column alignment.",
   "dependencies": [],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

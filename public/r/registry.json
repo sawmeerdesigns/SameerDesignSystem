@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "sameer",
-  "homepage": "https://ds-psi-six.vercel.app",
+  "homepage": "https://designsystem.sameeracharya.com.np",
   "items": [
     {
       "name": "theme",
@@ -9,7 +9,7 @@
       "description": "Tokens (light/dark), type scale, Radix-style shadows, global base styles and the cx() class helper. Install first; every component depends on it.",
       "type": "registry:style",
       "path": "styles/theme.css",
-      "url": "https://ds-psi-six.vercel.app/r/theme.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/theme.json"
     },
     {
       "name": "ai-action-card",
@@ -17,7 +17,7 @@
       "description": "Proposed CRM change inside an answer (create task, update stage) with confirm and dismiss.",
       "type": "registry:ui",
       "path": "components/ai/action-card.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/ai-action-card.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/ai-action-card.json"
     },
     {
       "name": "agent-log",
@@ -25,7 +25,7 @@
       "description": "The assistant's work steps drawn down the page one at a time, with a guide line and blur-in.",
       "type": "registry:ui",
       "path": "components/ai/agent-log.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/agent-log.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/agent-log.json"
     },
     {
       "name": "agent-thinking",
@@ -33,7 +33,7 @@
       "description": "Live \"working on it\" line with a dot-grid glyph, shimmering label and elapsed timer.",
       "type": "registry:ui",
       "path": "components/ai/agent-thinking.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/agent-thinking.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/agent-thinking.json"
     },
     {
       "name": "ai-action-button",
@@ -41,7 +41,7 @@
       "description": "Quick AI shortcut button (Ask AI, Summarize, Rewrite) in filled, outline and ghost styles.",
       "type": "registry:ui",
       "path": "components/ai/ai-action-button.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/ai-action-button.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/ai-action-button.json"
     },
     {
       "name": "ai-assisted-input",
@@ -49,7 +49,7 @@
       "description": "Text field with an inline sparkle trigger that drafts or improves the value.",
       "type": "registry:ui",
       "path": "components/ai/ai-assisted-input.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/ai-assisted-input.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/ai-assisted-input.json"
     },
     {
       "name": "ai-chat-demo",
@@ -57,7 +57,7 @@
       "description": "The whole AI layer working together: a scripted chat that runs without a model.",
       "type": "registry:ui",
       "path": "components/ai/ai-chat-demo.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/ai-chat-demo.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/ai-chat-demo.json"
     },
     {
       "name": "answer-feedback",
@@ -65,7 +65,7 @@
       "description": "Thumbs up / down on an answer, with reason chips, an optional note and undo.",
       "type": "registry:ui",
       "path": "components/ai/answer-feedback.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/answer-feedback.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/answer-feedback.json"
     },
     {
       "name": "answer-table",
@@ -73,7 +73,7 @@
       "description": "Compact data table rendered inside an assistant answer, with caption and column alignment.",
       "type": "registry:ui",
       "path": "components/ai/answer-table.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/answer-table.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/answer-table.json"
     },
     {
       "name": "assistant-message",
@@ -81,7 +81,7 @@
       "description": "The assistant's answer: no bubble, full reading column, streaming, error and stopped states.",
       "type": "registry:ui",
       "path": "components/ai/assistant-message.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/assistant-message.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/assistant-message.json"
     },
     {
       "name": "attachment",
@@ -89,7 +89,7 @@
       "description": "File or image tile in the composer with uploading, failed and too-large states.",
       "type": "registry:ui",
       "path": "components/ai/attachment.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/attachment.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/attachment.json"
     },
     {
       "name": "autofill",
@@ -97,7 +97,7 @@
       "description": "Form-level control that fills several AI-assisted inputs at once from CRM context.",
       "type": "registry:ui",
       "path": "components/ai/autofill.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/autofill.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/autofill.json"
     },
     {
       "name": "chat-container",
@@ -105,7 +105,7 @@
       "description": "The assistant surface: header, scrolling message log and docked composer, as page, side panel or mobile.",
       "type": "registry:ui",
       "path": "components/ai/chat-container.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/chat-container.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/chat-container.json"
     },
     {
       "name": "code-block",
@@ -113,7 +113,7 @@
       "description": "Monospace code block with language label and copy button, for answers.",
       "type": "registry:ui",
       "path": "components/ai/code-block.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/code-block.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/code-block.json"
     },
     {
       "name": "composer-rim",
@@ -121,7 +121,7 @@
       "description": "Busy state for the composer: a light band travelling round its border while the assistant answers.",
       "type": "registry:ui",
       "path": "components/ai/composer-rim.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/composer-rim.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/composer-rim.json"
     },
     {
       "name": "context-chip",
@@ -129,7 +129,7 @@
       "description": "Removable chip for a deal, contact, company, task, email or meeting attached to a prompt.",
       "type": "registry:ui",
       "path": "components/ai/context-chip.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/context-chip.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/context-chip.json"
     },
     {
       "name": "conversation-history",
@@ -137,7 +137,7 @@
       "description": "Pinned and recent conversations list with active, hover and inline-rename rows.",
       "type": "registry:ui",
       "path": "components/ai/conversation-history.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/conversation-history.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/conversation-history.json"
     },
     {
       "name": "follow-up-suggestions",
@@ -145,7 +145,7 @@
       "description": "Two or three dismissible next questions under the latest answer.",
       "type": "registry:ui",
       "path": "components/ai/follow-up-suggestions.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/follow-up-suggestions.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/follow-up-suggestions.json"
     },
     {
       "name": "generate-button",
@@ -153,7 +153,7 @@
       "description": "The one gradient AI button: the hero call to action when generation is the main action.",
       "type": "registry:ui",
       "path": "components/ai/generate-button.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/generate-button.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/generate-button.json"
     },
     {
       "name": "generation-progress",
@@ -161,7 +161,7 @@
       "description": "Named stages of a longer generation: done, active and pending.",
       "type": "registry:ui",
       "path": "components/ai/generation-progress.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/generation-progress.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/generation-progress.json"
     },
     {
       "name": "message-actions",
@@ -169,7 +169,7 @@
       "description": "Row under a message: copy, regenerate, share, read aloud, version switcher and timestamp.",
       "type": "registry:ui",
       "path": "components/ai/message-actions.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/message-actions.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/message-actions.json"
     },
     {
       "name": "prompt-input",
@@ -177,7 +177,7 @@
       "description": "The chat composer: auto-growing text, context chips, attachments, drag-and-drop, voice and stop.",
       "type": "registry:ui",
       "path": "components/ai/prompt-input.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/prompt-input.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/prompt-input.json"
     },
     {
       "name": "reasoning-status",
@@ -185,7 +185,7 @@
       "description": "Inline or chip status line for what the assistant is doing (\"Searching deals\").",
       "type": "registry:ui",
       "path": "components/ai/reasoning-status.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/reasoning-status.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/reasoning-status.json"
     },
     {
       "name": "regenerate",
@@ -193,7 +193,7 @@
       "description": "Regenerate button and version switcher for an answer.",
       "type": "registry:ui",
       "path": "components/ai/regenerate.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/regenerate.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/regenerate.json"
     },
     {
       "name": "response-completion",
@@ -201,7 +201,7 @@
       "description": "Settles a finished answer: shows message actions and the AI disclaimer.",
       "type": "registry:ui",
       "path": "components/ai/response-completion.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/response-completion.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/response-completion.json"
     },
     {
       "name": "response-error",
@@ -209,7 +209,7 @@
       "description": "Inline error for a failed answer (offline, rate-limited, filtered, too long) with retry.",
       "type": "registry:ui",
       "path": "components/ai/response-error.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/response-error.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/response-error.json"
     },
     {
       "name": "response-interruption",
@@ -217,7 +217,7 @@
       "description": "Marks an answer that was stopped part-way, with continue and regenerate.",
       "type": "registry:ui",
       "path": "components/ai/response-interruption.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/response-interruption.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/response-interruption.json"
     },
     {
       "name": "retry-button",
@@ -225,7 +225,7 @@
       "description": "Retry button with a busy state, used by response errors.",
       "type": "registry:ui",
       "path": "components/ai/retry-button.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/retry-button.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/retry-button.json"
     },
     {
       "name": "source",
@@ -233,7 +233,7 @@
       "description": "Source list (email, deal, call, document) and inline numbered citations for answers.",
       "type": "registry:ui",
       "path": "components/ai/source.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/source.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/source.json"
     },
     {
       "name": "stop-generation",
@@ -241,7 +241,7 @@
       "description": "Stop button shown in the composer while an answer streams; icon-only or labelled.",
       "type": "registry:ui",
       "path": "components/ai/stop-generation.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/stop-generation.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/stop-generation.json"
     },
     {
       "name": "streamed-text",
@@ -249,7 +249,7 @@
       "description": "An answer arriving over the wire: words blur in as they stream.",
       "type": "registry:ui",
       "path": "components/ai/streamed-text.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/streamed-text.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/streamed-text.json"
     },
     {
       "name": "streaming-response",
@@ -257,7 +257,7 @@
       "description": "Partial answer with a status line and optional cursor while text streams in.",
       "type": "registry:ui",
       "path": "components/ai/streaming-response.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/streaming-response.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/streaming-response.json"
     },
     {
       "name": "suggested-prompts",
@@ -265,7 +265,7 @@
       "description": "Starter prompts for an empty chat, as cards or a list.",
       "type": "registry:ui",
       "path": "components/ai/suggested-prompts.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/suggested-prompts.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/suggested-prompts.json"
     },
     {
       "name": "thinking",
@@ -273,7 +273,7 @@
       "description": "Thinking block above an answer: live while processing, then collapses to \"Thought for N seconds\".",
       "type": "registry:ui",
       "path": "components/ai/thinking.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/thinking.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/thinking.json"
     },
     {
       "name": "thread",
@@ -281,7 +281,7 @@
       "description": "Groups the alternate versions of a regenerated answer with a version switcher.",
       "type": "registry:ui",
       "path": "components/ai/thread.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/thread.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/thread.json"
     },
     {
       "name": "transform-menu",
@@ -289,7 +289,7 @@
       "description": "AI menu for rewriting text: change tone, translate, shorter, longer, simplify.",
       "type": "registry:ui",
       "path": "components/ai/transform-menu.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/transform-menu.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/transform-menu.json"
     },
     {
       "name": "user-message",
@@ -297,7 +297,7 @@
       "description": "The person's turn as an end-aligned bubble with context chips, attachments, show more and copy.",
       "type": "registry:ui",
       "path": "components/ai/user-message.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/user-message.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/user-message.json"
     },
     {
       "name": "voice-indicator",
@@ -305,7 +305,7 @@
       "description": "Recording / transcribing indicator for voice input with elapsed time.",
       "type": "registry:ui",
       "path": "components/ai/voice-indicator.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/voice-indicator.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/voice-indicator.json"
     },
     {
       "name": "activity-timeline",
@@ -313,7 +313,7 @@
       "description": "Calls, emails, notes, meetings and stage changes on a record, grouped by day.",
       "type": "registry:block",
       "path": "components/application/activity-timeline/activity-timeline.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/activity-timeline.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/activity-timeline.json"
     },
     {
       "name": "cards-action-card",
@@ -321,7 +321,7 @@
       "description": "Card for one decision: icon tile, title, description, primary and secondary action.",
       "type": "registry:block",
       "path": "components/application/cards/action-card.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/cards-action-card.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/cards-action-card.json"
     },
     {
       "name": "alert-card",
@@ -329,7 +329,7 @@
       "description": "Elevated status card (info, success, warning, error) with a next-step link.",
       "type": "registry:block",
       "path": "components/application/cards/alert-card.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/alert-card.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/alert-card.json"
     },
     {
       "name": "basic-card",
@@ -337,7 +337,7 @@
       "description": "Card with title, optional description and overflow menu.",
       "type": "registry:block",
       "path": "components/application/cards/basic-card.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/basic-card.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/basic-card.json"
     },
     {
       "name": "chart-card",
@@ -345,7 +345,7 @@
       "description": "Full-size dashboard chart card with headline number, trend and bar chart; loading, empty and error states.",
       "type": "registry:block",
       "path": "components/application/cards/chart-card.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/chart-card.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/chart-card.json"
     },
     {
       "name": "compact-card",
@@ -353,7 +353,7 @@
       "description": "Dense one-row card: icon tile, title and meta line, overflow menu.",
       "type": "registry:block",
       "path": "components/application/cards/compact-card.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/compact-card.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/compact-card.json"
     },
     {
       "name": "expandable-card",
@@ -361,7 +361,7 @@
       "description": "Card whose content block shows and hides from its header.",
       "type": "registry:block",
       "path": "components/application/cards/expandable-card.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/expandable-card.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/expandable-card.json"
     },
     {
       "name": "icon-card",
@@ -369,7 +369,7 @@
       "description": "Card with a 40px icon tile, title, description and an optional \"View details\" link.",
       "type": "registry:block",
       "path": "components/application/cards/icon-card.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/icon-card.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/icon-card.json"
     },
     {
       "name": "icon-tile",
@@ -377,7 +377,7 @@
       "description": "Square neutral icon tile used across the card family.",
       "type": "registry:block",
       "path": "components/application/cards/icon-tile.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/icon-tile.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/icon-tile.json"
     },
     {
       "name": "image-card",
@@ -385,7 +385,7 @@
       "description": "Card with media on top, then title, description and a footer link.",
       "type": "registry:block",
       "path": "components/application/cards/image-card.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/image-card.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/image-card.json"
     },
     {
       "name": "interactive-card",
@@ -393,7 +393,7 @@
       "description": "Whole-card press target: icon tile, title and chevron.",
       "type": "registry:block",
       "path": "components/application/cards/interactive-card.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/interactive-card.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/interactive-card.json"
     },
     {
       "name": "list-card",
@@ -401,7 +401,7 @@
       "description": "Card holding a list of rows with tone icons, plus a loading skeleton row.",
       "type": "registry:block",
       "path": "components/application/cards/list-card.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/list-card.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/list-card.json"
     },
     {
       "name": "metric-card",
@@ -409,7 +409,7 @@
       "description": "KPI card: label, tabular number, trend badge and optional sparkline.",
       "type": "registry:block",
       "path": "components/application/cards/metric-card.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/metric-card.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/metric-card.json"
     },
     {
       "name": "mini-chart-card",
@@ -417,7 +417,7 @@
       "description": "Compact KPI card with a headline number over a small bar chart.",
       "type": "registry:block",
       "path": "components/application/cards/mini-chart-card.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/mini-chart-card.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/mini-chart-card.json"
     },
     {
       "name": "selection-card",
@@ -425,7 +425,7 @@
       "description": "Selectable card (Radio Card's selection variant) with a check when chosen.",
       "type": "registry:block",
       "path": "components/application/cards/selection-card.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/selection-card.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/selection-card.json"
     },
     {
       "name": "status-card",
@@ -433,7 +433,7 @@
       "description": "Standing status report card whose subject is the status itself.",
       "type": "registry:block",
       "path": "components/application/cards/status-card.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/status-card.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/status-card.json"
     },
     {
       "name": "trend-badge",
@@ -441,7 +441,7 @@
       "description": "Up / down / flat trend chip toned by what the change means.",
       "type": "registry:block",
       "path": "components/application/cards/trend-badge.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/trend-badge.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/trend-badge.json"
     },
     {
       "name": "bar-chart",
@@ -449,7 +449,7 @@
       "description": "Recharts bar chart in the system's colours with the last bar highlighted.",
       "type": "registry:block",
       "path": "components/application/charts/bar-chart.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/bar-chart.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/bar-chart.json"
     },
     {
       "name": "sparkline",
@@ -457,7 +457,7 @@
       "description": "Tiny trend line toned positive, negative or neutral.",
       "type": "registry:block",
       "path": "components/application/charts/sparkline.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/sparkline.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/sparkline.json"
     },
     {
       "name": "data-table",
@@ -465,7 +465,7 @@
       "description": "TanStack table with sorting, row selection, bulk toolbar and pagination; becomes a list on small screens.",
       "type": "registry:block",
       "path": "components/application/data-table/data-table.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/data-table.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/data-table.json"
     },
     {
       "name": "table-cells",
@@ -473,7 +473,7 @@
       "description": "Cell renderers for Data Table: text, primary with avatar, link, avatar stack, badges.",
       "type": "registry:block",
       "path": "components/application/data-table/table-cells.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/table-cells.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/table-cells.json"
     },
     {
       "name": "filter-builder",
@@ -481,7 +481,7 @@
       "description": "Field / operator / value filter rows joined by And or Or, plus saved views.",
       "type": "registry:block",
       "path": "components/application/filter-builder/filter-builder.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/filter-builder.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/filter-builder.json"
     },
     {
       "name": "notification-center",
@@ -489,7 +489,7 @@
       "description": "Tabbed notification inbox grouped by day, with unread dots and inline actions.",
       "type": "registry:block",
       "path": "components/application/notification-center/notification-center.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/notification-center.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/notification-center.json"
     },
     {
       "name": "page-header",
@@ -497,7 +497,7 @@
       "description": "Page title, subheading and actions; stacks on mobile.",
       "type": "registry:block",
       "path": "components/application/page-header/page-header.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/page-header.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/page-header.json"
     },
     {
       "name": "pipeline-board",
@@ -505,7 +505,7 @@
       "description": "Kanban of deal cards in stage columns with counts and totals; drag or keyboard \"Move to\".",
       "type": "registry:block",
       "path": "components/application/pipeline-board/pipeline-board.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/pipeline-board.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/pipeline-board.json"
     },
     {
       "name": "billing-toggle",
@@ -513,7 +513,7 @@
       "description": "Monthly / yearly switch for pricing.",
       "type": "registry:block",
       "path": "components/application/pricing/billing-toggle.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/billing-toggle.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/billing-toggle.json"
     },
     {
       "name": "feature-comparison",
@@ -521,7 +521,7 @@
       "description": "Plan-by-feature comparison table with a highlighted plan.",
       "type": "registry:block",
       "path": "components/application/pricing/feature-comparison.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/feature-comparison.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/feature-comparison.json"
     },
     {
       "name": "pricing-card",
@@ -529,7 +529,7 @@
       "description": "Plan card: name, price, feature list and call to action, with a popular tag.",
       "type": "registry:block",
       "path": "components/application/pricing/pricing-card.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/pricing-card.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/pricing-card.json"
     },
     {
       "name": "pricing-with-toggle",
@@ -537,7 +537,7 @@
       "description": "Pricing cards side by side with a monthly / yearly toggle.",
       "type": "registry:block",
       "path": "components/application/pricing/pricing-with-toggle.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/pricing-with-toggle.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/pricing-with-toggle.json"
     },
     {
       "name": "record-header",
@@ -545,7 +545,7 @@
       "description": "Deal or contact header: logo or avatar, name, owner, stage, value, key fields and actions.",
       "type": "registry:block",
       "path": "components/application/record-header/record-header.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/record-header.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/record-header.json"
     },
     {
       "name": "scheduler",
@@ -553,7 +553,7 @@
       "description": "Week or day time grid for meetings.",
       "type": "registry:block",
       "path": "components/application/scheduler/scheduler.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/scheduler.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/scheduler.json"
     },
     {
       "name": "nav-item",
@@ -561,7 +561,7 @@
       "description": "Sidebar nav row and section, icon-only when the rail is collapsed.",
       "type": "registry:block",
       "path": "components/application/sidebar/nav-item.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/nav-item.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/nav-item.json"
     },
     {
       "name": "sidebar",
@@ -569,7 +569,7 @@
       "description": "App sidebar: brand row, nav sections, counts and user footer; collapses to a rail.",
       "type": "registry:block",
       "path": "components/application/sidebar/sidebar.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/sidebar.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/sidebar.json"
     },
     {
       "name": "top-nav",
@@ -577,7 +577,7 @@
       "description": "Top bar: logo, search, notifications and account menu.",
       "type": "registry:block",
       "path": "components/application/top-nav/top-nav.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/top-nav.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/top-nav.json"
     },
     {
       "name": "accordion",
@@ -585,7 +585,7 @@
       "description": "Sections that expand in place, built on React Aria Disclosure.",
       "type": "registry:ui",
       "path": "components/base/accordion/accordion.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/accordion.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/accordion.json"
     },
     {
       "name": "alert",
@@ -593,7 +593,7 @@
       "description": "Inline persistent status banner in info, success, warning and error tones.",
       "type": "registry:ui",
       "path": "components/base/alert/alert.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/alert.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/alert.json"
     },
     {
       "name": "avatar-group",
@@ -601,7 +601,7 @@
       "description": "Overlapping avatar stack with a \"+N\" overflow count.",
       "type": "registry:ui",
       "path": "components/base/avatar/avatar-group.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/avatar-group.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/avatar-group.json"
     },
     {
       "name": "avatar",
@@ -609,7 +609,7 @@
       "description": "Image or initials avatar in five sizes, with an optional presence dot.",
       "type": "registry:ui",
       "path": "components/base/avatar/avatar.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/avatar.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/avatar.json"
     },
     {
       "name": "badge",
@@ -617,7 +617,7 @@
       "description": "Status badge in neutral, info, success, warning, error and brand.",
       "type": "registry:ui",
       "path": "components/base/badge/badge.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/badge.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/badge.json"
     },
     {
       "name": "count-badge",
@@ -625,7 +625,7 @@
       "description": "Numeric or dot counter (\"99+\" overflow) in three sizes.",
       "type": "registry:ui",
       "path": "components/base/badge/count-badge.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/count-badge.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/count-badge.json"
     },
     {
       "name": "bottom-sheet",
@@ -633,7 +633,7 @@
       "description": "Phone presentation of a modal: sheet from the bottom with grabber and stacked actions.",
       "type": "registry:ui",
       "path": "components/base/bottom-sheet/bottom-sheet.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/bottom-sheet.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/bottom-sheet.json"
     },
     {
       "name": "breadcrumb",
@@ -641,7 +641,7 @@
       "description": "Breadcrumb trail with optional icons; the last crumb is the current page.",
       "type": "registry:ui",
       "path": "components/base/breadcrumb/breadcrumb.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/breadcrumb.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/breadcrumb.json"
     },
     {
       "name": "button-group",
@@ -649,7 +649,7 @@
       "description": "Row of buttons fused into one bordered control.",
       "type": "registry:ui",
       "path": "components/base/buttons/button-group.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/button-group.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/button-group.json"
     },
     {
       "name": "button",
@@ -657,7 +657,7 @@
       "description": "Primary, secondary, tertiary, neutral, ghost, destructive and link buttons in three sizes, with icons and loading.",
       "type": "registry:ui",
       "path": "components/base/buttons/button.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/button.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/button.json"
     },
     {
       "name": "icon-button",
@@ -665,7 +665,7 @@
       "description": "Square icon-only button with the same variants and sizes as Button.",
       "type": "registry:ui",
       "path": "components/base/buttons/icon-button.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/icon-button.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/icon-button.json"
     },
     {
       "name": "link",
@@ -673,7 +673,7 @@
       "description": "Inline text link with optional trailing icon.",
       "type": "registry:ui",
       "path": "components/base/buttons/link.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/link.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/link.json"
     },
     {
       "name": "card",
@@ -681,7 +681,7 @@
       "description": "Card shell: raised surface, border and shadow, optional tone, link or press target.",
       "type": "registry:ui",
       "path": "components/base/card/card.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/card.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/card.json"
     },
     {
       "name": "checkbox",
@@ -689,7 +689,7 @@
       "description": "React Aria checkbox with indeterminate, disabled and error states.",
       "type": "registry:ui",
       "path": "components/base/checkbox/checkbox.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/checkbox.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/checkbox.json"
     },
     {
       "name": "command-menu",
@@ -697,7 +697,7 @@
       "description": "Command palette panel: search field, grouped commands, icons and shortcuts.",
       "type": "registry:ui",
       "path": "components/base/command-menu/command-menu.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/command-menu.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/command-menu.json"
     },
     {
       "name": "date-picker",
@@ -705,7 +705,7 @@
       "description": "Date field with a calendar popover, plus TimeField and TimeSelect, built on React Aria.",
       "type": "registry:ui",
       "path": "components/base/date-picker/date-picker.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/date-picker.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/date-picker.json"
     },
     {
       "name": "date-range-picker",
@@ -713,7 +713,7 @@
       "description": "Start-end date field with a range calendar and optional presets.",
       "type": "registry:ui",
       "path": "components/base/date-picker/date-range-picker.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/date-range-picker.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/date-range-picker.json"
     },
     {
       "name": "divider",
@@ -721,7 +721,7 @@
       "description": "Horizontal or vertical 1px rule.",
       "type": "registry:ui",
       "path": "components/base/divider/divider.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/divider.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/divider.json"
     },
     {
       "name": "drawer",
@@ -729,7 +729,7 @@
       "description": "Edge panel over a scrim with header, scrolling body and footer actions.",
       "type": "registry:ui",
       "path": "components/base/drawer/drawer.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/drawer.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/drawer.json"
     },
     {
       "name": "dropdown",
@@ -737,7 +737,7 @@
       "description": "Select-like trigger that opens a menu of options.",
       "type": "registry:ui",
       "path": "components/base/dropdown/dropdown.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/dropdown.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/dropdown.json"
     },
     {
       "name": "empty-state",
@@ -745,7 +745,7 @@
       "description": "Why nothing is here and the next action: icon, title, description, CTA.",
       "type": "registry:ui",
       "path": "components/base/empty-state/empty-state.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/empty-state.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/empty-state.json"
     },
     {
       "name": "file-upload",
@@ -753,7 +753,7 @@
       "description": "Drag-and-drop dropzone plus file rows with progress, error, cancel and retry.",
       "type": "registry:ui",
       "path": "components/base/file-upload/file-upload.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/file-upload.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/file-upload.json"
     },
     {
       "name": "inline-edit",
@@ -761,7 +761,7 @@
       "description": "Edit a value in place with save / cancel, saving and error states.",
       "type": "registry:ui",
       "path": "components/base/inline-edit/inline-edit.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/inline-edit.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/inline-edit.json"
     },
     {
       "name": "combobox",
@@ -769,7 +769,7 @@
       "description": "Text field that filters a list as you type, with loading and empty states.",
       "type": "registry:ui",
       "path": "components/base/input/combobox.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/combobox.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/combobox.json"
     },
     {
       "name": "field",
@@ -777,7 +777,7 @@
       "description": "Shared field pattern: label, field styles and help / error message.",
       "type": "registry:ui",
       "path": "components/base/input/field.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/field.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/field.json"
     },
     {
       "name": "input",
@@ -785,7 +785,7 @@
       "description": "Text input with label, hint, icons, addons, password toggle and error / success states.",
       "type": "registry:ui",
       "path": "components/base/input/input.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/input.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/input.json"
     },
     {
       "name": "number-field",
@@ -793,7 +793,7 @@
       "description": "Currency and quantity input with steppers, limits and locale formatting.",
       "type": "registry:ui",
       "path": "components/base/input/number-field.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/number-field.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/number-field.json"
     },
     {
       "name": "phone-input",
@@ -801,7 +801,7 @@
       "description": "Country code select joined to a phone number field.",
       "type": "registry:ui",
       "path": "components/base/input/phone-input.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/phone-input.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/phone-input.json"
     },
     {
       "name": "search-input",
@@ -809,7 +809,7 @@
       "description": "Search field with a leading icon and clear button.",
       "type": "registry:ui",
       "path": "components/base/input/search-input.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/search-input.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/search-input.json"
     },
     {
       "name": "textarea",
@@ -817,7 +817,7 @@
       "description": "Multiline text field with label, hint, character count and states.",
       "type": "registry:ui",
       "path": "components/base/input/textarea.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/textarea.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/textarea.json"
     },
     {
       "name": "token-input",
@@ -825,7 +825,7 @@
       "description": "Several values in one field (recipients, tags) with suggestions and validation.",
       "type": "registry:ui",
       "path": "components/base/input/token-input.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/token-input.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/token-input.json"
     },
     {
       "name": "chip",
@@ -833,7 +833,7 @@
       "description": "Assist, filter and input chips.",
       "type": "registry:ui",
       "path": "components/base/label/chip.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/chip.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/chip.json"
     },
     {
       "name": "tag",
@@ -841,7 +841,7 @@
       "description": "Subtle or outline tag in three sizes with optional icon and remove.",
       "type": "registry:ui",
       "path": "components/base/label/tag.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/tag.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/tag.json"
     },
     {
       "name": "loading-dots",
@@ -849,7 +849,7 @@
       "description": "Three pulsing dots for short inline waits.",
       "type": "registry:ui",
       "path": "components/base/loading-dots/loading-dots.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/loading-dots.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/loading-dots.json"
     },
     {
       "name": "context-menu",
@@ -857,7 +857,7 @@
       "description": "Menu opened at the pointer on right-click, or by Shift+F10.",
       "type": "registry:ui",
       "path": "components/base/menu/context-menu.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/context-menu.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/context-menu.json"
     },
     {
       "name": "menu",
@@ -865,7 +865,7 @@
       "description": "Menu panel with optional header and footer; items with icons, shortcuts, checkboxes and drag handles.",
       "type": "registry:ui",
       "path": "components/base/menu/menu.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/menu.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/menu.json"
     },
     {
       "name": "modal",
@@ -873,7 +873,7 @@
       "description": "Dialog that blocks the page until the person responds, with header, body and actions.",
       "type": "registry:ui",
       "path": "components/base/modal/modal.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/modal.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/modal.json"
     },
     {
       "name": "pagination",
@@ -881,7 +881,7 @@
       "description": "Numbered pagination with previous / next and ellipsis.",
       "type": "registry:ui",
       "path": "components/base/pagination/pagination.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/pagination.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/pagination.json"
     },
     {
       "name": "popover",
@@ -889,7 +889,7 @@
       "description": "Lightest anchored overlay: free content, dismissed on outside press or Escape.",
       "type": "registry:ui",
       "path": "components/base/popover/popover.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/popover.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/popover.json"
     },
     {
       "name": "progress",
@@ -897,7 +897,7 @@
       "description": "Determinate progress bar with optional percentage.",
       "type": "registry:ui",
       "path": "components/base/progress/progress.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/progress.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/progress.json"
     },
     {
       "name": "radio-card",
@@ -905,7 +905,7 @@
       "description": "Bordered selectable card driven by a radio, in several layouts.",
       "type": "registry:ui",
       "path": "components/base/radio-card/radio-card.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/radio-card.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/radio-card.json"
     },
     {
       "name": "radio",
@@ -913,7 +913,7 @@
       "description": "React Aria radio group and radio.",
       "type": "registry:ui",
       "path": "components/base/radio/radio.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/radio.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/radio.json"
     },
     {
       "name": "segmented-control",
@@ -921,7 +921,7 @@
       "description": "Pick one of two to five views or modes.",
       "type": "registry:ui",
       "path": "components/base/segmented-control/segmented-control.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/segmented-control.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/segmented-control.json"
     },
     {
       "name": "select",
@@ -929,7 +929,7 @@
       "description": "React Aria select with label, hint, icons and states.",
       "type": "registry:ui",
       "path": "components/base/select/select.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/select.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/select.json"
     },
     {
       "name": "sentiment-scale",
@@ -937,7 +937,7 @@
       "description": "Five-face satisfaction scale as a radio group.",
       "type": "registry:ui",
       "path": "components/base/sentiment-scale/sentiment-scale.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/sentiment-scale.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/sentiment-scale.json"
     },
     {
       "name": "skeleton",
@@ -945,7 +945,7 @@
       "description": "Content-shaped loading placeholders with a sweep; static under reduced motion.",
       "type": "registry:ui",
       "path": "components/base/skeleton/skeleton.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/skeleton.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/skeleton.json"
     },
     {
       "name": "slider",
@@ -953,7 +953,7 @@
       "description": "Slider with keyboard control.",
       "type": "registry:ui",
       "path": "components/base/slider/slider.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/slider.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/slider.json"
     },
     {
       "name": "spinner",
@@ -961,7 +961,7 @@
       "description": "Indeterminate loading spinner in three sizes.",
       "type": "registry:ui",
       "path": "components/base/spinner/spinner.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/spinner.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/spinner.json"
     },
     {
       "name": "status-dot",
@@ -969,7 +969,7 @@
       "description": "Presence (online, away, busy, offline) or tone dot with optional label.",
       "type": "registry:ui",
       "path": "components/base/status-dot/status-dot.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/status-dot.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/status-dot.json"
     },
     {
       "name": "stepper",
@@ -977,7 +977,7 @@
       "description": "Numbered progress through a fixed sequence of steps.",
       "type": "registry:ui",
       "path": "components/base/stepper/stepper.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/stepper.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/stepper.json"
     },
     {
       "name": "switch",
@@ -985,7 +985,7 @@
       "description": "Toggle switch that takes effect immediately.",
       "type": "registry:ui",
       "path": "components/base/switch/switch.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/switch.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/switch.json"
     },
     {
       "name": "tabs",
@@ -993,7 +993,7 @@
       "description": "Text tabs with an underline indicator, built on React Aria.",
       "type": "registry:ui",
       "path": "components/base/tabs/tabs.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/tabs.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/tabs.json"
     },
     {
       "name": "toast",
@@ -1001,7 +1001,7 @@
       "description": "Transient confirmation cards with actions, stacking and auto-dismiss.",
       "type": "registry:ui",
       "path": "components/base/toast/toast.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/toast.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/toast.json"
     },
     {
       "name": "tooltip",
@@ -1009,7 +1009,7 @@
       "description": "Short explanation on hover and keyboard focus.",
       "type": "registry:ui",
       "path": "components/base/tooltip/tooltip.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/tooltip.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/tooltip.json"
     },
     {
       "name": "tree",
@@ -1017,7 +1017,7 @@
       "description": "Nested, expandable rows (territories, folders, account hierarchies) on React Aria Tree.",
       "type": "registry:ui",
       "path": "components/base/tree/tree.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/tree.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/tree.json"
     },
     {
       "name": "logo",
@@ -1025,7 +1025,7 @@
       "description": "Sameer SA monogram in Text/Primary (ink on light, near-white on dark), alone or with the product name.",
       "type": "registry:ui",
       "path": "components/foundations/brand/logo.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/logo.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/logo.json"
     },
     {
       "name": "direction",
@@ -1033,7 +1033,7 @@
       "description": "DirectionProvider and useDirection(): sets dir, lang and React Aria locale for RTL.",
       "type": "registry:ui",
       "path": "components/foundations/direction/direction.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/direction.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/direction.json"
     },
     {
       "name": "chevrons",
@@ -1041,7 +1041,7 @@
       "description": "Small custom chevron glyphs used by selects, menus and tables.",
       "type": "registry:ui",
       "path": "components/foundations/icons/chevrons.tsx",
-      "url": "https://ds-psi-six.vercel.app/r/chevrons.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/chevrons.json"
     },
     {
       "name": "directional-icon",
@@ -1049,7 +1049,7 @@
       "description": "Mirrors navigation icons in RTL; leaves logos and media icons alone.",
       "type": "registry:lib",
       "path": "utils/directional-icon.ts",
-      "url": "https://ds-psi-six.vercel.app/r/directional-icon.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/directional-icon.json"
     },
     {
       "name": "scroll-direction",
@@ -1057,7 +1057,7 @@
       "description": "Helpers that normalise horizontal scroll offsets across LTR and RTL.",
       "type": "registry:lib",
       "path": "utils/scroll-direction.ts",
-      "url": "https://ds-psi-six.vercel.app/r/scroll-direction.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/scroll-direction.json"
     },
     {
       "name": "use-dismiss-on-outside-press",
@@ -1065,7 +1065,7 @@
       "description": "Hooks that close a non-modal popover on outside press and toggle it from its trigger.",
       "type": "registry:lib",
       "path": "utils/use-dismiss-on-outside-press.ts",
-      "url": "https://ds-psi-six.vercel.app/r/use-dismiss-on-outside-press.json"
+      "url": "https://designsystem.sameeracharya.com.np/r/use-dismiss-on-outside-press.json"
     }
   ]
 }

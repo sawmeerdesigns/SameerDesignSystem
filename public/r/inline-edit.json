@@ -9,10 +9,10 @@
     "react-aria-components@^1.17.0"
   ],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/icon-button.json",
-    "https://ds-psi-six.vercel.app/r/input.json",
-    "https://ds-psi-six.vercel.app/r/spinner.json",
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/icon-button.json",
+    "https://designsystem.sameeracharya.com.np/r/input.json",
+    "https://designsystem.sameeracharya.com.np/r/spinner.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

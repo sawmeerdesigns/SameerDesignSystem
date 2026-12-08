@@ -9,8 +9,8 @@
     "motion@^12.42.2"
   ],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/message-actions.json",
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/message-actions.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

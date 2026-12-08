@@ -6,10 +6,10 @@
   "description": "Pricing cards side by side with a monthly / yearly toggle.",
   "dependencies": [],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/billing-toggle.json",
-    "https://ds-psi-six.vercel.app/r/button.json",
-    "https://ds-psi-six.vercel.app/r/pricing-card.json",
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/billing-toggle.json",
+    "https://designsystem.sameeracharya.com.np/r/button.json",
+    "https://designsystem.sameeracharya.com.np/r/pricing-card.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

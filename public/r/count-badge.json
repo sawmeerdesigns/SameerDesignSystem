@@ -6,7 +6,7 @@
   "description": "Numeric or dot counter (\"99+\" overflow) in three sizes.",
   "dependencies": [],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

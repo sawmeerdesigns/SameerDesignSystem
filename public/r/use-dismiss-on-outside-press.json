@@ -6,7 +6,7 @@
   "description": "Hooks that close a non-modal popover on outside press and toggle it from its trigger.",
   "dependencies": [],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

@@ -6,9 +6,9 @@
   "description": "Partial answer with a status line and optional cursor while text streams in.",
   "dependencies": [],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/reasoning-status.json",
-    "https://ds-psi-six.vercel.app/r/streamed-text.json",
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/reasoning-status.json",
+    "https://designsystem.sameeracharya.com.np/r/streamed-text.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

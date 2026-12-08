@@ -8,9 +8,9 @@
     "@remixicon/react@^4.9.0"
   ],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/loading-dots.json",
-    "https://ds-psi-six.vercel.app/r/reasoning-status.json",
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/loading-dots.json",
+    "https://designsystem.sameeracharya.com.np/r/reasoning-status.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

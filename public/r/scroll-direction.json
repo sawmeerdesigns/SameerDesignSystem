@@ -6,7 +6,7 @@
   "description": "Helpers that normalise horizontal scroll offsets across LTR and RTL.",
   "dependencies": [],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

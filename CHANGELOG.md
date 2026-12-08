@@ -3,6 +3,12 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Custom domain: designsystem.sameeracharya.com.np
+
+- The site is now served at **https://designsystem.sameeracharya.com.np** (Vercel DNS, Let's Encrypt certificate). ds-psi-six.vercel.app keeps working.
+- Install commands, the registry (`public/r/*.json` dependencies), the README and the case study use the new address. It comes from one constant, `SITE` in `app/site/nav.ts`, overridable with `NEXT_PUBLIC_SITE_URL`; the registry builder also reads `REGISTRY_URL`.
+- The root layout sets `metadataBase`, so Open Graph and other metadata URLs resolve to absolute addresses on the domain.
+
 ## 2026-12-08 · Case study: shadows section as a checklist
 
 - Removed the Before / After card beside the shadows text. The section is now one column, so "Shadows that read as edges, not halos" sits on one line on desktop.

@@ -6,7 +6,7 @@
   "description": "Content-shaped loading placeholders with a sweep; static under reduced motion.",
   "dependencies": [],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

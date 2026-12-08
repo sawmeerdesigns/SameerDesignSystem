@@ -9,8 +9,8 @@
     "react-aria-components@^1.17.0"
   ],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/skeleton.json",
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/skeleton.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

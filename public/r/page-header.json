@@ -6,7 +6,7 @@
   "description": "Page title, subheading and actions; stacks on mobile.",
   "dependencies": [],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

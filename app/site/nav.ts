@@ -16,7 +16,11 @@ export const GUIDES = [
 ] as const;
 
 export const REPO = "https://github.com/sawmeerdesigns/SameerDesignSystem";
-export const SITE = "https://ds-psi-six.vercel.app";
+/**
+ * The production address: install commands, registry URLs and metadata. Set NEXT_PUBLIC_SITE_URL to override it;
+ * previews keep this value so commands copied from a preview still install from production.
+ */
+export const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://designsystem.sameeracharya.com.np").replace(/\/$/, "");
 
 /** Everything the sidebar and ⌘K search list: guides, then every component by group. */
 export const SECTIONS = [

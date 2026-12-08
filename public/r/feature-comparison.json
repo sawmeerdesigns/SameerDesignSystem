@@ -8,9 +8,9 @@
     "@remixicon/react@^4.9.0"
   ],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/button.json",
-    "https://ds-psi-six.vercel.app/r/pricing-card.json",
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/button.json",
+    "https://designsystem.sameeracharya.com.np/r/pricing-card.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

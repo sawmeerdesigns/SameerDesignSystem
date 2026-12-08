@@ -6,7 +6,7 @@
   "description": "Status badge in neutral, info, success, warning, error and brand.",
   "dependencies": [],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

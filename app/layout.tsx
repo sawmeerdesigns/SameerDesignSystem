@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE } from "@/app/site/nav";
 import { Manrope, Roboto_Mono } from "next/font/google";
 import { DirectionProvider } from "@/components/foundations/direction/direction";
 import "@/styles/globals.css";
@@ -7,6 +8,7 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", displa
 const robotoMono = Roboto_Mono({ subsets: ["latin"], variable: "--font-roboto-mono", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   title: "Sameer Design System",
   description: "A React design system for your interface: components, AI patterns and tokens, built from Figma with React Aria and Tailwind CSS.",
 };

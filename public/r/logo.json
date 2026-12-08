@@ -6,7 +6,7 @@
   "description": "Sameer SA monogram in Text/Primary (ink on light, near-white on dark), alone or with the product name.",
   "dependencies": [],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

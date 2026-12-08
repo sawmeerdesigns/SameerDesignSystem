@@ -10,13 +10,13 @@
     "react-aria-components@^1.17.0"
   ],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/button.json",
-    "https://ds-psi-six.vercel.app/r/checkbox.json",
-    "https://ds-psi-six.vercel.app/r/dropdown.json",
-    "https://ds-psi-six.vercel.app/r/icon-button.json",
-    "https://ds-psi-six.vercel.app/r/search-input.json",
-    "https://ds-psi-six.vercel.app/r/skeleton.json",
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/button.json",
+    "https://designsystem.sameeracharya.com.np/r/checkbox.json",
+    "https://designsystem.sameeracharya.com.np/r/dropdown.json",
+    "https://designsystem.sameeracharya.com.np/r/icon-button.json",
+    "https://designsystem.sameeracharya.com.np/r/search-input.json",
+    "https://designsystem.sameeracharya.com.np/r/skeleton.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

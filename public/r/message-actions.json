@@ -8,11 +8,11 @@
     "@remixicon/react@^4.9.0"
   ],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/icon-button.json",
-    "https://ds-psi-six.vercel.app/r/menu.json",
-    "https://ds-psi-six.vercel.app/r/regenerate.json",
-    "https://ds-psi-six.vercel.app/r/spinner.json",
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/icon-button.json",
+    "https://designsystem.sameeracharya.com.np/r/menu.json",
+    "https://designsystem.sameeracharya.com.np/r/regenerate.json",
+    "https://designsystem.sameeracharya.com.np/r/spinner.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

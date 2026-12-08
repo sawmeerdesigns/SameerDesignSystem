@@ -6,7 +6,7 @@
   "description": "Live \"working on it\" line with a dot-grid glyph, shimmering label and elapsed timer.",
   "dependencies": [],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

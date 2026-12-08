@@ -9,10 +9,10 @@
     "react-aria-components@^1.17.0"
   ],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/composer-rim.json",
-    "https://ds-psi-six.vercel.app/r/stop-generation.json",
-    "https://ds-psi-six.vercel.app/r/theme.json",
-    "https://ds-psi-six.vercel.app/r/voice-indicator.json"
+    "https://designsystem.sameeracharya.com.np/r/composer-rim.json",
+    "https://designsystem.sameeracharya.com.np/r/stop-generation.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json",
+    "https://designsystem.sameeracharya.com.np/r/voice-indicator.json"
   ],
   "files": [
     {

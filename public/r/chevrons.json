@@ -6,7 +6,7 @@
   "description": "Small custom chevron glyphs used by selects, menus and tables.",
   "dependencies": [],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

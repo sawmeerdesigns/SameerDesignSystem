@@ -6,8 +6,8 @@
   "description": "Inline or chip status line for what the assistant is doing (\"Searching deals\").",
   "dependencies": [],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/agent-thinking.json",
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/agent-thinking.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

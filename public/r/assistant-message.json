@@ -6,13 +6,13 @@
   "description": "The assistant's answer: no bubble, full reading column, streaming, error and stopped states.",
   "dependencies": [],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/message-actions.json",
-    "https://ds-psi-six.vercel.app/r/reasoning-status.json",
-    "https://ds-psi-six.vercel.app/r/response-completion.json",
-    "https://ds-psi-six.vercel.app/r/response-error.json",
-    "https://ds-psi-six.vercel.app/r/response-interruption.json",
-    "https://ds-psi-six.vercel.app/r/streaming-response.json",
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/message-actions.json",
+    "https://designsystem.sameeracharya.com.np/r/reasoning-status.json",
+    "https://designsystem.sameeracharya.com.np/r/response-completion.json",
+    "https://designsystem.sameeracharya.com.np/r/response-error.json",
+    "https://designsystem.sameeracharya.com.np/r/response-interruption.json",
+    "https://designsystem.sameeracharya.com.np/r/streaming-response.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

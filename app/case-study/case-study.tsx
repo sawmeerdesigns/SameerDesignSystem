@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { SITE } from "@/app/site/nav";
 import { SiteHeader } from "@/app/site/site-header";
 import { FinalCta, SiteFooter } from "@/app/site/landing/footer";
 import { Faq } from "@/app/site/landing/faq";
@@ -363,7 +364,7 @@ export function CaseStudy() {
                 The library is a shadcn registry. A component installs as source into any React and Tailwind v4 project, bringing the components it builds
                 on and the npm packages it needs. There&apos;s no package to wait on: you own the code.
               </P>
-              <Command text="npx shadcn@latest add https://ds-psi-six.vercel.app/r/button.json" />
+              <Command text={`npx shadcn@latest add ${SITE}/r/button.json`} />
               <P>
                 With the registry entry in <code className="font-mono text-[0.86em] text-text-primary">components.json</code> the same line is{" "}
                 <code className="font-mono text-[0.86em] text-text-primary">npx shadcn@latest add @sameer/button</code>. The theme installs once, and dark
@@ -393,7 +394,7 @@ export function CaseStudy() {
                 ]}
               />
             </div>
-            <Shot src="/case/hero.jpg" path="ds-psi-six.vercel.app" alt="Home page hero: The design system for your interface, with Get started and Browse components buttons" />
+            <Shot src="/case/hero.jpg" path="designsystem.sameeracharya.com.np" alt="Home page hero: The design system for your interface, with Get started and Browse components buttons" />
           </div>
           <div className="mt-6 grid gap-5">
             <div className={pair}>

@@ -6,10 +6,10 @@
   "description": "Deal or contact header: logo or avatar, name, owner, stage, value, key fields and actions.",
   "dependencies": [],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/avatar.json",
-    "https://ds-psi-six.vercel.app/r/badge.json",
-    "https://ds-psi-six.vercel.app/r/skeleton.json",
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/avatar.json",
+    "https://designsystem.sameeracharya.com.np/r/badge.json",
+    "https://designsystem.sameeracharya.com.np/r/skeleton.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

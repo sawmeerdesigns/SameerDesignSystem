@@ -8,10 +8,10 @@
     "@remixicon/react@^4.9.0"
   ],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/card.json",
-    "https://ds-psi-six.vercel.app/r/icon-tile.json",
-    "https://ds-psi-six.vercel.app/r/tag.json",
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/card.json",
+    "https://designsystem.sameeracharya.com.np/r/icon-tile.json",
+    "https://designsystem.sameeracharya.com.np/r/tag.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

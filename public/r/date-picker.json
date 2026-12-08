@@ -10,9 +10,9 @@
     "react-aria-components@^1.17.0"
   ],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/field.json",
-    "https://ds-psi-six.vercel.app/r/select.json",
-    "https://ds-psi-six.vercel.app/r/theme.json"
+    "https://designsystem.sameeracharya.com.np/r/field.json",
+    "https://designsystem.sameeracharya.com.np/r/select.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json"
   ],
   "files": [
     {

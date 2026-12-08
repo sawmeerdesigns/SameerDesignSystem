@@ -8,15 +8,15 @@
     "@remixicon/react@^4.9.0"
   ],
   "registryDependencies": [
-    "https://ds-psi-six.vercel.app/r/agent-log.json",
-    "https://ds-psi-six.vercel.app/r/agent-thinking.json",
-    "https://ds-psi-six.vercel.app/r/message-actions.json",
-    "https://ds-psi-six.vercel.app/r/prompt-input.json",
-    "https://ds-psi-six.vercel.app/r/response-interruption.json",
-    "https://ds-psi-six.vercel.app/r/streamed-text.json",
-    "https://ds-psi-six.vercel.app/r/suggested-prompts.json",
-    "https://ds-psi-six.vercel.app/r/theme.json",
-    "https://ds-psi-six.vercel.app/r/user-message.json"
+    "https://designsystem.sameeracharya.com.np/r/agent-log.json",
+    "https://designsystem.sameeracharya.com.np/r/agent-thinking.json",
+    "https://designsystem.sameeracharya.com.np/r/message-actions.json",
+    "https://designsystem.sameeracharya.com.np/r/prompt-input.json",
+    "https://designsystem.sameeracharya.com.np/r/response-interruption.json",
+    "https://designsystem.sameeracharya.com.np/r/streamed-text.json",
+    "https://designsystem.sameeracharya.com.np/r/suggested-prompts.json",
+    "https://designsystem.sameeracharya.com.np/r/theme.json",
+    "https://designsystem.sameeracharya.com.np/r/user-message.json"
   ],
   "files": [
     {
