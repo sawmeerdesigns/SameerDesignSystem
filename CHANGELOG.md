@@ -3,6 +3,12 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Case study: FAQ and closing section; portfolio link
+
+- **Case study:** the changelog timeline ("The final build, in sixteen changelog entries") is removed. The 134 figure reads "documented pages" on one line.
+- **Case study ending:** the page now closes with the same FAQ and fanned-cards "Start with one component" section as the home page. The buttons under "What comes next" are gone, since that section has its own.
+- **Footer:** a Portfolio link (sameeracharya.com.np) in the Project column, on every page.
+
 ## 2026-12-08 · Dark mode is the default
 
 - The docs site opens in **dark mode**. The `dark` class ships in the page markup, so there is no light flash. Choosing light with the toggle is remembered and applied before first paint.

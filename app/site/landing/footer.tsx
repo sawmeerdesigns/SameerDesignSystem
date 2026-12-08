@@ -108,6 +108,7 @@ const COLUMNS = [
       { label: "Case study", href: "/case-study" },
       { label: "GitHub", href: REPO },
       { label: "Changelog", href: `${REPO}/blob/main/CHANGELOG.md` },
+      { label: "Portfolio", href: "https://sameeracharya.com.np" },
     ],
   },
 ];

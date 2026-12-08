@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SiteHeader } from "@/app/site/site-header";
-import { SiteFooter } from "@/app/site/landing/footer";
+import { FinalCta, SiteFooter } from "@/app/site/landing/footer";
+import { Faq } from "@/app/site/landing/faq";
 import { Mosaic } from "@/app/site/landing/mosaic";
-import { REPO } from "@/app/site/nav";
 import { OnlySection } from "@/app/gallery/section";
 import FoundationsGallery from "@/app/gallery/foundations";
 import FormsGallery from "@/app/gallery/forms";
@@ -25,35 +25,9 @@ const USAGE_ID = "data-display-data-table-select-rows-for-the-bulk-toolbar-below
 const FIGURES = [
   ["128", "components, 31 for AI"],
   ["133", "installable registry items"],
-  ["134", "documented pages, each checked"],
+  ["134", "documented pages"],
   ["250", "colour tokens, light and dark"],
   ["0", "raw hex values in components"],
-] as const;
-
-const DAYS = [
-  {
-    day: "7 December",
-    note: "Build and polish",
-    rows: [
-      ["Foundations", "Tokens, type scale and components coded from the Figma file"],
-      ["Polish", "Unslop pass on every component, with a before/after page"],
-      ["AI colour", "AI family moved from violet-teal gradients to the gold ramp"],
-      ["Gaps", "High-priority missing components and states built"],
-      ["Shadows", "Neumorphic inner shadows replaced by an outer elevation scale"],
-    ],
-  },
-  {
-    day: "8 December",
-    note: "Document and ship",
-    rows: [
-      ["Shadows v3", "Radix Themes' recipe adopted; Sonner-style toast stack"],
-      ["Gaps", "12 gap components in code, then added to Figma"],
-      ["Hierarchy", "Spacing, proximity, optical alignment, skeletons"],
-      ["Docs", "Component pages, anatomy, npx install, README"],
-      ["Usage", "Usage screens, four states on every clickable, coloured shadows"],
-      ["Website", "New docs site in BoardUI's layout, built from the library"],
-    ],
-  },
 ] as const;
 
 const NEXT = [
@@ -262,30 +236,6 @@ export function CaseStudy() {
             ))}
           </dl>
         </div>
-
-        <Section id="timeline">
-          <H2 id="timeline">The final build, in sixteen changelog entries</H2>
-          <p className="max-w-[34em] text-[18px] leading-[28.8px] text-text-secondary">
-            Every batch was committed with a changelog entry saying what changed, where, and why, in code and in Figma.
-          </p>
-          <div className="mt-7 grid gap-[clamp(20px,3vw,38.4px)] min-[601px]:grid-cols-2">
-            {DAYS.map((d) => (
-              <div key={d.day}>
-                <h3 className="flex items-baseline justify-between border-b border-text-primary pb-2 text-[18px] leading-[28.8px] font-semibold text-text-primary">
-                  {d.day} <small className="text-[14px] font-medium text-text-tertiary">{d.note}</small>
-                </h3>
-                <ol>
-                  {d.rows.map(([k, v]) => (
-                    <li key={k + v} className="grid gap-0.5 border-b border-border-subtle py-2.75 text-[15px] leading-6 min-[601px]:grid-cols-[7.5em_minmax(0,1fr)] min-[601px]:gap-3">
-                      <em className="pt-0.5 text-[13px] leading-[20.8px] font-semibold text-text-brand not-italic">{k}</em>
-                      <span className="text-text-secondary">{v}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))}
-          </div>
-        </Section>
 
         <Section id="polish">
           <div className={two}>
@@ -523,21 +473,9 @@ export function CaseStudy() {
               </div>
             ))}
           </div>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href="/components"
-              className="inline-flex h-11 items-center rounded-default border border-action-primary bg-action-primary px-4.5 text-[15px] font-medium text-text-button-primary outline-none hover:bg-action-primary-hover focus-visible:ring-2 focus-visible:ring-focus-ring"
-            >
-              Browse components
-            </a>
-            <a
-              href={REPO}
-              className="inline-flex h-11 items-center rounded-default border border-border-default bg-surface-raised px-4.5 text-[15px] font-medium text-text-primary outline-none hover:bg-surface-raised-hover focus-visible:ring-2 focus-visible:ring-focus-ring"
-            >
-              Source on GitHub
-            </a>
-          </div>
         </Section>
+        <Faq />
+        <FinalCta />
       </main>
       <SiteFooter />
     </>
