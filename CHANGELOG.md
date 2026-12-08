@@ -3,6 +3,13 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Case study page matches the Figma frame
+
+- **Spacing and placement** of `/case-study` now follow the Figma frame "Website CaseStudy Detail Page" (Portfolio file, 39:274). That means a 1112 content width with 64 gutters, 89.6 section padding, 5fr / 7fr columns with a 51.2 gap, and the frame's type sizes (56/59 title, 36/40 headings, 18/28.8 lede, 16/25.6 body, 15/24 lists). Measured at 1440, blocks land within 1–2px of the frame.
+- **Full-bleed wall** 730 tall; the demo video in the frame's 1112 × 640 slot; numbers row, ledger, tick lists, Before/After box and "What comes next" grid as in the frame.
+- **Docs section as in Figma:** anatomy beside the text, usage and button side by side. The real components are shown at their natural width and scaled to fit, and they stay interactive.
+- **Install:** the frame's command box with a Copy button is back, beside the real Installation block (now exported from the component page).
+
 ## 2026-12-08 · Case study page
 
 - **New page** `/case-study` (`app/case-study/`): how the Figma CRM library became this system. It covers the 5-month timeline, the final build's changelog, polish, shadows, documentation, install, the website, checks and what comes next.

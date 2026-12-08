@@ -74,7 +74,7 @@ function PreviewCode({ preview, name }: { preview: ReactNode; name?: string }) {
   );
 }
 
-function Installation({ names }: { names: string[] }) {
+export function Installation({ names }: { names: string[] }) {
   const [mode, setMode] = useState<"CLI" | "Manual">("CLI");
   const [pm, setPm] = useState<(typeof PMS)[number]>("npm");
   const main = names[names.length - 1];
