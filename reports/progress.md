@@ -12,3 +12,5 @@ Newest last. Times are local (Asia/Kathmandu not verified; machine time).
 - 2026-12-08 · Phase 2 done: visible description = meta = JSON-LD on component pages; FAQ data module + licence caveat; WebSite/FAQPage/BreadcrumbList/SoftwareSourceCode JSON-LD; audit extended (JSON-LD parse, sitemap coverage, heading skips). Audit 0 errors. Report `reports/aeo/phase-2-report.md`.
 - 2026-12-08 · Phase 3: /llms.txt (static route from the same data as the sitemap); llms-full.txt dropped (usage data is client-only); author skipped (D-Q3); crawler policy unchanged with research table (D-Q5); content opportunities plan. Report `reports/geo/phase-3-report.md`.
 - 2026-12-08 · Phase 4: Related components (Built with / Used in / More in group) from registry imports; registry build writes `app/gallery/registry-deps.json`. Audit 0 errors. Report `reports/seo/internal-linking-audit.md`.
+- 2026-12-08 · Phase 5: governance report (audit rules, page rules, CI recipe documented, not added).
+- 2026-12-08 · Phase 6: monitoring docs (Search Console, Bing, schema validators, analytics options), monthly template, AI visibility tracker. Nothing set up (needs owner accounts).
