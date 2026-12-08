@@ -3,6 +3,11 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Accordion: click the open content to collapse; new FAQ questions
+
+- **Accordion:** clicking anywhere in an open item's content now collapses it, not only the header. Clicks on links or controls inside the content, and clicks that end a text selection, are ignored, so links and copying still work. The header stays the keyboard and screen-reader toggle. Also in the registry copy.
+- **FAQ questions:** How do I install a component? · Is it free, or do I have to pay? · Does it support dark mode? · What is the design system built on? · Do I own the code? · Is it in Figma? · Are you open to feedback?
+
 ## 2026-12-08 · "Start with one component" fan: no shadows, animated
 
 - **No shadows** on the fanned cards. The shadows blurred over the card behind; overlapping cards are now told apart by their borders.
