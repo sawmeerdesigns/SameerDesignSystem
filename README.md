@@ -4,6 +4,8 @@ A warm-neutral, gold-accent design system for a CRM, built from Figma and shippe
 
 Live gallery: **https://ds-psi-six.vercel.app**
 
+Demo video (28 s, narrated): [watch](https://ds-psi-six.vercel.app/demo/sameer-design-system-demo.mp4) · [download from the release](https://github.com/sawmeerdesigns/SameerDesignSystem/releases/tag/demo-2026-12-08)
+
 ## Why
 
 - **Made for a CRM.** Pipeline board, record header, activity timeline, filter builder, data table and scheduler sit next to the buttons and inputs they are built from.

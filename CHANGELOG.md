@@ -3,6 +3,10 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Demo video
+
+- A 28-second narrated demo of the system: real recordings of the docs site (home page, AI assistant answering, anatomy, dark mode) and an end card with the install command. Saved at `public/demo/sameer-design-system-demo.mp4` (served at `/demo/sameer-design-system-demo.mp4`) and attached to the `demo-2026-12-08` GitHub release. Made with HyperFrames; voice is Kokoro, run locally.
+
 ## 2026-12-08 · Dark mode: search and inset panels visible again
 
 - In dark mode `surface-secondary` and `surface-raised` are the same colour (neutral-900), so anything secondary on a raised surface vanished.
