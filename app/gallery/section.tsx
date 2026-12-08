@@ -21,7 +21,8 @@ export function Section({ title, children, bodyClassName }: { title: string; chi
   return (
     <section className="flex flex-col gap-4">
       {only === null && <h2 className="text-heading-3-semibold text-text-primary">{title}</h2>}
-      {bodyClassName ? <div className={bodyClassName}>{children}</div> : children}
+      {/* A preview wider than a phone scrolls inside its own box instead of widening the page. The padding keeps focus rings visible. */}
+      <div className="relative -m-1 overflow-x-auto p-1">{bodyClassName ? <div className={bodyClassName}>{children}</div> : children}</div>
     </section>
   );
 }

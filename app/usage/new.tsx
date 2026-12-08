@@ -74,7 +74,7 @@ import type { UsageRegistry } from "./types";
 /* ---------- shared chrome ---------- */
 
 function Screen({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx("relative flex min-h-75 flex-col gap-5 bg-surface-primary p-6", className)}>{children}</div>;
+  return <div className={cx("relative flex min-h-75 min-w-fit flex-col gap-5 bg-surface-primary p-6", className)}>{children}</div>;
 }
 
 function Header({ title, sub, actions }: { title: string; sub?: string; actions?: ReactNode }) {

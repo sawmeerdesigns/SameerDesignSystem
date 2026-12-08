@@ -3,6 +3,18 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Phone layout pass; menu; device frames that scale
+
+- **No sideways scrolling on phones.** All 134 component pages were checked at 390px wide.
+  - The anatomy diagram had a fixed 480px minimum width. It now applies from 640px up, and on phones the diagram scrolls inside its own box.
+  - Gallery previews and usage screens scroll horizontally inside their frame instead of being clipped or widening the page. Usage screen roots size to their content (`min-w-fit`).
+  - File upload and Toast previews cap their fixed widths at the frame.
+- **Menu button** in the top bar below 768px. The phone menu (shared with the docs pages) lists Home, Components, Docs, Changelog and Case study, search, every docs and component page, GitHub and the theme switch. Escape closes it.
+- **Desktop / Tablet / Mobile switcher** now changes the screens on any device. The frame renders at the real width (1152, 768 or 392px) and scales down to fit a narrower page; before, all three were capped at the phone's width and looked the same.
+- **Prompt Input:** the field sizes to its text, or to the placeholder when empty, in every browser. Safari has no `field-sizing`, so on iPhone a wrapped placeholder overflowed the composer. Also in the registry copy.
+- **Composer section:** no shadow on the composer.
+- **"Start with one component":** the centre card is now the working composer (Agent Thinking "Searching deals" with the travelling border). Generation Progress moves to the second card and Thinking joins the Streaming Response card.
+
 ## 2026-12-08 · Footer: portfolio link and larger links
 
 - **Portfolio** in the footer now points to sawmeeracharya.vercel.app.

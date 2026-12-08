@@ -41,7 +41,7 @@ function UploadDemo() {
   const [progress, setProgress] = useState(64);
   const [failed, setFailed] = useState(true);
   return (
-    <div className="flex w-[400px] flex-col gap-3">
+    <div className="flex w-[400px] max-w-full flex-col gap-3">
       <Frame label="Uploading, cancel">
         <FileUploadItem
           name="Acme Corp – order form.pdf"

@@ -51,14 +51,14 @@ const DEALS: Deal[] = [
 ];
 
 function Screen({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx("relative flex min-h-75 flex-col overflow-hidden bg-surface-primary", className)}>{children}</div>;
+  return <div className={cx("relative flex min-h-75 min-w-fit flex-col overflow-hidden bg-surface-primary", className)}>{children}</div>;
 }
 
 /** Overlays that normally portal to <body> render into this frame instead, so they stay inside the screen. */
 function InFrame({ children, className, inert }: { children: ReactNode; className?: string; inert?: boolean }) {
   const [el, setEl] = useState<HTMLDivElement | null>(null);
   return (
-    <div ref={setEl} inert={inert} className={cx("relative overflow-hidden bg-surface-primary", className)}>
+    <div ref={setEl} inert={inert} className={cx("relative min-w-fit overflow-hidden bg-surface-primary", className)}>
       {el && <UNSAFE_PortalProvider getContainer={() => el}>{children}</UNSAFE_PortalProvider>}
     </div>
   );
@@ -90,7 +90,7 @@ function DealRow({ deal, trailing }: { deal: Deal; trailing?: ReactNode }) {
 
 function DealTable({ deals = DEALS, className }: { deals?: Deal[]; className?: string }) {
   return (
-    <div className={cx("overflow-hidden rounded-large border border-border-subtle bg-surface-raised", className)}>
+    <div className={cx("min-w-fit overflow-hidden rounded-large border border-border-subtle bg-surface-raised", className)}>
       {deals.map((d) => (
         <DealRow key={d.name} deal={d} />
       ))}

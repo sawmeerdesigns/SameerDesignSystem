@@ -1,6 +1,14 @@
 import { NAV, ALL_ITEMS } from "@/app/gallery/groups";
 
 /** Docs pages that aren't components. */
+/** Top-level site links: the landing header and the phone menu. */
+export const SITE_LINKS = [
+  { label: "Components", href: "/components" },
+  { label: "Docs", href: "/docs/introduction" },
+  { label: "Changelog", href: "/changelog" },
+  { label: "Case study", href: "/case-study" },
+];
+
 export const GUIDES = [
   { id: "introduction", title: "Introduction", href: "/docs/introduction" },
   { id: "installation", title: "Installation", href: "/docs/installation" },

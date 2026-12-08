@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { BrandLink } from "@/app/gallery/brand-link";
 import { AgentThinking } from "@/components/ai/agent-thinking";
+import { ContextChip } from "@/components/ai/context-chip";
+import { PromptInput } from "@/components/ai/prompt-input";
 import { GenerationProgress } from "@/components/ai/generation-progress";
 import { StreamingResponse } from "@/components/ai/streaming-response";
 import { Thinking } from "@/components/ai/thinking";
@@ -14,6 +16,8 @@ import { REPO } from "@/app/site/nav";
 import { container, linkButton, SectionIntro, sectionSpace } from "./shared";
 
 /* Outer cards sit lowest and furthest out; the middle one is on top */
+const noop = () => {};
+
 const Z = ["z-0", "z-10", "z-20", "z-10", "z-0"];
 const FAN = [
   "-translate-x-[125%] translate-y-6 -rotate-12",
@@ -61,14 +65,22 @@ function Fan() {
         <ComboboxItem id="northwind">Northwind Traders</ComboboxItem>
       </Combobox>
     </Card>,
-    <Card key="t" className="gap-3">
-      <AgentThinking label="Reading emails" tone="ai" />
-      <Thinking isProcessing status="Checking the last three emails…" />
-    </Card>,
     <Card key="g">
       <GenerationProgress activeIndex={step} steps={STEPS} />
     </Card>,
-    <Card key="s">
+    <Card key="pi" className="gap-3">
+      <AgentThinking label="Searching deals" tone="ai" />
+      <PromptInput
+        value="Which deals over $100,000 have gone quiet this month?"
+        onChange={noop}
+        onSubmit={noop}
+        onStop={noop}
+        isGenerating
+        context={<ContextChip type="deal" label="Q4 pipeline" />}
+      />
+    </Card>,
+    <Card key="s" className="gap-3">
+      <Thinking isProcessing status="Checking the last three emails…" />
       <StreamingResponse status="Writing…" showCursor>
         Acme is in Negotiation at $48,000. The last touchpoint
       </StreamingResponse>

@@ -60,7 +60,6 @@ export function Spotlight() {
             onMention={() => {}}
             onCamera={() => {}}
             context={<ContextChip type="deal" label="Q4 pipeline" />}
-            className="[&_.group\/composer]:shadow-white-3"
           />
         </div>
       </div>

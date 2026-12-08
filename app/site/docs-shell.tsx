@@ -15,7 +15,7 @@ import { BrandLink } from "@/app/gallery/brand-link";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { cx } from "@/utils/cx";
 import { GithubLink } from "./github-link";
-import { SECTIONS } from "./nav";
+import { SECTIONS, SITE_LINKS } from "./nav";
 import { SiteSearch } from "./search";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -25,12 +25,20 @@ export type TocEntry = { id: string; label: string };
 /** Opens the phone menu from the page's header; the menu itself lives in the persistent frame. */
 const MenuContext = createContext<() => void>(() => {});
 
-function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
+function Sidebar({
+  onNavigate,
+  site,
+}: {
+  onNavigate?: () => void;
+  site?: boolean;
+}) {
   const pathname = usePathname();
   const nav = useRef<HTMLElement>(null);
   // On first load, bring the current page's entry into view; after that the list keeps its own scroll.
   useEffect(() => {
-    nav.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: "center" });
+    nav.current
+      ?.querySelector('[aria-current="page"]')
+      ?.scrollIntoView({ block: "center" });
   }, []);
   return (
     <div className="flex h-full flex-col gap-3">
@@ -44,6 +52,24 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         className="-mx-1 flex-1 overflow-y-auto px-1 pb-4"
       >
         <ul className="flex flex-col gap-5">
+          {site && (
+            <li>
+              <ul className="flex flex-col gap-0.5">
+                {[{ label: "Home", href: "/" }, ...SITE_LINKS].map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      onClick={onNavigate}
+                      aria-current={pathname === l.href ? "page" : undefined}
+                      className="flex h-9 items-center rounded-default px-2 text-label-1-medium text-text-secondary outline-none hover:bg-surface-primary-hover hover:text-text-primary focus-visible:ring-2 focus-visible:ring-focus-ring aria-[current=page]:text-text-primary"
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          )}
           {SECTIONS.map((s) => (
             <li key={s.id}>
               <Link
@@ -121,32 +147,51 @@ export function DocsFrame({ children }: { children: ReactNode }) {
           </div>
         </aside>
 
-        {menu && (
-          <div
-            className="fixed inset-0 z-50 bg-surface-scrim lg:hidden"
-            onClick={() => setMenu(false)}
-          >
-            <div
-              className="h-full w-80 max-w-[85vw] bg-surface-raised p-3 shadow-white-4"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex justify-end">
-                <IconButton
-                  icon={RiCloseLine}
-                  label="Close menu"
-                  onPress={() => setMenu(false)}
-                />
-              </div>
-              <div className="h-[calc(100%-2.5rem)]">
-                <Sidebar onNavigate={() => setMenu(false)} />
-              </div>
-            </div>
-          </div>
-        )}
+        {menu && <PhoneMenu onClose={() => setMenu(false)} />}
 
         {children}
       </div>
     </MenuContext.Provider>
+  );
+}
+
+/**
+ * Phone and tablet menu: site links, search, every docs and component page, GitHub and theme.
+ * Used by the docs bar and the landing header below the lg breakpoint.
+ */
+export function PhoneMenu({ onClose }: { onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [onClose]);
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-surface-scrim lg:hidden"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal
+        aria-label="Menu"
+        className="flex h-full w-80 max-w-[85vw] flex-col bg-surface-raised p-3 shadow-white-4"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-end gap-2">
+          <GithubLink />
+          <ThemeToggle />
+          <IconButton
+            icon={RiCloseLine}
+            label="Close menu"
+            onPress={onClose}
+            autoFocus
+          />
+        </div>
+        <div className="min-h-0 flex-1">
+          <Sidebar site onNavigate={onClose} />
+        </div>
+      </div>
+    </div>
   );
 }
 

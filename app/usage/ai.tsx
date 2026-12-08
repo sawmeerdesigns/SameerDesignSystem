@@ -62,7 +62,7 @@ const noop = () => {};
 /* ---------- shared chrome ---------- */
 
 const Screen = ({ children, className = "h-120" }: { children: ReactNode; className?: string }) => (
-  <div className={`flex w-full overflow-hidden bg-surface-secondary ${className}`}>{children}</div>
+  <div className={`flex w-full min-w-fit overflow-hidden bg-surface-secondary ${className}`}>{children}</div>
 );
 
 const NOW = new Date("2026-12-08T11:00:00");

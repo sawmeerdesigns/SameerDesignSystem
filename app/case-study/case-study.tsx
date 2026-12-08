@@ -332,7 +332,7 @@ export function CaseStudy() {
               <figure>
                 <Fit width={800} className="rounded-2xl border border-border-default bg-surface-raised">
                   <div className="flex flex-col gap-3 p-6">
-                    <div className="overflow-hidden rounded-large border border-border-subtle bg-surface-primary">{usage.screen}</div>
+                    <div className="relative overflow-x-auto overflow-y-hidden rounded-large border border-border-subtle bg-surface-primary">{usage.screen}</div>
                     <p className="text-body-3-regular text-text-tertiary">{usage.caption}</p>
                     <div className="grid grid-cols-2 gap-4">
                       {(

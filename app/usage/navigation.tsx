@@ -54,7 +54,7 @@ const DEALS: Deal[] = [
 ];
 
 function Screen({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx("relative flex min-h-75 flex-col bg-surface-primary", className)}>{children}</div>;
+  return <div className={cx("relative flex min-h-75 min-w-fit flex-col bg-surface-primary", className)}>{children}</div>;
 }
 
 function DealRow({ deal, trailing }: { deal: Deal; trailing?: ReactNode }) {
@@ -79,7 +79,7 @@ function DealRow({ deal, trailing }: { deal: Deal; trailing?: ReactNode }) {
 
 function DealTable({ deals = DEALS, className }: { deals?: Deal[]; className?: string }) {
   return (
-    <div className={cx("overflow-hidden rounded-large border border-border-subtle bg-surface-raised", className)}>
+    <div className={cx("min-w-fit overflow-hidden rounded-large border border-border-subtle bg-surface-raised", className)}>
       {deals.map((d) => (
         <DealRow key={d.name} deal={d} />
       ))}

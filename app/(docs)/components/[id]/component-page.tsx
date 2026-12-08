@@ -201,7 +201,7 @@ export function ComponentPage({ id }: { id: string }) {
           <section aria-labelledby="usage" className="flex flex-col gap-4">
             <H2 id="usage">Usage</H2>
             <figure className="flex flex-col gap-3">
-              <div data-usage-screen className="overflow-hidden rounded-large border border-border-subtle bg-surface-primary">
+              <div data-usage-screen className="relative overflow-x-auto overflow-y-hidden rounded-large border border-border-subtle bg-surface-primary">
                 {usage.screen}
               </div>
               <figcaption className="text-body-3-regular text-text-tertiary">{usage.caption}</figcaption>

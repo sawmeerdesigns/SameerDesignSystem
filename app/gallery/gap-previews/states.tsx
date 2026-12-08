@@ -371,7 +371,7 @@ function TabsStatesPreview() {
         </Tabs>
       </Frame>
       <Frame label="Overflow: tabs that don't fit move into More">
-        <div className="flex w-[400px] items-start border-b border-border-subtle">
+        <div className="flex w-[400px] max-w-full items-start border-b border-border-subtle">
           <Tabs defaultSelectedKey="overview" className="min-w-0 flex-1">
             <TabList aria-label="Account sections" className="overflow-hidden">
               <Tab id="overview">Overview</Tab>
@@ -622,7 +622,7 @@ function FileRow({
 
 function FileUploadStatesPreview() {
   return (
-    <div className="flex w-[400px] flex-col gap-3">
+    <div className="flex w-[400px] max-w-full flex-col gap-3">
       <Frame label="Uploading, cancel">
         <FileRow name="Acme Corp – order form.pdf" meta="1.8 MB of 2.8 MB · 64%" progress={64} action={RiCloseLine} />
       </Frame>

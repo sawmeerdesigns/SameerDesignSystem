@@ -178,7 +178,11 @@ export function PromptInput({
                 {voice === "listening" ? (
                   <VoiceIndicator status="listening" elapsed={voiceElapsed} className="min-w-0 flex-1 px-2" />
                 ) : (
-                  <TextField aria-label="Message" value={value} onChange={onChange} isDisabled={isDisabled} className="flex min-w-0 flex-1">
+                  <TextField aria-label="Message" value={value} onChange={onChange} isDisabled={isDisabled} className="grid min-w-0 flex-1">
+                    {/* Sizes the field to its text, or to the placeholder when empty, in every browser (Safari has no field-sizing). */}
+                    <span aria-hidden className="invisible max-h-40 overflow-hidden py-1.5 text-body-1-regular break-words whitespace-pre-wrap [grid-area:1/1]">
+                      {(value || (isDisabled ? "Assistant is unavailable right now" : placeholder)) + "\u200b"}
+                    </span>
                     <TextArea
                       rows={1}
                       placeholder={isDisabled ? "Assistant is unavailable right now" : placeholder}
@@ -190,7 +194,7 @@ export function PromptInput({
                           onStop?.();
                         }
                       }}
-                      className="max-h-40 min-h-9 w-full resize-none bg-transparent py-1.5 text-body-1-regular text-text-primary outline-none [field-sizing:content] placeholder:text-text-tertiary disabled:cursor-not-allowed disabled:text-text-disabled disabled:placeholder:text-text-disabled"
+                      className="h-full min-h-9 w-full resize-none overflow-y-auto bg-transparent py-1.5 text-body-1-regular text-text-primary outline-none [grid-area:1/1] placeholder:text-text-tertiary disabled:cursor-not-allowed disabled:text-text-disabled disabled:placeholder:text-text-disabled"
                     />
                   </TextField>
                 )}
