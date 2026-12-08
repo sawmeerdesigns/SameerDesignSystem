@@ -145,7 +145,7 @@ const COLUMNS = [
       { label: "Case study", href: "/case-study" },
       { label: "GitHub", href: REPO },
       { label: "Changelog", href: "/changelog" },
-      { label: "Portfolio", href: "https://sameeracharya.com.np" },
+      { label: "Portfolio", href: "https://sawmeeracharya.vercel.app" },
     ],
   },
 ];
@@ -168,7 +168,7 @@ export function SiteFooter() {
                 <li key={l.href}>
                   <a
                     href={l.href}
-                    className="rounded-small text-body-3-regular text-text-secondary outline-none transition-colors duration-120 ease-standard hover:text-text-primary focus-visible:ring-2 focus-visible:ring-focus-ring motion-reduce:transition-none"
+                    className="rounded-small text-body-2-regular text-text-secondary outline-none transition-colors duration-120 ease-standard hover:text-text-primary focus-visible:ring-2 focus-visible:ring-focus-ring motion-reduce:transition-none"
                   >
                     {l.label}
                   </a>

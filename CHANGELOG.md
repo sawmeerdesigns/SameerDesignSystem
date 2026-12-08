@@ -3,6 +3,11 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Footer: portfolio link and larger links
+
+- **Portfolio** in the footer now points to sawmeeracharya.vercel.app.
+- **Footer links** are 14px (Body-2 Regular, up from Body-3). The type scale has no 15px style, so 14px keeps them on a token.
+
 ## 2026-12-08 · Accordion: click the open content to collapse; new FAQ questions
 
 - **Accordion:** clicking anywhere in an open item's content now collapses it, not only the header. Clicks on links or controls inside the content, and clicks that end a text selection, are ignored, so links and copying still work. The header stays the keyboard and screen-reader toggle. Also in the registry copy.
