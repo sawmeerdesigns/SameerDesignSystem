@@ -3,6 +3,14 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Search and sharing metadata
+
+- Every page has its own title (`<page> · Sameer Design System`) and description, a canonical URL on https://designsystem.sameeracharya.com.np, and Open Graph and Twitter tags. Component pages take their description from the registry (`scripts/registry-descriptions.json`); 16 state, variant and foundations pages have their own line in `app/site/component-meta.ts`. Helper: `pageMetadata` in `app/site/seo.ts`.
+- Share images: one per component page (category, name, description) and a site image for the rest, rendered at build time with `next/og` in Manrope.
+- `/sitemap.xml` (all 142 pages), `/robots.txt` (allow all, points to the sitemap), `/favicon.ico`, `/apple-icon.png` and `/manifest.webmanifest`.
+- One H1 per page. `PageHeader` and `RecordHeader` take `headingLevel` (default 1, unchanged for installs); the demos on this site pass 2. `/shadows` and `/compare` each get one H1.
+- `npm run seo:audit` crawls a running build and fails on missing or duplicate titles and descriptions, wrong canonicals, missing social tags, broken internal links or H1 count other than one.
+
 ## 2026-12-08 · Custom domain: designsystem.sameeracharya.com.np
 
 - The site is now served at **https://designsystem.sameeracharya.com.np** (Vercel DNS, Let's Encrypt certificate). ds-psi-six.vercel.app keeps working.
