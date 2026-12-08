@@ -16,9 +16,10 @@ import { cx } from "@/utils/cx";
 /**
  * Figma: Accordion (379:469) + Accordion Item (379:445).
  *   Item     square, 1px Border/Subtle bottom rule, fills parent width
- *   Header   ps 12 · pe 8 (optical: the chevron side) · py 8 · Label-2 Medium Text/Primary · expand_more 20px Icon/Secondary (Figma Icon/Primary)
+ *   Header   ps 16 · pe 12 (optical: the chevron side) · py 16 · Body-1 Medium (16px) Text/Primary · expand_more 20px Icon/Secondary (Figma Icon/Primary)
+ *            Text sizes raised from Figma's 12px to 16px so questions and answers read comfortably.
  *            (flipped when expanded, no rotation animation in V0.1)
- *   Content  px 12 · pb 8 · Body-3 Regular Text/Secondary · Expanded only
+ *   Content  px 16 · pb 16 · Body-1 Regular (16px) Text/Secondary · Expanded only
  * At most one item is expanded (React Aria DisclosureGroup default).
  */
 export interface AccordionProps extends Omit<DisclosureGroupProps, "className" | "children"> {
@@ -51,8 +52,8 @@ export function AccordionItem({ title, children, headingLevel = 3, className, ..
         <AriaButton
           slot="trigger"
           className={cx(
-            "flex w-full cursor-pointer items-center justify-between gap-2 ps-3 pe-2 py-2 text-start outline-none",
-            "text-label-2-medium text-text-primary transition-colors duration-120 ease-standard motion-reduce:transition-none",
+            "flex w-full cursor-pointer items-center justify-between gap-3 ps-4 pe-3 py-4 text-start outline-none",
+            "text-body-1-medium text-text-primary transition-colors duration-120 ease-standard motion-reduce:transition-none",
             "hover:bg-surface-primary-hover data-pressed:bg-surface-primary-pressed",
             "disabled:cursor-not-allowed disabled:bg-transparent disabled:text-text-disabled",
             "focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-inset",
@@ -62,7 +63,7 @@ export function AccordionItem({ title, children, headingLevel = 3, className, ..
           <RiArrowDownSLine aria-hidden className="size-5 shrink-0 text-icon-secondary group-data-[disabled]/item:text-icon-disabled group-data-[expanded]/item:rotate-180" />
         </AriaButton>
       </AriaHeading>
-      <AriaDisclosurePanel className="px-3 pb-2 text-body-3-regular text-text-secondary">{children}</AriaDisclosurePanel>
+      <AriaDisclosurePanel className="px-4 pb-4 text-body-1-regular text-text-secondary">{children}</AriaDisclosurePanel>
     </AriaDisclosure>
   );
 }

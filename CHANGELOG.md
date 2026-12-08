@@ -3,6 +3,14 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Sidebar stays put; Changelog page; larger Accordion
+
+- **Docs sidebar no longer reloads.** Component and docs pages now share one layout (`app/(docs)/layout.tsx`) that renders the sidebar once. Sidebar links navigate client-side, so choosing a component swaps only the centre content; the sidebar keeps its scroll position. URLs are unchanged.
+- **Changelog page** at `/changelog`, rendered from this file and listed under Getting started. The site nav's "Before and after" item is now "Changelog", and the home page no longer links to the before-and-after page. `/compare` itself still exists for the case study.
+- **Accordion is larger:** header and content text go from 12px to 16px (Body-1 Medium and Body-1 Regular), with 16px padding. This applies to every Accordion, including the FAQ, and to the registry copy.
+- **Button preview:** each variant's label sits in a fixed column, so wrapped buttons (Saving, Open) start under the first button instead of under the label.
+- **"Start with one component"** now fans out the Combobox, AI thinking (Agent Thinking and Thinking), Generation Progress, Streaming Response and Phone Input.
+
 ## 2026-12-08 · FAQ and closing section use the library as is
 
 - **FAQ** is the stock Accordion: no rounded-card, shadow or padding overrides. "Still have a question?" is an Icon Card with its own link row to GitHub issues.

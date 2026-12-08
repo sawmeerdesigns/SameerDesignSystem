@@ -224,7 +224,7 @@ export const ANATOMY: AnatomyRegistry = {
     ),
     parts: [
       { name: "Item", description: "Full-width section with a bottom rule. One item open at a time", token: "border-b border-border-subtle", target: ":scope > div > :first-child > :nth-child(2)" },
-      { name: "Header", description: "Button that toggles the item", token: "ps-3 pe-2 py-2 text-label-2-medium text-text-primary", target: "h3 button" },
+      { name: "Header", description: "Button that toggles the item", token: "ps-4 pe-3 py-4 text-body-1-medium text-text-primary", target: "h3 button" },
       { name: "Chevron", description: "20px, flips when the item is open", token: "size-5 text-icon-secondary", target: "h3 svg" },
     ],
     note: "Shown with every item collapsed, its default. An open item reveals its content below the header; it is shown under Examples.",

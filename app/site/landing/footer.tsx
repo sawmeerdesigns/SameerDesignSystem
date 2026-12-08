@@ -1,13 +1,13 @@
 "use client";
 
-import { RiCheckboxCircleLine, RiFileChartLine, RiMailLine, RiPhoneLine } from "@remixicon/react";
 import { BrandLink } from "@/app/gallery/brand-link";
-import { ActionCard, ActionCardChange } from "@/components/ai/action-card";
-import { FollowUpSuggestions } from "@/components/ai/follow-up-suggestions";
-import { AlertCard } from "@/components/application/cards/alert-card";
-import { IconCard } from "@/components/application/cards/icon-card";
-import { ListCard } from "@/components/application/cards/list-card";
+import { AgentThinking } from "@/components/ai/agent-thinking";
+import { GenerationProgress } from "@/components/ai/generation-progress";
+import { StreamingResponse } from "@/components/ai/streaming-response";
+import { Thinking } from "@/components/ai/thinking";
 import { Card } from "@/components/base/card/card";
+import { Combobox, ComboboxItem } from "@/components/base/input/combobox";
+import { PhoneInput } from "@/components/base/input/phone-input";
 import { cx } from "@/utils/cx";
 import { REPO } from "@/app/site/nav";
 import { container, linkButton, SectionIntro, sectionSpace } from "./shared";
@@ -21,33 +21,29 @@ const FAN = [
   "z-0 translate-x-[125%] translate-y-6 rotate-12",
 ];
 
-const noop = () => {};
-
 /** Five real cards fanned out behind each other, like a hand of cards. Decorative. */
 function Fan() {
   const cards = [
-    <AlertCard key="a" tone="warning" title="Renewal at risk" message="Northwind has not replied in 14 days." linkLabel="Open deal" onLinkPress={noop} />,
-    <ListCard
-      key="l"
-      title="Today"
-      items={[
-        { id: "1", title: "Call with Grace Lin", meta: ["11:00"], icon: RiPhoneLine },
-        { id: "2", title: "Send revised proposal", meta: ["Ava Chen"], icon: RiMailLine, tone: "info" },
-        { id: "3", title: "Contract signed", meta: ["Acme Corp"], icon: RiCheckboxCircleLine, tone: "success" },
-      ]}
-    />,
-    <ActionCard key="c" type="update-deal" onApprove={noop} onEdit={noop} onDismiss={noop}>
-      <ActionCardChange label="Stage" from="Proposal" to="Negotiation" />
-    </ActionCard>,
-    <IconCard key="i" icon={RiFileChartLine} title="Q4 forecast" description="Commit $512,600 across 18 deals" linkLabel="View report" onPress={noop} />,
-    <Card key="f" className="gap-2">
-      <FollowUpSuggestions
-        suggestions={[
-          { id: "1", question: "Which deals slipped this week?" },
-          { id: "2", question: "Draft a follow-up to Dana Lee" },
-        ]}
-        onSelect={noop}
-      />
+    <Card key="c" className="gap-2">
+      <Combobox label="Company" placeholder="Search companies" defaultInputValue="Acme Corp">
+        <ComboboxItem id="acme">Acme Corp</ComboboxItem>
+        <ComboboxItem id="northwind">Northwind Traders</ComboboxItem>
+      </Combobox>
+    </Card>,
+    <Card key="t" className="gap-3">
+      <AgentThinking label="Reading emails" tone="ai" />
+      <Thinking isProcessing status="Checking the last three emails…" />
+    </Card>,
+    <Card key="g">
+      <GenerationProgress activeIndex={2} steps={["Reading the deal record", "Searching emails", "Drafting the summary", "Formatting"]} />
+    </Card>,
+    <Card key="s">
+      <StreamingResponse status="Writing…" showCursor>
+        Acme is in Negotiation at $48,000. The last touchpoint
+      </StreamingResponse>
+    </Card>,
+    <Card key="p">
+      <PhoneInput label="Phone" defaultCountry="US" defaultValue="415 555 0132" />
     </Card>,
   ];
   return (
@@ -101,7 +97,6 @@ const COLUMNS = [
       { label: "All components", href: "/components" },
       { label: "AI chat", href: "/components/ai-ai-chat-interactive" },
       { label: "Shadows", href: "/shadows" },
-      { label: "Before and after", href: "/compare" },
     ],
   },
   {
@@ -109,7 +104,7 @@ const COLUMNS = [
     links: [
       { label: "Case study", href: "/case-study" },
       { label: "GitHub", href: REPO },
-      { label: "Changelog", href: `${REPO}/blob/main/CHANGELOG.md` },
+      { label: "Changelog", href: "/changelog" },
       { label: "Portfolio", href: "https://sameeracharya.com.np" },
     ],
   },

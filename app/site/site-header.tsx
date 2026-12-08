@@ -8,7 +8,7 @@ import { ThemeToggle } from "./theme-toggle";
 const LINKS = [
   { label: "Components", href: "/components" },
   { label: "Docs", href: "/docs/introduction" },
-  { label: "Before and after", href: "/compare" },
+  { label: "Changelog", href: "/changelog" },
   { label: "Case study", href: "/case-study" },
 ];
 

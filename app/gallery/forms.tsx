@@ -62,7 +62,6 @@ import {
 import { SentimentScale } from "@/components/base/sentiment-scale/sentiment-scale";
 import { Section } from "./section";
 
-
 const Row = ({ children }: { children: ReactNode }) => (
   <div className="flex flex-wrap items-center gap-3">{children}</div>
 );
@@ -125,23 +124,31 @@ function ButtonsDemo() {
   return (
     <>
       {VARIANTS.map((v) => (
-        <Row key={v}>
-          <span className="w-24 text-label-2-medium text-text-secondary">
+        <div key={v} className="flex items-start gap-3">
+          {/* Fixed label column; only the buttons wrap, so a second line starts under the first button. h-11 = lg button height. */}
+          <span className="flex h-11 w-24 shrink-0 items-center text-label-2-medium text-text-secondary">
             {v}
           </span>
-          {(["sm", "md", "lg"] as const).map((s) => (
-            <Button key={s} variant={v} size={s} leadingIcon={RiArrowRightLine}>
-              Button
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
+            {(["sm", "md", "lg"] as const).map((s) => (
+              <Button
+                key={s}
+                variant={v}
+                size={s}
+                leadingIcon={RiArrowRightLine}
+              >
+                Button
+              </Button>
+            ))}
+            <Button variant={v} isDisabled>
+              Disabled
             </Button>
-          ))}
-          <Button variant={v} isDisabled>
-            Disabled
-          </Button>
-          {v === "primary" && <Button isLoading>Saving</Button>}
-          {v === "primary" && (
-            <Button trailingIcon={RiExternalLinkLine}>Open</Button>
-          )}
-        </Row>
+            {v === "primary" && <Button isLoading>Saving</Button>}
+            {v === "primary" && (
+              <Button trailingIcon={RiExternalLinkLine}>Open</Button>
+            )}
+          </div>
+        </div>
       ))}
     </>
   );
@@ -605,16 +612,22 @@ export default function FormsGallery() {
       <Section title="Dropdown">
         <Row>
           <Dropdown trigger={<DropdownTrigger aria-label="Pipeline" />}>
-            {["New business", "Renewals", "Expansion", "Partners", "Inbound"].map(
-              (o) => (
-                <DropdownItem key={o} id={o}>
-                  {o}
-                </DropdownItem>
-              ),
-            )}
+            {[
+              "New business",
+              "Renewals",
+              "Expansion",
+              "Partners",
+              "Inbound",
+            ].map((o) => (
+              <DropdownItem key={o} id={o}>
+                {o}
+              </DropdownItem>
+            ))}
           </Dropdown>
           <DropdownSelectDemo />
-          <DropdownTrigger aria-label="Owner" isDisabled>Priya Shah</DropdownTrigger>
+          <DropdownTrigger aria-label="Owner" isDisabled>
+            Priya Shah
+          </DropdownTrigger>
           <Dropdown
             trigger={
               <Button variant="secondary" trailingIcon={RiMore2Line}>

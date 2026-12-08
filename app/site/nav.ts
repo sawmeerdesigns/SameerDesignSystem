@@ -4,6 +4,7 @@ import { NAV, ALL_ITEMS } from "@/app/gallery/groups";
 export const GUIDES = [
   { id: "introduction", title: "Introduction", href: "/docs/introduction" },
   { id: "installation", title: "Installation", href: "/docs/installation" },
+  { id: "changelog", title: "Changelog", href: "/changelog" },
 ] as const;
 
 export const REPO = "https://github.com/sawmeerdesigns/SameerDesignSystem";

@@ -11,7 +11,7 @@ import FormsGallery from "@/app/gallery/forms";
 import { Anatomy } from "@/app/anatomy/anatomy";
 import { ANATOMY } from "@/app/anatomy";
 import { USAGE } from "@/app/usage";
-import { Installation } from "@/app/components/[id]/component-page";
+import { Installation } from "@/app/(docs)/components/[id]/component-page";
 import { cx } from "@/utils/cx";
 
 /*
