@@ -9,6 +9,7 @@ const LINKS = [
   { label: "Components", href: "/components" },
   { label: "Docs", href: "/docs/introduction" },
   { label: "Before and after", href: "/compare" },
+  { label: "Case study", href: "/case-study" },
 ];
 
 /** Top bar for the landing page: brand, primary links, ⌘K search, GitHub and theme. 64px tall. */

@@ -105,6 +105,7 @@ const COLUMNS = [
   {
     title: "Project",
     links: [
+      { label: "Case study", href: "/case-study" },
       { label: "GitHub", href: REPO },
       { label: "Changelog", href: `${REPO}/blob/main/CHANGELOG.md` },
     ],

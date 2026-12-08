@@ -3,6 +3,13 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Case study page
+
+- **New page** `/case-study` (`app/case-study/`): how the Figma CRM library became this system. It covers the 5-month timeline, the final build's changelog, polish, shadows, documentation, install, the website, checks and what comes next.
+- **Real components wherever one is shown:** the home page's dashboard wall, the shadow scale (from the Shadows page, two families per row), the metric card anatomy, the data table usage screen and the button set, plus the install command with package-manager tabs. Screenshots stay only for whole pages (before and after, the home page, tiles, screens, phones). The narrated demo plays under the title.
+- **Navigation:** "Case study" added to the top nav bar and to the footer's Project column.
+- Images in `public/case/`.
+
 ## 2026-12-08 · New logo: the SA monogram
 
 - **Logo** (`components/foundations/brand/logo.tsx`): the gold "SC" badge is replaced by the SA monogram from the Figma Logo file (`Ro7ynAL7S0MWWxh5sVlLib`, "Sameer Logo"). It is one colour, drawn in Text/Primary, so it reads as ink on light and near-white on dark, like the Figma light and dark favicons. 20px tall; new `LogoMark` export for the mark alone.
