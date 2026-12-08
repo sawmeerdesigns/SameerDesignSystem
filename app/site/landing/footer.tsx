@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { BrandLink } from "@/app/gallery/brand-link";
 import { AgentThinking } from "@/components/ai/agent-thinking";
 import { GenerationProgress } from "@/components/ai/generation-progress";
@@ -13,16 +14,46 @@ import { REPO } from "@/app/site/nav";
 import { container, linkButton, SectionIntro, sectionSpace } from "./shared";
 
 /* Outer cards sit lowest and furthest out; the middle one is on top */
+const Z = ["z-0", "z-10", "z-20", "z-10", "z-0"];
 const FAN = [
-  "z-0 -translate-x-[125%] translate-y-6 -rotate-12",
-  "z-10 -translate-x-[68%] -translate-y-2 -rotate-6",
-  "z-20",
-  "z-10 translate-x-[68%] -translate-y-2 rotate-6",
-  "z-0 translate-x-[125%] translate-y-6 rotate-12",
+  "-translate-x-[125%] translate-y-6 -rotate-12",
+  "-translate-x-[68%] -translate-y-2 -rotate-6",
+  "",
+  "translate-x-[68%] -translate-y-2 rotate-6",
+  "translate-x-[125%] translate-y-6 rotate-12",
 ];
+const STEPS = ["Reading the deal record", "Searching emails", "Drafting the summary", "Formatting"];
+
+/**
+ * Spreads the stacked cards into the fan once the section is half on screen, then steps the centre card's
+ * progress. Under reduced motion it starts spread and still.
+ */
+function useFan() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const [step, setStep] = useState(2);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setOpen(true);
+      return;
+    }
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setOpen(true), { threshold: 0.5 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!open || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setStep((s) => (s + 1) % STEPS.length), 1400);
+    return () => clearInterval(id);
+  }, [open]);
+  return { ref, open, step };
+}
 
 /** Five real cards fanned out behind each other, like a hand of cards. Decorative. */
 function Fan() {
+  const { ref, open, step } = useFan();
   const cards = [
     <Card key="c" className="gap-2">
       <Combobox label="Company" placeholder="Search companies" defaultInputValue="Acme Corp">
@@ -35,7 +66,7 @@ function Fan() {
       <Thinking isProcessing status="Checking the last three emails…" />
     </Card>,
     <Card key="g">
-      <GenerationProgress activeIndex={2} steps={["Reading the deal record", "Searching emails", "Drafting the summary", "Formatting"]} />
+      <GenerationProgress activeIndex={step} steps={STEPS} />
     </Card>,
     <Card key="s">
       <StreamingResponse status="Writing…" showCursor>
@@ -47,9 +78,18 @@ function Fan() {
     </Card>,
   ];
   return (
-    <div inert aria-hidden className="relative mx-auto mb-14 flex h-44 w-full max-w-240 origin-bottom scale-[0.45] items-start justify-center sm:h-72 sm:scale-75 lg:h-88 lg:scale-90">
+    <div ref={ref} inert aria-hidden className="relative mx-auto mb-14 flex h-44 w-full max-w-240 origin-bottom scale-[0.45] items-start justify-center sm:h-72 sm:scale-75 lg:h-88 lg:scale-90">
       {cards.map((card, i) => (
-        <div key={i} className={cx("absolute bottom-0 w-88 origin-bottom rounded-large shadow-white-3", FAN[i])}>
+        <div
+          key={i}
+          style={{ transitionDelay: `${Math.abs(i - 2) * 90}ms` }}
+          className={cx(
+            // No shadows: overlapping cards are told apart by their borders, not by a blur over the card behind.
+            "absolute bottom-0 w-88 origin-bottom rounded-large transition-[translate,rotate,opacity] duration-700 ease-out motion-reduce:transition-none [&_*]:shadow-none",
+            Z[i],
+            open ? FAN[i] : "translate-y-4 opacity-0",
+          )}
+        >
           {card}
         </div>
       ))}

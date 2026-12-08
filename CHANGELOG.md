@@ -3,6 +3,11 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · "Start with one component" fan: no shadows, animated
+
+- **No shadows** on the fanned cards. The shadows blurred over the card behind; overlapping cards are now told apart by their borders.
+- **Animated:** the cards rise out of a stack and spread into the fan, centre first, when the section is half on screen. Generation Progress in the centre card steps through its four states every 1.4 s. Under reduced motion the fan starts spread and nothing loops.
+
 ## 2026-12-08 · Accordion hover covers the whole item
 
 - **Hover and press** now shade the whole Accordion item, header and open content together, instead of only the header button.
