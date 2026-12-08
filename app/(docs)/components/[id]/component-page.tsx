@@ -7,8 +7,8 @@ import { OnlySection } from "@/app/gallery/section";
 import { Anatomy } from "@/app/anatomy/anatomy";
 import { ANATOMY } from "@/app/anatomy";
 import { USAGE } from "@/app/usage";
+import { componentMeta } from "@/app/site/component-meta";
 import install from "@/app/gallery/install.json";
-import descriptions from "@/scripts/registry-descriptions.json";
 import { DocsShell, type TocEntry } from "@/app/site/docs-shell";
 import { CodeBlock, TextTabs } from "@/app/site/code-block";
 import { SITE } from "@/app/site/nav";
@@ -164,7 +164,8 @@ export function ComponentPage({ id }: { id: string }) {
   const next = ALL_ITEMS[index + 1];
   const names = (install as Record<string, string[]>)[id] ?? [];
   const main = names.filter((n) => n !== "theme").at(-1);
-  const description = main ? (descriptions as Record<string, string>)[main] : undefined;
+  // Same line as the meta description, so search snippets match what the page says.
+  const { description } = componentMeta(id)!;
   const anatomy = ANATOMY[id];
   const usage = USAGE[id];
   const Gallery = group.Gallery;

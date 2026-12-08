@@ -1,5 +1,7 @@
 import { COMPONENT_COUNT } from "@/app/site/nav";
 import { pageMetadata } from "@/app/site/seo";
+import { breadcrumbLd, JsonLd } from "@/app/site/structured-data";
+
 import { ComponentsIndex } from "./components-index";
 
 export const metadata = pageMetadata({
@@ -9,5 +11,10 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <ComponentsIndex />;
+  return (
+    <>
+      <JsonLd data={breadcrumbLd([{ label: "Docs", href: "/docs/introduction" }, { label: "Components", href: "/components" }])} />
+      <ComponentsIndex />
+    </>
+  );
 }

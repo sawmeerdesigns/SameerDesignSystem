@@ -3,6 +3,8 @@ import path from "node:path";
 import type { ReactNode } from "react";
 import { DocsShell } from "@/app/site/docs-shell";
 import { pageMetadata } from "@/app/site/seo";
+import { breadcrumbLd, JsonLd } from "@/app/site/structured-data";
+
 
 export const metadata = pageMetadata({
   title: "Changelog",
@@ -74,9 +76,12 @@ function render(md: string) {
 export default function ChangelogPage() {
   const md = readFileSync(path.join(process.cwd(), "CHANGELOG.md"), "utf8");
   return (
-    <DocsShell crumbs={[{ label: "Docs", href: "/docs/introduction" }, { label: "Changelog" }]}>
-      <h1 className="text-title-2-semibold text-text-primary">Changelog</h1>
-      <div className="mt-8 flex flex-col gap-4">{render(md)}</div>
-    </DocsShell>
+    <>
+      <JsonLd data={breadcrumbLd([{ label: "Docs", href: "/docs/introduction" }, { label: "Changelog", href: "/changelog" }])} />
+      <DocsShell crumbs={[{ label: "Docs", href: "/docs/introduction" }, { label: "Changelog" }]}>
+        <h1 className="text-title-2-semibold text-text-primary">Changelog</h1>
+        <div className="mt-8 flex flex-col gap-4">{render(md)}</div>
+      </DocsShell>
+    </>
   );
 }

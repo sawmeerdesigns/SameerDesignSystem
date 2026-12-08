@@ -3,6 +3,13 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Structured data and matching descriptions
+
+- Component pages now show the same one-line description as their search snippet. Before, pages that install several items showed the last one's description (for example "Cell renderers for Data Table" on the Data Table page).
+- JSON-LD from visible content only: WebSite and FAQPage on the home page, BreadcrumbList on docs and component pages, SoftwareSourceCode on component pages. Builders in `app/site/structured-data.tsx`; FAQ text in `app/site/landing/faq-data.ts`.
+- FAQ "Is it free…": adds that no licence file is published yet.
+- `npm run seo:audit` also checks that JSON-LD parses and that the sitemap matches the pages linked from the site, and warns on skipped heading levels.
+
 ## 2026-12-08 · Search and sharing metadata
 
 - Every page has its own title (`<page> · Sameer Design System`) and description, a canonical URL on https://designsystem.sameeracharya.com.np, and Open Graph and Twitter tags. Component pages take their description from the registry (`scripts/registry-descriptions.json`); 16 state, variant and foundations pages have their own line in `app/site/component-meta.ts`. Helper: `pageMetadata` in `app/site/seo.ts`.

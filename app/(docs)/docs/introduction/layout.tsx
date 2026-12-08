@@ -1,4 +1,6 @@
 import { pageMetadata } from "@/app/site/seo";
+import { breadcrumbLd, JsonLd } from "@/app/site/structured-data";
+
 import { COMPONENT_COUNT } from "@/app/site/nav";
 
 // The page is a client component, so its metadata lives here.
@@ -9,5 +11,10 @@ export const metadata = pageMetadata({
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <JsonLd data={breadcrumbLd([{ label: "Docs", href: "/docs/introduction" }, { label: "Introduction", href: "/docs/introduction" }])} />
+      {children}
+    </>
+  );
 }

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { ALL_ITEMS } from "@/app/gallery/groups";
 import { componentMeta } from "@/app/site/component-meta";
 import { pageMetadata } from "@/app/site/seo";
+import { breadcrumbLd, JsonLd, sourceCodeLd } from "@/app/site/structured-data";
 import { ComponentPage } from "./component-page";
 
 export function generateStaticParams() {
@@ -19,6 +20,15 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  if (!ALL_ITEMS.some((i) => i.id === id)) notFound();
-  return <ComponentPage id={id} />;
+  const item = ALL_ITEMS.find((i) => i.id === id);
+  if (!item) notFound();
+  const meta = componentMeta(id)!;
+  const path = `/components/${id}`;
+  return (
+    <>
+      <JsonLd data={breadcrumbLd([{ label: "Components", href: "/components" }, { label: item.groupTitle, href: `/components#${item.group}` }, { label: item.title, href: path }])} />
+      <JsonLd data={sourceCodeLd({ name: meta.title, description: meta.description, path })} />
+      <ComponentPage id={id} />
+    </>
+  );
 }

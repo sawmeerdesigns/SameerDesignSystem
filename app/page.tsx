@@ -1,5 +1,7 @@
 import { SiteHeader } from "@/app/site/site-header";
 import { pageMetadata, SITE_DESCRIPTION } from "@/app/site/seo";
+import { faqLd, JsonLd, websiteLd } from "@/app/site/structured-data";
+import { FAQ } from "@/app/site/landing/faq-data";
 import { AiShowcase } from "@/app/site/landing/ai-showcase";
 import { Announcement } from "@/app/site/landing/announcement";
 import { ChartsSection } from "@/app/site/landing/charts";
@@ -21,6 +23,8 @@ export const metadata = pageMetadata({
 export default function Home() {
   return (
     <>
+      <JsonLd data={websiteLd()} />
+      <JsonLd data={faqLd(FAQ)} />
       <Announcement />
       <SiteHeader />
       <main className="flex-1 overflow-x-clip">
