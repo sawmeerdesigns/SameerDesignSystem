@@ -1,10 +1,14 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { DocsShell } from "@/app/site/docs-shell";
+import { pageMetadata } from "@/app/site/seo";
 
-export const metadata: Metadata = { title: "Changelog · Sameer Design System", description: "Every change to the design system, newest first." };
+export const metadata = pageMetadata({
+  title: "Changelog",
+  description: "Every change to the Sameer Design System, newest first: what changed in the code and in Figma, and why.",
+  path: "/changelog",
+});
 
 /** Inline Markdown the changelog uses: `code`, **bold** and [links](url). */
 function inline(text: string): ReactNode[] {

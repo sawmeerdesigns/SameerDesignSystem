@@ -1,7 +1,12 @@
-import type { Metadata } from "next";
+import { COMPONENT_COUNT } from "@/app/site/nav";
+import { pageMetadata } from "@/app/site/seo";
 import { ComponentsIndex } from "./components-index";
 
-export const metadata: Metadata = { title: "Components · Sameer Design System" };
+export const metadata = pageMetadata({
+  title: "Components",
+  description: `All ${COMPONENT_COUNT} React components with live previews, usage screens, anatomy and a one-line install: forms, navigation, overlays, data display, cards, CRM screens and AI.`,
+  path: "/components",
+});
 
 export default function Page() {
   return <ComponentsIndex />;

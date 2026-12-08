@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE } from "@/app/site/nav";
+import { SITE_DESCRIPTION, SITE_NAME } from "@/app/site/seo";
 import { Manrope, Roboto_Mono } from "next/font/google";
 import { DirectionProvider } from "@/components/foundations/direction/direction";
 import "@/styles/globals.css";
@@ -9,8 +10,11 @@ const robotoMono = Roboto_Mono({ subsets: ["latin"], variable: "--font-roboto-mo
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: "Sameer Design System",
-  description: "A React design system for your interface: components, AI patterns and tokens, built from Figma with React Aria and Tailwind CSS.",
+  title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US", title: SITE_NAME, description: SITE_DESCRIPTION, url: "/" },
+  twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESCRIPTION },
 };
 
 // Dark is the default and ships in the markup; a saved "light" choice is applied before first paint, so nothing flashes.

@@ -1,4 +1,5 @@
 import { SiteHeader } from "@/app/site/site-header";
+import { pageMetadata, SITE_DESCRIPTION } from "@/app/site/seo";
 import { AiShowcase } from "@/app/site/landing/ai-showcase";
 import { Announcement } from "@/app/site/landing/announcement";
 import { ChartsSection } from "@/app/site/landing/charts";
@@ -10,6 +11,13 @@ import { ScreensSection } from "@/app/site/landing/screens";
 import { Spotlight } from "@/app/site/landing/spotlight";
 
 /** Landing page, laid out like boardui.com. Every component also has its own page at /components/[id]. */
+export const metadata = pageMetadata({
+  title: "Sameer Design System: React components and AI patterns",
+  absolute: true,
+  description: SITE_DESCRIPTION,
+  path: "/",
+});
+
 export default function Home() {
   return (
     <>
