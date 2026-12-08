@@ -3,6 +3,12 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · New logo in the demo video and screenshots
+
+- **Demo video re-recorded** from the current site and re-rendered: the SA mark and "The design system for your interface" in every scene. The opening and closing titles use the SA mark instead of the gold "SC" tile. The cover image is new too.
+- **Case study screenshots retaken:** before and after, component tiles, screens, AI composer, dark wall and both phone shots.
+- **Before and after page:** the "Current" shots of Logo, Sidebar and Top navigation bar now show the SA mark. The "First version · Figma" column keeps the original SC tile, because that is what the first Figma file had.
+
 ## 2026-12-08 · Case study video plays on scroll
 
 - The demo video on `/case-study` starts playing, muted, once half of it is on screen, and pauses when it scrolls away; scrolling back resumes it. Sound is one click on the controls. With reduced motion on, it stays still until played.
