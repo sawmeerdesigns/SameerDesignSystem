@@ -1022,7 +1022,7 @@
     {
       "name": "logo",
       "title": "Logo",
-      "description": "Sameer CRM logo: wordmark or compact initials badge.",
+      "description": "Sameer SA monogram in Text/Primary (ink on light, near-white on dark), alone or with the product name.",
       "type": "registry:ui",
       "path": "components/foundations/brand/logo.tsx",
       "url": "https://ds-psi-six.vercel.app/r/logo.json"

@@ -125,7 +125,7 @@
   "toast": "Transient confirmation cards with actions, stacking and auto-dismiss.",
   "tooltip": "Short explanation on hover and keyboard focus.",
   "tree": "Nested, expandable rows (territories, folders, account hierarchies) on React Aria Tree.",
-  "logo": "Sameer CRM logo: wordmark or compact initials badge.",
+  "logo": "Sameer SA monogram in Text/Primary (ink on light, near-white on dark), alone or with the product name.",
   "direction": "DirectionProvider and useDirection(): sets dir, lang and React Aria locale for RTL.",
   "chevrons": "Small custom chevron glyphs used by selects, menus and tables.",
   "directional-icon": "Mirrors navigation icons in RTL; leaves logos and media icons alone.",

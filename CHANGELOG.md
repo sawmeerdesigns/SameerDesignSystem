@@ -3,6 +3,12 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · New logo: the SA monogram
+
+- **Logo** (`components/foundations/brand/logo.tsx`): the gold "SC" badge is replaced by the SA monogram from the Figma Logo file (`Ro7ynAL7S0MWWxh5sVlLib`, "Sameer Logo"). It is one colour, drawn in Text/Primary, so it reads as ink on light and near-white on dark, like the Figma light and dark favicons. 20px tall; new `LogoMark` export for the mark alone.
+- Every place the logo appears updates through the component: docs header and sidebar, sidebar and top nav components, the logo page and its tile.
+- **Favicon** (`app/icon.svg`): the monogram on #F9F8F6, switching to #131211 with a light mark when the browser is in dark mode.
+
 ## 2026-12-08 · Demo video
 
 - A 28-second narrated demo of the system: real recordings of the docs site (home page, AI assistant answering, anatomy, dark mode) and an end card with the install command. Saved at `public/demo/sameer-design-system-demo.mp4` (served at `/demo/sameer-design-system-demo.mp4`) and attached to the `demo-2026-12-08` GitHub release. Made with HyperFrames; voice is Kokoro, run locally.
