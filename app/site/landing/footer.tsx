@@ -1,14 +1,13 @@
 "use client";
 
-import { parseDate } from "@internationalized/date";
+import { RiCheckboxCircleLine, RiFileChartLine, RiMailLine, RiPhoneLine } from "@remixicon/react";
 import { BrandLink } from "@/app/gallery/brand-link";
-import { AgentLog } from "@/components/ai/agent-log";
-import { MetricCard } from "@/components/application/cards/metric-card";
-import { MiniChartCard } from "@/components/application/cards/mini-chart-card";
-import { PipelineBoard } from "@/components/application/pipeline-board/pipeline-board";
-import { AVATAR_IMAGES } from "@/components/base/avatar/avatar";
+import { ActionCard, ActionCardChange } from "@/components/ai/action-card";
+import { FollowUpSuggestions } from "@/components/ai/follow-up-suggestions";
+import { AlertCard } from "@/components/application/cards/alert-card";
+import { IconCard } from "@/components/application/cards/icon-card";
+import { ListCard } from "@/components/application/cards/list-card";
 import { Card } from "@/components/base/card/card";
-import { Calendar } from "@/components/base/date-picker/date-picker";
 import { cx } from "@/utils/cx";
 import { REPO } from "@/app/site/nav";
 import { container, linkButton, SectionIntro, sectionSpace } from "./shared";
@@ -22,31 +21,34 @@ const FAN = [
   "z-0 translate-x-[125%] translate-y-6 rotate-12",
 ];
 
+const noop = () => {};
+
 /** Five real cards fanned out behind each other, like a hand of cards. Decorative. */
 function Fan() {
   const cards = [
-    <MetricCard key="m" label="Open pipeline" value="$1,284,000" trend="8%" compareText="vs last month" sparkline />,
-    <Card key="l" className="gap-2">
-      <AgentLog
-        title="Steps"
-        steps={[
-          { id: "1", label: "Searched open deals", detail: "42 deals", status: "done" },
-          { id: "2", label: "Grouped by stage", status: "done" },
-          { id: "3", label: "Checked last activity", status: "running" },
+    <AlertCard key="a" tone="warning" title="Renewal at risk" message="Northwind has not replied in 14 days." linkLabel="Open deal" onLinkPress={noop} />,
+    <ListCard
+      key="l"
+      title="Today"
+      items={[
+        { id: "1", title: "Call with Grace Lin", meta: ["11:00"], icon: RiPhoneLine },
+        { id: "2", title: "Send revised proposal", meta: ["Ava Chen"], icon: RiMailLine, tone: "info" },
+        { id: "3", title: "Contract signed", meta: ["Acme Corp"], icon: RiCheckboxCircleLine, tone: "success" },
+      ]}
+    />,
+    <ActionCard key="c" type="update-deal" onApprove={noop} onEdit={noop} onDismiss={noop}>
+      <ActionCardChange label="Stage" from="Proposal" to="Negotiation" />
+    </ActionCard>,
+    <IconCard key="i" icon={RiFileChartLine} title="Q4 forecast" description="Commit $512,600 across 18 deals" linkLabel="View report" onPress={noop} />,
+    <Card key="f" className="gap-2">
+      <FollowUpSuggestions
+        suggestions={[
+          { id: "1", question: "Which deals slipped this week?" },
+          { id: "2", question: "Draft a follow-up to Dana Lee" },
         ]}
+        onSelect={noop}
       />
     </Card>,
-    <Card key="d" className="p-2">
-      <Calendar aria-label="Close date" defaultValue={parseDate("2026-12-18")} />
-    </Card>,
-    <PipelineBoard
-      key="p"
-      stages={["Proposal"]}
-      deals={[{ id: "d", company: "Halden Logistics", name: "Fleet rollout", value: 74000, owner: "Liam Patel", ownerAvatar: AVATAR_IMAGES[1], closeDate: "8 Jan", stage: "Proposal" }]}
-      onMove={() => {}}
-      className="overflow-visible pb-0 [&_section]:w-full"
-    />,
-    <MiniChartCard key="c" title="Closed revenue" value="$248,600" trend="18%" compareText="vs last month" />,
   ];
   return (
     <div inert aria-hidden className="relative mx-auto mb-14 flex h-44 w-full max-w-240 origin-bottom scale-[0.45] items-start justify-center sm:h-72 sm:scale-75 lg:h-88 lg:scale-90">

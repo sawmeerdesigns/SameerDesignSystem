@@ -3,6 +3,12 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · FAQ and closing section use the library as is
+
+- **FAQ** is the stock Accordion: no rounded-card, shadow or padding overrides. "Still have a question?" is an Icon Card with its own link row to GitHub issues.
+- **"Start with one component"** fans out five components the home page doesn't show elsewhere: Alert Card (renewal at risk), List Card (today's tasks), the AI Action Card (stage change, centre), Icon Card (Q4 forecast) and Follow-up Suggestions. Previously it repeated the metric card, agent log, calendar, pipeline board and chart card from the wall above.
+- Both sections appear on the home page and the case study.
+
 ## 2026-12-08 · Case study: FAQ and closing section; portfolio link
 
 - **Case study:** the changelog timeline ("The final build, in sixteen changelog entries") is removed. The 134 figure reads "documented pages" on one line.

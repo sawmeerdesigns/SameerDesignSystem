@@ -1,9 +1,10 @@
 "use client";
 
+import { RiQuestionAnswerLine } from "@remixicon/react";
+import { IconCard } from "@/components/application/cards/icon-card";
 import { Accordion, AccordionItem } from "@/components/base/accordion/accordion";
 import { REPO, SITE } from "@/app/site/nav";
-import { cx } from "@/utils/cx";
-import { container, linkButton, SectionIntro, sectionSpace } from "./shared";
+import { container, SectionIntro, sectionSpace } from "./shared";
 
 const FAQ = [
   {
@@ -35,22 +36,21 @@ export function Faq() {
         <SectionIntro id="faq-title" title="Frequently asked questions">
           Owning the code, what it is built on and how to install it. Anything else, ask on GitHub.
         </SectionIntro>
-        <Accordion className="mt-10 max-w-180 gap-2">
+        <Accordion className="mt-10 max-w-180">
           {FAQ.map(({ q, a }) => (
-            <AccordionItem key={q} title={<span className="py-1.5 text-body-1-medium">{q}</span>} className="overflow-hidden rounded-2xl border bg-surface-raised shadow-white-1 [&_button]:ps-5 [&_button]:pe-4">
-              <p className="px-2 pb-4 text-body-2-regular text-text-secondary">{a}</p>
+            <AccordionItem key={q} title={q}>
+              {a}
             </AccordionItem>
           ))}
         </Accordion>
-        <div className="mt-6 flex w-full max-w-180 flex-wrap items-center justify-between gap-4 rounded-2xl border border-border-subtle bg-surface-raised px-5 py-4">
-          <div>
-            <p className="text-body-1-medium text-text-primary">Still have a question?</p>
-            <p className="text-body-3-regular text-text-secondary">Issues are answered in the open.</p>
-          </div>
-          <a href={`${REPO}/issues`} className={cx(linkButton.secondary, "h-9")}>
-            Open an issue on GitHub
-          </a>
-        </div>
+        <IconCard
+          icon={RiQuestionAnswerLine}
+          title="Still have a question?"
+          description="Questions are answered in the open, on GitHub."
+          linkLabel="Open an issue"
+          href={`${REPO}/issues`}
+          className="mt-8 w-full max-w-180"
+        />
       </div>
     </section>
   );
