@@ -1,0 +1,406 @@
+{
+  "theme": [],
+  "ai-action-card": [
+    "button",
+    "loading-dots"
+  ],
+  "agent-log": [],
+  "agent-thinking": [],
+  "ai-action-button": [
+    "button",
+    "loading-dots"
+  ],
+  "ai-assisted-input": [
+    "loading-dots"
+  ],
+  "ai-chat-demo": [
+    "agent-log",
+    "agent-thinking",
+    "message-actions",
+    "prompt-input",
+    "response-interruption",
+    "streamed-text",
+    "suggested-prompts",
+    "user-message"
+  ],
+  "answer-feedback": [
+    "button",
+    "chip",
+    "icon-button",
+    "textarea"
+  ],
+  "answer-table": [],
+  "assistant-message": [
+    "message-actions",
+    "reasoning-status",
+    "response-completion",
+    "response-error",
+    "response-interruption",
+    "streaming-response"
+  ],
+  "attachment": [],
+  "autofill": [
+    "ai-action-button",
+    "reasoning-status"
+  ],
+  "chat-container": [
+    "icon-button"
+  ],
+  "code-block": [],
+  "composer-rim": [],
+  "context-chip": [],
+  "conversation-history": [
+    "menu"
+  ],
+  "follow-up-suggestions": [],
+  "generate-button": [
+    "loading-dots"
+  ],
+  "generation-progress": [
+    "loading-dots",
+    "reasoning-status"
+  ],
+  "message-actions": [
+    "icon-button",
+    "menu",
+    "regenerate",
+    "spinner"
+  ],
+  "prompt-input": [
+    "composer-rim",
+    "stop-generation",
+    "voice-indicator"
+  ],
+  "reasoning-status": [
+    "agent-thinking"
+  ],
+  "regenerate": [
+    "icon-button",
+    "loading-dots"
+  ],
+  "response-completion": [
+    "message-actions"
+  ],
+  "response-error": [
+    "retry-button"
+  ],
+  "response-interruption": [],
+  "retry-button": [
+    "loading-dots"
+  ],
+  "source": [],
+  "stop-generation": [],
+  "streamed-text": [],
+  "streaming-response": [
+    "reasoning-status",
+    "streamed-text"
+  ],
+  "suggested-prompts": [
+    "button"
+  ],
+  "thinking": [
+    "agent-thinking"
+  ],
+  "thread": [
+    "regenerate"
+  ],
+  "transform-menu": [
+    "ai-action-button",
+    "button",
+    "menu"
+  ],
+  "user-message": [
+    "loading-dots",
+    "message-actions"
+  ],
+  "voice-indicator": [
+    "loading-dots"
+  ],
+  "activity-timeline": [
+    "button",
+    "skeleton"
+  ],
+  "cards-action-card": [
+    "button",
+    "card",
+    "icon-tile"
+  ],
+  "alert-card": [
+    "card"
+  ],
+  "basic-card": [
+    "card",
+    "icon-button"
+  ],
+  "chart-card": [
+    "button",
+    "card",
+    "empty-state",
+    "icon-button",
+    "skeleton",
+    "tooltip",
+    "trend-badge"
+  ],
+  "compact-card": [
+    "card",
+    "icon-button",
+    "icon-tile",
+    "skeleton"
+  ],
+  "expandable-card": [],
+  "icon-card": [
+    "card",
+    "icon-tile"
+  ],
+  "icon-tile": [],
+  "image-card": [
+    "card",
+    "skeleton"
+  ],
+  "interactive-card": [
+    "card",
+    "icon-tile",
+    "tag"
+  ],
+  "list-card": [
+    "card",
+    "skeleton"
+  ],
+  "metric-card": [
+    "card",
+    "skeleton",
+    "sparkline",
+    "trend-badge"
+  ],
+  "mini-chart-card": [
+    "bar-chart",
+    "card",
+    "icon-button",
+    "skeleton",
+    "trend-badge"
+  ],
+  "selection-card": [
+    "radio-card"
+  ],
+  "status-card": [
+    "card",
+    "skeleton"
+  ],
+  "trend-badge": [],
+  "bar-chart": [],
+  "sparkline": [],
+  "data-table": [
+    "button",
+    "checkbox",
+    "dropdown",
+    "icon-button",
+    "search-input",
+    "skeleton"
+  ],
+  "table-cells": [
+    "avatar",
+    "avatar-group",
+    "button",
+    "icon-button"
+  ],
+  "filter-builder": [
+    "button",
+    "icon-button",
+    "input",
+    "select"
+  ],
+  "notification-center": [
+    "avatar",
+    "button",
+    "count-badge",
+    "empty-state",
+    "icon-button",
+    "popover",
+    "skeleton",
+    "tabs"
+  ],
+  "page-header": [],
+  "pipeline-board": [
+    "avatar",
+    "dropdown",
+    "icon-button",
+    "skeleton"
+  ],
+  "billing-toggle": [],
+  "feature-comparison": [
+    "button",
+    "pricing-card"
+  ],
+  "pricing-card": [
+    "button",
+    "card"
+  ],
+  "pricing-with-toggle": [
+    "billing-toggle",
+    "button",
+    "pricing-card"
+  ],
+  "record-header": [
+    "avatar",
+    "badge",
+    "skeleton"
+  ],
+  "scheduler": [
+    "button",
+    "icon-button",
+    "skeleton"
+  ],
+  "nav-item": [],
+  "sidebar": [
+    "avatar",
+    "icon-button",
+    "logo",
+    "nav-item"
+  ],
+  "top-nav": [
+    "avatar",
+    "icon-button",
+    "input",
+    "logo",
+    "menu"
+  ],
+  "accordion": [],
+  "alert": [],
+  "avatar-group": [
+    "avatar"
+  ],
+  "avatar": [
+    "status-dot"
+  ],
+  "badge": [],
+  "count-badge": [],
+  "bottom-sheet": [
+    "direction"
+  ],
+  "breadcrumb": [],
+  "button-group": [],
+  "button": [
+    "directional-icon",
+    "spinner"
+  ],
+  "icon-button": [
+    "button",
+    "directional-icon"
+  ],
+  "link": [
+    "button",
+    "directional-icon"
+  ],
+  "card": [],
+  "checkbox": [
+    "field"
+  ],
+  "command-menu": [],
+  "date-picker": [
+    "field",
+    "select"
+  ],
+  "date-range-picker": [
+    "date-picker",
+    "field"
+  ],
+  "divider": [],
+  "drawer": [
+    "direction"
+  ],
+  "dropdown": [],
+  "empty-state": [],
+  "file-upload": [],
+  "inline-edit": [
+    "icon-button",
+    "input",
+    "spinner"
+  ],
+  "combobox": [
+    "field",
+    "spinner"
+  ],
+  "field": [],
+  "input": [
+    "button",
+    "field"
+  ],
+  "number-field": [
+    "field"
+  ],
+  "phone-input": [
+    "combobox",
+    "field",
+    "input"
+  ],
+  "search-input": [
+    "field"
+  ],
+  "textarea": [
+    "field"
+  ],
+  "token-input": [
+    "field",
+    "tag"
+  ],
+  "chip": [],
+  "tag": [],
+  "loading-dots": [],
+  "context-menu": [
+    "menu"
+  ],
+  "menu": [],
+  "modal": [
+    "button",
+    "direction"
+  ],
+  "pagination": [
+    "button",
+    "icon-button",
+    "menu"
+  ],
+  "popover": [
+    "direction"
+  ],
+  "progress": [],
+  "radio-card": [
+    "field",
+    "radio"
+  ],
+  "radio": [
+    "field"
+  ],
+  "segmented-control": [],
+  "select": [
+    "combobox",
+    "field",
+    "spinner"
+  ],
+  "sentiment-scale": [
+    "field"
+  ],
+  "skeleton": [],
+  "slider": [
+    "field"
+  ],
+  "spinner": [],
+  "status-dot": [],
+  "stepper": [
+    "button"
+  ],
+  "switch": [],
+  "tabs": [],
+  "toast": [],
+  "tooltip": [
+    "direction"
+  ],
+  "tree": [
+    "skeleton"
+  ],
+  "logo": [],
+  "direction": [],
+  "chevrons": [],
+  "directional-icon": [],
+  "scroll-direction": [],
+  "use-dismiss-on-outside-press": []
+}

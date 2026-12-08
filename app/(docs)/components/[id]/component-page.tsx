@@ -7,7 +7,7 @@ import { OnlySection } from "@/app/gallery/section";
 import { Anatomy } from "@/app/anatomy/anatomy";
 import { ANATOMY } from "@/app/anatomy";
 import { USAGE } from "@/app/usage";
-import { componentMeta } from "@/app/site/component-meta";
+import { componentMeta, relatedComponents } from "@/app/site/component-meta";
 import install from "@/app/gallery/install.json";
 import { DocsShell, type TocEntry } from "@/app/site/docs-shell";
 import { CodeBlock, TextTabs } from "@/app/site/code-block";
@@ -136,6 +136,39 @@ export function Installation({ names }: { names: string[] }) {
   );
 }
 
+/** Links to components this one is built with, used in, or (failing both) sits beside in its group. */
+function Related({ id }: { id: string }) {
+  const { builtWith, usedIn, group, groupTitle } = relatedComponents(id);
+  const lists = [
+    { label: "Built with", items: builtWith },
+    { label: "Used in", items: usedIn },
+    { label: `More in ${groupTitle}`, items: group },
+  ].filter((l) => l.items.length);
+  if (!lists.length) return null;
+  return (
+    <section aria-labelledby="related" className="flex flex-col gap-5">
+      <H2 id="related">Related components</H2>
+      {lists.map((l) => (
+        <div key={l.label} className="flex flex-col gap-2">
+          <h3 className="text-label-1-medium text-text-secondary">{l.label}</h3>
+          <ul className="flex flex-wrap gap-2">
+            {l.items.map((i) => (
+              <li key={i.id}>
+                <a
+                  href={`/components/${i.id}`}
+                  className="inline-flex rounded-default border border-border-subtle bg-surface-raised px-3 py-1.5 text-label-2-medium text-text-primary shadow-white-1 outline-none transition-colors hover:bg-surface-raised-hover focus-visible:ring-2 focus-visible:ring-focus-ring"
+                >
+                  {i.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 function PagerCard({ item, dir }: { item: (typeof ALL_ITEMS)[number]; dir: "prev" | "next" }) {
   return (
     <a
@@ -175,6 +208,7 @@ export function ComponentPage({ id }: { id: string }) {
     ...(usage ? [{ id: "usage", label: "Usage" }] : []),
     ...(anatomy ? [{ id: "anatomy", label: "Anatomy" }] : []),
     ...(names.length ? [{ id: "installation", label: "Installation" }] : []),
+    { id: "related", label: "Related" },
   ];
 
   return (
@@ -235,6 +269,8 @@ export function ComponentPage({ id }: { id: string }) {
         )}
 
         {names.length > 0 && <Installation names={names} />}
+
+        <Related id={id} />
 
         <nav aria-label="Previous and next component" className="flex flex-col gap-3 border-t border-border-subtle pt-8 sm:flex-row">
           {prev && <PagerCard item={prev} dir="prev" />}

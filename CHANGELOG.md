@@ -3,6 +3,10 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Related components
+
+- Each component page ends with related components: the ones it is built with, the ones that use it, or, when neither, others in its group. The relations come from the code: `npm run registry` writes `app/gallery/registry-deps.json`.
+
 ## 2026-12-08 · llms.txt
 
 - `/llms.txt` lists the docs and every component page with its one-line description, for AI assistants and answer engines. It is built from the same data as the sitemap, so it stays current.

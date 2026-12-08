@@ -125,4 +125,7 @@ fs.writeFileSync(
     2,
   ) + "\n",
 );
+// Name -> the other registry items it imports, for the "Related components" links on the docs site.
+const deps = Object.fromEntries(items.map((i) => [i.name, (i.registryDependencies ?? []).map((u) => u.split("/").pop().replace(/\.json$/, "")).filter((n) => n !== "theme")]));
+fs.writeFileSync(path.join(ROOT, "app/gallery/registry-deps.json"), JSON.stringify(deps, null, 2) + "\n");
 console.log(`registry: ${items.length} items -> public/r (base ${BASE})`);

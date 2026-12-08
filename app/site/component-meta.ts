@@ -1,6 +1,7 @@
 import { ALL_ITEMS } from "@/app/gallery/groups";
 import install from "@/app/gallery/install.json";
 import registry from "@/scripts/registry-descriptions.json";
+import registryDeps from "@/app/gallery/registry-deps.json";
 
 /**
  * Descriptions for pages that share a registry item with another page (state and variant pages) or install only the
@@ -39,4 +40,27 @@ export function componentMeta(id: string) {
   const name = (INSTALL[id] ?? []).find((n) => n !== "theme");
   const description = OWN[id] ?? (name && DESCRIPTIONS[name]) ?? `${componentTitle(item.title)} in the Sameer Design System.`;
   return { title: componentTitle(item.title), description, group: item.groupTitle };
+}
+
+// Registry name -> the page that installs it as its main item (first non-theme name).
+const PAGE_OF = new Map<string, string>();
+for (const [page, names] of Object.entries(INSTALL)) {
+  const main = names.find((n) => n !== "theme");
+  if (main && !PAGE_OF.has(main)) PAGE_OF.set(main, page);
+}
+
+/**
+ * Related pages from real code relations: components this one imports ("Built with") and components that import it
+ * ("Used in", at most 6). Pages with neither get up to 4 neighbours from their own group.
+ */
+export function relatedComponents(id: string) {
+  const deps = registryDeps as Record<string, string[]>;
+  const main = (INSTALL[id] ?? []).find((n) => n !== "theme");
+  const toItems = (pages: (string | undefined)[]) =>
+    [...new Set(pages)].filter((p): p is string => !!p && p !== id).flatMap((p) => ALL_ITEMS.filter((i) => i.id === p));
+  const builtWith = main ? toItems((deps[main] ?? []).map((n) => PAGE_OF.get(n))) : [];
+  const usedIn = main ? toItems(Object.entries(deps).filter(([, d]) => d.includes(main)).map(([n]) => PAGE_OF.get(n))).slice(0, 6) : [];
+  const item = ALL_ITEMS.find((i) => i.id === id)!;
+  const group = builtWith.length || usedIn.length ? [] : ALL_ITEMS.filter((i) => i.group === item.group && i.id !== id).slice(0, 4);
+  return { builtWith, usedIn, group, groupTitle: item.groupTitle };
 }
