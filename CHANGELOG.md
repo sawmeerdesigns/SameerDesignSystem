@@ -3,6 +3,10 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-08 · Case study video plays on scroll
+
+- The demo video on `/case-study` starts playing, muted, once half of it is on screen, and pauses when it scrolls away; scrolling back resumes it. Sound is one click on the controls. With reduced motion on, it stays still until played.
+
 ## 2026-12-08 · "The design system for your interface"
 
 - **Positioning:** the home page headline, site description, footer, introduction page, README and case study now present this as a design system for any product interface, not only CRM interfaces. The demos still use CRM data. The home page screenshots in the case study were retaken.

@@ -179,8 +179,22 @@ function Command({ text }: { text: string }) {
 
 /* ---------- Page ---------- */
 
+/** Plays (muted, as browsers require) while at least half the video is on screen; pauses once it scrolls away. Off for reduced motion. */
+function useAutoplay() {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.5 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return ref;
+}
+
 export function CaseStudy() {
   const usage = USAGE[USAGE_ID];
+  const video = useAutoplay();
   return (
     <>
       <SiteHeader />
@@ -218,6 +232,8 @@ export function CaseStudy() {
           <figure>
             <div className={frame}>
               <video
+                ref={video}
+                muted
                 src="/demo/sameer-design-system-demo.mp4"
                 poster="/case/demo-poster.jpg"
                 controls
