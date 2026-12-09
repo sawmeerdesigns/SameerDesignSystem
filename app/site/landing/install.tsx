@@ -39,15 +39,20 @@ function TypedCommand() {
   }, []);
 
   const done = count >= COMMAND.length;
+  // One line: on narrow screens the font shrinks so the ~47em-wide command fits the page (100vw minus the 3rem padding).
   return (
-    <p ref={ref} className="relative mb-2 max-w-full text-code-2-regular md:text-code-1-regular">
+    <p
+      ref={ref}
+      className="relative mb-2 whitespace-nowrap text-code-2-regular md:text-code-1-regular"
+      style={{ fontSize: "min(0.875rem, calc((100vw - 3rem) / 48))" }}
+    >
       <span className="sr-only">{COMMAND}</span>
       {/* Full command reserves the space, so typing never reflows the heading */}
-      <span aria-hidden className="invisible break-all">
+      <span aria-hidden className="invisible">
         {COMMAND}
         <span className="ms-0.5 inline-block w-2" />
       </span>
-      <span aria-hidden className="absolute inset-0 break-all text-start">
+      <span aria-hidden className="absolute inset-0 text-start">
         <span className="text-text-tertiary">{COMMAND.slice(0, Math.min(count, 4))}</span>
         <span className="text-text-secondary">{COMMAND.slice(4, Math.min(count, 22))}</span>
         <span className="text-text-brand">{COMMAND.slice(22, count)}</span>
