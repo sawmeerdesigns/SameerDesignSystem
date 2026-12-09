@@ -248,6 +248,7 @@ export default function FormsGallery() {
           <Link
             href="https://example.com"
             target="_blank"
+            rel="noopener noreferrer"
             icon={RiExternalLinkLine}
           >
             Docs

@@ -65,6 +65,8 @@ const SERIES_COLORS = [
 ];
 const GRID = <CartesianGrid vertical={false} stroke="var(--border-subtle)" />;
 const AXIS_TICK = { fill: "var(--text-tertiary)", fontSize: 11 };
+const X_AXIS = <XAxis dataKey="label" tickLine={false} axisLine={false} tick={AXIS_TICK} />;
+const Y_AXIS = <YAxis tickLine={false} axisLine={false} tick={AXIS_TICK} />;
 const TOOLTIP_PROPS = {
   cursor: { fill: "var(--surface-raised-hover)" },
   contentStyle: {
@@ -336,13 +338,8 @@ function PeriodBarChart({ data }: { data: ChartRow[] }) {
           margin={{ top: 4, right: 0, bottom: 0, left: -24 }}
         >
           {GRID}
-          <XAxis
-            dataKey="label"
-            tickLine={false}
-            axisLine={false}
-            tick={AXIS_TICK}
-          />
-          <YAxis tickLine={false} axisLine={false} tick={AXIS_TICK} />
+          {X_AXIS}
+          {Y_AXIS}
           <ChartTooltip {...TOOLTIP_PROPS} />
           <Bar
             dataKey="previous"
@@ -387,13 +384,8 @@ function StackedBarChart({
           margin={{ top: 4, right: 0, bottom: 0, left: -24 }}
         >
           {GRID}
-          <XAxis
-            dataKey="label"
-            tickLine={false}
-            axisLine={false}
-            tick={AXIS_TICK}
-          />
-          <YAxis tickLine={false} axisLine={false} tick={AXIS_TICK} />
+          {X_AXIS}
+          {Y_AXIS}
           <ChartTooltip {...TOOLTIP_PROPS} />
           {visible.map((s, i) => (
             <Bar
@@ -444,13 +436,8 @@ function LineAreaChart({
             </linearGradient>
           </defs>
           {GRID}
-          <XAxis
-            dataKey="label"
-            tickLine={false}
-            axisLine={false}
-            tick={AXIS_TICK}
-          />
-          <YAxis tickLine={false} axisLine={false} tick={AXIS_TICK} />
+          {X_AXIS}
+          {Y_AXIS}
           <ChartTooltip
             {...TOOLTIP_PROPS}
             cursor={{ stroke: "var(--border-strong)" }}

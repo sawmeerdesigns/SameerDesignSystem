@@ -2,12 +2,10 @@
 
 import type { ReactNode } from "react";
 import {
-  RiBarChartLine,
   RiBuildingLine,
   RiCalendarLine,
   RiChat3Line,
   RiFileTextLine,
-  RiGroupLine,
   RiMailLine,
   RiShakeHandsLine,
   RiTimeLine,
@@ -35,6 +33,7 @@ import { StatusCard } from "@/components/application/cards/status-card";
 import { PageHeader } from "@/components/application/page-header/page-header";
 import { RecordHeader } from "@/components/application/record-header/record-header";
 import { cx } from "@/utils/cx";
+import { MONTHS } from "@/app/gallery/demo-data";
 import type { UsageRegistry } from "./types";
 
 const noop = () => {};
@@ -49,21 +48,6 @@ function Screen({ heading, subheading, actions, className, children }: { heading
     </div>
   );
 }
-
-const MONTHS = [
-  { label: "Jan", current: 390, previous: 300 },
-  { label: "Feb", current: 120, previous: 340 },
-  { label: "Mar", current: 230, previous: 290 },
-  { label: "Apr", current: 176, previous: 250 },
-  { label: "May", current: 150, previous: 330 },
-  { label: "Jun", current: 110, previous: 200 },
-  { label: "Jul", current: 290, previous: 390 },
-  { label: "Aug", current: 220, previous: 330 },
-  { label: "Sep", current: 130, previous: 100 },
-  { label: "Oct", current: 250, previous: 210 },
-  { label: "Nov", current: 276, previous: 240 },
-  { label: "Dec", current: 360, previous: 386 },
-];
 
 const DEAL_RECORD = (
   <RecordHeader headingLevel={2}

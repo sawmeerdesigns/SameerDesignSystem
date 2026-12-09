@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { NAV } from "@/app/gallery/groups";
+import { NAV } from "@/app/gallery/nav-data";
 import { ICON_MAP } from "@/app/gallery/icon-map";
 import { Logo } from "@/components/foundations/brand/logo";
 import { cx } from "@/utils/cx";

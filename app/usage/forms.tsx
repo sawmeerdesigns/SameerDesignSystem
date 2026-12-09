@@ -280,7 +280,7 @@ export const USAGE: UsageRegistry = {
           <Panel className="flex flex-col gap-3 p-5">
             <span className="text-label-1-medium text-text-primary">Contract</span>
             <span className="text-body-2-regular text-text-secondary">Signed Mar 4, renews Mar 2027</span>
-            <Link href="#" target="_blank" icon={RiExternalLinkLine}>
+            <Link href="#" target="_blank" rel="noopener noreferrer" icon={RiExternalLinkLine}>
               Open in DocuSign
             </Link>
           </Panel>

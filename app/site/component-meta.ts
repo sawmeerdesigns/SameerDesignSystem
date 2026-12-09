@@ -1,4 +1,4 @@
-import { ALL_ITEMS } from "@/app/gallery/groups";
+import { ALL_ITEMS } from "@/app/gallery/nav-data";
 import install from "@/app/gallery/install.json";
 import registry from "@/scripts/registry-descriptions.json";
 import registryDeps from "@/app/gallery/registry-deps.json";
@@ -32,7 +32,7 @@ const INSTALL = install as Record<string, string[]>;
 const DESCRIPTIONS = registry as Record<string, string>;
 
 /** Title shown in search results: the sidebar title without its parenthetical note. */
-export const componentTitle = (title: string) => title.replace(/\s*\([^)]*\)/g, "").trim();
+const componentTitle = (title: string) => title.replace(/\s*\([^)]*\)/g, "").trim();
 
 export function componentMeta(id: string) {
   const item = ALL_ITEMS.find((i) => i.id === id);

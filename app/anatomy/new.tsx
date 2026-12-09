@@ -48,11 +48,11 @@ import { StatusDot } from "@/components/base/status-dot/status-dot";
 import { Wizard } from "@/components/base/stepper/stepper";
 import { Toast } from "@/components/base/toast/toast";
 import { Tree } from "@/components/base/tree/tree";
+import { isEmail } from "@/app/gallery/demo-data";
 import type { AnatomyRegistry } from "./types";
 
 const noop = () => {};
 const noSave = () => Promise.resolve();
-const isEmail = (t: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t);
 
 /* Fixed dates so server and client render the same thing */
 const NOW = new Date(2026, 11, 8, 11, 20);

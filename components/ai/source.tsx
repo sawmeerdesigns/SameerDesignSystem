@@ -25,7 +25,7 @@ export interface SourceItem {
 export function SourceList({ sources, className }: { sources: SourceItem[]; className?: string }) {
   return (
     <section aria-label="Sources" className={cx("flex flex-col gap-1 border-t border-border-subtle pt-3", className)}>
-      <h4 className="text-label-2-medium text-text-secondary">Sources</h4>
+      <h3 className="text-label-2-medium text-text-secondary">Sources</h3>
       <ol className="-mx-2 flex list-none! flex-col ps-0!">
         {sources.map((s, i) => {
           const Icon = typeIcon[s.type ?? "document"];

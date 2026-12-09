@@ -181,7 +181,7 @@ function AnnouncementDemo() {
   );
 }
 
-export function NewBase2Gallery() {
+export default function NewBase2Gallery() {
   const [view, setView] = useState<string>("board");
   return (
     <div className="flex flex-col gap-12">
@@ -307,5 +307,3 @@ export function NewBase2Gallery() {
     </div>
   );
 }
-
-export default NewBase2Gallery;

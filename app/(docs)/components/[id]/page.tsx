@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
-import { ALL_ITEMS } from "@/app/gallery/groups";
+import { ALL_ITEMS } from "@/app/gallery/nav-data";
 import { componentMeta } from "@/app/site/component-meta";
 import { pageMetadata } from "@/app/site/seo";
 import { breadcrumbLd, JsonLd, sourceCodeLd } from "@/app/site/structured-data";
-import { ComponentPage } from "./component-page";
+import { GroupPage } from "./group-page";
 
 export function generateStaticParams() {
   return ALL_ITEMS.map(({ id }) => ({ id }));
@@ -28,7 +28,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     <>
       <JsonLd data={breadcrumbLd([{ label: "Components", href: "/components" }, { label: item.groupTitle, href: `/components#${item.group}` }, { label: item.title, href: path }])} />
       <JsonLd data={sourceCodeLd({ name: meta.title, description: meta.description, path })} />
-      <ComponentPage id={id} />
+      <GroupPage group={item.group} id={id} />
     </>
   );
 }

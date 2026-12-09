@@ -1,4 +1,4 @@
-import { NAV, ALL_ITEMS } from "@/app/gallery/groups";
+import { NAV, ALL_ITEMS } from "@/app/gallery/nav-data";
 
 /** Docs pages that aren't components. */
 /** Top-level site links: the landing header and the phone menu. */

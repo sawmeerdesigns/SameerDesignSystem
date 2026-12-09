@@ -1,15 +1,10 @@
 "use client";
 
 import {
-  RiAlignLeft,
   RiBarChartLine,
   RiCalendarLine,
-  RiContractLeftRightLine,
-  RiEqualizerLine,
   RiMailLine,
   RiTeamLine,
-  RiText,
-  RiTranslate2,
 } from "@remixicon/react";
 import { ActionCard, ActionCardChange } from "@/components/ai/action-card";
 import { AgentLog } from "@/components/ai/agent-log";
@@ -45,6 +40,7 @@ import { TransformMenu } from "@/components/ai/transform-menu";
 import { UserMessage, Mention } from "@/components/ai/user-message";
 import { VoiceIndicator } from "@/components/ai/voice-indicator";
 import { Menu, MenuItem } from "@/components/base/menu/menu";
+import { TRANSFORMS } from "@/app/gallery/demo-data";
 import type { AnatomyRegistry } from "./types";
 
 /** Root of the example inside the anatomy frame. */
@@ -56,14 +52,6 @@ const PROMPTS = [
   { id: "2", icon: RiMailLine, prompt: "Draft a follow-up email", hint: "For the Acme deal" },
   { id: "3", icon: RiCalendarLine, prompt: "Prep for today's meetings", hint: "Notes and open items" },
   { id: "4", icon: RiTeamLine, prompt: "Who needs attention?", hint: "Contacts gone quiet" },
-];
-
-const TRANSFORMS = [
-  { id: "change-tone", label: "Change tone", icon: RiEqualizerLine },
-  { id: "translate", label: "Translate", icon: RiTranslate2 },
-  { id: "shorter", label: "Make shorter", icon: RiContractLeftRightLine },
-  { id: "longer", label: "Make longer", icon: RiAlignLeft },
-  { id: "simplify", label: "Simplify", icon: RiText },
 ];
 
 const ANSWER_P = (

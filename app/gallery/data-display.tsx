@@ -23,9 +23,10 @@ import { PricingWithToggle, type PricingPlan } from "@/components/application/pr
 import { BillingToggle } from "@/components/application/pricing/billing-toggle";
 import { AVATAR_IMAGES, Avatar, type AvatarSize } from "@/components/base/avatar/avatar";
 import { AvatarGroup } from "@/components/base/avatar/avatar-group";
-import { Badge, type BadgeColor } from "@/components/base/badge/badge";
+import { Badge } from "@/components/base/badge/badge";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { cx } from "@/utils/cx";
+import { HEALTH_COLOR } from "./demo-data";
 import { Section } from "./section";
 
 
@@ -41,8 +42,6 @@ function Labelled({ label, children }: { label: string; children: ReactNode }) {
 /* ---------- Demo data (Figma: Demo · CRM Application → Data Table, 1711:486) ---------- */
 
 type Health = "At risk" | "Stalled" | "On track" | "New";
-const HEALTH_COLOR: Record<Health, BadgeColor> = { "At risk": "error", Stalled: "warning", "On track": "success", New: "info" };
-
 type Deal = { id: string; name: string; segment: string; value: number; stage: string; account: string; health: Health; owners: number[] };
 
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;

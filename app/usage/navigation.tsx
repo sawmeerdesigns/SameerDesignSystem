@@ -25,7 +25,7 @@ import {
 } from "@remixicon/react";
 import { Accordion, AccordionItem } from "@/components/base/accordion/accordion";
 import { Avatar } from "@/components/base/avatar/avatar";
-import { Badge, type BadgeColor } from "@/components/base/badge/badge";
+import { Badge } from "@/components/base/badge/badge";
 import { BreadcrumbItem, Breadcrumbs } from "@/components/base/breadcrumb/breadcrumb";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
@@ -39,52 +39,14 @@ import { RecordHeader } from "@/components/application/record-header/record-head
 import { NavItem, NavSection, Sidebar } from "@/components/application/sidebar/sidebar";
 import { TopNav } from "@/components/application/top-nav/top-nav";
 import { cx } from "@/utils/cx";
+import { DEALS, DealRow, DealTable, type Deal } from "@/app/gallery/demo-data";
 import type { UsageRegistry } from "./types";
 
 const noop = () => {};
 const USER = { name: "Grace Lin", role: "Account executive" };
 
-type Deal = { name: string; company: string; owner: string; stage: string; color: BadgeColor; value: string };
-const DEALS: Deal[] = [
-  { name: "Northwind renewal", company: "Northwind Traders", owner: "Grace Lin", stage: "Proposal", color: "info", value: "$48,000" },
-  { name: "Acme Corp expansion", company: "Acme Corp", owner: "Jordan Lee", stage: "Negotiation", color: "warning", value: "$126,500" },
-  { name: "Globex onboarding", company: "Globex", owner: "Priya Shah", stage: "Qualified", color: "neutral", value: "$32,000" },
-  { name: "Initech platform", company: "Initech", owner: "Maya Chen", stage: "Closed won", color: "success", value: "$84,200" },
-  { name: "Umbrella pilot", company: "Umbrella Health", owner: "Grace Lin", stage: "Proposal", color: "info", value: "$18,750" },
-];
-
 function Screen({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cx("relative flex min-h-75 min-w-fit flex-col bg-surface-primary", className)}>{children}</div>;
-}
-
-function DealRow({ deal, trailing }: { deal: Deal; trailing?: ReactNode }) {
-  return (
-    <div className="flex h-12 items-center gap-3 border-b border-border-subtle px-4 last:border-b-0">
-      <Avatar name={deal.company} size="sm" decorative />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-label-2-medium text-text-primary">{deal.name}</span>
-        <span className="truncate text-caption-1-medium text-text-tertiary">{deal.company}</span>
-      </div>
-      <span className="w-32 truncate text-body-3-regular text-text-secondary">{deal.owner}</span>
-      <span className="w-28">
-        <Badge size="sm" color={deal.color} dot>
-          {deal.stage}
-        </Badge>
-      </span>
-      <span className="w-24 text-end text-label-2-medium text-text-primary tabular-nums">{deal.value}</span>
-      {trailing}
-    </div>
-  );
-}
-
-function DealTable({ deals = DEALS, className }: { deals?: Deal[]; className?: string }) {
-  return (
-    <div className={cx("min-w-fit overflow-hidden rounded-large border border-border-subtle bg-surface-raised", className)}>
-      {deals.map((d) => (
-        <DealRow key={d.name} deal={d} />
-      ))}
-    </div>
-  );
 }
 
 function Field({ label, value }: { label: string; value: ReactNode }) {

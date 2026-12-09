@@ -1,4 +1,4 @@
-import { NAV } from "@/app/gallery/groups";
+import { NAV } from "@/app/gallery/nav-data";
 import { componentMeta } from "@/app/site/component-meta";
 import { GUIDES, REPO, SITE } from "@/app/site/nav";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/app/site/seo";

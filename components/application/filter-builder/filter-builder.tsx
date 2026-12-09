@@ -87,6 +87,10 @@ export function applyFilter<T extends Record<string, string | number>>(rows: T[]
 
 const sameFilter = (a: Filter, b: Filter) => JSON.stringify(a) === JSON.stringify(b);
 
+// crypto.randomUUID() only exists in secure contexts (https, localhost); on plain http fall back to a time-and-counter id.
+let ruleCount = 0;
+const newRuleId = () => globalThis.crypto?.randomUUID?.() ?? `rule-${Date.now().toString(36)}-${++ruleCount}`;
+
 export function FilterBuilder({ fields, filter, onChange, views, onSaveView, className }: FilterBuilderProps) {
   const [naming, setNaming] = useState(false);
   const [name, setName] = useState("");
@@ -97,7 +101,7 @@ export function FilterBuilder({ fields, filter, onChange, views, onSaveView, cla
 
   const addRule = () => {
     const f = fields[0];
-    onChange({ ...filter, rules: [...filter.rules, { id: crypto.randomUUID(), field: f.id, op: OPERATORS[f.type][0].id, value: "" }] });
+    onChange({ ...filter, rules: [...filter.rules, { id: newRuleId(), field: f.id, op: OPERATORS[f.type][0].id, value: "" }] });
   };
 
   const saveView = () => {

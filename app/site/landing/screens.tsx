@@ -41,7 +41,6 @@ import { AVATAR_IMAGES } from "@/components/base/avatar/avatar";
 import { Button } from "@/components/base/buttons/button";
 import { SegmentedControl } from "@/components/base/segmented-control/segmented-control";
 import { Tab, TabList, TabPanel, Tabs } from "@/components/base/tabs/tabs";
-import { cx } from "@/utils/cx";
 import { container, linkButton, SectionIntro, sectionSpace } from "./shared";
 
 const noop = () => {};

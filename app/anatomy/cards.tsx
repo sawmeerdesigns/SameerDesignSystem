@@ -18,19 +18,10 @@ import { StatusCard } from "@/components/application/cards/status-card";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Card, CardBody, CardFooter, CardHeader } from "@/components/base/card/card";
+import { DAYS } from "@/app/gallery/demo-data";
 import type { AnatomyRegistry } from "./types";
 
 const noop = () => {};
-
-const DAYS = [
-  { label: "21", calls: 100, emails: 76, meetings: 96 },
-  { label: "22", calls: 136, emails: 70, meetings: 26 },
-  { label: "23", calls: 130, emails: 46, meetings: 30 },
-  { label: "24", calls: 120, emails: 50, meetings: 30 },
-  { label: "25", calls: 210, emails: 36, meetings: 50 },
-  { label: "26", calls: 156, emails: 76, meetings: 26 },
-  { label: "27", calls: 170, emails: 36, meetings: 26 },
-];
 
 const ROOT = ":scope > div > :first-child";
 const CARD_SHELL = "bg-surface-raised · border-border-subtle · rounded-large · shadow-white-1";

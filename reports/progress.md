@@ -15,3 +15,5 @@ Newest last. Times are local (Asia/Kathmandu not verified; machine time).
 - 2026-12-08 · Phase 5: governance report (audit rules, page rules, CI recipe documented, not added).
 - 2026-12-08 · Phase 6: monitoring docs (Search Console, Bing, schema validators, analytics options), monthly template, AI visibility tracker. Nothing set up (needs owner accounts).
 - 2026-12-08 · Phase 7: final audit `reports/final-seo-aeo-geo-audit.md`. All phases complete locally; 8 local commits, nothing pushed.
+- 2026-12-09 · Phase A close-out (uncommitted, owner's new rule: no commits): last 7 heading skips fixed (`h4` → `h3` in `app/usage/new.tsx` and `components/ai/source.tsx`, registry regenerated); audit now fails on heading skips and validates sitemap.xml, robots.txt, llms.txt and JSON-LD @context/@type; Playwright smoke suite (`npm run test:smoke`) 284/284.
+- 2026-12-09 · Phase B refactor done (uncommitted, branch `refactor/overnight-2026-12-09`): see `REFACTOR_REPORT.md`.

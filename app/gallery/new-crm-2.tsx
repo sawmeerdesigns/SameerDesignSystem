@@ -209,7 +209,7 @@ function NotificationDemo() {
   );
 }
 
-export function NewCrm2Gallery() {
+export default function NewCrm2Gallery() {
   return (
     <div className="flex flex-col gap-12">
       <Section title="Scheduler">
@@ -233,5 +233,3 @@ export function NewCrm2Gallery() {
     </div>
   );
 }
-
-export default NewCrm2Gallery;

@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentType, ReactNode } from "react";
+import type { ComponentType } from "react";
 import { ToggleButton, ToggleButtonGroup, type Key, type ToggleButtonGroupProps } from "react-aria-components";
 import { cx } from "@/utils/cx";
 

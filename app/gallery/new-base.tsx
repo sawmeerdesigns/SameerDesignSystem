@@ -6,6 +6,7 @@ import { NumberField } from "@/components/base/input/number-field";
 import { TokenInput } from "@/components/base/input/token-input";
 import { DateRangePicker } from "@/components/base/date-picker/date-range-picker";
 import { AnswerFeedback } from "@/components/ai/answer-feedback";
+import { isEmail } from "./demo-data";
 import { Section } from "./section";
 
 
@@ -14,7 +15,6 @@ function Grid({ children }: { children: ReactNode }) {
 }
 
 const usd = { style: "currency", currency: "USD", maximumFractionDigits: 0 } as const;
-const isEmail = (t: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t);
 const teammates = ["Priya Shah", "Marcus Lee", "Elena Garcia", "Tom Becker", "Aiko Tanaka", "Sam Okafor"];
 const range = { start: parseDate("2026-10-01"), end: parseDate("2026-12-31") };
 

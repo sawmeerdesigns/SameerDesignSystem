@@ -74,7 +74,7 @@ function UploadDemo() {
   );
 }
 
-export function NewStates2Gallery() {
+export default function NewStates2Gallery() {
   return (
     <div className="flex flex-col gap-12">
       <Section title="Toast: action, stacking, auto-dismiss">
@@ -143,5 +143,3 @@ function TimerToast() {
     />
   );
 }
-
-export default NewStates2Gallery;

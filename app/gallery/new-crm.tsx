@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { RiMailLine, RiPhoneLine } from "@remixicon/react";
 import { ActivityTimeline, type Activity } from "@/components/application/activity-timeline/activity-timeline";
 import { applyFilter, FilterBuilder, type Filter, type FilterField, type SavedView } from "@/components/application/filter-builder/filter-builder";

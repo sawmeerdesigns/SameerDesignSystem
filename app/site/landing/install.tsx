@@ -130,7 +130,7 @@ function Fit({ children }: { children: ReactNode }) {
 }
 
 /** BoardUI-style tile: an outer card holding an inset preview panel, then the title and two lines below. */
-export function Tile({ href, title, text, children }: { href: string; title: string; text: string; children: ReactNode }) {
+function Tile({ href, title, text, children }: { href: string; title: string; text: string; children: ReactNode }) {
   return (
     <li className="group relative flex flex-col rounded-3xl border border-border-subtle bg-surface-raised p-2 transition-colors duration-120 ease-standard hover:border-border-default has-focus-visible:ring-2 has-focus-visible:ring-focus-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-surface-primary motion-reduce:transition-none">
       {children}
@@ -148,7 +148,7 @@ export function Tile({ href, title, text, children }: { href: string; title: str
 }
 
 /** Grey inset panel the preview sits in; decorative, so inert. */
-export function Inset({ className, children }: { className?: string; children: ReactNode }) {
+function Inset({ className, children }: { className?: string; children: ReactNode }) {
   return (
     <div inert aria-hidden className={cx("pointer-events-none overflow-hidden rounded-2xl bg-surface-secondary dark:bg-surface-primary", className)}>
       {children}

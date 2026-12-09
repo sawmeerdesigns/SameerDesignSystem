@@ -10,7 +10,6 @@ import {
   RiBriefcaseLine,
   RiCalendarLine,
   RiDeleteBinLine,
-  RiDownloadLine,
   RiExternalLinkLine,
   RiFolder3Line,
   RiGroupLine,
@@ -20,13 +19,10 @@ import {
   RiListUnordered,
   RiMailLine,
   RiMapPin2Line,
-  RiMoreLine,
   RiNotification3Line,
   RiPencilLine,
   RiPhoneLine,
-  RiRefreshLine,
   RiSendPlaneLine,
-  RiUploadLine,
   RiUserAddLine,
 } from "@remixicon/react";
 import { ActivityTimeline, type Activity } from "@/components/application/activity-timeline/activity-timeline";
@@ -45,7 +41,6 @@ import { AssistantMessage } from "@/components/ai/assistant-message";
 import { UserMessage } from "@/components/ai/user-message";
 import { Alert } from "@/components/base/alert/alert";
 import { AVATAR_IMAGES, Avatar } from "@/components/base/avatar/avatar";
-import { Badge } from "@/components/base/badge/badge";
 import { Button } from "@/components/base/buttons/button";
 import { RangeCalendar, TimeField, TimeSelect, pickerCard } from "@/components/base/date-picker/date-picker";
 import { DateRangePicker } from "@/components/base/date-picker/date-range-picker";
@@ -69,6 +64,7 @@ import { Tab, TabList, TabPanel, Tabs } from "@/components/base/tabs/tabs";
 import { Toast } from "@/components/base/toast/toast";
 import { Tree, type TreeNode } from "@/components/base/tree/tree";
 import { cx } from "@/utils/cx";
+import { Scrim, isEmail } from "@/app/gallery/demo-data";
 import type { UsageRegistry } from "./types";
 
 /* ---------- shared chrome ---------- */
@@ -89,15 +85,10 @@ function Header({ title, sub, actions }: { title: string; sub?: string; actions?
   );
 }
 
-/** Dims everything under a static overlay. */
-function Scrim() {
-  return <div aria-hidden className="absolute inset-0 bg-surface-scrim" />;
-}
-
 function Panel({ title, children, className }: { title?: string; children: ReactNode; className?: string }) {
   return (
     <div className={cx("flex flex-col gap-3 rounded-large border border-border-subtle bg-surface-raised p-4", className)}>
-      {title && <h4 className="col-span-full text-label-1-medium text-text-primary">{title}</h4>}
+      {title && <h3 className="col-span-full text-label-1-medium text-text-primary">{title}</h3>}
       {children}
     </div>
   );
@@ -337,8 +328,6 @@ function NumberFieldScreen() {
     </Screen>
   );
 }
-
-const isEmail = (t: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t);
 
 function TokenInputScreen() {
   return (

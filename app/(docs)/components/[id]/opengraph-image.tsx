@@ -1,4 +1,4 @@
-import { ALL_ITEMS } from "@/app/gallery/groups";
+import { ALL_ITEMS } from "@/app/gallery/nav-data";
 import { componentMeta } from "@/app/site/component-meta";
 import { ogImage, OG_SIZE } from "@/app/site/og/og";
 

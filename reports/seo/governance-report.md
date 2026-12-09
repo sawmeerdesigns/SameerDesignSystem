@@ -21,8 +21,8 @@ Current result (local production build): 142 pages, 0 errors, 63 warnings (56 sh
 ## How to run
 
 ```sh
-rm -rf .next/dev/types .next/types && NEXT_DIST_DIR=.next-build npx next build
-NEXT_DIST_DIR=.next-build npx next start -p 3200 &
+rm -rf .next/dev/types .next/types && npx next build
+npx next start -p 3200 &
 npm run seo:audit
 ```
 

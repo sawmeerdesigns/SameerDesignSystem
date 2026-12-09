@@ -3,6 +3,13 @@
 All changes to the design system, newest first. Each entry says what changed, where (code and/or Figma), and why.
 Site: `/` (landing), `/components` (index), `/components/<id>` (one component), `/docs/*` (guides). Side-by-side screenshots: `/compare`.
 
+## 2026-12-09 · Faster pages, same site
+
+- Component pages load about half the JavaScript (≈ 820 → 410–435 KiB gzip): each page now downloads only its own group's demos. Docs and changelog pages drop from ≈ 730 to ≈ 280 KiB: the sidebar no longer pulls in every gallery.
+- Code cleanup with identical output: the unused "gaps" gallery and a few unused files were removed from the build, shared demo data lives in `app/gallery/demo-data.tsx`, unused imports are gone. Scheduler reuses its date formatters; Filter builder works on plain-http hosts.
+- Next.js 16.3.3 → 16.5.1 (security fixes). Two demo links that open a new tab now carry `rel="noopener noreferrer"`.
+- `npm run test:smoke` checks every page at desktop and mobile size against saved screenshots and SEO output.
+
 ## 2026-12-08 · Related components
 
 - Each component page ends with related components: the ones it is built with, the ones that use it, or, when neither, others in its group. The relations come from the code: `npm run registry` writes `app/gallery/registry-deps.json`.

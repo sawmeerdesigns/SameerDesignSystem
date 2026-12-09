@@ -201,7 +201,6 @@ export function DocsShell({
   toc = [],
   children,
 }: {
-  activeId?: string;
   crumbs: Crumb[];
   toc?: TocEntry[];
   children: ReactNode;

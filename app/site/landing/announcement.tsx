@@ -1,5 +1,3 @@
-"use client";
-
 import { Alert } from "@/components/base/alert/alert";
 import { REPO } from "@/app/site/nav";
 

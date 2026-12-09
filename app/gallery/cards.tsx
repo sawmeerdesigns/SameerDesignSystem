@@ -1,6 +1,5 @@
 "use client";
 
-import type { ReactNode } from "react";
 import {
   RiBarChartLine,
   RiBuildingLine,
@@ -27,34 +26,10 @@ import { MiniChartCard } from "@/components/application/cards/mini-chart-card";
 import { MetricCard } from "@/components/application/cards/metric-card";
 import { SelectionCardGroup } from "@/components/application/cards/selection-card";
 import { StatusCard } from "@/components/application/cards/status-card";
+import { DAYS, MONTHS } from "./demo-data";
 import { Section } from "./section";
 
 const noop = () => {};
-
-const MONTHS = [
-  { label: "Jan", current: 390, previous: 300 },
-  { label: "Feb", current: 120, previous: 340 },
-  { label: "Mar", current: 230, previous: 290 },
-  { label: "Apr", current: 176, previous: 250 },
-  { label: "May", current: 150, previous: 330 },
-  { label: "Jun", current: 110, previous: 200 },
-  { label: "Jul", current: 290, previous: 390 },
-  { label: "Aug", current: 220, previous: 330 },
-  { label: "Sep", current: 130, previous: 100 },
-  { label: "Oct", current: 250, previous: 210 },
-  { label: "Nov", current: 276, previous: 240 },
-  { label: "Dec", current: 360, previous: 386 },
-];
-
-const DAYS = [
-  { label: "21", calls: 100, emails: 76, meetings: 96 },
-  { label: "22", calls: 136, emails: 70, meetings: 26 },
-  { label: "23", calls: 130, emails: 46, meetings: 30 },
-  { label: "24", calls: 120, emails: 50, meetings: 30 },
-  { label: "25", calls: 210, emails: 36, meetings: 50 },
-  { label: "26", calls: 156, emails: 76, meetings: 26 },
-  { label: "27", calls: 170, emails: 36, meetings: 26 },
-];
 
 const SERIES = [
   { key: "calls", label: "Calls" },

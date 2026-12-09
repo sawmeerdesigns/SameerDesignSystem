@@ -14,10 +14,11 @@ import { BillingToggle, type BillingPeriod } from "@/components/application/pric
 import { PageHeader } from "@/components/application/page-header/page-header";
 import { AVATAR_IMAGES, Avatar } from "@/components/base/avatar/avatar";
 import { AvatarGroup } from "@/components/base/avatar/avatar-group";
-import { Badge, type BadgeColor } from "@/components/base/badge/badge";
+import { Badge } from "@/components/base/badge/badge";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { cx } from "@/utils/cx";
+import { HEALTH_COLOR } from "@/app/gallery/demo-data";
 import type { UsageRegistry } from "./types";
 
 /* ---------- shared chrome ---------- */
@@ -45,7 +46,6 @@ const people = (ids: number[]) => ids.map((i) => ({ name: OWNERS[i], src: AVATAR
 /* ---------- data table ---------- */
 
 type Health = "At risk" | "Stalled" | "On track" | "New";
-const HEALTH_COLOR: Record<Health, BadgeColor> = { "At risk": "error", Stalled: "warning", "On track": "success", New: "info" };
 type Deal = { id: string; name: string; segment: string; value: number; stage: string; account: string; health: Health; owners: number[] };
 
 const DEALS: Deal[] = [

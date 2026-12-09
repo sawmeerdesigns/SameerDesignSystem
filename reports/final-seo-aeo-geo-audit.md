@@ -11,13 +11,13 @@ Date: 2026-12-08 (unattended run). Branch `sameer`, 8 local commits ahead of `or
 | Canonical URLs | 0 | 142 (absolute, main domain) |
 | Open Graph + Twitter + share image | 0 | 142 (134 per-component images) |
 | One H1 per page | 87 of 142 | 142 of 142 |
-| Pages skipping heading levels | 57 | 7 (warning) |
+| Pages skipping heading levels | 57 | 0 |
 | JSON-LD | 0 | WebSite, FAQPage, 138 BreadcrumbList, 134 SoftwareSourceCode — all from visible text |
 | robots.txt / sitemap.xml / llms.txt | 404 / 404 / 404 | 200 / 200 (142 URLs) / 200 |
 | favicon.ico / apple icon / manifest | 404 / — / — | 200 / 200 / 200 |
 | Contextual internal links | prev/next + sidebar | + Related components on all 134 component pages |
 | Broken internal links | 0 | 0 |
-| Automated check | none | `npm run seo:audit`: 0 errors, 63 warnings |
+| Automated check | none | `npm run seo:audit`: 0 errors, 56 warnings · `npm run test:smoke`: 284/284 (142 pages × desktop/mobile, no console errors) |
 | Typecheck / build | pass | pass (287 static routes) |
 
 ## Commits (local, `sameer`)
@@ -47,7 +47,6 @@ See `reports/decisions-log.md`. In short: no push, no domain redirects, no licen
 | Licence (D-Q2) | No claim without a licence | Add `LICENSE`; update FAQ; optional `license` in SoftwareSourceCode JSON-LD |
 | Author byline (D-Q3) | No confirmed details | Visible byline, then `author` in JSON-LD |
 | `llms-full.txt` | Usage "use/avoid" data sits in client modules | Move `use`/`avoid` to plain `.ts`, then add the route |
-| 7 heading skips (h2 → h4) | Inside demo/component markup (AI Assistant Message "Sources", 6 usage screens) | Change those `h4` to `h3` or pass a level |
 | 56 short descriptions | Registry one-liners are accurate but < 70 chars; lengthening is copywriting | Extend in `scripts/registry-descriptions.json` (also improves the shadcn registry) |
 | Search Console, Bing, analytics, rich-result tests | Need owner accounts and a deployed site | `reports/seo/monitoring.md` |
 

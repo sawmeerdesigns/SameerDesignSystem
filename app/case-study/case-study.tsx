@@ -10,9 +10,9 @@ import { OnlySection } from "@/app/gallery/section";
 import FoundationsGallery from "@/app/gallery/foundations";
 import FormsGallery from "@/app/gallery/forms";
 import { Anatomy } from "@/app/anatomy/anatomy";
-import { ANATOMY } from "@/app/anatomy";
-import { USAGE } from "@/app/usage";
-import { Installation } from "@/app/(docs)/components/[id]/component-page";
+import { ANATOMY } from "@/app/anatomy/cards";
+import { USAGE } from "@/app/usage/data-display";
+import { Installation } from "@/app/site/installation";
 import { cx } from "@/utils/cx";
 
 /*

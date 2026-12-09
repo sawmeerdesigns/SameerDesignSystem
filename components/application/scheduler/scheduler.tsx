@@ -73,6 +73,15 @@ const sameDay = (a: Date, b: Date) => startOfDay(a).getTime() === startOfDay(b).
 const startOfWeek = (d: Date) => addDays(d, -((d.getDay() + 6) % 7));
 const hoursOf = (d: Date) => d.getHours() + d.getMinutes() / 60;
 
+// Intl.DateTimeFormat is costly to build and the views format several dates per event per render: build each once.
+const formatters = new Map<string, Intl.DateTimeFormat>();
+function dateFormat(locale: string, options: Intl.DateTimeFormatOptions) {
+  const key = `${locale}|${JSON.stringify(options)}`;
+  let f = formatters.get(key);
+  if (!f) formatters.set(key, (f = new Intl.DateTimeFormat(locale, options)));
+  return f;
+}
+
 function useControlled<T>(value: T | undefined, defaultValue: T, onChange?: (v: T) => void) {
   const [inner, setInner] = useState(defaultValue);
   const current = value ?? inner;
@@ -143,7 +152,7 @@ export function Scheduler({
   const hours = Array.from({ length: endHour - startHour }, (_, i) => startHour + i);
   const step = view === "week" ? 7 : 1;
 
-  const fmt = (o: Intl.DateTimeFormatOptions, d: Date) => new Intl.DateTimeFormat(locale, o).format(d);
+  const fmt = (o: Intl.DateTimeFormatOptions, d: Date) => dateFormat(locale, o).format(d);
   const time = (d: Date) => fmt({ hour: "numeric", minute: "2-digit" }, d);
   const last = days[days.length - 1];
   const rangeLabel =
@@ -333,8 +342,8 @@ export function SlotPicker({
     const k = startOfDay(s.start).getTime();
     groups.set(k, [...(groups.get(k) ?? []), s]);
   }
-  const dayFmt = new Intl.DateTimeFormat(locale, { weekday: "short", month: "short", day: "numeric" });
-  const timeFmt = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" });
+  const dayFmt = dateFormat(locale, { weekday: "short", month: "short", day: "numeric" });
+  const timeFmt = dateFormat(locale, { hour: "numeric", minute: "2-digit" });
 
   return (
     <RadioGroup

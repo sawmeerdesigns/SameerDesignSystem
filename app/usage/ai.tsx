@@ -2,18 +2,13 @@
 
 import { useState, type ReactNode } from "react";
 import {
-  RiAlignLeft,
   RiArrowDownSLine,
   RiAttachment2,
   RiBarChartLine,
   RiCalendarLine,
-  RiContractLeftRightLine,
-  RiEqualizerLine,
   RiMagicLine,
   RiMailLine,
   RiTeamLine,
-  RiText,
-  RiTranslate2,
 } from "@remixicon/react";
 import { ActionCard, ActionCardChange } from "@/components/ai/action-card";
 import { AgentLog } from "@/components/ai/agent-log";
@@ -55,6 +50,7 @@ import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Input } from "@/components/base/input/input";
 import { Menu, MenuItem } from "@/components/base/menu/menu";
+import { TRANSFORMS } from "@/app/gallery/demo-data";
 import type { UsageRegistry } from "./types";
 
 const noop = () => {};
@@ -187,14 +183,6 @@ const DRAFT = (
     <p className="mt-3">Best, Grace</p>
   </>
 );
-
-const TRANSFORMS = [
-  { id: "change-tone", label: "Change tone", icon: RiEqualizerLine },
-  { id: "translate", label: "Translate", icon: RiTranslate2 },
-  { id: "shorter", label: "Make shorter", icon: RiContractLeftRightLine },
-  { id: "longer", label: "Make longer", icon: RiAlignLeft },
-  { id: "simplify", label: "Simplify", icon: RiText },
-];
 
 /** Contact list behind the autofill card. */
 function ContactList() {

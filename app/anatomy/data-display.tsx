@@ -1,7 +1,7 @@
 "use client";
 
 import type { ColumnDef } from "@tanstack/react-table";
-import { RiDeleteBinLine, RiFilterLine, RiPencilLine, RiShareLine, RiTeamLine } from "@remixicon/react";
+import { RiDeleteBinLine, RiFilterLine, RiPencilLine, RiTeamLine } from "@remixicon/react";
 import { BarChart } from "@/components/application/charts/bar-chart";
 import { Sparkline } from "@/components/application/charts/sparkline";
 import { DataTable } from "@/components/application/data-table/data-table";
